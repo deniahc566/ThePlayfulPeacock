@@ -1,0 +1,13 @@
+---
+import { markdownUrl } from '../../agent/words';
+import Page from '../../layouts/Page.astro';
+import { everything, type GameInfo } from '../../data';
+import { site } from '../../i18n/site';
+import { GamePage } from '../../site/GamePage';
+import { gameLd } from '../../site/meta';
+import '../../site/site.css';
+
+export const getStaticPaths = () => everything.map((g) => ({ params: { slug: g.slug }, props: { g } }));
+const { g } = Astro.props as { g: GameInfo };
+---
+<Page lang="en" title={site.en.pageTitle(g.name.en, g.kit === 'phone')} description={`${g.hook.en} ${g.steps.map((x) => x.en).join(' ')}`} path={['games', g.slug]} ld={(abs) => gameLd(g, 'en', abs)} share={g.slug} markdown={markdownUrl('en', g.slug)}><GamePage g={g} lang="en" /></Page>

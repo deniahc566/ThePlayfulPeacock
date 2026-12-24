@@ -1,0 +1,61 @@
+{
+  "slug": "loaded-dice",
+  "name": {
+    "en": "Loaded Dice",
+    "vi": "Xí ngầu bạo"
+  },
+  "room": "back-room",
+  "hook": {
+    "en": "One says what. One says where. One says who.",
+    "vi": "Một viên nói làm gì. Một viên nói ở đâu. Một viên nói với ai."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 15,
+  "spice": 5,
+  "drinkLevel": 0,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Roll all three dice.",
+      "vi": "Đổ cả ba viên."
+    },
+    {
+      "en": "Read the sentence they make.",
+      "vi": "Đọc câu mà chúng ghép lại."
+    },
+    {
+      "en": "If both of you say yes, do it. If not, roll again or skip.",
+      "vi": "Cả hai đồng ý thì làm. Không thì đổ lại hoặc bỏ qua."
+    }
+  ],
+  "rules": [
+    {
+      "en": "The other person’s yes counts as much as yours. Ask before you move.",
+      "vi": "Lời đồng ý của người kia quan trọng như của bạn. Hỏi trước rồi hãy làm."
+    },
+    {
+      "en": "Roll again as often as you like.",
+      "vi": "Đổ lại bao nhiêu lần cũng được."
+    },
+    {
+      "en": "If anyone here ruled out touching or flirting, those faces come off the dice.",
+      "vi": "Nếu có người không muốn đụng chạm hoặc tán tỉnh, các mặt đó bị bỏ khỏi xí ngầu."
+    }
+  ],
+  "changed": {
+    "en": "Nobody drinks for saying no.",
+    "vi": "Từ chối không phải uống."
+  },
+  "sources": [
+    "https://wongmaingiap.com/drinking-games/"
+  ],
+  "verified": true,
+  "note": "Mới. Cơ chế ba viên (việc, chỗ, với ai) có trong danh sách trò Thái Lan 20+. Nội dung tự viết, chỉ gợi ý.",
+  "aka": [
+    "Dare dice"
+  ],
+  "kit": "phone"
+}

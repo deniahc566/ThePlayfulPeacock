@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+preview/
+.impeccable/
+*.zip
+# Planning notes stay out of this public repository.
+BRIEF.md
+PROMPT.md
+research/

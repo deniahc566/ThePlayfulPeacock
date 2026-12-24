@@ -1,0 +1,62 @@
+{
+  "slug": "three-six-nine",
+  "name": {
+    "en": "3-6-9",
+    "vi": "3-6-9"
+  },
+  "room": "bar",
+  "hook": {
+    "en": "Count. Except when you mustn’t.",
+    "vi": "Đếm. Trừ những lúc không được đếm."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 5,
+  "spice": 1,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Count round the table from 1.",
+      "vi": "Lần lượt đếm từ 1 quanh bàn."
+    },
+    {
+      "en": "If your number has a 3, 6 or 9 in it, clap instead of speaking.",
+      "vi": "Số có chữ số 3, 6 hoặc 9 thì vỗ tay thay vì nói."
+    },
+    {
+      "en": "Slip up and you take one sip. Start again from 1.",
+      "vi": "Sai thì trả một ngụm. Đếm lại từ 1."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Two of those digits means two claps: 33 is clap, clap.",
+      "vi": "Có hai chữ số như vậy thì vỗ hai cái: 33 là vỗ, vỗ."
+    },
+    {
+      "en": "Too slow counts as a slip. Agree how slow is too slow.",
+      "vi": "Chậm quá cũng tính là sai. Thống nhất thế nào là chậm."
+    }
+  ],
+  "variants": [
+    {
+      "en": "Harder: clap for multiples of 3 as well.",
+      "vi": "Khó hơn: số chia hết cho 3 cũng phải vỗ tay."
+    }
+  ],
+  "sources": [
+    "https://quay.com.vn/top-27-tro-choi-vui-tren-ban-nhau-don-gian-ma-cuc-cuon-n467",
+    "https://winevn.com/cac-tro-choi-uong-ruou-bia",
+    "https://prostgames.com/en/all-games/"
+  ],
+  "verified": true,
+  "note": "Catalogue #114. Trò Hàn Quốc, rất hay gặp ở Việt Nam.",
+  "aka": [
+    "Sam-yuk-gu",
+    "369"
+  ],
+  "kit": "hands"
+}

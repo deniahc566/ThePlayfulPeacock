@@ -1,0 +1,65 @@
+{
+  "slug": "house-dealer",
+  "name": {
+    "en": "The House Dealer",
+    "vi": "Nhà cái"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "Every card is an order from the house.",
+    "vi": "Mỗi lá bài là một mệnh lệnh của nhà cái."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 10,
+  "props": [],
+  "minutes": 25,
+  "spice": 2,
+  "drinkLevel": 2,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "On your turn, draw a card.",
+      "vi": "Tới lượt thì rút một lá."
+    },
+    {
+      "en": "Do what the house says. Tap the name of whoever pays.",
+      "vi": "Làm theo lời nhà cái. Chạm tên người phải trả."
+    },
+    {
+      "en": "The fourth King closes the deck.",
+      "vi": "Lá Già thứ tư kết thúc ván."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Ace: the whole table raises a glass. 2: you choose who pays. 3: you pay.",
+      "vi": "Át: cả bàn nâng ly. 2: bạn chọn người trả. 3: bạn trả."
+    },
+    {
+      "en": "4: hands on the table, last one pays. 5: set a house rule that stays until the next 5.",
+      "vi": "4: đặt tay lên bàn, người chậm nhất trả. 5: đặt luật nhà, giữ tới lá 5 kế tiếp."
+    },
+    {
+      "en": "6: name things in a category. 7: everyone looks up at someone, locked eyes pay. 8: choose a partner, you pay together until the next 8.",
+      "vi": "6: kể tên theo chủ đề. 7: cùng ngẩng lên nhìn một người, chạm mắt thì trả. 8: chọn một cặp, trả cùng nhau tới lá 8 kế tiếp."
+    },
+    {
+      "en": "9: rhyme. 10: water for everyone. Jack: point at the most likely person. Queen: whoever answers your questions pays, until the next Queen.",
+      "vi": "9: bắt vần. 10: cả bàn uống nước lọc. Bồi: chỉ vào người dễ nhất. Đầm: ai lỡ trả lời câu hỏi của bạn thì trả, tới lá Đầm kế tiếp."
+    },
+    {
+      "en": "King: a ten-second speech. No centre cup and no waterfall in this house.",
+      "vi": "Già: nói mười giây. Nhà này không có ly giữa bàn và không có màn uống nối đuôi."
+    }
+  ],
+  "sources": [
+    "https://blog.xdares.com/drinking-game-rules-compendium/"
+  ],
+  "verified": true,
+  "note": "Trò nguyên bản dựa trên cơ chế Kings (#1). Bỏ ly giữa bàn và waterfall theo quy tắc nội dung.",
+  "aka": [
+    "Kings"
+  ],
+  "kit": "phone"
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "never-after-dark",
+  "name": {
+    "en": "Never Have I Ever: After Dark",
+    "vi": "Tôi chưa từng: bản khuya"
+  },
+  "room": "back-room",
+  "hook": {
+    "en": "The same game, later in the night.",
+    "vi": "Vẫn trò đó, nhưng khuya hơn."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 15,
+  "spice": 4,
+  "drinkLevel": 2,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Read the line aloud.",
+      "vi": "Đọc to câu trên thẻ."
+    },
+    {
+      "en": "Anyone who has done it may own up with a sip.",
+      "vi": "Ai đã từng thì nhận bằng một ngụm."
+    },
+    {
+      "en": "Tap their names, then pass the phone.",
+      "vi": "Chạm tên họ rồi chuyền máy."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Keeping quiet is allowed. Nobody checks.",
+      "vi": "Im lặng cũng được. Không ai kiểm tra."
+    },
+    {
+      "en": "No names of people who aren’t here.",
+      "vi": "Không nêu tên người vắng mặt."
+    },
+    {
+      "en": "Lines that touch anyone’s private limits never come up.",
+      "vi": "Câu chạm vào giới hạn riêng của bất kỳ ai sẽ không xuất hiện."
+    }
+  ],
+  "sources": [
+    "https://quay.com.vn/top-27-tro-choi-vui-tren-ban-nhau-don-gian-ma-cuc-cuon-n467",
+    "https://dronkapp.com/vi/drinking-game/",
+    "https://blog.xdares.com/drinking-game-rules-compendium/"
+  ],
+  "verified": true,
+  "note": "Catalogue #55, bộ câu táo bạo. Câu tự viết.",
+  "aka": [
+    "Never Have I Ever"
+  ],
+  "kit": "phone"
+}

@@ -1,0 +1,8 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { pages } from '../../../i18n/pages';
+import { About } from '../../../site/Plain';
+import '../../../site/site.css';
+const t = pages.vi.about;
+---
+<Page lang="vi" title={t.tag} description={t.desc} path={['about']}><About lang="vi" /></Page>

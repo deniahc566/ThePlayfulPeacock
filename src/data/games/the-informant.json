@@ -1,0 +1,72 @@
+{
+  "slug": "the-informant",
+  "name": {
+    "en": "The Informant",
+    "vi": "Kẻ mạo danh"
+  },
+  "room": "bar",
+  "hook": {
+    "en": "Everybody knows the word. Except one.",
+    "vi": "Ai cũng biết từ khóa. Trừ một người."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 10,
+  "spice": 3,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Pass the phone. Everyone sees the word except one person.",
+      "vi": "Chuyền máy. Ai cũng thấy từ khóa, trừ một người."
+    },
+    {
+      "en": "Go round twice: each person gives a one-word clue.",
+      "vi": "Đi hai vòng: mỗi người gợi ý một chữ."
+    },
+    {
+      "en": "Accuse someone together, then tap the name.",
+      "vi": "Cả bàn cùng chỉ mặt một người rồi chạm tên."
+    }
+  ],
+  "rules": [
+    {
+      "en": "The informant only sees the kind of thing it is, such as a place or a food.",
+      "vi": "Kẻ mạo danh chỉ thấy loại từ, ví dụ nơi chốn hoặc món ăn."
+    },
+    {
+      "en": "Never say the word itself, or part of it.",
+      "vi": "Không nói thẳng từ khóa hoặc một phần của nó."
+    },
+    {
+      "en": "Caught? The informant gets one guess at the word. Right means nobody pays, wrong means one sip.",
+      "vi": "Bị bắt thì kẻ mạo danh được đoán từ khóa một lần. Đúng thì không ai trả, sai thì trả một ngụm."
+    },
+    {
+      "en": "Accused the wrong person? Everyone but the informant takes one sip.",
+      "vi": "Chỉ nhầm người thì cả bàn trả một ngụm, trừ kẻ mạo danh."
+    }
+  ],
+  "variants": [
+    {
+      "en": "In a common variant the odd one out gets a similar word and doesn’t know it.",
+      "vi": "Biến thể hay gặp: người lạc lõng nhận một từ gần giống và không biết mình khác."
+    }
+  ],
+  "sources": [
+    "https://roomplay.app/vi/blog/ke-mao-danh/",
+    "https://dronkapp.com/vi/drinking-game/",
+    "https://wongmaingiap.com/drinking-games/"
+  ],
+  "verified": true,
+  "note": "Catalogue #109. Ý tưởng The Informant trong BRIEF. Từ khóa tự chọn. Luật đoán từ cuối là tùy chọn trong nguồn.",
+  "aka": [
+    "Impostor",
+    "Imposter",
+    "Undercover",
+    "Spy"
+  ],
+  "kit": "phone"
+}

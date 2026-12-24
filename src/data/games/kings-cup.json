@@ -1,0 +1,90 @@
+{
+  "slug": "kings-cup",
+  "name": {
+    "en": "Kings Cup",
+    "vi": "Kings Cup"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "Every card has a rule.",
+    "vi": "Mỗi lá bài một luật."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [
+    {
+      "en": "a deck of cards",
+      "vi": "một bộ bài tây"
+    }
+  ],
+  "minutes": 30,
+  "spice": 2,
+  "drinkLevel": 2,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Spread the deck face down in a ring.",
+      "vi": "Úp cả bộ bài thành một vòng tròn."
+    },
+    {
+      "en": "Take turns drawing a card and doing what it says.",
+      "vi": "Lần lượt rút một lá và làm theo luật của lá đó."
+    },
+    {
+      "en": "The fourth King ends the game.",
+      "vi": "Lá Già thứ tư kết thúc ván."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Agree on the card list first. There is no official one, and most tables have their own.",
+      "vi": "Thống nhất luật từng lá trước. Không có bản chính thức nào, mỗi bàn một kiểu."
+    },
+    {
+      "en": "A common list. Ace: everyone sips. 2: pick someone. 3: you. 4: last to touch the floor. 5: thumb master. 7: last to point up. 8: choose a mate who sips when you do. 9: rhymes. 10: categories. Jack: make a rule. Queen: question master.",
+      "vi": "Bản hay gặp. Át: cả bàn. 2: chỉ một người. 3: mình. 4: chạm sàn chậm nhất. 5: vua ngón cái. 7: chỉ trời chậm nhất. 8: chọn bạn uống cùng. 9: bắt vần. 10: chủ đề. Bồi: đặt luật. Đầm: vua câu hỏi."
+    },
+    {
+      "en": "6 is up to the table. Older lists tie 5 and 6 to men and women; many groups have dropped that.",
+      "vi": "Lá 6 do cả bàn tự đặt. Bản cũ gán 5 và 6 cho nam và nữ, nhiều nhóm nay đã bỏ."
+    },
+    {
+      "en": "Thumb master, mate and question master last until the same card comes up again.",
+      "vi": "Vua ngón cái, bạn uống và vua câu hỏi giữ vai tới khi có người rút lá cùng số."
+    }
+  ],
+  "variants": [
+    {
+      "en": "Jack is Make a Rule in some lists and Never Have I Ever in others.",
+      "vi": "Lá Bồi có nơi là Đặt luật, có nơi là Tôi chưa từng."
+    },
+    {
+      "en": "Queen: either you must answer a question with a question, or nobody may answer the person who drew it.",
+      "vi": "Lá Đầm: hoặc phải đáp câu hỏi bằng câu hỏi, hoặc không ai được trả lời người rút lá."
+    },
+    {
+      "en": "Break the ring of cards and you pay, in many versions.",
+      "vi": "Nhiều bản phạt người làm đứt vòng bài."
+    }
+  ],
+  "changed": {
+    "en": "No centre cup and no waterfall. The original has one person empty a shared cup; here the last King is a toast.",
+    "vi": "Bỏ ly giữa bàn và màn uống nối đuôi. Bản gốc bắt một người uống hết ly chung, ở đây lá Già cuối chỉ là nâng ly."
+  },
+  "sources": [
+    "https://blog.xdares.com/drinking-game-rules-compendium/",
+    "https://en.wikipedia.org/wiki/Kings_(card_game)",
+    "https://gamerules.com/rules/kings-cup-drinking-game/",
+    "https://dronkapp.com/vi/kings-cup/"
+  ],
+  "verified": true,
+  "note": "Catalogue #1. Bốn nguồn, khác nhau nhiều nhất ở lá 5, 6, J và Q.",
+  "aka": [
+    "King's Cup",
+    "Ring of Fire",
+    "Circle of Death",
+    "Kings"
+  ],
+  "kit": "cards"
+}

@@ -1,0 +1,74 @@
+{
+  "slug": "pyramid",
+  "name": {
+    "en": "Pyramid",
+    "vi": "Kim tự tháp"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "Have the card, or say you do.",
+    "vi": "Có lá đó, hoặc nói là có."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 8,
+  "props": [
+    {
+      "en": "a deck of cards",
+      "vi": "một bộ bài tây"
+    }
+  ],
+  "minutes": 20,
+  "spice": 3,
+  "drinkLevel": 2,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Lay 15 cards face down in rows of 5, 4, 3, 2, 1. Deal each player four.",
+      "vi": "Úp 15 lá thành hàng 5, 4, 3, 2, 1. Chia mỗi người bốn lá."
+    },
+    {
+      "en": "Turn cards from the bottom up. Claim a match to hand someone a sip.",
+      "vi": "Lật từ hàng dưới lên. Nói mình có lá trùng để giao một ngụm."
+    },
+    {
+      "en": "They take it, or call your bluff.",
+      "vi": "Người đó nhận, hoặc bắt bài."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Look at your own cards once, then keep them hidden.",
+      "vi": "Chỉ xem bài của mình một lần rồi giấu đi."
+    },
+    {
+      "en": "Called and lying: you pay. Called and honest: they pay. Show the card to prove it.",
+      "vi": "Bị bắt mà nói dối thì bạn trả. Bị bắt mà nói thật thì người bắt trả. Lật lá đó ra để chứng minh."
+    },
+    {
+      "en": "The game ends when the top card is turned.",
+      "vi": "Lật xong lá trên đỉnh là hết ván."
+    }
+  ],
+  "variants": [
+    {
+      "en": "Wikipedia describes 21 cards in six rows and three cards each.",
+      "vi": "Wikipedia ghi 21 lá, sáu hàng, mỗi người ba lá."
+    }
+  ],
+  "changed": {
+    "en": "Every claim is one sip. The original grows by one each row and doubles when a bluff is called, up to ten.",
+    "vi": "Mỗi lần chỉ một ngụm. Bản gốc tăng theo hàng và gấp đôi khi bị bắt bài, có thể tới mười."
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pyramid_(drinking_game)",
+    "https://blog.xdares.com/drinking-game-rules-compendium/",
+    "https://dronkapp.com/vi/ride-the-bus/"
+  ],
+  "verified": true,
+  "note": "Catalogue #3. Bài Wikipedia bị gắn nhãn nguồn yếu, nên chọn bản 15 lá có ở hai nguồn kia.",
+  "aka": [
+    "Beeramid"
+  ],
+  "kit": "cards"
+}

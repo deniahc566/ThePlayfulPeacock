@@ -1,0 +1,83 @@
+{
+  "slug": "xi-dach",
+  "name": {
+    "en": "Xi Dach",
+    "vi": "Xì dách"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "Vietnamese blackjack, for sips.",
+    "vi": "Xì dách tính ngụm, không tính tiền."
+  },
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "props": [
+    {
+      "en": "a deck of cards",
+      "vi": "một bộ bài tây"
+    }
+  ],
+  "minutes": 20,
+  "spice": 2,
+  "drinkLevel": 2,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "The dealer gives everyone two cards. Get as close to 21 as you can.",
+      "vi": "Nhà cái chia mỗi người hai lá. Cố đạt gần 21 điểm nhất."
+    },
+    {
+      "en": "In turn, draw or stand. You need at least 16 to stand.",
+      "vi": "Lần lượt rút thêm hoặc dằn. Phải từ 16 điểm mới được dằn."
+    },
+    {
+      "en": "The dealer goes last and compares with each player. The loser of each pair takes one sip.",
+      "vi": "Nhà cái rút sau cùng rồi so với từng người. Ai thua trong mỗi cặp trả một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Number cards count as printed. J, Q and K are 10. An ace is 1, 10 or 11.",
+      "vi": "Lá số tính theo số. J, Q, K là 10. Át là 1, 10 hoặc 11."
+    },
+    {
+      "en": "Two aces beat everything. An ace with a ten-point card comes next. Show either straight away.",
+      "vi": "Hai lá Át là xì bàng, thắng tất cả. Át với lá 10 điểm là xì dách, đứng sau. Có thì lật ngay."
+    },
+    {
+      "en": "Five cards that total under 21 is ngu linh, and wins.",
+      "vi": "Năm lá mà tổng dưới 21 điểm là ngũ linh, thắng luôn."
+    },
+    {
+      "en": "Over 21 loses. A tie costs nobody anything. The deal then moves on.",
+      "vi": "Quá 21 là quắc, thua. Hòa thì không ai trả. Hết ván đổi nhà cái."
+    },
+    {
+      "en": "Sips only. This is never played for money here.",
+      "vi": "Chỉ tính ngụm. Ở đây không chơi ăn tiền."
+    }
+  ],
+  "variants": [
+    {
+      "en": "Some places let you stand on 14, or count the ace differently once you hold three cards.",
+      "vi": "Có nơi cho dằn từ 14 điểm, hoặc tính Át khác đi khi đã có ba lá."
+    }
+  ],
+  "changed": {
+    "en": "One sip for any loss. The bar version charges two for going over 21.",
+    "vi": "Thua kiểu nào cũng một ngụm. Bản quán bar phạt hai ngụm khi quá 21."
+  },
+  "sources": [
+    "https://vi.wikipedia.org/wiki/X%C3%AC_d%C3%A1ch",
+    "https://www.hangoverhk.com/drink-games/drunk-blackjack"
+  ],
+  "verified": true,
+  "note": "Mới. Luật bài theo Wikipedia tiếng Việt (bài không có chú thích nguồn). Phần phạt theo trang Hồng Kông viết cho blackjack; chưa tìm được nguồn Việt ghi luật phạt ngụm.",
+  "aka": [
+    "Xì lác",
+    "Vietnamese Blackjack",
+    "Blackjack"
+  ],
+  "kit": "cards"
+}

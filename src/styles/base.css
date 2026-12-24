@@ -1,0 +1,107 @@
+/* Shared by the site and the play screen. */
+:root {
+  --beam: 242 180 92; --seat: 50;
+  --bg: #1a1220; --bg-deep: #120f14; --surface: #2a1d30;
+  --paper: #efe6d2; --ink: #1a1220;
+  --text: #efe6d2; --text-2: #b9aeb4; --line: #c6c9c4;
+  --lamp: #f2b45c; --rose: #f0707a; --sea: #6fb8a0;
+  --felt: #12382f; --oxblood: #5a1620; --walnut: #3b2418;
+  --title: 'Chonburi', 'Georgia', serif;
+  --sign: 'Josefin Sans', 'Trebuchet MS', sans-serif;
+  --body: 'Be Vietnam Pro', system-ui, sans-serif;
+  --tap: 48px; --tap-play: 64px;
+  --out: cubic-bezier(.23, 1, .32, 1); --inout: cubic-bezier(.77, 0, .175, 1);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg-deep); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--text); font: 400 17px/1.6 var(--body); overflow-wrap: break-word; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+::selection { background: var(--lamp); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.card :focus-visible { outline-color: var(--oxblood); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.chip {
+  min-height: var(--tap); padding: 0 12px; border: 0; border-radius: 24px; background: none;
+  display: inline-flex; align-items: center; gap: 7px; font: 600 16px/1 var(--sign); letter-spacing: .01em; white-space: nowrap; color: var(--text);
+}
+.chip svg { margin-top: -3px; }
+.chip:disabled { opacity: .38; }
+.chip:hover:not(:disabled) { background: rgb(198 201 196 / .12); }
+.btn {
+  min-height: var(--tap-play); padding: 8px 18px; border-radius: 32px; border: 2px solid var(--line);
+  background: rgb(18 15 20 / .55); color: var(--text); font: 600 18px/1.25 var(--body); text-align: center; text-wrap: balance;
+  transition: transform .16s var(--out), filter .16s ease;
+}
+.btn.main { background: var(--lamp); border-color: var(--lamp); color: var(--ink); }
+.btn:active:not(:disabled) { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .btn:hover:not(:disabled) { filter: brightness(1.08); } }
+.btn:disabled { opacity: .45; }
+a.btn { display: grid; place-items: center; text-decoration: none; }
+
+.mark { min-height: 48px; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 400 17px/1.1 var(--title); white-space: nowrap; }
+.mark img { width: 50px; height: auto; } .mark > span > span { display: block; }
+@media (max-width: 379px) { .mark { gap: 7px; font-size: 16px; } .mark img { width: 42px; } }
+@media (min-width: 720px) { .mark { font-size: 22px; } .mark img { width: 58px; } .mark > span > span { display: inline; } }
+
+/* A game as a bar coaster: the round floor motif, with its emblem in the middle. */
+.coaster {
+  --d: 72px; flex: none; position: relative; width: var(--d); height: var(--d); border-radius: 50%; color: var(--ink);
+  background:
+    radial-gradient(circle, transparent 60%, rgb(26 18 32 / .42) 60.5% 62%, transparent 62.5% 64.5%, rgb(26 18 32 / .42) 65% 66.5%, transparent 67%),
+    radial-gradient(circle at 34% 24%, #fdf7e9, var(--paper) 52%, #d8ccb4);
+  box-shadow: 0 5px 10px rgb(0 0 0 / .38);
+}
+.coaster::after { content: ''; position: absolute; inset: 26%; background: currentColor; -webkit-mask: var(--e) center / contain no-repeat; mask: var(--e) center / contain no-repeat; }
+.coaster[data-room='back-room'] { color: var(--oxblood); }
+.coaster[data-shut] { background: radial-gradient(circle, transparent 60%, rgb(239 230 210 / .35) 60.5% 62%, transparent 62.5%), #35101a; }
+.coaster[data-shut]::after { content: '18+'; inset: 0; background: none; -webkit-mask: none; mask: none; display: grid; place-items: center; padding-top: 4%; font: 600 calc(var(--d) * .24)/1 var(--sign); color: var(--paper); }
+
+/* The ivory card */
+.card-shadow { max-height: 100%; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); filter: drop-shadow(0 16px 18px rgb(0 0 0 / .5)); }
+.card {
+  --s: 9px;
+  --step: polygon(
+    0 calc(2*var(--s)), var(--s) calc(2*var(--s)), var(--s) var(--s), calc(2*var(--s)) var(--s), calc(2*var(--s)) 0,
+    calc(100% - 2*var(--s)) 0, calc(100% - 2*var(--s)) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) calc(2*var(--s)), 100% calc(2*var(--s)),
+    100% calc(100% - 2*var(--s)), calc(100% - var(--s)) calc(100% - 2*var(--s)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - 2*var(--s)) calc(100% - var(--s)), calc(100% - 2*var(--s)) 100%,
+    calc(2*var(--s)) 100%, calc(2*var(--s)) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - 2*var(--s)), 0 calc(100% - 2*var(--s)));
+  --sheet: radial-gradient(130% 100% at calc(var(--seat) * 1%) 0%, #fbf4e4, var(--paper) 42%, #d5c8af 100%);
+  position: relative; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  color: var(--ink); background: var(--sheet); clip-path: var(--step);
+}
+.card::before, .card::after { content: ''; position: absolute; clip-path: var(--step); pointer-events: none; }
+.card::before { inset: 7px; background: rgb(26 18 32 / .42); }
+.card::after { inset: 8.5px; background: var(--sheet); }
+.card-in { position: relative; z-index: 1; min-height: 0; margin: 11px; overflow-y: auto; padding: 16px 17px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: safe center; scrollbar-width: thin; scrollbar-color: rgb(26 18 32 / .4) transparent; }
+.card.dealt { animation: deal .28s var(--out); }
+@keyframes deal { from { opacity: 0; transform: translateY(-22px) rotate(-1.2deg); } }
+
+.title { font: 400 32px/1.3 var(--title); text-wrap: balance; }
+.title.huge { font-size: 46px; }
+.pays { display: grid; gap: 6px; }
+.pays li { padding: 9px 14px; border-radius: 8px; background: rgb(26 18 32 / .08); display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; font-size: 18px; }
+.pays li:not([data-kind='sip']) { background: var(--felt); color: var(--paper); }
+.pays strong { font-weight: 600; }
+
+
+/* Bottom sheets */
+.sheet { width: 100%; max-width: 560px; max-height: 88dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 22px 22px 0 0; background: var(--surface); color: var(--text); overscroll-behavior: contain; }
+.sheet::backdrop { background: rgb(11 9 13 / .7); }
+.sheet-in { padding: 0 20px 24px; display: grid; gap: 28px; }
+.sheet header { position: sticky; top: 0; z-index: 2; margin: 0 -20px; padding: 14px 8px 10px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); }
+.sheet h2 { font: 400 24px/1.3 var(--title); }
+.sheet h3 { font: 600 19px/1.3 var(--sign); margin-bottom: 10px; }
+.trouble { margin-top: 16px; border-radius: 12px; background: var(--oxblood); padding: 0 16px; }
+.trouble summary { min-height: 52px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.trouble p { padding-bottom: 14px; }
+
+.bulb { fill: rgb(var(--beam)); filter: drop-shadow(0 3px 9px rgb(var(--beam) / .9)); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,88 @@
+import type { Lang } from '../engine/types';
+
+/** Words for the pages around the games: last call, about, privacy, not found. */
+const en = {
+  lastCall: {
+    tag: 'Last call: getting everyone home', desc: 'Four things to do before anyone leaves the table, and a quick way to check that everybody has a way home.',
+    h1: 'Last call.', lead: 'The games are over. Four things before anyone picks up their coat.',
+    list: [
+      ['Pour everyone some water', 'Water won’t sober anybody up. Neither will coffee or a cold shower. Only time does.'],
+      ['Nobody who drank drives', 'Not the short way, not on a scooter, not just this once. Call a car, share one, or take the sofa.'],
+      ['Stay with whoever had too much', 'Don’t leave them to sleep it off alone. If you can’t wake them, call an ambulance.'],
+      ['Text each other when you’re in', 'The night ends when the last person writes back.'],
+    ],
+    source: 'On what sobers people up:', sourceName: 'NIAAA, the US alcohol research institute',
+    how: 'How is everyone getting home?', howLead: 'Tap one for each person. Nothing here is saved.', empty: 'Add names at the coat check and they’ll be listed here.', toCoat: 'Add the names',
+    ways: { car: 'Taxi or ride', with: 'With our driver', walk: 'Walking', stay: 'Staying here', drive: 'Driving, hasn’t drunk' },
+    left: (n: number) => (n === 1 ? 'One person still needs a way home.' : `${n} people still need a way home.`), done: 'Everyone’s sorted. Good night.',
+  },
+  about: {
+    tag: 'About the site and how the rules are checked', desc: 'What The Playful Peacock is, where its drinking game rules come from, and what it leaves out on purpose.',
+    h1: 'About The Playful Peacock', lead: (n: number, phone: number) => `A free website with ${n} drinking games for adults, in English and Vietnamese. ${phone} run on one phone that goes round the table. The rest are clear rules for cards, dice, cups or bare hands.`,
+    parts: [
+      ['Where the rules come from', ['Most of these games have no official rules, so each page lists the sources it was compared with. Where tables or countries play it differently, the page says so. Where we changed something, the page says what and why.', 'A few are our own take on an older idea, such as Closing Time and The House Dealer.']],
+      ['What we leave out', ['No downing glasses, no races, no prize for drinking the most. One sip is the most a game ever asks for, and water always counts.', 'No dares about driving, heights, fire, nudity, strangers, or filming each other. The dice and card games with a betting past are played for sips or points, never for money.']],
+      ['The Back Room', ['Bold games open only after everyone has agreed in private on the phone. One “not tonight” keeps the door shut, and the phone never says whose it was.']],
+      ['What it’s built with', ['Open-source software throughout: Astro and Preact, with Chonburi, Josefin Sans and Be Vietnam Pro for type, and emblems from Microsoft’s Fluent Emoji set. Sounds are public-domain recordings from Freesound.']],
+    ],
+    agentsH: 'For AI assistants', agentsP: 'Every rule page has a plain Markdown copy, and the whole catalogue is one JSON file. Start here:',
+  },
+  privacy: {
+    tag: 'Privacy: what stays on your phone', desc: 'The Playful Peacock has no accounts, ads or tracking. What it remembers stays on your phone, and this page lists all of it.',
+    h1: 'What this site keeps', lead: 'No accounts, no ads, no tracking. What the site remembers stays on your phone and is never sent to us.',
+    onH: 'On your phone', on: [
+      ['Names at the table', 'and whether each person is drinking, off alcohol or driving, so you don’t type them again.'],
+      ['When you last sat down', 'so the coat check can ask again on another night who is driving.'],
+      ['Your settings', 'language, sound and slower clocks.'],
+      ['A round left running', 'for games at levels 1 to 3, so you can pick it up. Back Room games leave nothing behind.'],
+      ['One word from the doorman', 'that you were let in. If you weren’t, that is kept until you close the tab.'],
+    ],
+    neverH: 'Never kept', never: ['Your date of birth, age or country. The phone checks them and forgets them.', 'Answers, dares, votes or who said “not tonight”.'],
+    clearH: 'Wiping it', clear: 'Clear this site’s data in your browser settings and all of it is gone.',
+    hostH: 'The company that delivers the pages', host: 'The site is hosted by Cloudflare. Like any host, it handles your IP address and browser details to send you the pages and keep the service running. We don’t add any analytics of our own.',
+  },
+  missing: { tag: 'Page not found', h1: 'There’s no page here.', lead: 'The address may be mistyped, or the page has moved.', games: 'See all the games', home: 'Go to the home page' },
+};
+const vi: typeof en = {
+  lastCall: {
+    tag: 'Giờ về: để cả bàn về nhà an toàn', desc: 'Bốn việc nên làm trước khi tan cuộc, và một cách nhanh để xem ai cũng đã có đường về.',
+    h1: 'Giờ về.', lead: 'Chơi xong rồi. Còn bốn việc trước khi mọi người lấy áo.',
+    list: [
+      ['Rót cho mỗi người một ly nước', 'Nước lọc không làm ai tỉnh rượu. Cà phê hay tắm nước lạnh cũng vậy. Chỉ có thời gian mới làm được.'],
+      ['Đã uống thì không lái xe', 'Ở Việt Nam, luật cấm lái xe khi trong người có cồn, dù chỉ một ngụm. Gọi xe, đi chung, hoặc ngủ lại.'],
+      ['Ở lại với người uống quá', 'Đừng để họ ngủ một mình cho qua cơn. Gọi mà không tỉnh thì gọi cấp cứu ngay.'],
+      ['Tới nhà thì nhắn nhau', 'Khi người cuối cùng nhắn lại, tối nay mới xong.'],
+    ],
+    source: 'Về chuyện giải rượu:', sourceName: 'NIAAA, viện nghiên cứu về rượu của Mỹ (tiếng Anh)',
+    how: 'Mọi người về bằng gì?', howLead: 'Chọn cho từng người. Trang này không lưu lại gì.', empty: 'Nhập tên ở phòng gửi áo thì tên sẽ hiện ở đây.', toCoat: 'Nhập tên cả bàn',
+    ways: { car: 'Gọi xe', with: 'Đi với người lái', walk: 'Đi bộ', stay: 'Ngủ lại', drive: 'Lái xe, không uống' },
+    left: (n) => `Còn ${n} người chưa có cách về.`, done: 'Ai cũng có đường về rồi. Ngủ ngon nhé.',
+  },
+  about: {
+    tag: 'Giới thiệu và cách kiểm luật chơi', desc: 'The Playful Peacock là gì, luật chơi lấy từ đâu, và những gì trang cố ý không đưa vào.',
+    h1: 'Về The Playful Peacock', lead: (n, phone) => `Trang web miễn phí với ${n} trò chơi bàn nhậu cho người lớn, bằng tiếng Việt và tiếng Anh. ${phone} trò chơi trên một chiếc điện thoại chuyền quanh bàn. Các trò còn lại là luật chơi rõ ràng cho bộ bài, xí ngầu, ly hoặc tay không.`,
+    parts: [
+      ['Luật chơi lấy từ đâu', ['Phần lớn các trò này không có luật chính thức, nên mỗi trang đều ghi nguồn đã đối chiếu. Chỗ nào mỗi bàn hay mỗi nước chơi một kiểu thì trang nói rõ. Chỗ nào chúng tôi đổi luật thì trang ghi đổi gì và vì sao.', 'Vài trò là bản riêng của chúng tôi, làm lại từ một ý cũ, như Giờ đóng cửa và Nhà cái.']],
+      ['Những gì không có ở đây', ['Không uống cạn, không thi nhanh, không thưởng người uống nhiều nhất. Mỗi lần nhiều nhất là một ngụm, và nước lọc lúc nào cũng tính.', 'Không có thử thách về lái xe, độ cao, lửa, khỏa thân, người lạ hay quay phim nhau. Những trò vốn dùng để cá cược thì ở đây chỉ chơi lấy ngụm hoặc điểm, không bao giờ chơi tiền.']],
+      ['Phòng trong', ['Các trò táo bạo chỉ mở khi từng người đã đồng ý riêng trên máy. Chỉ cần một người nói “tối nay thì không” là cửa đóng, và máy không bao giờ nói đó là ai.']],
+      ['Trang làm bằng gì', ['Toàn bộ là phần mềm mã nguồn mở: Astro và Preact, chữ Chonburi, Josefin Sans và Be Vietnam Pro, hình trên miếng lót ly từ bộ Fluent Emoji của Microsoft. Âm thanh là bản thu thuộc phạm vi công cộng trên Freesound.']],
+    ],
+    agentsH: 'Dành cho trợ lý AI', agentsP: 'Trang luật nào cũng có một bản Markdown, và toàn bộ danh mục nằm trong một file JSON. Bắt đầu ở đây:',
+  },
+  privacy: {
+    tag: 'Quyền riêng tư: những gì nằm trên máy bạn', desc: 'The Playful Peacock không có tài khoản, quảng cáo hay công cụ theo dõi. Những gì trang nhớ đều nằm trên điện thoại của bạn, và trang này liệt kê hết.',
+    h1: 'Trang này lưu những gì', lead: 'Không tài khoản, không quảng cáo, không theo dõi. Những gì trang nhớ đều nằm trên điện thoại của bạn và không gửi về cho chúng tôi.',
+    onH: 'Trên điện thoại của bạn', on: [
+      ['Tên những người trong bàn', 'và ai uống, ai không, ai lái xe, để lần sau khỏi nhập lại.'],
+      ['Lần gần nhất bạn vào bàn', 'để tối khác phòng gửi áo hỏi lại ai lái xe.'],
+      ['Cài đặt', 'ngôn ngữ, âm thanh và đồng hồ chậm.'],
+      ['Ván đang chơi dở', 'với các trò mức 1 đến 3, để bạn chơi tiếp. Trò trong Phòng trong không để lại gì.'],
+      ['Một chữ của người gác cửa', 'rằng bạn đã được vào. Nếu không được vào thì điều đó chỉ giữ tới khi bạn đóng tab.'],
+    ],
+    neverH: 'Không bao giờ lưu', never: ['Ngày sinh, tuổi và quốc gia của bạn. Máy kiểm tra rồi quên ngay.', 'Câu trả lời, thử thách, phiếu bầu, hay ai đã nói “tối nay thì không”.'],
+    clearH: 'Muốn xóa hết', clear: 'Vào cài đặt trình duyệt, xóa dữ liệu của trang này là sạch.',
+    hostH: 'Công ty chuyển trang đến máy bạn', host: 'Trang được đặt trên Cloudflare. Như mọi nơi cho thuê máy chủ, họ xử lý địa chỉ IP và thông tin trình duyệt để gửi trang cho bạn và giữ dịch vụ chạy. Chúng tôi không gắn thêm công cụ thống kê nào.',
+  },
+  missing: { tag: 'Không tìm thấy trang', h1: 'Ở đây không có trang nào.', lead: 'Có thể địa chỉ gõ nhầm, hoặc trang đã chuyển chỗ.', games: 'Xem tất cả trò chơi', home: 'Về trang chủ' },
+};
+export const pages: Record<Lang, typeof en> = { en, vi };

@@ -1,0 +1,78 @@
+{
+  "slug": "horse-race",
+  "name": {
+    "en": "Horse Race",
+    "vi": "Đua ngựa"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "Four aces. One finish line.",
+    "vi": "Bốn lá Át. Một vạch đích."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [
+    {
+      "en": "a deck of cards",
+      "vi": "một bộ bài tây"
+    }
+  ],
+  "minutes": 10,
+  "spice": 2,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Line up the four aces. Lay seven cards beside them as the track.",
+      "vi": "Xếp bốn lá Át thành hàng. Đặt bảy lá dọc bên cạnh làm đường đua."
+    },
+    {
+      "en": "Everyone backs a suit. Turn the deck: each card moves its suit one step.",
+      "vi": "Mỗi người chọn một chất. Lật bài: ra chất nào, ngựa đó tiến một bước."
+    },
+    {
+      "en": "First ace past the last card wins.",
+      "vi": "Lá Át nào qua lá cuối trước thì thắng."
+    }
+  ],
+  "rules": [
+    {
+      "en": "One person calls the race and turns the cards.",
+      "vi": "Một người lật bài và bình luận cuộc đua."
+    },
+    {
+      "en": "Backers of the winner give one sip to somebody else. Everyone else is safe.",
+      "vi": "Ai chọn đúng ngựa thắng được giao một ngụm cho người khác. Những người còn lại không sao."
+    },
+    {
+      "en": "If five or more track cards share a suit, shuffle again: that horse can’t win.",
+      "vi": "Đường đua có từ năm lá cùng chất trở lên thì xáo lại, vì ngựa đó không thể thắng."
+    }
+  ],
+  "variants": [
+    {
+      "en": "Face-down track: once every horse has passed a track card, turn it over and the horse of that suit goes back one.",
+      "vi": "Đường đua úp: khi mọi ngựa đã qua một lá thì lật lá đó, ngựa cùng chất lùi một bước."
+    },
+    {
+      "en": "Track length runs from six to twelve cards. In one older version a horse only has to reach the last card.",
+      "vi": "Đường đua dài từ sáu đến mười hai lá. Có bản cũ chỉ cần chạm lá cuối là thắng."
+    }
+  ],
+  "changed": {
+    "en": "A flat one-sip prize. The original has players bet a number of drinks and pay half of it before the race.",
+    "vi": "Giải thưởng cố định một ngụm. Bản gốc cho đặt cược nhiều ngụm và bắt uống trước một nửa."
+  },
+  "sources": [
+    "https://www.pagat.com/race/horse_race.html",
+    "https://en.wikipedia.org/wiki/Horserace_(drinking_game)",
+    "https://gamerules.com/rules/horserace-drinking-game/"
+  ],
+  "verified": true,
+  "note": "Catalogue #5. Pagat, Wikipedia và GameRules đã đọc trực tiếp.",
+  "aka": [
+    "Horse Racing"
+  ],
+  "kit": "cards"
+}

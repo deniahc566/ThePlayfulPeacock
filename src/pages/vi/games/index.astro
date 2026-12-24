@@ -1,0 +1,14 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { site } from '../../../i18n/site';
+import Catalogue from '../../../site/Catalogue';
+import { catalogueLd } from '../../../site/meta';
+import '../../../site/site.css';
+const s = site.vi;
+---
+<Page lang="vi" title={s.catTag} description={s.catDesc} path={['games']} ld={(abs) => catalogueLd('vi', abs)}><script is:inline>
+  if (location.search) {
+    document.documentElement.classList.add('narrowing');
+    setTimeout(() => document.documentElement.classList.remove('narrowing'), 3000);
+  }
+</script><Catalogue client:load lang="vi" /></Page>

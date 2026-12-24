@@ -1,0 +1,63 @@
+{
+  "slug": "closing-time",
+  "name": {
+    "en": "Closing Time",
+    "vi": "Giờ đóng cửa"
+  },
+  "room": "bar",
+  "hook": {
+    "en": "Answer, pass the phone, don’t be holding it when the lights go out.",
+    "vi": "Trả lời, chuyền máy, đừng cầm máy lúc tắt đèn."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 10,
+  "spice": 3,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Read the topic aloud and open the bar.",
+      "vi": "Đọc to chủ đề rồi mở cửa quán."
+    },
+    {
+      "en": "Say something that fits, then pass the phone.",
+      "vi": "Nói một câu đúng chủ đề rồi chuyền máy."
+    },
+    {
+      "en": "Whoever holds it when the lights go out pays one sip.",
+      "vi": "Ai đang cầm máy lúc tắt đèn thì trả một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Nobody sees the clock. A round lasts 18 to 45 seconds, or 45 to 90 with slow clocks on.",
+      "vi": "Không ai thấy đồng hồ. Mỗi ván dài 18 đến 45 giây, hoặc 45 đến 90 giây nếu bật đồng hồ chậm."
+    },
+    {
+      "en": "No repeats. The table decides whether an answer counts.",
+      "vi": "Không nói lại câu người khác đã nói. Cả bàn quyết định câu trả lời có tính hay không."
+    },
+    {
+      "en": "Skip takes you out of this round for free.",
+      "vi": "Bỏ qua thì ra khỏi ván này, không mất gì."
+    },
+    {
+      "en": "Pass it, don’t throw it. The clock stops while the menu is open.",
+      "vi": "Chuyền tay, đừng ném. Mở bảng menu thì đồng hồ dừng."
+    }
+  ],
+  "sources": [
+    "https://dronkapp.com/vi/drinking-game/"
+  ],
+  "verified": true,
+  "note": "Trò nguyên bản dựa trên cơ chế Quả bom (#110).",
+  "aka": [
+    "Hot potato",
+    "The Bomb",
+    "Quả bom"
+  ],
+  "kit": "phone"
+}

@@ -1,0 +1,8 @@
+---
+import Page from '../../layouts/Page.astro';
+import { pages } from '../../i18n/pages';
+import LastCall from '../../site/LastCall';
+import '../../site/site.css';
+const t = pages.en.lastCall;
+---
+<Page lang="en" title={t.tag} description={t.desc} path={['last-call']}><LastCall client:load lang="en" /></Page>

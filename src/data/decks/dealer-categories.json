@@ -1,0 +1,22 @@
+[
+  {"id": "ct01", "en": "Cocktails", "vi": "Các loại cocktail"},
+  {"id": "ct02", "en": "Things you find in a coat pocket", "vi": "Thứ hay nằm trong túi áo khoác"},
+  {"id": "ct03", "en": "Cities with a river running through them", "vi": "Thành phố có sông chảy qua"},
+  {"id": "ct04", "en": "Songs about the rain", "vi": "Bài hát có mưa"},
+  {"id": "ct05", "en": "Things people collect", "vi": "Thứ người ta hay sưu tầm"},
+  {"id": "ct06", "en": "Excuses for being late", "vi": "Lý do đi trễ"},
+  {"id": "ct07", "en": "Kinds of hat", "vi": "Các kiểu mũ, nón"},
+  {"id": "ct08", "en": "Jobs that work at night", "vi": "Nghề làm ban đêm"},
+  {"id": "ct09", "en": "Fruit you’d put in a glass", "vi": "Trái cây bỏ vào ly được"},
+  {"id": "ct10", "en": "Card games", "vi": "Các trò chơi bài"},
+  {"id": "ct11", "en": "Films with a detective in them", "vi": "Phim có thám tử"},
+  {"id": "ct12", "en": "Things that come in pairs", "vi": "Thứ luôn đi theo cặp"},
+  {"id": "ct13", "en": "Musical instruments", "vi": "Nhạc cụ"},
+  {"id": "ct14", "en": "Things you should never lend", "vi": "Thứ không nên cho mượn"},
+  {"id": "ct15", "en": "Snacks that need no plate", "vi": "Món ăn vặt không cần đĩa"},
+  {"id": "ct16", "en": "Words for money", "vi": "Cách gọi khác của tiền"},
+  {"id": "ct17", "en": "Dances", "vi": "Điệu nhảy"},
+  {"id": "ct18", "en": "Things sold after midnight", "vi": "Thứ vẫn bán sau nửa đêm"},
+  {"id": "ct19", "en": "Colours, but not the obvious ones", "vi": "Tên màu, trừ những màu ai cũng nghĩ tới"},
+  {"id": "ct20", "en": "Things found in a hotel room", "vi": "Đồ có trong phòng khách sạn"}
+]

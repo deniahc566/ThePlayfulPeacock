@@ -1,0 +1,56 @@
+{
+  "slug": "medusa",
+  "name": {
+    "en": "Medusa",
+    "vi": "Medusa"
+  },
+  "room": "bar",
+  "hook": {
+    "en": "Don’t meet anyone’s eyes.",
+    "vi": "Đừng chạm mắt ai."
+  },
+  "minPlayers": 4,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 5,
+  "spice": 2,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Everyone looks down at the table.",
+      "vi": "Cả bàn cúi mặt nhìn xuống."
+    },
+    {
+      "en": "On three, look up straight at someone.",
+      "vi": "Đếm tới ba, ngẩng lên nhìn thẳng một người."
+    },
+    {
+      "en": "If they’re looking back at you, you both take one sip.",
+      "vi": "Người đó cũng đang nhìn bạn thì cả hai trả một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "You can’t change your mind once you’ve looked up.",
+      "vi": "Đã ngẩng lên thì không được đổi người."
+    },
+    {
+      "en": "If nobody locks eyes, go again.",
+      "vi": "Không ai chạm mắt thì chơi lại."
+    }
+  ],
+  "changed": {
+    "en": "Sips only. The original puts spirits in the middle of the table.",
+    "vi": "Chỉ tính ngụm. Bản gốc đặt rượu mạnh giữa bàn."
+  },
+  "sources": [
+    "https://blog.xdares.com/drinking-game-rules-compendium/",
+    "https://prostgames.com/en/all-games/"
+  ],
+  "verified": true,
+  "note": "Catalogue #60.",
+  "aka": [],
+  "kit": "hands"
+}

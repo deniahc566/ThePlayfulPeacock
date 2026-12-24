@@ -1,0 +1,68 @@
+{
+  "slug": "five-ten-fifteen",
+  "name": {
+    "en": "Five, Ten, Fifteen",
+    "vi": "5-10-15"
+  },
+  "room": "bar",
+  "hook": {
+    "en": "Two people, four hands, one number.",
+    "vi": "Hai người, bốn bàn tay, một con số."
+  },
+  "minPlayers": 2,
+  "maxPlayers": 2,
+  "props": [],
+  "minutes": 5,
+  "spice": 2,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Face each other, fists closed. A fist is 0, an open hand is 5.",
+      "vi": "Ngồi đối diện, nắm hai tay. Nắm là 0, xòe là 5."
+    },
+    {
+      "en": "On the beat, both show their hands and call a total: 0, 5, 10, 15 or 20.",
+      "vi": "Đúng nhịp, cả hai cùng ra tay và hô tổng: 0, 5, 10, 15 hoặc 20."
+    },
+    {
+      "en": "Call the right total and the other person takes one sip.",
+      "vi": "Hô trúng tổng thì người kia trả một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Both wrong, or both the same number: go again.",
+      "vi": "Cả hai cùng sai hoặc hô cùng một số thì ra lại."
+    },
+    {
+      "en": "Don’t call what can’t happen. With both hands open the total is at least 10. That mistake costs a sip.",
+      "vi": "Đừng hô số không thể có. Xòe cả hai tay thì tổng ít nhất là 10. Hô sai kiểu đó thì trả một ngụm."
+    },
+    {
+      "en": "More players: winner stays, next challenger sits down.",
+      "vi": "Đông người thì người thắng ngồi lại, người kế vào thách."
+    }
+  ],
+  "variants": [
+    {
+      "en": "In mainland China one person calls at a time and must be right twice in a row to win.",
+      "vi": "Ở Trung Quốc đại lục, mỗi lượt chỉ một người hô và phải đúng hai lần liền mới thắng."
+    }
+  ],
+  "sources": [
+    "https://www.hangoverhk.com/drink-games/fifteen-twenty",
+    "https://www.foodrepublic.com/1889568/how-to-play-5-10-15-20-drinking-game/",
+    "https://studycli.org/learn-chinese/chinese-games-shiwu-shiwu/"
+  ],
+  "verified": true,
+  "note": "Catalogue #132. Trò gốc Trung Quốc (十五二十). Không tìm thấy nguồn tiếng Việt nào mô tả bản Việt Nam.",
+  "aka": [
+    "Shi Wu",
+    "15 20",
+    "5-10-15-20",
+    "5-15-20"
+  ],
+  "kit": "hands"
+}

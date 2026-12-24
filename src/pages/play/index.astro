@@ -1,0 +1,6 @@
+---
+import Page from '../../layouts/Page.astro';
+import App from '../../play/App';
+import { site } from '../../i18n/site';
+---
+<Page lang="en" title={site.en.brand}><App client:only="preact" lang="en" /></Page>

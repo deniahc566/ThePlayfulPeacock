@@ -1,0 +1,104 @@
+---
+// Everything a page needs before its own content.
+import '../play/fonts.css';
+import '../styles/base.css';
+import bodyFont from '../assets/fonts/be-vietnam-pro-latin-400-normal.woff2?url';
+import titleFont from '../assets/fonts/chonburi-latin-400-normal.woff2?url';
+import titleFontVi from '../assets/fonts/chonburi-vietnamese-400-normal.woff2?url';
+import Doorman from '../door/Doorman';
+import { site } from '../i18n/site';
+import { shareImage } from '../site/meta';
+import { url } from '../site/nav';
+interface Props {
+  lang: 'en' | 'vi';
+  title: string;
+  description?: string;
+  /** The page without its language: [] is home, ['games', 'mia'] a game. Leave out for pages search engines should skip. */
+  path?: string[];
+  /** Structured data, given a function that turns a path into a full address. */
+  ld?: (abs: (path: string) => string) => Record<string, unknown>;
+  /** Slug of the share picture. */
+  share?: string;
+  /** Address of a Markdown copy. */
+  markdown?: string;
+  /** Pages with nothing about drinking on them can be read before the age check. */
+  street?: boolean;
+}
+const { lang, title, description, path, ld, share, markdown, street } = Astro.props;
+// The address of the live site comes from astro.config.mjs. Until there is one, search engines are asked to wait.
+const abs = (p: string) => new URL(p, Astro.site ?? 'http://localhost').href;
+const listed = Boolean(path && Astro.site);
+const full = title.includes(site.en.brand) ? title : `${title} | ${site.en.brand}`;
+const picture = abs(shareImage(lang, share));
+---
+<!doctype html>
+<html lang={lang} class={street ? 'let-in' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1A1220" />
+    <title>{full}</title>
+    {description && <meta name="description" content={description} />}
+    {listed && path ? (
+      <>
+        <link rel="canonical" href={abs(url(lang, ...path))} />
+        <link rel="alternate" hreflang="en" href={abs(url('en', ...path))} />
+        <link rel="alternate" hreflang="vi" href={abs(url('vi', ...path))} />
+        <link rel="alternate" hreflang="x-default" href={abs(url('en', ...path))} />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+        <meta property="og:url" content={abs(url(lang, ...path))} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={site.en.brand} />
+        <meta property="og:title" content={title} />
+        {description && <meta property="og:description" content={description} />}
+        <meta property="og:locale" content={lang === 'vi' ? 'vi_VN' : 'en_US'} />
+        <meta property="og:locale:alternate" content={lang === 'vi' ? 'en_US' : 'vi_VN'} />
+        <meta property="og:image" content={picture} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={title} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    ) : <meta name="robots" content="noindex" />}
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    {ld && listed && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld(abs)).replace(/</g, '\\u003c')} />}
+    {[titleFont, bodyFont, ...(lang === 'vi' ? [titleFontVi] : [])].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline>
+      // Remember the language of the page being read. Opening the app at "/" goes back to it.
+      try {
+        const lang = document.documentElement.lang;
+        const s = JSON.parse(localStorage.getItem('settings.v1') || '{}');
+        const inside = document.referrer.startsWith(location.origin);
+        if (location.pathname === '/' && s.lang === 'vi' && !inside) location.replace('/vi/');
+        else localStorage.setItem('settings.v1', JSON.stringify({ sound: false, slow: false, ...s, lang }));
+      } catch {}
+      // Already let in on this phone: skip the door before anything is drawn.
+      try {
+        if (localStorage.getItem('door.v1') === 'open') document.documentElement.classList.add('let-in');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    {street ? <div id="inside"><slot /></div> : (
+      <>
+        <Doorman client:load lang={lang} />
+        <div id="inside" inert>
+          <script is:inline>
+            if (document.documentElement.classList.contains('let-in')) document.getElementById('inside').removeAttribute('inert');
+          </script>
+          <slot />
+        </div>
+      </>
+    )}
+    <script>
+      import { offerTools } from '../agent/tools';
+      offerTools();
+      if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('/sw.js');
+    </script>
+  </body>
+</html>

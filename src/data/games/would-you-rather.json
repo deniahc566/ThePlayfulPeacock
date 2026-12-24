@@ -1,0 +1,62 @@
+{
+  "slug": "would-you-rather",
+  "name": {
+    "en": "Would You Rather",
+    "vi": "Chọn một trong hai"
+  },
+  "room": "bar",
+  "hook": {
+    "en": "Two bad ideas. The smaller side pays.",
+    "vi": "Hai lựa chọn khó. Phe ít người trả."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 10,
+  "spice": 1,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Read both choices aloud.",
+      "vi": "Đọc to cả hai lựa chọn."
+    },
+    {
+      "en": "Everyone picks. Tap A or B for each person.",
+      "vi": "Ai cũng chọn. Chạm A hoặc B cho từng người."
+    },
+    {
+      "en": "The smaller side takes one sip each.",
+      "vi": "Phe ít người hơn mỗi người trả một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Not choosing is allowed and costs nothing.",
+      "vi": "Không chọn cũng được và không mất gì."
+    },
+    {
+      "en": "If the sides are equal, or everyone agrees, nobody pays.",
+      "vi": "Hai phe bằng nhau hoặc cả bàn cùng phe thì không ai trả."
+    }
+  ],
+  "variants": [
+    {
+      "en": "Some tables have everyone drink on a tie.",
+      "vi": "Có bàn hòa thì cả bàn cùng uống."
+    }
+  ],
+  "sources": [
+    "https://quay.com.vn/top-27-tro-choi-vui-tren-ban-nhau-don-gian-ma-cuc-cuon-n467",
+    "https://dronkapp.com/vi/drinking-game/",
+    "https://winevn.com/cac-tro-choi-uong-ruou-bia",
+    "https://blog.xdares.com/drinking-game-rules-compendium/"
+  ],
+  "verified": true,
+  "note": "Catalogue #57. Câu tự viết. Hòa: xdares cho cả bàn uống, bản này không ai trả.",
+  "aka": [
+    "Bạn có muốn"
+  ],
+  "kit": "phone"
+}

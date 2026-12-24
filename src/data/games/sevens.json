@@ -1,0 +1,62 @@
+{
+  "slug": "sevens",
+  "name": {
+    "en": "Sevens",
+    "vi": "Đếm số bỏ bảy"
+  },
+  "room": "bar",
+  "hook": {
+    "en": "Seven is bad luck tonight.",
+    "vi": "Tối nay số bảy là xui."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 5,
+  "spice": 1,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Count round the table from 1.",
+      "vi": "Lần lượt đếm từ 1 quanh bàn."
+    },
+    {
+      "en": "Clap for any number with a 7 in it, or that 7 divides.",
+      "vi": "Số có chữ số 7 hoặc chia hết cho 7 thì vỗ tay."
+    },
+    {
+      "en": "Slip up and you take one sip. Start again.",
+      "vi": "Sai thì trả một ngụm. Đếm lại từ đầu."
+    }
+  ],
+  "rules": [
+    {
+      "en": "The awkward ones are 14, 21, 28, 35 and 42.",
+      "vi": "Những số dễ quên là 14, 21, 28, 35 và 42."
+    }
+  ],
+  "variants": [
+    {
+      "en": "In English this is often called Buzz: say “buzz” instead of clapping.",
+      "vi": "Bản tiếng Anh hay gọi là Buzz: nói “buzz” thay vì vỗ tay."
+    },
+    {
+      "en": "Add “fizz” for multiples of 5 once the table is used to it.",
+      "vi": "Quen rồi thì thêm “fizz” cho số chia hết cho 5."
+    }
+  ],
+  "sources": [
+    "https://dronkapp.com/vi/drinking-game/",
+    "https://quay.com.vn/top-27-tro-choi-vui-tren-ban-nhau-don-gian-ma-cuc-cuon-n467",
+    "https://wongmaingiap.com/drinking-games/"
+  ],
+  "verified": true,
+  "note": "Catalogue #64. Cùng một trò có mặt ở nguồn Việt, Thái và Hồng Kông.",
+  "aka": [
+    "Buzz",
+    "Bizz Buzz"
+  ],
+  "kit": "hands"
+}

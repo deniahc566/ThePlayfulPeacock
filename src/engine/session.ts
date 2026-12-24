@@ -1,0 +1,138 @@
+import { decks } from '../data/decks';
+import * as ballot from './ballot';
+import * as baucua from './baucua';
+import * as bomb from './bomb';
+import * as boss from './boss';
+import * as bottle from './bottle';
+import * as closing from './closing';
+import * as dealer from './dealer';
+import * as informant from './informant';
+import * as loaded from './loaded';
+import * as paranoia from './paranoia';
+import * as redblack from './redblack';
+import * as ship from './ship';
+import * as split from './split';
+import * as tap from './tap';
+import * as truth from './truth';
+import * as wheel from './wheel';
+import { settle, waterDue } from './house';
+import type { Ctx, GameId, Outcome, Payment } from './types';
+
+export type GameState =
+  | redblack.RedBlack | dealer.Dealer | ship.Ship | closing.Closing | truth.Truth | wheel.Wheel
+  | tap.Tap | split.Split | baucua.BauCua | bomb.Bomb | informant.Informant
+  | paranoia.Paranoia | bottle.Bottle | ballot.Ballot | boss.Boss | loaded.Loaded;
+
+/** Everything undo can take back. Players and settings live outside it. */
+export interface Round {
+  game: GameState;
+  ledger: Payment[];
+  waterAt: number;
+  water: boolean;
+}
+
+export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: Payment[] = []): Round {
+  const make = {
+    'red-or-black': () => redblack.init(ctx, seed),
+    'house-dealer': () => dealer.init(ctx, seed, decks.dealer),
+    'ship-captain-crew': () => ship.init(ctx, seed),
+    'closing-time': () => closing.init(ctx, seed, decks.topics),
+    'truth-or-drink': () => truth.init(ctx, seed, decks.questions),
+    'wheel-of-vice': () => wheel.init(ctx, seed),
+    'never-have-i-ever': () => tap.init('never-have-i-ever', ctx, seed, decks.never),
+    'most-likely-to': () => tap.init('most-likely-to', ctx, seed, decks.likely),
+    'would-you-rather': () => split.init('would-you-rather', ctx, seed, decks.rather),
+    'big-or-small': () => split.init('big-or-small', ctx, seed, []),
+    'bau-cua': () => baucua.init(ctx, seed),
+    'number-bomb': () => bomb.init(ctx, seed),
+    'the-informant': () => informant.init(ctx, seed, decks.words),
+    paranoia: () => paranoia.init(ctx, seed, decks.paranoia),
+    'never-after-dark': () => tap.init('never-after-dark', ctx, seed, decks.neverDark),
+    'spin-the-bottle': () => bottle.init(ctx, seed),
+    'secret-ballot': () => ballot.init(ctx, seed, decks.ballot),
+    'the-boss': () => boss.init(ctx, seed, decks.boss),
+    'loaded-dice': () => loaded.init(ctx, seed),
+  } satisfies Record<GameId, () => GameState>;
+  return { game: make[id](), ledger, waterAt: now, water: false };
+}
+
+export type Move =
+  | redblack.RedBlackMove
+  | dealer.DealerMove
+  | ship.ShipMove
+  | closing.ClosingMove
+  | truth.TruthMove
+  | wheel.WheelMove
+  | tap.TapMove
+  | split.SplitMove
+  | baucua.BauCuaMove
+  | bomb.BombMove
+  | informant.InformantMove
+  | paranoia.ParanoiaMove
+  | bottle.BottleMove
+  | ballot.BallotMove
+  | boss.BossMove
+  | loaded.LoadedMove;
+
+const tapDeck = (id: tap.Tap['id']) => ({ 'most-likely-to': decks.likely, 'never-have-i-ever': decks.never, 'never-after-dark': decks.neverDark })[id];
+
+function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
+  switch (g.id) {
+    case 'red-or-black': return redblack.move(g, m as redblack.RedBlackMove, ctx);
+    case 'house-dealer': return dealer.move(g, m as dealer.DealerMove, ctx, decks.dealer);
+    case 'ship-captain-crew': return ship.move(g, m as ship.ShipMove, ctx);
+    case 'closing-time': return closing.move(g, m as closing.ClosingMove, ctx, decks.topics);
+    case 'truth-or-drink': return truth.move(g, m as truth.TruthMove, ctx, decks.questions);
+    case 'wheel-of-vice': return wheel.move(g, m as wheel.WheelMove, ctx, decks.wheel);
+    case 'never-have-i-ever':
+    case 'never-after-dark':
+    case 'most-likely-to': return tap.move(g, m as tap.TapMove, ctx, tapDeck(g.id));
+    case 'would-you-rather':
+    case 'big-or-small': return split.move(g, m as split.SplitMove, ctx, decks.rather);
+    case 'bau-cua': return baucua.move(g, m as baucua.BauCuaMove, ctx);
+    case 'number-bomb': return bomb.move(g, m as bomb.BombMove, ctx);
+    case 'the-informant': return informant.move(g, m as informant.InformantMove, ctx, decks.words);
+    case 'paranoia': return paranoia.move(g, m as paranoia.ParanoiaMove, ctx, decks.paranoia);
+    case 'spin-the-bottle': return bottle.move(g, m as bottle.BottleMove, ctx, decks.bottle);
+    case 'secret-ballot': return ballot.move(g, m as ballot.BallotMove, ctx, decks.ballot);
+    case 'the-boss': return boss.move(g, m as boss.BossMove, ctx, decks.boss);
+    case 'loaded-dice': return loaded.move(g, m as loaded.LoadedMove, ctx, decks.dice);
+  }
+}
+
+export function play(r: Round, m: Move, ctx: Ctx, now: number): Round {
+  const o = step(r.game, m, ctx);
+  if (o.state === r.game) return r;
+  const ledger = o.paid?.length ? settle(o.paid, ctx.players, r.ledger, now) : r.ledger;
+  const ended = o.state.id === 'house-dealer' && o.state.phase === 'end';
+  const water = !!o.between && !ended && waterDue(ctx.players, ledger, r.waterAt, now);
+  return { ...r, game: o.state, ledger, water };
+}
+
+export const waterServed = (r: Round, now: number): Round => ({ ...r, water: false, waterAt: now });
+
+/** Someone left or came back: make sure the turn belongs to a person who is here. */
+export function reseat(r: Round, ctx: Ctx): Round {
+  const g = r.game;
+  switch (g.id) {
+    case 'red-or-black': return { ...r, game: redblack.reseat(g, ctx) };
+    case 'house-dealer': return { ...r, game: dealer.reseat(g, ctx) };
+    case 'ship-captain-crew': return { ...r, game: ship.reseat(g, ctx) };
+    case 'closing-time': return { ...r, game: closing.reseat(g, ctx) };
+    case 'truth-or-drink': return { ...r, game: truth.reseat(g, ctx) };
+    case 'wheel-of-vice': return { ...r, game: wheel.reseat(g, ctx) };
+    case 'never-have-i-ever':
+    case 'never-after-dark':
+    case 'most-likely-to': return { ...r, game: tap.reseat(g, ctx) };
+    case 'would-you-rather':
+    case 'big-or-small': return { ...r, game: split.reseat(g, ctx) };
+    case 'bau-cua': return { ...r, game: baucua.reseat(g, ctx) };
+    case 'number-bomb': return { ...r, game: bomb.reseat(g, ctx) };
+    case 'the-informant': return { ...r, game: informant.reseat(g, ctx, decks.words) };
+    case 'paranoia': return { ...r, game: paranoia.reseat(g, ctx, decks.paranoia) };
+    case 'spin-the-bottle': return { ...r, game: bottle.reseat(g, ctx) };
+    case 'secret-ballot': return { ...r, game: ballot.reseat(g, ctx, decks.ballot) };
+    case 'the-boss': return { ...r, game: boss.reseat(g, ctx, decks.boss) };
+    case 'loaded-dice': return { ...r, game: loaded.reseat(g, ctx) };
+  }
+}

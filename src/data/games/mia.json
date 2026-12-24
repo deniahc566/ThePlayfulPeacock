@@ -1,0 +1,88 @@
+{
+  "slug": "mia",
+  "name": {
+    "en": "Mia",
+    "vi": "Mia"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "Two dice, one cup, no witnesses.",
+    "vi": "Hai xí ngầu, một cái ly, không nhân chứng."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 8,
+  "props": [
+    {
+      "en": "two dice",
+      "vi": "hai viên xí ngầu"
+    },
+    {
+      "en": "a cup you can’t see through",
+      "vi": "một ly không nhìn xuyên được"
+    }
+  ],
+  "minutes": 15,
+  "spice": 3,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Roll two dice under the cup and peek.",
+      "vi": "Lắc hai viên dưới ly rồi nhìn trộm."
+    },
+    {
+      "en": "Announce a score, true or not. The next player must beat it or call you a liar.",
+      "vi": "Công bố điểm, thật hay dối tùy bạn. Người kế phải nói cao hơn hoặc bắt bài."
+    },
+    {
+      "en": "Lift the cup. Whoever was wrong takes one sip.",
+      "vi": "Mở ly. Ai sai trả một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "The higher die comes first: a 5 and a 3 is 53.",
+      "vi": "Viên lớn đứng trước: 5 và 3 là 53."
+    },
+    {
+      "en": "21 is Mia and beats everything. Then come the doubles, then 65 down to 31.",
+      "vi": "21 là Mia, thắng tất cả. Kế đó là các đôi, rồi 65 xuống tới 31."
+    },
+    {
+      "en": "If the dice match or beat what was announced, the challenger pays.",
+      "vi": "Điểm thật bằng hoặc cao hơn lời công bố thì người bắt bài trả."
+    },
+    {
+      "en": "Nobody can beat Mia, so the next player either folds for one sip or looks.",
+      "vi": "Không ai vượt được Mia, nên người kế hoặc bỏ và trả một ngụm, hoặc mở ra xem."
+    }
+  ],
+  "variants": [
+    {
+      "en": "Doubles: many tables rank 66 highest, others rank 11 highest. Decide before you start.",
+      "vi": "Các đôi: nhiều bàn coi 66 lớn nhất, bàn khác coi 11 lớn nhất. Chốt trước khi chơi."
+    },
+    {
+      "en": "The full game gives everyone six lives instead of sips. Losing to a real Mia costs two.",
+      "vi": "Bản đầy đủ cho mỗi người sáu mạng thay vì tính ngụm. Thua trước Mia thật thì mất hai mạng."
+    }
+  ],
+  "changed": {
+    "en": "One sip each time. Some versions make a real Mia worth a whole drink.",
+    "vi": "Mỗi lần một ngụm. Có bản phạt cả ly khi gặp Mia thật."
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Mia_(game)",
+    "https://gamerules.com/rules/mia-dice-game/",
+    "https://blog.xdares.com/drinking-game-rules-compendium/"
+  ],
+  "verified": true,
+  "note": "Catalogue #26.",
+  "aka": [
+    "Meyer",
+    "Mexicali",
+    "Meier"
+  ],
+  "kit": "dice"
+}

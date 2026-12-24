@@ -1,0 +1,43 @@
+/* The street door: two leaves, one lamp over the step. They slide apart when the date checks out. */
+html:not(.let-in) { overflow: hidden; }
+html.let-in #door { display: none; }
+#door { position: fixed; inset: 0; z-index: 20; overflow: hidden auto; overscroll-behavior: contain; color: var(--text); }
+#door .leaf { position: fixed; z-index: -1; top: 0; bottom: 0; width: 50%; background: linear-gradient(90deg, #35101a, #4a141e 22%, #3a0e17 78%, #2b0a11); }
+#door .leaf.left { left: 0; box-shadow: inset -9px 0 0 #1c060b, inset -11px 0 0 rgb(198 201 196 / .35); }
+#door .leaf.right { right: 0; transform: scaleX(-1); box-shadow: inset -9px 0 0 #1c060b, inset -11px 0 0 rgb(198 201 196 / .35); }
+/* Moderne panelling: a tall round-topped panel and three speed lines. */
+#door .leaf::before { content: ''; position: absolute; inset: 40px 44px 150px 26px; border: 2px solid rgb(0 0 0 / .34); border-radius: 100vw 100vw 6px 6px; }
+#door .leaf::after { content: ''; position: absolute; left: 0; right: 11px; bottom: 74px; height: 27px; background: repeating-linear-gradient(rgb(198 201 196 / .42) 0 3px, transparent 3px 12px); }
+#door::before { content: ''; position: fixed; z-index: -1; inset: 0; background: radial-gradient(80% 62% at 50% 24%, rgb(var(--beam) / .32), transparent 72%); }
+#door .step { min-height: 100%; width: 100%; max-width: 472px; margin: 0 auto; padding: 8px 16px 24px; display: grid; align-content: center; }
+#door .tongue { position: fixed; z-index: 1; top: 8px; right: max(8px, calc((100vw - 1180px) / 2)); }
+#door .mark { position: fixed; z-index: 1; top: 8px; left: max(16px, calc((100vw - 1180px) / 2)); }
+#door .porch { justify-self: center; height: 92px; margin-top: 44px; display: grid; align-items: end; }
+#door .porch .lamp { position: static; translate: none; width: 122px; height: 84px; display: block; }
+#door .card { background: radial-gradient(120% 90% at 50% 0, #fdf7e8, var(--paper) 46%, #d8ccb4); }
+#door .card::after { background: radial-gradient(120% 90% at 50% 0, #fdf7e8, var(--paper) 46%, #d8ccb4); }
+#door .card-shadow { max-height: none; }
+#door .card-in, #door form { display: grid; gap: 14px; }
+#door .card-in { overflow: visible; }
+#door .who { font: 600 18px/1.3 var(--sign); }
+#door .title { font-size: 29px; } #door .title:focus { outline: none; }
+#door .line { font-size: 18px; line-height: 1.5; }
+#door label span { display: block; margin-bottom: 4px; font-weight: 500; }
+#door .date { display: grid; grid-template-columns: 1fr 1.7fr 1.25fr; gap: 10px; }
+#door input, #door select { width: 100%; height: 54px; padding: 0 12px; border: 2px solid rgb(26 18 32 / .62); border-radius: 10px; background: #fbf6ea; color: var(--ink); font: 500 19px/1 var(--body); color-scheme: light; }
+#door select { padding-right: 6px; text-overflow: ellipsis; }
+#door [aria-invalid] { border-color: #8e1b2b; box-shadow: 0 0 0 1px #8e1b2b; }
+#door .problem { color: #8e1b2b; font-weight: 600; line-height: 1.4; }
+#door .problem:empty { display: none; }
+#door .fine { font-size: 16px; line-height: 1.45; }
+#door .btn { width: 100%; }
+#door .card :focus-visible { outline-color: var(--oxblood); }
+#door .card a { color: var(--oxblood); }
+#door .trouble { margin: 4px 0 0; color: var(--paper); }
+/* Opening */
+#door[data-state='opening'] { pointer-events: none; }
+#door[data-state='opening'] .step, #door[data-state='opening']::before { opacity: 0; transition: opacity .22s; }
+#door[data-state='opening'] .leaf { transition: translate .62s .24s cubic-bezier(.6, 0, .25, 1); }
+#door[data-state='opening'] .left { translate: -102% 0; } #door[data-state='opening'] .right { translate: 102% 0; }
+@media (max-height: 700px) { #door .porch { height: 52px; margin-top: 48px; } #door .porch .lamp { width: 76px; height: 52px; } #door .title { font-size: 26px; } #door .card-in, #door form { gap: 10px; } #door input, #door select { height: 50px; } #door .step { padding-bottom: 14px; } }
+@media (min-width: 900px) { #door .leaf::before { inset: 70px 90px 190px 70px; } }

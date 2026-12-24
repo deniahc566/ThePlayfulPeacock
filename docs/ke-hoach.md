@@ -1,0 +1,84 @@
+# Kế hoạch và quyết định
+
+Cập nhật: 24/12/2026.
+
+## 1. Đã chốt với chủ dự án
+
+| Việc | Chốt |
+|---|---|
+| Ngôn ngữ | Cả tiếng Anh và tiếng Việt. `/` là tiếng Anh, `/vi/` là tiếng Việt |
+| Tên | The Playful Peacock |
+| Hình chính | Bảng hiệu neon con công trên nóc nhà, chữ trên trang phải rõ ràng |
+| Logo | Con công với đuôi là sáu lá bài |
+| Nơi đặt trang | Cloudflare |
+
+Còn dùng tạm: mức cao nhất là táo bạo, không mô tả tình dục lộ liễu. Web app trên điện thoại, không làm app iOS.
+
+## 2. Danh sách trò
+
+39 trò có nội dung hai thứ tiếng: 19 trò chơi được trên máy (✦) và 20 trò chỉ có luật. Nguồn từng trò ghi trong `src/data/games`.
+
+| Mức | Trò |
+|---|---|
+| 1 Nhẹ nhàng (9) | Số bom ✦, Chọn một trong hai ✦, Đỏ hay đen ✦, Tài xỉu ✦, Hai thật một giả, 3-6-9, Đếm số bỏ bảy, Đếm đến 21, Nối từ |
+| 2 Khởi động (12) | Tôi chưa từng ✦, Ai dễ nhất ✦, Bầu cua ✦, Nhà cái ✦, Ship Captain Crew ✦, Kings Cup, Đua ngựa, Người số ba, Xì dách, 5-10-15, Năm ngón tay, Medusa |
+| 3 Ganh đua (10) | Kẻ mạo danh ✦, Giờ đóng cửa ✦, Lên xe buýt, Kim tự tháp, Mia, Xí ngầu nói dối, Beer pong, Lật ly, Nảy đồng xu, Ma Sói |
+| 4 Táo bạo (5) | Thật hay uống ✦, Hoang tưởng ✦, Tôi chưa từng bản khuya ✦, Xoay chai ✦, Phiếu kín ✦ |
+| 5 Thác loạn (3) | Vòng quay thói hư ✦, Ông trùm ✦, Xí ngầu bạo ✦ |
+
+Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Phiếu kín, Vòng quay thói hư, Ông trùm, Xí ngầu bạo. Trang "Trò nhà vua" cũ đã gộp vào Ông trùm.
+
+## 3. Công nghệ
+
+- Astro: trang luật thành HTML tĩnh, dễ lên Google.
+- Preact và TypeScript: màn chơi chạy phía máy người dùng, gói nhẹ.
+- Zod: kiểm dữ liệu trò chơi mỗi lần chạy test, sai schema là báo lỗi.
+- Service worker tự viết: tải một lần rồi chơi được khi mất mạng.
+- Không có máy chủ, tài khoản hay công cụ theo dõi. Mọi thư viện đều mã nguồn mở.
+
+## Lựa chọn đã đưa vào màn chơi, đổi được
+
+| Chỗ | Đang làm | Sửa ở đâu |
+|---|---|---|
+| Giới hạn mỗi người | Quá 6 ngụm có cồn trong 1 giờ thì đổi sang nước lọc | `src/engine/house.ts` |
+| Vòng nước cả bàn | Mỗi 20 phút, hoặc khi trung bình 3 ngụm mỗi người uống | `src/engine/house.ts` |
+| Giờ đóng cửa | 18 đến 45 giây, chế độ chậm 45 đến 90 giây | `src/engine/closing.ts` |
+| Tài xỉu | Ba viên giống nhau thì cả bàn nâng ly. Sòng bài tính nhà cái thắng | `src/engine/split.ts` |
+| Kẻ mạo danh | Bị bắt thì được đoán từ khóa một lần để thoát | `src/engine/informant.ts` |
+| Đỏ hay đen | Cả bàn sai thì nhà cái trả thay. Nguồn không nói rõ trả thay hay trả thêm | `src/engine/redblack.ts` |
+| Ship Captain Crew | Ít hàng nhất trả. Wikipedia ghi mọi người trừ người thắng đều uống | `src/engine/ship.ts` |
+| Phiếu kín | Nhà cái bỏ thêm một phiếu để tổng số không bao giờ là "tất cả" hay "không ai", nên không ai bị lộ | `src/engine/ballot.ts` |
+| Hỏi ai lái xe | Mỗi đêm một lần, sau 8 tiếng hỏi lại | `src/play/store.ts` |
+| Nút "Chọn giúp một trò" | Chỉ chọn trò mức 1 đến 3, không bao giờ tự đưa vào Phòng trong | `src/site/Home.tsx` |
+| Phòng trong | Một người từ chối là không vào, máy không nói ai từ chối | `src/play/Consent.tsx` |
+
+Con số 6 ngụm, 20 phút và 3 ngụm là lựa chọn thiết kế, không lấy từ khuyến cáo y tế.
+
+## Cổng xác nhận tuổi
+
+- Nằm trên 88 trang có nội dung về trò chơi. Trang Quyền riêng tư và trang báo không tìm thấy thì để mở, để khách đọc được trang lưu gì trước khi nhập ngày sinh. Trang tải về đã đóng sẵn, chỉ ngày sinh đủ tuổi mới mở được. Tắt JavaScript thì cửa vẫn đóng.
+- Hỏi ngày, tháng, năm sinh và quốc gia. Quốc gia đoán sẵn theo múi giờ của máy, khách sửa được.
+- Tuổi tối thiểu: 18, hoặc cao hơn nếu nước đó quy định cao hơn. Ví dụ Hàn Quốc và Canada 19, Nhật và Thái Lan 20, Mỹ 21, Ấn Độ 25. Nước nào có nhiều mức thì lấy mức cao nhất. Nguồn: bảng của Wikipedia, đọc ngày 24/12/2026. Cần xem lại trước khi ra mắt.
+- Nước cấm rượu hoàn toàn: tạm đặt 21. Luật sư nên cho ý kiến về các nước này.
+- Chỉ lưu một chữ "open" trên máy. Không lưu ngày sinh, tuổi hay quốc gia, không gửi đi đâu.
+- Bị từ chối thì khóa tới khi đóng tab, tải lại hay sang trang khác cũng không vào được. Người gõ nhầm năm sinh phải đóng tab mở lại.
+- Đây là tự khai. Người cố tình nói dối vẫn vào được, giống phần lớn trang rượu bia. Nếu luật ở một nước đòi kiểm giấy tờ thì cách này không đủ.
+
+## Trang Giờ về
+
+Bốn việc trước khi tan cuộc, rồi chọn cho từng người về bằng gì. Chỉ người lái xe hoặc người không uống mới có lựa chọn tự lái. Không lưu lại gì. Câu "chỉ có thời gian mới giải rượu" dẫn nguồn NIAAA.
+
+## Cho Google và trợ lý AI
+
+- Mỗi trang có địa chỉ chuẩn, liên kết hai ngôn ngữ, ảnh chia sẻ riêng và dữ liệu có cấu trúc. Có `sitemap.xml` và `robots.txt`.
+- Trợ lý AI đọc được `llms.txt`, bản Markdown của từng trang luật, `api/games.json`, `openapi.json` và `SKILL.md`.
+- Trình duyệt có trợ lý AI dùng được ba công cụ: tìm trò, đọc luật, mở trò. Viết theo bản nháp WebMCP tháng 12/2026. Bản nháp này còn đổi, phần đăng ký nằm gọn trong `src/agent/tools.ts`.
+- Mọi bot đều được đọc trang, kể cả bot thu thập dữ liệu để huấn luyện AI. Muốn chặn loại này thì sửa `src/pages/robots.txt.ts`.
+
+## Chưa kiểm được
+
+- Chưa thử trên điện thoại thật, chưa thử trong phòng tối với 4 đến 6 người.
+- Âm thanh đã nối vào nhưng chưa ai nghe thử.
+- Chưa thử trên Safari, mới chạy bằng Chromium.
+- Chưa tra cứu nhãn hiệu cho tên The Playful Peacock. Mới tìm nhanh trên mạng và chưa thấy ai dùng đúng tên này.
+- Bảng tuổi tối thiểu và quy định về nội dung rượu bia ở từng nước cần người có chuyên môn pháp lý xem.

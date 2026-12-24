@@ -1,0 +1,75 @@
+{
+  "slug": "bau-cua",
+  "name": {
+    "en": "Bau Cua",
+    "vi": "Bầu cua"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "Vietnam’s New Year dice. Pick your animal.",
+    "vi": "Xóc bầu cua, tính ngụm, không tính tiền."
+  },
+  "minPlayers": 2,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 10,
+  "spice": 2,
+  "drinkLevel": 2,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "One person holds the bowl. Everyone else picks one symbol.",
+      "vi": "Một người cầm bát. Mỗi người còn lại chọn một ô."
+    },
+    {
+      "en": "Lift the bowl: three dice show three symbols.",
+      "vi": "Mở bát: ba viên hiện ba hình."
+    },
+    {
+      "en": "If your symbol isn’t there, take one sip.",
+      "vi": "Ô của bạn không ra thì trả một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "The six symbols are gourd, crab, shrimp, fish, rooster and deer. Several people may pick the same one.",
+      "vi": "Sáu ô là bầu, cua, tôm, cá, gà, nai. Nhiều người chọn cùng một ô cũng được."
+    },
+    {
+      "en": "You may sit a round out for free.",
+      "vi": "Được đứng ngoài một ván, không mất gì."
+    },
+    {
+      "en": "The bowl moves on after each round.",
+      "vi": "Mỗi ván đổi người cầm bát."
+    },
+    {
+      "en": "Sips only. This is never played for money here.",
+      "vi": "Chỉ tính ngụm. Ở đây không chơi ăn tiền."
+    }
+  ],
+  "variants": [
+    {
+      "en": "A Hong Kong version: no match is two sips, one match is half a sip, two or more is free.",
+      "vi": "Bản Hồng Kông: không trúng viên nào uống hai ngụm, trúng một viên nửa ngụm, trúng hai viên trở lên thì thoát."
+    }
+  ],
+  "changed": {
+    "en": "One sip for a miss, whatever the version.",
+    "vi": "Trật thì một ngụm, bản nào cũng vậy."
+  },
+  "sources": [
+    "https://vi.wikipedia.org/wiki/L%E1%BA%AFc_b%E1%BA%A7u_cua",
+    "https://dronkapp.com/vi/drinking-game/",
+    "https://www.hangoverhk.com/drink-games/hoo-hey-how"
+  ],
+  "verified": true,
+  "note": "Catalogue #104. Hình trên xí ngầu theo bản Việt Nam: có nai, không có cọp.",
+  "aka": [
+    "Bau cua ca cop",
+    "Hoo Hey How",
+    "Fish Prawn Crab"
+  ],
+  "kit": "phone"
+}

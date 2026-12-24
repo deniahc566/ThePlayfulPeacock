@@ -1,0 +1,74 @@
+{
+  "slug": "werewolf",
+  "name": {
+    "en": "Werewolf",
+    "vi": "Ma Sói"
+  },
+  "room": "bar",
+  "hook": {
+    "en": "By night they choose. By day you accuse.",
+    "vi": "Đêm họ chọn. Ngày bạn buộc tội."
+  },
+  "minPlayers": 7,
+  "maxPlayers": 18,
+  "props": [
+    {
+      "en": "a card for each player",
+      "vi": "mỗi người một lá bài"
+    }
+  ],
+  "minutes": 30,
+  "spice": 3,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "One person runs the game. Deal secret roles: two or three wolves, the rest villagers.",
+      "vi": "Một người làm quản trò. Chia vai kín: hai hoặc ba sói, còn lại là dân làng."
+    },
+    {
+      "en": "Night: everyone shuts their eyes. The wolves open theirs and point at a victim.",
+      "vi": "Đêm: tất cả nhắm mắt. Sói mở mắt và chỉ một nạn nhân."
+    },
+    {
+      "en": "Day: talk it over, then vote someone out. Repeat.",
+      "vi": "Ngày: cả làng bàn bạc rồi bỏ phiếu loại một người. Lặp lại."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Two wolves for up to 11 players, three from 12. An ace can mark a wolf.",
+      "vi": "Tới 11 người thì hai sói, từ 12 người thì ba sói. Dùng lá Át làm sói cũng được."
+    },
+    {
+      "en": "Whoever is out, by night or by vote, takes one sip and says nothing more.",
+      "vi": "Ai bị loại, dù ban đêm hay do bỏ phiếu, trả một ngụm rồi im lặng tới hết ván."
+    },
+    {
+      "en": "The village wins when every wolf is out. The wolves win once they equal the villagers.",
+      "vi": "Dân làng thắng khi hết sói. Sói thắng khi số sói bằng số dân."
+    },
+    {
+      "en": "Bigger groups can add a seer, who checks one person each night, and a healer, who saves one.",
+      "vi": "Đông người thì thêm tiên tri, mỗi đêm soi một người, và bảo vệ, mỗi đêm cứu một người."
+    }
+  ],
+  "variants": [
+    {
+      "en": "Tables differ on whether you reveal your role when you’re out, and on how a tied vote is settled.",
+      "vi": "Mỗi nơi một khác: bị loại có lộ vai không, và hòa phiếu thì xử thế nào."
+    }
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Mafia_(party_game)",
+    "https://www.hangoverhk.com/drink-games/killer-mafia"
+  ],
+  "verified": true,
+  "note": "Mới. Cơ chế dân gian Mafia/Werewolf. Ma Sói cũng là tên bán ở Việt Nam của hộp The Werewolves of Millers Hollow, nên không dùng hình, nhân vật hoặc chữ của hộp đó.",
+  "aka": [
+    "Mafia",
+    "Killer"
+  ],
+  "kit": "cards"
+}

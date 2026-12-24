@@ -1,0 +1,74 @@
+{
+  "slug": "quarters",
+  "name": {
+    "en": "Quarters",
+    "vi": "Nảy đồng xu"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "Bounce a coin into a glass.",
+    "vi": "Nảy đồng xu vào ly."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 10,
+  "props": [
+    {
+      "en": "a coin",
+      "vi": "một đồng xu"
+    },
+    {
+      "en": "an empty glass",
+      "vi": "một ly rỗng"
+    }
+  ],
+  "minutes": 15,
+  "spice": 3,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Put an empty glass in the middle of the table.",
+      "vi": "Đặt một ly rỗng giữa bàn."
+    },
+    {
+      "en": "Bounce the coin off the table and into the glass.",
+      "vi": "Nảy đồng xu trên mặt bàn cho rơi vào ly."
+    },
+    {
+      "en": "In: give someone a sip and shoot again. Out: pass the coin.",
+      "vi": "Vào thì giao một ngụm rồi nảy tiếp. Trượt thì chuyền xu."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Three in a row lets you make a house rule.",
+      "vi": "Vào ba lần liền thì được đặt một luật nhà."
+    },
+    {
+      "en": "Call “chance” after a miss for one more try. Miss again and you pay.",
+      "vi": "Trượt thì được xin thêm một lần. Trượt nữa thì bạn trả."
+    },
+    {
+      "en": "Keep coins out of glasses people drink from.",
+      "vi": "Không nảy xu vào ly đang uống."
+    }
+  ],
+  "variants": [
+    {
+      "en": "In some versions every miss costs the shooter a sip.",
+      "vi": "Có bản cứ trượt là người nảy phải uống."
+    }
+  ],
+  "sources": [
+    "https://gamerules.com/rules/quarters/",
+    "https://quay.com.vn/top-27-tro-choi-vui-tren-ban-nhau-don-gian-ma-cuc-cuon-n467",
+    "https://blog.xdares.com/drinking-game-rules-compendium/"
+  ],
+  "verified": true,
+  "note": "Catalogue #46. Số 4 trên Ranker, 08/2026.",
+  "aka": [
+    "Đồng xu"
+  ],
+  "kit": "cups"
+}

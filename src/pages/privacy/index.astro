@@ -1,0 +1,8 @@
+---
+import Page from '../../layouts/Page.astro';
+import { pages } from '../../i18n/pages';
+import { Privacy } from '../../site/Plain';
+import '../../site/site.css';
+const t = pages.en.privacy;
+---
+<Page lang="en" title={t.tag} description={t.desc} path={['privacy']} street><Privacy lang="en" /></Page>

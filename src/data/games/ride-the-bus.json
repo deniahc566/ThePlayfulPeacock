@@ -1,0 +1,93 @@
+{
+  "slug": "ride-the-bus",
+  "name": {
+    "en": "Ride the Bus",
+    "vi": "Lên xe buýt"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "Four guesses, a pyramid, and one unlucky passenger.",
+    "vi": "Bốn câu đoán, một kim tự tháp, một hành khách xui."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 8,
+  "props": [
+    {
+      "en": "a deck of cards",
+      "vi": "một bộ bài tây"
+    }
+  ],
+  "minutes": 30,
+  "spice": 3,
+  "drinkLevel": 3,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Guess four cards: colour, higher or lower, in between or outside, then the suit.",
+      "vi": "Đoán bốn lá: màu, cao hay thấp, trong hay ngoài, rồi chất."
+    },
+    {
+      "en": "Turn over a pyramid of 15 cards and lay down matches.",
+      "vi": "Lật kim tự tháp 15 lá, ai có lá trùng thì đặt xuống."
+    },
+    {
+      "en": "Whoever holds the most cards rides the bus.",
+      "vi": "Ai còn nhiều bài nhất phải lên xe buýt."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Keep your four cards face up in front of you. Aces are high.",
+      "vi": "Để bốn lá của mình ngửa trước mặt. Át là lớn nhất."
+    },
+    {
+      "en": "A wrong guess is one sip. A right one lets you give a sip away.",
+      "vi": "Đoán sai trả một ngụm. Đoán đúng được giao một ngụm."
+    },
+    {
+      "en": "Pyramid rows are 5, 4, 3, 2 and 1. A card of the same rank lets you lay yours down and give one sip away.",
+      "vi": "Kim tự tháp xếp hàng 5, 4, 3, 2, 1. Có lá cùng số thì đặt xuống và giao một ngụm."
+    },
+    {
+      "en": "On the bus you answer the four questions in a row. A miss sends you back to the first one.",
+      "vi": "Lên xe thì trả lời liền bốn câu. Sai là quay lại câu đầu."
+    },
+    {
+      "en": "Three misses and the ride is over, whatever happens.",
+      "vi": "Sai ba lần thì xe dừng, dù chưa qua hết."
+    }
+  ],
+  "variants": [
+    {
+      "en": "If a card ties with an earlier one, some tables call it wrong and others double the sip.",
+      "vi": "Lá sau trùng số lá trước: có bàn tính là sai, có bàn phạt gấp đôi."
+    },
+    {
+      "en": "The bus itself can be the four questions again, or a row of 5 to 10 cards.",
+      "vi": "Chuyến xe có thể là bốn câu hỏi như trên, hoặc một dãy 5 đến 10 lá."
+    },
+    {
+      "en": "A short bar version stops after the four questions.",
+      "vi": "Bản quán nhậu rút gọn chỉ chơi phần bốn câu hỏi."
+    }
+  ],
+  "changed": {
+    "en": "One sip a time, and the bus stops after three misses. The original counts up to five sips a card and has no limit.",
+    "vi": "Mỗi lần một ngụm và xe dừng sau ba lần sai. Bản gốc tăng tới năm ngụm một lá và không có giới hạn."
+  },
+  "sources": [
+    "https://gamerules.com/rules/ride-the-bus-drinking-game/",
+    "https://dronkapp.com/vi/ride-the-bus/",
+    "https://blog.xdares.com/drinking-game-rules-compendium/"
+  ],
+  "verified": true,
+  "note": "Catalogue #2. Giới hạn ba lần sai là của mình.",
+  "aka": [
+    "Bus Driver",
+    "Bussen",
+    "Irish Poker",
+    "Around the World"
+  ],
+  "kit": "cards"
+}

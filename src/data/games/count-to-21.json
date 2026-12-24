@@ -1,0 +1,67 @@
+{
+  "slug": "count-to-21",
+  "name": {
+    "en": "Twenty-One",
+    "vi": "Đếm đến 21"
+  },
+  "room": "bar",
+  "hook": {
+    "en": "Say one, two or three numbers. Never the last.",
+    "vi": "Nói một, hai hoặc ba số. Đừng nói số cuối."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 10,
+  "props": [],
+  "minutes": 10,
+  "spice": 1,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Count towards 21 together. On your turn, say one, two or three numbers.",
+      "vi": "Cùng đếm tới 21. Tới lượt thì nói một, hai hoặc ba số liền nhau."
+    },
+    {
+      "en": "Whoever has to say 21 takes one sip.",
+      "vi": "Ai phải nói 21 thì trả một ngụm."
+    },
+    {
+      "en": "They add a rule for the next round.",
+      "vi": "Người đó đặt thêm một luật cho ván sau."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Rules change a number: 5 becomes a word, 10 is a clap, 15 turns the direction round.",
+      "vi": "Luật thường đổi một số: 5 thành một chữ, 10 thì vỗ tay, 15 thì đổi chiều."
+    },
+    {
+      "en": "Break an added rule and you pay, then start again from 1.",
+      "vi": "Phạm luật mới đặt thì trả, rồi đếm lại từ 1."
+    }
+  ],
+  "variants": [
+    {
+      "en": "The Korean version counts to 31.",
+      "vi": "Bản Hàn Quốc đếm tới 31."
+    },
+    {
+      "en": "In Cheers to the Governor each person says one number, and reaching 21 is a success the whole table toasts.",
+      "vi": "Bản Cheers to the Governor mỗi người nói một số, đếm được tới 21 là thành công và cả bàn nâng ly."
+    }
+  ],
+  "sources": [
+    "https://quay.com.vn/top-27-tro-choi-vui-tren-ban-nhau-don-gian-ma-cuc-cuon-n467",
+    "https://prostgames.com/en/all-games/",
+    "https://blog.xdares.com/drinking-game-rules-compendium/"
+  ],
+  "verified": true,
+  "note": "Catalogue #65.",
+  "aka": [
+    "21",
+    "Baskin Robbins 31",
+    "Cheers to the Governor"
+  ],
+  "kit": "hands"
+}

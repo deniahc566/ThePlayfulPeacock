@@ -1,0 +1,10 @@
+---
+import Page from '../../layouts/Page.astro';
+import { everything } from '../../data';
+import { site } from '../../i18n/site';
+import Home from '../../site/Home';
+import { homeLd } from '../../site/meta';
+import '../../site/site.css';
+const s = site.vi;
+---
+<Page lang="vi" title={s.title} description={s.sub(everything.length)} path={[]} ld={(abs) => homeLd('vi', abs)}><Home client:load lang="vi" /></Page>

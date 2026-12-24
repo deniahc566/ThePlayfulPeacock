@@ -1,0 +1,62 @@
+{
+  "slug": "wheel-of-vice",
+  "name": {
+    "en": "Wheel of Vice",
+    "vi": "Vòng quay thói hư"
+  },
+  "room": "back-room",
+  "hook": {
+    "en": "Truth, dare, toast, water or a clean getaway.",
+    "vi": "Thật, thách, nâng ly, nước lọc hoặc thoát êm."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 25,
+  "spice": 5,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Everyone agrees in private first.",
+      "vi": "Trước hết mỗi người đồng ý riêng trên máy."
+    },
+    {
+      "en": "Spin. Whatever stops under the lamp is yours.",
+      "vi": "Quay. Ô nào dừng dưới đèn là của bạn."
+    },
+    {
+      "en": "Do it or skip it. Skipping is free.",
+      "vi": "Làm hoặc bỏ qua. Bỏ qua không mất gì."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Refusing never costs a sip. Only the toast involves a drink, and water counts.",
+      "vi": "Từ chối không bao giờ phải uống. Chỉ ô nâng ly mới có uống, và nước lọc cũng tính."
+    },
+    {
+      "en": "A dare that involves someone else needs their yes as well.",
+      "vi": "Thử thách có người khác tham gia thì người đó cũng phải đồng ý."
+    },
+    {
+      "en": "Dares stay at this table: no strangers, no photos of others, nothing posted.",
+      "vi": "Mọi thứ chỉ trong bàn này: không lôi người lạ vào, không chụp người khác, không đăng lên mạng."
+    },
+    {
+      "en": "Dares that touch anyone’s private limits never come up.",
+      "vi": "Thử thách chạm vào giới hạn riêng của bất kỳ ai sẽ không xuất hiện."
+    }
+  ],
+  "sources": [
+    "https://quay.com.vn/top-27-tro-choi-vui-tren-ban-nhau-don-gian-ma-cuc-cuon-n467"
+  ],
+  "verified": true,
+  "note": "Trò nguyên bản dựa trên cơ chế vòng quay (#108) và Thật hay thách (#61). Thử thách tự viết.",
+  "aka": [
+    "Truth or Dare",
+    "Vòng quay ăn nhậu"
+  ],
+  "kit": "phone"
+}

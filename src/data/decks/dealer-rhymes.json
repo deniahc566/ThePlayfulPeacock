@@ -1,0 +1,18 @@
+[
+  {"id": "rh01", "en": "night", "vi": "đêm"},
+  {"id": "rh02", "en": "rain", "vi": "mưa"},
+  {"id": "rh03", "en": "gin", "vi": "ly"},
+  {"id": "rh04", "en": "gold", "vi": "vàng"},
+  {"id": "rh05", "en": "light", "vi": "đèn"},
+  {"id": "rh06", "en": "door", "vi": "trăng"},
+  {"id": "rh07", "en": "card", "vi": "bài"},
+  {"id": "rh08", "en": "moon", "vi": "sao"},
+  {"id": "rh09", "en": "street", "vi": "tay"},
+  {"id": "rh10", "en": "blue", "vi": "tình"},
+  {"id": "rh11", "en": "coat", "vi": "áo"},
+  {"id": "rh12", "en": "time", "vi": "gió"},
+  {"id": "rh13", "en": "black", "vi": "tiền"},
+  {"id": "rh14", "en": "late", "vi": "đông"},
+  {"id": "rh15", "en": "dice", "vi": "lời"},
+  {"id": "rh16", "en": "deal", "vi": "vua"}
+]

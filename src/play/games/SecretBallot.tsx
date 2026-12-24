@@ -1,0 +1,56 @@
+import { useState } from 'preact/hooks';
+import { decks, find } from '../../data/decks';
+import type { Ballot } from '../../engine/ballot';
+import { present } from '../../engine/house';
+import { Private, type Eyes } from '../Private';
+import { Btn, Card, PayList } from '../parts';
+import type { View, ViewProps } from './view';
+
+/** The choices live only on this screen until the ballot drops, then only the count goes on. */
+export function BallotVote({ s, ...eyes }: { s: Ballot } & Eyes) {
+  const { t, lang, send } = eyes;
+  const max = present(eyes.players).length + 1;
+  const [yes, setYes] = useState<boolean | null>(null);
+  const [bet, setBet] = useState<number | null>(null);
+  const shown = bet ?? Math.round(max / 2);
+  return (
+    <Private {...eyes} turn={s.turn} actions={<Btn kind="main" onClick={() => send({ type: 'ballot', yes, bet })}>{t.drop}</Btn>}>
+      <h1 class="prompt">{find(decks.ballot, s.questionId)?.[lang]}</h1>
+      <div class="votes" role="group">
+        <button type="button" aria-pressed={yes === true} onClick={() => setYes(true)}>{t.yes}</button>
+        <button type="button" aria-pressed={yes === false} onClick={() => setYes(false)}>{t.no}</button>
+        <button type="button" aria-pressed={yes === null} onClick={() => setYes(null)}>{t.blank}</button>
+      </div>
+      <p class="ask">{t.betAsk}</p>
+      <div class="dial small">
+        <button type="button" onClick={() => setBet(Math.max(0, shown - 1))} aria-label={t.less}>−</button>
+        <output>{bet === null ? '–' : bet}</output>
+        <button type="button" onClick={() => setBet(Math.min(max, bet === null ? shown : shown + 1))} aria-label={t.more}>+</button>
+      </div>
+      <p class="fine">{t.betNote}</p>
+    </Private>
+  );
+}
+
+export function ballotView({ s, ctx, ledger, t, lang, send }: ViewProps<Ballot>): View {
+  const q = find(decks.ballot, s.questionId)?.[lang] ?? '';
+  return {
+    say: `${q} ${t.yesCount(s.total!)}`,
+    body: (
+      <Card class="dealt">
+        <p class="line">{q}</p>
+        <h1 class="title huge">{t.yesCount(s.total!)}</h1>
+        <p class="line">{t.outOf(s.votes + 1)}</p>
+        {s.payers.length ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{t.allSame}</p>}
+      </Card>
+    ),
+    actions: s.payers.length ? (
+      <>
+        <Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn>
+        <Btn kind="main" onClick={() => send({ type: 'settle' })}>{t.took}</Btn>
+      </>
+    ) : (
+      <Btn kind="main" onClick={() => send({ type: 'settle' })}>{t.nextRound}</Btn>
+    ),
+  };
+}

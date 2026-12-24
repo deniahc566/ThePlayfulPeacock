@@ -1,0 +1,73 @@
+{
+  "slug": "flip-cup",
+  "name": {
+    "en": "Flip Cup",
+    "vi": "Lật ly"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "A relay for steady hands.",
+    "vi": "Chạy tiếp sức cho người khéo tay."
+  },
+  "minPlayers": 6,
+  "maxPlayers": 20,
+  "props": [
+    {
+      "en": "a plastic cup each",
+      "vi": "mỗi người một ly nhựa"
+    },
+    {
+      "en": "a long table",
+      "vi": "một cái bàn dài"
+    }
+  ],
+  "minutes": 10,
+  "spice": 3,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Two equal teams line up facing each other, an empty cup each.",
+      "vi": "Hai đội đều người đứng đối diện, mỗi người một ly rỗng."
+    },
+    {
+      "en": "Set your cup on the table edge and flick it so it lands upside down.",
+      "vi": "Đặt ly ở mép bàn rồi hất cho ly úp xuống."
+    },
+    {
+      "en": "Once it lands, the next teammate goes. First team done wins.",
+      "vi": "Ly úp rồi thì người kế mới được hất. Đội xong trước thắng."
+    }
+  ],
+  "rules": [
+    {
+      "en": "One hand only. Try as often as you need.",
+      "vi": "Chỉ dùng một tay. Hất lại bao nhiêu lần cũng được."
+    },
+    {
+      "en": "Going early means starting your cup again.",
+      "vi": "Hất trước lượt thì phải làm lại."
+    },
+    {
+      "en": "The losing team takes one sip each, after the race.",
+      "vi": "Đua xong, mỗi người đội thua trả một ngụm."
+    }
+  ],
+  "changed": {
+    "en": "Cups are empty. The original has everyone drink at speed before flipping, so we took that part out.",
+    "vi": "Ly để rỗng. Bản gốc bắt uống thật nhanh rồi mới lật, phần đó đã bỏ."
+  },
+  "sources": [
+    "https://gamerules.com/rules/flip-cup-drinking-game/",
+    "https://blog.xdares.com/drinking-game-rules-compendium/",
+    "https://quay.com.vn/top-27-tro-choi-vui-tren-ban-nhau-don-gian-ma-cuc-cuon-n467"
+  ],
+  "verified": true,
+  "note": "Catalogue #42. Số 2 trên Ranker, 08/2026.",
+  "aka": [
+    "Tippy Cup",
+    "Taps"
+  ],
+  "kit": "cups"
+}

@@ -1,0 +1,53 @@
+import { decks, find } from '../../data/decks';
+import type { Boss } from '../../engine/boss';
+import { Btn, Card, nameOf } from '../parts';
+import type { View, ViewProps } from './view';
+
+/** Drop the two people (or their numbers) into an order, with capitals where a sentence starts. */
+export function fill(text: string, a: string, b: string): string {
+  return text.replaceAll('{a}', a).replaceAll('{b}', b).replace(/(^|[.!?] )(\p{Ll})/gu, (_, gap: string, c: string) => gap + c.toLocaleUpperCase());
+}
+
+export function bossView({ s, ctx, t, lang, send }: ViewProps<Boss>): View {
+  const boss = nameOf(ctx.players, s.turn);
+  const order = (id?: string) => find(decks.boss, id)?.[lang] ?? '';
+  const num = (id: string) => t.number(s.numbers[id] ?? 0).toLocaleLowerCase();
+  const [a, b] = s.targets;
+  if (s.phase === 'orders') {
+    return {
+      say: `${boss} ${t.bossIs}. ${t.bossAsk}`,
+      body: (
+        <Card class="dealt">
+          <p class="who"><b>{boss}</b> <span>{t.bossIs}</span></p>
+          <h1 class="prompt">{t.bossAsk}</h1>
+          <div class="orders">
+            {s.offers.map((id) => <button key={id} type="button" onClick={() => send({ type: 'order', id })}>{fill(order(id), num(a), num(b))}</button>)}
+          </div>
+        </Card>
+      ),
+      actions: (
+        <>
+          <Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn>
+          <Btn onClick={() => send({ type: 'reshuffle' })}>{t.reshuffle}</Btn>
+        </>
+      ),
+    };
+  }
+  const text = fill(order(s.orderId), nameOf(ctx.players, a), nameOf(ctx.players, b));
+  return {
+    say: text,
+    lit: a,
+    body: (
+      <Card class="dealt">
+        <p class="who"><span>{t.bossOrders}</span></p>
+        <h1 class="prompt big">{text}</h1>
+      </Card>
+    ),
+    actions: (
+      <>
+        <Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn>
+        <Btn kind="main" onClick={() => send({ type: 'done' })}>{t.did}</Btn>
+      </>
+    ),
+  };
+}

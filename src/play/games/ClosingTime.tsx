@@ -1,0 +1,105 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { decks, find } from '../../data/decks';
+import { fuseMs, type Closing } from '../../engine/closing';
+import { Btn, Card, PayList, nameOf } from '../parts';
+import { play } from '../sound';
+import type { View, ViewProps } from './view';
+
+/** Runs the hidden clock. Time only passes while the round is live and the phone is in use. */
+export function useClosingClock(s: Closing | undefined, running: boolean, slow: boolean, onClose: () => void) {
+  const left = useRef(0);
+  const close = useRef(onClose);
+  close.current = onClose;
+  const round = s?.round;
+  useEffect(() => {
+    if (s) left.current = fuseMs(s.fuse, slow);
+  }, [round, slow]);
+  const live = !!s && s.phase === 'live' && running;
+  useEffect(() => {
+    if (!live) return;
+    let last = performance.now();
+    let sinceTick = 0;
+    const id = setInterval(() => {
+      const now = performance.now();
+      left.current -= now - last;
+      sinceTick += now - last;
+      last = now;
+      if (left.current <= 0) {
+        clearInterval(id);
+        close.current();
+      } else if (sinceTick >= 1000) {
+        sinceTick = 0;
+        play('tick', 0.35);
+      }
+    }, 100);
+    return () => clearInterval(id);
+  }, [live, round]);
+}
+
+/** Lights out for a beat, then the lamp finds whoever is holding the phone. */
+export function useLightsOut(closed: boolean): boolean {
+  const [dark, set] = useState(false);
+  useEffect(() => {
+    if (!closed) return set(false);
+    set(true);
+    const id = setTimeout(() => set(false), 900);
+    return () => clearTimeout(id);
+  }, [closed]);
+  return dark;
+}
+
+export function closingView({ s, ctx, ledger, t, lang, send }: ViewProps<Closing>, dark: boolean): View {
+  const topic = find(decks.topics, s.topicId)?.[lang] ?? '';
+  const name = nameOf(ctx.players, s.turn);
+
+  if (s.phase === 'closed') {
+    const early = s.payers.length === 0;
+    return {
+      dark,
+      say: early ? t.shutEarly : `${t.closed}. ${name} ${t.closedBody}`,
+      body: dark ? null : (
+        <Card class="dealt">
+          <h1 class="title">{t.closed}</h1>
+          {early ? <p class="line">{t.shutEarly}</p> : (
+            <>
+              <p class="prompt"><b>{name}</b> {t.closedBody}</p>
+              <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />
+            </>
+          )}
+        </Card>
+      ),
+      actions: dark ? null : early ? (
+        <Btn kind="main" onClick={() => send({ type: 'settle' })}>{t.nextRound}</Btn>
+      ) : (
+        <>
+          <Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn>
+          <Btn kind="main" onClick={() => send({ type: 'settle' })}>{t.took}</Btn>
+        </>
+      ),
+    };
+  }
+
+  const ready = s.phase === 'ready';
+  return {
+    say: ready ? `${t.nameA} ${topic}. ${name} ${t.ready}` : name,
+    body: (
+      <Card>
+        {ready ? <p class="who"><b>{name}</b> <span>{t.ready}</span></p> : <h1 class="title">{name}</h1>}
+        <p class="line">{t.nameA}</p>
+        <p class="prompt big">{topic}</p>
+        {ready && <button type="button" class="text" onClick={() => send({ type: 'topic' })}>{t.newTopic}</button>}
+      </Card>
+    ),
+    actions: ready ? (
+      <>
+        <Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn>
+        <Btn kind="main" onClick={() => send({ type: 'open' })}>{t.openBar}</Btn>
+      </>
+    ) : (
+      <>
+        <Btn onClick={() => send({ type: 'skip' })}>{t.stepOut}</Btn>
+        <Btn kind="main" onClick={() => send({ type: 'pass' })}>{t.passIt}</Btn>
+      </>
+    ),
+  };
+}

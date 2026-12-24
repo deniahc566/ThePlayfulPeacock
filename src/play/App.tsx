@@ -1,0 +1,73 @@
+import { useEffect, useState } from 'preact/hooks';
+import './fonts.css';
+import '../styles/base.css';
+import './play.css';
+import { gameById, games } from '../data';
+import type { Round } from '../engine/session';
+import type { GameId, Lang, Player } from '../engine/types';
+import { ui } from '../i18n/ui';
+import { nav, playUrl, url } from '../site/nav';
+import { CoatCheck, blank } from './Setup';
+import { enableSound } from './sound';
+import { loadPlayers, loadRound, loadSettings, savePlayers, saveRound, saveSettings, seatedTonight, takeSeats, type Settings } from './store';
+import { Table } from './Table';
+
+/** What the address asked for: a game, how many people, or the round that was left running. */
+function ask() {
+  const p = new URLSearchParams(nav.query());
+  const saved = p.get('resume') === '1' ? loadRound() : undefined;
+  const id = games.find((g) => g.slug === (saved?.game.id ?? p.get('game')))?.slug as GameId | undefined;
+  const n = Math.min(12, Math.max(2, Number(p.get('n')) || 0));
+  return { saved, id, n: p.get('n') ? n : undefined };
+}
+
+export default function App({ lang }: { lang: Lang }) {
+  const [want] = useState(ask);
+  const [settings, setSettings] = useState<Settings>(() => ({ sound: false, slow: false, ...loadSettings(), lang }));
+  const [players, setPlayers] = useState<Player[]>(() => {
+    const known = loadPlayers();
+    const list = known ?? Array.from({ length: want.n ?? 4 }, blank);
+    // Coming from "5 tonight" with 4 names saved: keep the names, add a chair.
+    while (want.n && !want.saved && list.length < want.n) list.push(blank());
+    return list;
+  });
+  const enough = (g: GameId) => players.filter((p) => !p.away).length >= gameById(g).minPlayers;
+  // Who drives and who drinks is asked once a night, not once a game.
+  const [seated, setSeated] = useState(() => !!want.id && (!!want.saved || (seatedTonight() && players.every((p) => p.name) && enough(want.id))));
+  const [saved] = useState<Round | undefined>(() => (want.saved && players.some((p) => p.id === want.saved!.game.turn) ? want.saved : undefined));
+  const t = ui[settings.lang];
+
+  useEffect(() => savePlayers(players), [players]);
+  useEffect(() => {
+    saveSettings(settings);
+    document.documentElement.lang = settings.lang;
+    // Each language has its own address, so a shared link opens in the right one.
+    if (settings.lang !== lang) nav.replace(want.id ? playUrl(settings.lang, want.id) : url(settings.lang, 'play'));
+  }, [settings]);
+  // A saved "on" needs one tap before the browser allows audio.
+  useEffect(() => {
+    if (!settings.sound) return;
+    enableSound();
+    const once = () => enableSound();
+    addEventListener('pointerdown', once, { once: true });
+    return () => removeEventListener('pointerdown', once);
+  }, [settings.sound]);
+
+  const home = () => nav.go(url(settings.lang, 'games'));
+  if (!want.id || !seated) {
+    return (
+      <CoatCheck
+        players={players} setPlayers={setPlayers} t={t} settings={settings} setSettings={setSettings} game={want.id && gameById(want.id)}
+        onDone={() => {
+          setPlayers(players.map((p, i) => ({ ...p, name: p.name.trim() || `${t.guest} ${i + 1}`, away: false })));
+          takeSeats();
+          if (!want.id) return home();
+          saveRound(undefined);
+          setSeated(true);
+          scrollTo(0, 0);
+        }}
+      />
+    );
+  }
+  return <Table gameId={want.id} saved={saved} players={players} setPlayers={setPlayers} settings={settings} setSettings={setSettings} onExit={home} />;
+}

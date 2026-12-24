@@ -1,0 +1,70 @@
+{
+  "slug": "spin-the-bottle",
+  "name": {
+    "en": "Spin the Bottle",
+    "vi": "Xoay chai"
+  },
+  "room": "back-room",
+  "hook": {
+    "en": "It points. You choose: truth or dare.",
+    "vi": "Chai chỉ ai, người đó chọn: thật hay thách."
+  },
+  "minPlayers": 4,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 20,
+  "spice": 4,
+  "drinkLevel": 0,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Spin the bottle on the phone.",
+      "vi": "Xoay cái chai trên máy."
+    },
+    {
+      "en": "Whoever it points at picks truth or dare.",
+      "vi": "Chai chỉ vào ai, người đó chọn thật hoặc thách."
+    },
+    {
+      "en": "Do it or skip it. Then they spin.",
+      "vi": "Làm hoặc bỏ qua. Rồi tới người đó xoay."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Many dares involve the person who spun. Both have to be happy with it.",
+      "vi": "Nhiều thử thách có mặt người vừa xoay chai. Cả hai phải thấy thoải mái."
+    },
+    {
+      "en": "Skipping is free and needs no reason.",
+      "vi": "Bỏ qua không mất gì, không cần lý do."
+    },
+    {
+      "en": "Truths and dares that touch anyone’s private limits never come up.",
+      "vi": "Câu chạm vào giới hạn riêng của bất kỳ ai sẽ không xuất hiện."
+    }
+  ],
+  "variants": [
+    {
+      "en": "In the old kissing version the bottle picks who you kiss. This one doesn’t ask for that.",
+      "vi": "Bản cũ dùng chai để chọn người hôn. Bản này không bắt làm vậy."
+    }
+  ],
+  "changed": {
+    "en": "Refusing never costs a sip.",
+    "vi": "Từ chối không bao giờ phải uống."
+  },
+  "sources": [
+    "https://dronkapp.com/vi/drinking-game/",
+    "https://winevn.com/cac-tro-choi-uong-ruou-bia",
+    "https://wongmaingiap.com/drinking-games/"
+  ],
+  "verified": true,
+  "note": "Catalogue #107. Câu hỏi và thử thách tự viết, khác bộ của Vòng quay thói hư.",
+  "aka": [
+    "Truth or Dare",
+    "Quay chai"
+  ],
+  "kit": "phone"
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "ship-captain-crew",
+  "name": {
+    "en": "Ship, Captain, Crew",
+    "vi": "Tàu, Thuyền trưởng, Thủy thủ"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "Three rolls to crew the ship and fill the hold.",
+    "vi": "Ba lần đổ để đủ người và chất đầy hàng."
+  },
+  "minPlayers": 2,
+  "maxPlayers": 10,
+  "props": [],
+  "minutes": 15,
+  "spice": 2,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Roll five dice, three times at most.",
+      "vi": "Đổ năm viên xí ngầu, tối đa ba lần."
+    },
+    {
+      "en": "Find a 6, then a 5, then a 4, in that order. They lock themselves.",
+      "vi": "Tìm 6, rồi 5, rồi 4, đúng thứ tự. Máy tự giữ lại."
+    },
+    {
+      "en": "The last two dice are cargo. Lowest cargo pays one sip.",
+      "vi": "Hai viên còn lại là hàng. Ít hàng nhất trả một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "6 is the ship, 5 the captain, 4 the crew. A 5 can’t board before a 6, and a 4 can’t board before a 5. All three may come from one roll.",
+      "vi": "6 là tàu, 5 là thuyền trưởng, 4 là thủy thủ. Chưa có 6 thì 5 chưa lên được, chưa có 5 thì 4 chưa lên được. Một lần đổ có thể đủ cả ba."
+    },
+    {
+      "en": "With a full crew you may stop, or roll both cargo dice again. The new roll replaces the old one.",
+      "vi": "Đủ người rồi thì được dừng, hoặc đổ lại cả hai viên hàng. Kết quả mới thay kết quả cũ."
+    },
+    {
+      "en": "No full crew after three rolls scores zero.",
+      "vi": "Sau ba lần mà chưa đủ người thì được không điểm."
+    },
+    {
+      "en": "Tied for lowest: each of them pays. If the whole table ties, nobody does.",
+      "vi": "Nhiều người cùng thấp nhất thì cùng trả. Cả bàn bằng nhau thì không ai trả."
+    }
+  ],
+  "sources": [
+    "https://blog.xdares.com/drinking-game-rules-compendium/",
+    "https://en.wikipedia.org/wiki/Ship,_captain,_and_crew"
+  ],
+  "verified": true,
+  "note": "Catalogue #28, đối chiếu thêm Wikipedia ngày 23/12/2026. Wikipedia ghi mọi người trừ người thắng đều uống; bản này theo danh mục, chỉ người thấp nhất trả. Luật hòa là lựa chọn của mình.",
+  "aka": [
+    "6-5-4",
+    "Destroyer"
+  ],
+  "kit": "phone"
+}

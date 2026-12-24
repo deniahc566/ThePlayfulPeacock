@@ -1,0 +1,74 @@
+{
+  "slug": "the-boss",
+  "name": {
+    "en": "The Boss",
+    "vi": "Ông trùm"
+  },
+  "room": "back-room",
+  "hook": {
+    "en": "Orders go to numbers. Only the phone knows whose.",
+    "vi": "Lệnh gọi theo số. Chỉ có máy biết số của ai."
+  },
+  "minPlayers": 4,
+  "maxPlayers": 10,
+  "props": [],
+  "minutes": 20,
+  "spice": 5,
+  "drinkLevel": 0,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "The phone names the boss and gives everyone else a secret number.",
+      "vi": "Máy chọn ông trùm và phát số bí mật cho những người còn lại."
+    },
+    {
+      "en": "The boss picks one of three orders for two numbers.",
+      "vi": "Ông trùm chọn một trong ba lệnh cho hai con số."
+    },
+    {
+      "en": "The phone reveals who they are. They do it, or skip it.",
+      "vi": "Máy lộ ra đó là ai. Họ làm, hoặc bỏ qua."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Either of the two can refuse for free, and that settles it.",
+      "vi": "Một trong hai người không muốn là bỏ qua, không mất gì."
+    },
+    {
+      "en": "Don’t like the three orders? Ask for three more.",
+      "vi": "Không ưng ba lệnh thì đổi ba lệnh khác."
+    },
+    {
+      "en": "Orders that touch anyone’s private limits never come up.",
+      "vi": "Lệnh chạm vào giới hạn riêng của bất kỳ ai sẽ không xuất hiện."
+    },
+    {
+      "en": "“Until the next order” means until the next round ends.",
+      "vi": "“Tới lệnh kế tiếp” nghĩa là tới khi xong ván sau."
+    }
+  ],
+  "variants": [
+    {
+      "en": "With paper slips: write one number each and one King, then let the King call out any order. Agree on what’s off limits first.",
+      "vi": "Chơi bằng thăm giấy: mỗi người một số, một thăm là Vua, Vua tự nghĩ ra lệnh. Nhớ thống nhất trước những gì không được làm."
+    }
+  ],
+  "changed": {
+    "en": "Orders come from a fixed set, and refusing never costs a drink.",
+    "vi": "Lệnh nằm trong bộ có sẵn, và từ chối không bao giờ phải uống."
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Konpa",
+    "https://sethlui.com/insane-asian-drinking-games/"
+  ],
+  "verified": true,
+  "note": "Trò nguyên bản trong BRIEF, dựa trên King's Game (#126). Lệnh tự viết. Trang sethlui chặn truy cập tự động; dùng ghi chú cũ.",
+  "aka": [
+    "King's Game",
+    "Ōsama Game",
+    "Trò nhà vua"
+  ],
+  "kit": "phone"
+}

@@ -1,0 +1,18 @@
+[
+  {"id": "wt01", "en": "Tell the table one thing you hope nobody asks tonight.", "vi": "Nói cho cả bàn biết một câu bạn mong đêm nay không ai hỏi."},
+  {"id": "wt02", "en": "What’s the worst idea you’ve ever said yes to?", "vi": "Ý tưởng tệ nhất mà bạn từng gật đầu là gì?"},
+  {"id": "wt03", "en": "What would you do tonight if nobody here would remember it?", "vi": "Nếu mai không ai nhớ gì, tối nay bạn sẽ làm gì?"},
+  {"id": "wt04", "en": "Describe your worst kiss like a weather report.", "vi": "Tả nụ hôn tệ nhất của bạn theo kiểu bản tin thời tiết.", "tags": ["ex", "perform"]},
+  {"id": "wt05", "en": "Who here did you misjudge at first, and how?", "vi": "Lúc đầu bạn đã nghĩ sai về ai ở đây, và sai chỗ nào?"},
+  {"id": "wt06", "en": "What’s the most childish thing you still do?", "vi": "Việc trẻ con nhất mà bạn vẫn còn làm là gì?"},
+  {"id": "wt07", "en": "What have you done just to win an argument?", "vi": "Bạn từng làm gì chỉ để thắng một trận cãi nhau?"},
+  {"id": "wt08", "en": "Which of your habits would get you caught?", "vi": "Thói quen nào sẽ khiến bạn bị bắt quả tang?"},
+  {"id": "wt09", "en": "Name the quality in this room you’d most like to steal.", "vi": "Bạn muốn lấy trộm ưu điểm của ai trong phòng này nhất?"},
+  {"id": "wt10", "en": "What’s the most dramatic exit you’ve ever made?", "vi": "Lần bỏ đi kịch tính nhất của bạn là khi nào?"},
+  {"id": "wt11", "en": "Say the flirtiest thing you can about the glass in front of you.", "vi": "Nói câu tán tỉnh nhất có thể với cái ly trước mặt bạn.", "tags": ["flirt", "perform"]},
+  {"id": "wt12", "en": "What did you get away with that still makes you smile?", "vi": "Chuyện gì bạn từng trót lọt mà nghĩ lại vẫn buồn cười?"},
+  {"id": "wt13", "en": "When did you last pretend not to see somebody?", "vi": "Lần gần nhất bạn giả vờ không thấy ai đó là khi nào?"},
+  {"id": "wt14", "en": "What do you hope people say when you leave the room?", "vi": "Bạn mong mọi người nói gì về mình khi bạn vừa ra khỏi phòng?"},
+  {"id": "wt15", "en": "What’s a rumour about you that you’d like to start?", "vi": "Bạn muốn tung tin đồn gì về chính mình?"},
+  {"id": "wt16", "en": "Which small thing makes you lose your head over someone?", "vi": "Chi tiết nhỏ nào ở một người khiến bạn mất bình tĩnh?", "tags": ["flirt"]}
+]

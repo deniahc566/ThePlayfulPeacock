@@ -1,0 +1,67 @@
+{
+  "slug": "never-have-i-ever",
+  "name": {
+    "en": "Never Have I Ever",
+    "vi": "Tôi chưa từng"
+  },
+  "room": "bar",
+  "hook": {
+    "en": "Own up with a sip.",
+    "vi": "Đã từng thì trả một ngụm."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 15,
+  "spice": 2,
+  "drinkLevel": 2,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "The reader reads the line aloud.",
+      "vi": "Người cầm máy đọc to câu trên thẻ."
+    },
+    {
+      "en": "Anyone who has done it takes one sip.",
+      "vi": "Ai đã từng làm thì trả một ngụm."
+    },
+    {
+      "en": "Tap their names, then pass the phone.",
+      "vi": "Chạm tên họ rồi chuyền máy."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Nobody has to explain, and nobody has to own up.",
+      "vi": "Không ai phải kể chi tiết, cũng không ai bị bắt phải nhận."
+    },
+    {
+      "en": "If nobody has done it, nobody pays.",
+      "vi": "Không ai từng làm thì không ai trả."
+    },
+    {
+      "en": "The app keeps no record of who said yes to what.",
+      "vi": "Máy không ghi lại ai đã nhận điều gì."
+    }
+  ],
+  "variants": [
+    {
+      "en": "Finger version: everyone holds up five or ten fingers and folds one for each yes. The first to run out pays.",
+      "vi": "Bản đếm ngón: mỗi người giơ năm hoặc mười ngón, dính câu nào gập một ngón. Hết ngón trước thì trả."
+    }
+  ],
+  "sources": [
+    "https://quay.com.vn/top-27-tro-choi-vui-tren-ban-nhau-don-gian-ma-cuc-cuon-n467",
+    "https://dronkapp.com/vi/drinking-game/",
+    "https://winevn.com/cac-tro-choi-uong-ruou-bia",
+    "https://blog.xdares.com/drinking-game-rules-compendium/"
+  ],
+  "verified": true,
+  "note": "Catalogue #55. Câu tự viết.",
+  "aka": [
+    "Tôi chưa bao giờ",
+    "I Have Never"
+  ],
+  "kit": "phone"
+}

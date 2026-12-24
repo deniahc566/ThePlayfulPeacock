@@ -1,0 +1,80 @@
+export type Lang = 'en' | 'vi';
+export type Text = Record<Lang, string>;
+
+/** drinks: may take alcohol. dry: no alcohol tonight. driver: driving, no alcohol. */
+export type Role = 'drinks' | 'dry' | 'driver';
+
+export interface Player {
+  id: string;
+  name: string;
+  role: Role;
+  /** Stepped away from the table: never dealt a turn or a sip until back. */
+  away?: boolean;
+}
+
+/** sip: a sip of whatever they drink. soft: alcohol-free. rest: water, hourly cap reached. */
+export type PayKind = 'sip' | 'soft' | 'rest';
+
+export interface Payment {
+  playerId: string;
+  at: number;
+  kind: PayKind;
+}
+
+export type GameId =
+  | 'red-or-black'
+  | 'house-dealer'
+  | 'ship-captain-crew'
+  | 'closing-time'
+  | 'truth-or-drink'
+  | 'wheel-of-vice'
+  | 'never-have-i-ever'
+  | 'most-likely-to'
+  | 'would-you-rather'
+  | 'big-or-small'
+  | 'bau-cua'
+  | 'number-bomb'
+  | 'the-informant'
+  | 'paranoia'
+  | 'never-after-dark'
+  | 'spin-the-bottle'
+  | 'secret-ballot'
+  | 'the-boss'
+  | 'loaded-dice';
+
+export type LimitTag = 'touch' | 'flirt' | 'ex' | 'perform' | 'phone';
+
+export interface Prompt {
+  id: string;
+  en: string;
+  vi: string;
+  tags?: LimitTag[];
+  /** Second half of a two-sided question. */
+  or?: { en: string; vi: string };
+  /** One word for the face of a die. */
+  short?: { en: string; vi: string };
+  /** What the informant is told instead of the word. */
+  kind?: string;
+}
+
+export type Suit = 'spade' | 'heart' | 'diamond' | 'club';
+export interface Card {
+  rank: number; // 1 = ace ... 13 = king
+  suit: Suit;
+}
+export type Color = 'red' | 'black';
+
+export interface Ctx {
+  players: Player[];
+  /** Union of everyone's private limits. Prompts carrying any of these are never drawn. */
+  limits: LimitTag[];
+}
+
+/** What a move did, beyond the new state. */
+export interface Outcome<S> {
+  state: S;
+  /** Players who took their sip. The house decides what is in the glass. */
+  paid?: string[];
+  /** The table is between turns, so a water break may be served now. */
+  between?: boolean;
+}

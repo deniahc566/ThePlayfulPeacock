@@ -1,0 +1,87 @@
+{
+  "slug": "three-man",
+  "name": {
+    "en": "Three Man",
+    "vi": "Người số ba"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "Somebody wears the hat. Threes are their problem.",
+    "vi": "Một người đội mũ. Cứ ra ba là phần họ."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 8,
+  "props": [
+    {
+      "en": "two dice",
+      "vi": "hai viên xí ngầu"
+    },
+    {
+      "en": "a silly hat, if you have one",
+      "vi": "một cái mũ ngộ nghĩnh, nếu có"
+    }
+  ],
+  "minutes": 20,
+  "spice": 2,
+  "drinkLevel": 2,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Take turns rolling one die. The first 3 makes you Three Man.",
+      "vi": "Lần lượt đổ một viên. Ai ra 3 đầu tiên là Người số ba."
+    },
+    {
+      "en": "Now roll two dice in turn. Totals decide who sips.",
+      "vi": "Giờ lần lượt đổ hai viên. Tổng điểm quyết định ai trả."
+    },
+    {
+      "en": "Keep rolling while your roll does something. Pass when it doesn’t.",
+      "vi": "Ra điểm có luật thì đổ tiếp. Không có gì thì chuyền."
+    }
+  ],
+  "rules": [
+    {
+      "en": "A 3 on either die, or a total of 3: Three Man pays.",
+      "vi": "Có mặt 3, hoặc tổng bằng 3: Người số ba trả."
+    },
+    {
+      "en": "Total of 7: the person on one side of you. Total of 11: the person on the other side. Agree which is which.",
+      "vi": "Tổng 7: người ngồi một bên bạn. Tổng 11: người ngồi bên kia. Thống nhất trước bên nào."
+    },
+    {
+      "en": "Doubles: hand the dice to someone. They roll: another double and you pay, anything else and they pay.",
+      "vi": "Đổ đôi: đưa xí ngầu cho một người đổ lại. Nếu lại ra đôi thì bạn trả, không thì họ trả."
+    },
+    {
+      "en": "Three Man passes the hat on when they roll a 3 themselves.",
+      "vi": "Người số ba tự đổ ra 3 thì được chuyển mũ cho người khác."
+    }
+  ],
+  "variants": [
+    {
+      "en": "7 is left and 11 is right on Wikipedia and Xdares. GameRules has them the other way round.",
+      "vi": "Wikipedia và Xdares ghi 7 là bên trái, 11 là bên phải. GameRules ghi ngược lại."
+    },
+    {
+      "en": "A roll for the whole table: 10 in one version, 9 in another.",
+      "vi": "Điểm khiến cả bàn cùng uống: có bản là 10, có bản là 9."
+    }
+  ],
+  "changed": {
+    "en": "One sip a time. The original counts the total on the dice when doubles are handed over, up to twelve.",
+    "vi": "Mỗi lần một ngụm. Bản gốc phạt theo tổng xí ngầu khi đổ đôi, có thể tới mười hai."
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Three_man",
+    "https://gamerules.com/rules/three-man/",
+    "https://blog.xdares.com/drinking-game-rules-compendium/"
+  ],
+  "verified": true,
+  "note": "Catalogue #27. Nguồn mâu thuẫn: Wikipedia và xdares ghi 7 bên trái, 11 bên phải; GameRules ghi ngược lại.",
+  "aka": [
+    "Hat Man",
+    "Mr. Three"
+  ],
+  "kit": "dice"
+}

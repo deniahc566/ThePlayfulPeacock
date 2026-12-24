@@ -1,0 +1,76 @@
+{
+  "slug": "most-likely-to",
+  "name": {
+    "en": "Most Likely To",
+    "vi": "Ai dễ nhất"
+  },
+  "room": "bar",
+  "hook": {
+    "en": "Three, two, one, point.",
+    "vi": "Ba, hai, một, chỉ."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 15,
+  "spice": 2,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Read the question aloud.",
+      "vi": "Đọc to câu hỏi."
+    },
+    {
+      "en": "On three, everybody points at one person.",
+      "vi": "Đếm tới ba, ai cũng chỉ vào một người."
+    },
+    {
+      "en": "The most-picked person takes one sip.",
+      "vi": "Người bị chỉ nhiều nhất trả một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "You may point at yourself.",
+      "vi": "Được tự chỉ vào mình."
+    },
+    {
+      "en": "If two people tie, both pay.",
+      "vi": "Hai người bằng nhau thì cả hai cùng trả."
+    },
+    {
+      "en": "Keep it kind: the questions are jokes, not verdicts.",
+      "vi": "Vui thôi: câu hỏi để cười, không phải để phán xét."
+    }
+  ],
+  "variants": [
+    {
+      "en": "Some tables take one sip for every finger pointed at you.",
+      "vi": "Có bàn tính một ngụm cho mỗi ngón tay chỉ vào mình."
+    },
+    {
+      "en": "In some Vietnamese versions the person picked asks the next question.",
+      "vi": "Có nơi người vừa bị chỉ sẽ đặt câu hỏi kế tiếp."
+    }
+  ],
+  "changed": {
+    "en": "One sip for the most-picked person, however many fingers there are.",
+    "vi": "Người bị chỉ nhiều nhất chỉ trả một ngụm, dù có bao nhiêu ngón tay."
+  },
+  "sources": [
+    "https://quay.com.vn/top-27-tro-choi-vui-tren-ban-nhau-don-gian-ma-cuc-cuon-n467",
+    "https://dronkapp.com/vi/drinking-game/",
+    "https://winevn.com/cac-tro-choi-uong-ruou-bia",
+    "https://blog.xdares.com/drinking-game-rules-compendium/"
+  ],
+  "verified": true,
+  "note": "Catalogue #56. Câu tự viết.",
+  "aka": [
+    "Image Game",
+    "Ai có khả năng nhất",
+    "Miệng hỏi tay chỉ"
+  ],
+  "kit": "phone"
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "beer-pong",
+  "name": {
+    "en": "Beer Pong",
+    "vi": "Beer pong"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "Ten cups a side, one ball each.",
+    "vi": "Mỗi bên mười ly, mỗi người một bóng."
+  },
+  "minPlayers": 4,
+  "maxPlayers": 8,
+  "props": [
+    {
+      "en": "20 cups",
+      "vi": "20 cái ly"
+    },
+    {
+      "en": "two table-tennis balls",
+      "vi": "hai quả bóng bàn"
+    },
+    {
+      "en": "a long table",
+      "vi": "một cái bàn dài"
+    }
+  ],
+  "minutes": 20,
+  "spice": 3,
+  "drinkLevel": 2,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Two teams. Set ten cups in a triangle at each end and fill them with water.",
+      "vi": "Chia hai đội. Xếp mười ly thành tam giác ở mỗi đầu bàn, đổ nước lọc."
+    },
+    {
+      "en": "Take turns throwing. Hit a cup and it comes off the table.",
+      "vi": "Thay phiên ném. Trúng ly nào thì bỏ ly đó ra."
+    },
+    {
+      "en": "Clear the other side’s cups to win.",
+      "vi": "Hết ly bên kia trước là thắng."
+    }
+  ],
+  "rules": [
+    {
+      "en": "When your cup is hit, one person on your team takes one sip from their own glass.",
+      "vi": "Ly bên bạn bị trúng thì một người trong đội trả một ngụm từ ly của mình."
+    },
+    {
+      "en": "Elbows stay behind the edge of the table.",
+      "vi": "Khuỷu tay không được vượt mép bàn."
+    },
+    {
+      "en": "A bounced ball may be swatted away. If it lands anyway, two cups come off.",
+      "vi": "Bóng nảy trên bàn thì được gạt. Vẫn vào ly thì bỏ hai ly."
+    },
+    {
+      "en": "If both teammates score in a turn, they throw again.",
+      "vi": "Cả hai người trong đội cùng trúng thì được ném thêm lượt."
+    }
+  ],
+  "variants": [
+    {
+      "en": "Six cups a side is common on a small table.",
+      "vi": "Bàn nhỏ thường chơi sáu ly mỗi bên."
+    }
+  ],
+  "changed": {
+    "en": "Water in the cups, and sips from your own glass. It’s cleaner, and nobody has to empty a cup.",
+    "vi": "Trên bàn chỉ có nước lọc, uống thì uống ly của mình. Sạch hơn, và không ai phải uống hết ly."
+  },
+  "sources": [
+    "https://gamerules.com/rules/beer-pong-drinking-game/",
+    "https://blog.xdares.com/drinking-game-rules-compendium/",
+    "https://dronkapp.com/vi/drinking-game/",
+    "https://winevn.com/cac-tro-choi-uong-ruou-bia"
+  ],
+  "verified": true,
+  "note": "Catalogue #41. Trò được bình chọn số 1 trên Ranker, 08/2026.",
+  "aka": [
+    "Beirut",
+    "ném bóng"
+  ],
+  "kit": "cups"
+}

@@ -1,0 +1,65 @@
+{
+  "slug": "word-chain",
+  "name": {
+    "en": "Word Chain",
+    "vi": "Nối từ"
+  },
+  "room": "bar",
+  "hook": {
+    "en": "Your word starts where the last one ended.",
+    "vi": "Từ của bạn bắt đầu ở chỗ từ trước kết thúc."
+  },
+  "minPlayers": 2,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 10,
+  "spice": 1,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Someone says a word to start.",
+      "vi": "Một người nói từ đầu tiên."
+    },
+    {
+      "en": "In Vietnamese, begin a two-syllable word with the last syllable you heard. In English, begin with the last letter.",
+      "vi": "Người kế nói một từ hai âm tiết, bắt đầu bằng âm tiết cuối của từ trước."
+    },
+    {
+      "en": "Stuck, repeated or made up: one sip.",
+      "vi": "Bí, lặp lại hoặc bịa từ thì trả một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Agree on the time limit first. Five seconds is brisk, ten is friendly.",
+      "vi": "Thống nhất thời gian trước. Năm giây là gấp, mười giây là dễ chịu."
+    },
+    {
+      "en": "If there’s an argument about a word, the table votes.",
+      "vi": "Cãi nhau về một từ thì cả bàn biểu quyết."
+    },
+    {
+      "en": "Tones must match exactly in Vietnamese, unless you agree otherwise.",
+      "vi": "Dấu phải giống hệt, trừ khi cả bàn thống nhất bỏ qua dấu."
+    }
+  ],
+  "variants": [
+    {
+      "en": "Winevn describes a memory version: repeat the whole chain, then add one word.",
+      "vi": "Winevn mô tả một bản nhớ: đọc lại cả chuỗi rồi thêm một từ."
+    }
+  ],
+  "sources": [
+    "https://dronkapp.com/vi/noi-tu/",
+    "https://quay.com.vn/top-27-tro-choi-vui-tren-ban-nhau-don-gian-ma-cuc-cuon-n467",
+    "https://winevn.com/cac-tro-choi-uong-ruou-bia"
+  ],
+  "verified": true,
+  "note": "Catalogue #93. Bản tiếng Anh nối theo chữ cái, Dronk ghi là biến thể.",
+  "aka": [
+    "Noi tu"
+  ],
+  "kit": "hands"
+}

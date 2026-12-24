@@ -1,0 +1,55 @@
+import { z } from 'zod';
+
+const text = z.object({ en: z.string().min(1), vi: z.string().min(1) }).strict();
+
+export const gameSchema = z
+  .object({
+    slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+    name: text,
+    room: z.enum(['bar', 'card-room', 'back-room']),
+    hook: text,
+    minPlayers: z.number().int().min(1),
+    maxPlayers: z.number().int().max(20),
+    kit: z.enum(['phone', 'cards', 'dice', 'cups', 'hands']),
+    aka: z.array(z.string()),
+    props: z.array(text),
+    minutes: z.number().int().positive(),
+    /** How bold it gets, 1-5. Separate from how much is drunk. */
+    spice: z.number().int().min(1).max(5),
+    /** 0 = no drinking in the rules, 3 = the most this site allows. */
+    drinkLevel: z.number().int().min(0).max(3),
+    alcoholFree: z.boolean(),
+    play: z.enum(['one-phone', 'many-phones', 'rules-only']),
+    steps: z.array(text).length(3),
+    rules: z.array(text).min(1),
+    /** Where sources or regions disagree. */
+    variants: z.array(text).optional(),
+    /** What this site changed from the usual game, and why. */
+    changed: text.optional(),
+    sources: z.array(z.url()).min(1),
+    /** Rules checked against a full source, or original to this site. */
+    verified: z.boolean(),
+    /** For the team, never shown to players. */
+    note: z.string().optional(),
+  })
+  .strict()
+  .refine((g) => g.minPlayers <= g.maxPlayers, 'minPlayers is above maxPlayers')
+  .refine((g) => (g.play === 'one-phone') === (g.kit === 'phone'), 'phone games, and only those, have the phone as their kit')
+  .refine((g) => g.alcoholFree, 'every game needs an alcohol-free way to play')
+  .refine((g) => (g.room === 'back-room') === g.spice >= 4, 'levels 4-5, and only those, belong in the back room');
+
+export const deckSchema = z
+  .array(
+    z
+      .object({
+        id: z.string(),
+        en: z.string().min(1).max(140),
+        vi: z.string().min(1).max(140),
+        or: text.optional(),
+        short: text.optional(),
+        kind: z.enum(['place', 'food', 'thing', 'job', 'animal', 'occasion']).optional(),
+        tags: z.array(z.enum(['touch', 'flirt', 'ex', 'perform', 'phone'])).optional(),
+      })
+      .strict(),
+  )
+  .refine((d) => new Set(d.map((p) => p.id)).size === d.length, 'duplicate prompt id');

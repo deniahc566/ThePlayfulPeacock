@@ -1,0 +1,20 @@
+[
+  {"id": "bd01", "en": "Take the hand of whoever spun and read their fortune.", "vi": "Cầm tay người vừa quay chai và xem bói cho họ.", "tags": ["touch"]},
+  {"id": "bd02", "en": "Whisper your best line to whoever spun. They rate it out of ten, aloud.", "vi": "Thì thầm câu tán hay nhất với người vừa quay chai. Họ chấm điểm thật to.", "tags": ["flirt"]},
+  {"id": "bd03", "en": "Dance with whoever spun until the table says stop.", "vi": "Nhảy với người vừa quay chai tới khi cả bàn hô dừng.", "tags": ["touch", "perform"]},
+  {"id": "bd04", "en": "Let whoever spun ask you three quick questions. Yes or no only.", "vi": "Để người vừa quay chai hỏi ba câu thật nhanh. Chỉ đáp có hoặc không."},
+  {"id": "bd05", "en": "Fix the hair of someone who lets you.", "vi": "Sửa tóc cho một người chịu để bạn làm.", "tags": ["touch"]},
+  {"id": "bd06", "en": "Look at whoever spun as if you’ve waited all night for them. Ten seconds.", "vi": "Nhìn người vừa quay chai như thể đã đợi họ cả đêm. Mười giây.", "tags": ["flirt"]},
+  {"id": "bd07", "en": "Order a drink of water as seductively as you can.", "vi": "Gọi một ly nước lọc bằng giọng quyến rũ nhất có thể.", "tags": ["perform"]},
+  {"id": "bd08", "en": "Tell the table what whoever spun is really thinking.", "vi": "Nói cho cả bàn biết người vừa quay chai đang thật sự nghĩ gì."},
+  {"id": "bd09", "en": "Stand up and introduce yourself as whoever spun would.", "vi": "Đứng lên tự giới thiệu theo kiểu của người vừa quay chai.", "tags": ["perform"]},
+  {"id": "bd10", "en": "Swap one thing you’re wearing on your wrist, finger or neck with someone.", "vi": "Đổi một món trên tay, ngón hoặc cổ với một người.", "tags": ["touch"]},
+  {"id": "bd11", "en": "Leave a voice memo for yourself to hear tomorrow. The table decides the subject.", "vi": "Ghi âm một lời nhắn cho chính bạn nghe vào ngày mai. Cả bàn chọn chủ đề.", "tags": ["phone"]},
+  {"id": "bd12", "en": "Give whoever spun a nickname and explain it with a straight face.", "vi": "Đặt biệt danh cho người vừa quay chai và giải thích, mặt tỉnh bơ."},
+  {"id": "bd13", "en": "Lead whoever spun once round the table on your arm.", "vi": "Khoác tay người vừa quay chai đi một vòng quanh bàn.", "tags": ["touch"]},
+  {"id": "bd14", "en": "Say something true to whoever spun that you’ve never said before.", "vi": "Nói với người vừa quay chai một điều thật lòng bạn chưa từng nói."},
+  {"id": "bd15", "en": "Do your impression of someone at this table until they’re recognised.", "vi": "Bắt chước một người trong bàn tới khi cả bàn đoán ra.", "tags": ["perform"]},
+  {"id": "bd16", "en": "Blow a kiss to everyone here. No two the same.", "vi": "Gửi nụ hôn gió cho từng người. Không cái nào giống cái nào.", "tags": ["flirt", "perform"]},
+  {"id": "bd17", "en": "Speak only in questions until the next spin.", "vi": "Chỉ được nói bằng câu hỏi tới lần quay sau."},
+  {"id": "bd18", "en": "Let whoever spun choose where you sit for the next three spins.", "vi": "Để người vừa quay chai chọn chỗ ngồi cho bạn trong ba lần quay tới."}
+]

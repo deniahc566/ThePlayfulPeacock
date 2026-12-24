@@ -1,0 +1,59 @@
+{
+  "slug": "number-bomb",
+  "name": {
+    "en": "Number Bomb",
+    "vi": "Số bom"
+  },
+  "room": "bar",
+  "hook": {
+    "en": "One number between 1 and 100. Don’t say it.",
+    "vi": "Một con số từ 1 đến 100. Đừng nói trúng."
+  },
+  "minPlayers": 2,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 5,
+  "spice": 1,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "The phone hides a number between 1 and 100.",
+      "vi": "Máy giấu một số từ 1 đến 100."
+    },
+    {
+      "en": "Take turns naming a number. The range closes in.",
+      "vi": "Lần lượt nói một số. Khoảng số hẹp dần."
+    },
+    {
+      "en": "Whoever hits the hidden number takes one sip.",
+      "vi": "Ai nói trúng số bị giấu thì trả một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "You can only name a number inside the range on the card.",
+      "vi": "Chỉ được nói số nằm trong khoảng trên thẻ."
+    },
+    {
+      "en": "Skipping passes the turn for free.",
+      "vi": "Bỏ qua thì chuyển lượt, không mất gì."
+    },
+    {
+      "en": "Whoever hit it starts the next round.",
+      "vi": "Người vừa nói trúng mở ván kế."
+    }
+  ],
+  "sources": [
+    "https://www.hangoverhk.com/drink-games/sau-gik-mat-ma",
+    "https://wongmaingiap.com/drinking-games/"
+  ],
+  "verified": true,
+  "note": "Mới. Có trong danh sách 51 trò Hồng Kông và 32 trò Thái Lan năm 2026. Cùng họ với Up and Down (#116).",
+  "aka": [
+    "Up and Down",
+    "Đoán số"
+  ],
+  "kit": "phone"
+}

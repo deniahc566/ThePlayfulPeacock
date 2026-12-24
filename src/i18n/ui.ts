@@ -1,0 +1,192 @@
+import type { Lang, LimitTag, Role } from '../engine/types';
+
+const en = {
+  // set-up
+  coat: 'Coat check', coatPlain: 'Players',
+  coatLead: 'Who is at the table, and who is driving?',
+  addPlayer: 'Add a player', namePh: 'Name', guest: 'Guest', remove: 'Remove', needTwo: 'Two players at least.',
+  toGames: 'Choose a game', pickGame: 'Choose a game', editPlayers: 'Players',
+  players: 'players', min: 'min', resume: 'Pick up where you left off', needMore: (n: number) => `Needs ${n} players`,
+  // roles
+  roleDrinks: 'Drinking', roleDry: 'No alcohol', roleDriver: 'Driving', away: 'Away', back: 'Back at the table', here: 'Step away',
+  // rooms and levels
+  bar: 'The Bar', cardRoom: 'Card Room', backRoom: 'Back Room', level: 'Level',
+  levels: ['Easy', 'Warm-up', 'Rivals', 'Bold', 'Wild'],
+  // play shell
+  exit: 'Exit', holdExit: 'Hold to leave', undo: 'Undo', tableBtn: 'Table', close: 'Close', next: 'Next',
+  leaveGame: 'Leave this game', turn: 'turn', dealer: 'dealing', skip: 'Skip', done: 'Done',
+  howTo: 'How it works', houseRules: 'House rules', settings: 'Settings', whoHere: 'At the table',
+  sound: 'Sound', slow: 'Slower clocks', language: 'Language', on: 'On', off: 'Off',
+  hr: [
+    'Drinking is optional. Water counts as a sip, every time.',
+    'Skip is free. Nobody owes a reason.',
+    'One sip is the most anyone is ever asked for. After six in an hour, the house pours water.',
+    'Drivers and anyone off alcohol are never handed a drink.',
+  ],
+  trouble: 'Someone is not well',
+  troubleBody: 'Call emergency services now if someone is confused, can’t be woken, is vomiting, has a seizure, breathes slowly or with gaps of ten seconds, or looks pale or blue. Don’t wait for every sign. Stay with them and roll them onto their side.',
+  troubleTel: 'USA and Canada 911 · UK 999 · EU 112 · Australia 000 · Vietnam 115',
+  // paying
+  pays: (k: 'sip' | 'soft' | 'rest') => ({ sip: 'one sip', soft: 'a sip, alcohol-free', rest: 'water, take a breather' })[k],
+  driving: 'driving', payNote: 'Water always counts.', took: 'Done', nobody: 'Nobody pays.',
+  whoPays: 'Who pays?', sipOne: 'Take a sip', sipSoft: 'Alcohol-free sip', sipRest: 'Sip of water',
+  // water
+  water: 'Water round', waterBody: 'Water for the whole table before the next turn.', waterDone: 'Everyone’s had some',
+  // red or black
+  rbAsk: 'Red or black?', rbHelp: 'Tap what each person calls.', red: 'Red', black: 'Black', flip: 'Turn the card',
+  rbSweep: 'The whole table missed. The dealer pays.', rbHit: 'Every call was right.', rbNone: 'Nobody called.', rbMiss: 'Wrong call.',
+  nextRound: 'Next round',
+  // dealer
+  draw: 'Draw a card', drawn: 'cards left', ruleNow: 'House rule', askerNow: 'Don’t answer', pairNow: 'Partners',
+  dTitle: {
+    1: 'Glasses up', 2: 'Your pick', 3: 'Yours', 4: 'Hands down', 5: 'New house rule', 6: 'Name them', 7: 'Look up',
+    8: 'Partners', 9: 'Rhyme', 10: 'Water', 11: 'Most likely', 12: 'Don’t answer', 13: 'Ten seconds', 14: 'Last King',
+  } as Record<number, string>,
+  dBody: {
+    1: 'The whole table raises a glass. One sip of anything.',
+    2: 'Choose who takes a sip. No need to explain.',
+    3: 'One sip. The house says thank you.',
+    4: 'Hands flat on the table, now. The slowest pays.',
+    5: 'Pick one for the table. Break it and you pay.',
+    6: 'Go round the table. Repeat or stall and you pay:',
+    7: 'Heads down. On three, look at someone. If eyes meet, both pay.',
+    8: 'Choose a partner. When one of you pays, so does the other, until the next 8.',
+    9: 'Go round the table with words that rhyme with',
+    10: 'The house pours water for everyone.',
+    11: 'On three, everybody points. The most-picked person pays.',
+    12: 'Ask anyone anything. Whoever answers you pays, until the next Queen.',
+    13: '', 14: 'That’s the deck. One last toast, then the house is closed.',
+  } as Record<number, string>,
+  dealerEnd: 'The deck is closed.', dealerEndBody: 'Four Kings are on the table. The dealer thanks you for your company.', again: 'New deck', otherGame: 'Another game',
+  // ship
+  shipSlots: ['Ship', 'Captain', 'Crew'], cargo: 'Cargo', roll: 'Roll', rollAgain: 'Roll again', keep: 'Keep it', sitOut: 'Skip',
+  rollsLeft: (n: number) => (n === 1 ? '1 roll left' : `${n} rolls left`), rollFirst: 'Find a 6, a 5, then a 4.',
+  need: ['Looking for a 6', 'Now a 5', 'Now a 4', 'Full crew. Keep the cargo or gamble it?'],
+  noCrew: 'No crew, no cargo.', cargoIs: (n: number) => `Cargo of ${n}.`, pass: 'Pass the phone', shipRound: 'Ships are in', level0: 'Dead level. Nobody pays.', sat: 'sat out', toBeat: 'Lowest so far',
+  // closing
+  nameA: 'Come up with', openBar: 'Open the bar', newTopic: 'New topic', passIt: 'Said it, pass', stepOut: 'Skip this round',
+  closed: 'Closing time', closedBody: 'was holding the phone.', shutEarly: 'The bar shut early. Nobody pays.', ready: 'holds the phone first',
+  // truth
+  answered: 'I answered',
+  // wheel
+  vice: { truth: 'Truth', dare: 'Dare', toast: 'Toast', water: 'Water', free: 'Slip out' }, spin: 'Spin',
+  viceWater: 'Water for you. Take your time.', viceFree: 'You’re off the hook. Nothing to do, nothing to drink.', did: 'Done',
+  // consent
+  cTitle: 'Before the Back Room', cPass: (n: string) => `Pass the phone to ${n}`, cPrivate: 'Only you should see the next screen.', cIam: (n: string) => `I’m ${n}`,
+  cAsk: 'Going in?', cWild: 'Bold questions and dares. Skipping is always free.', cLimits: 'Leave out:', cYes: 'I’m in', cNo: 'Not tonight',
+  cShut: 'The Back Room stays shut tonight.', cShutBody: 'No reasons asked. There’s plenty going on at the bar.', cBack: 'Back to the games', cReady: 'Everyone’s in.',
+  cReadyBody: 'The deck now respects every limit at this table.', cEnter: 'Go in',
+  // added games
+  reads: 'reads', neverLead: 'Never have I ever', neverAsk: 'Who has? Tap them.', likelyLead: 'Who is most likely to', likelyAsk: 'Who got the most fingers?',
+  a: 'A', b: 'B', splitHelp: 'Tap what each person picks.', reveal: 'Count them', even: 'Dead even. Nobody pays.', fewA: 'A is the smaller side.', fewB: 'B is the smaller side.',
+  shakes: 'has the dice', smallBig: 'Big or small?', small: 'Small', big: 'Big', smallRange: '4 to 10', bigRange: '11 to 17', shake: 'Roll', total: (n: number) => `${n}`, triple: 'Three of a kind. Everyone raises a glass.',
+  bowl: 'has the bowl', pickFor: (n: string) => `${n}, pick one`, sitThis: 'Sit out', lift: 'Lift the bowl', allIn: 'Everyone’s in.', bcMiss: 'Not on the dice.', bcHit: 'Everyone found theirs.', bcNone: 'Nobody picked.',
+  sym: { deer: 'Deer', gourd: 'Gourd', rooster: 'Rooster', fish: 'Fish', crab: 'Crab', shrimp: 'Shrimp' },
+  range: (a: number, b: number) => `${a} to ${b}`, bombAsk: 'Name a number. Not the hidden one.', say: (n: number) => `Say ${n}`, less: 'Lower', more: 'Higher', boom: (n: number) => `${n}. That’s the one.`, lastSaid: (w: string, n: number) => `${w} said ${n}`,
+  showMe: 'Show my card', hidePass: 'Hide it and pass', yourWord: 'The word is', youAre: 'You’re the informant.', youAreBody: (k: string) => `Everyone else has a word. It’s ${k}. Blend in.`,
+  kinds: { place: 'a place', food: 'food or drink', thing: 'an object', job: 'a job', animal: 'an animal', occasion: 'an occasion' } as Record<string, string>,
+  clues: 'One word each, twice round.', starts: 'starts', accuse: 'Who is it? Tap the name the table picks.', newWord: 'New word', caught: 'Caught.', caughtBody: (n: string) => `${n} gets one guess at the word.`, rightGuess: 'Got it right', wrongGuess: 'Got it wrong',
+  wrongMan: (a: string, b: string) => `Not ${a}. It was ${b}.`, itWas: (w: string) => `The word was “${w}”.`, slipped: 'Named the word. Nobody pays.',
+  // rule book
+  book: 'Rule book', bookLead: 'For cards, dice, cups or bare hands.', nothing: 'Nothing needed', bring: 'You need', differs: 'Where tables differ', changed: 'What we changed', sources: 'Sources', backList: 'All games',
+  // back room games
+  onlyEyes: 'For your eyes only', sayName: 'Say a name aloud, then tap it.', newQ: 'Another question', cameUp: (n: string) => `${n}, your name came up.`, wantWhy: 'Flip for the question?', noThanks: 'Rather not know', flipCoin: 'Flip the coin', heads: 'Heads.', tails: 'Tails.', staysSecret: 'It stays secret. For good.', askedWas: 'The question was',
+  bottleTo: (n: string) => `${n}. Truth or dare?`, spinBottle: 'Spin the bottle', spinner: 'spins',
+  yes: 'Yes', no: 'No', blank: 'Leave blank', betAsk: 'How many yes votes in all?', betNote: 'The house adds one vote of its own.', noBet: 'No guess', drop: 'Drop it in the box', yesCount: (n: number) => (n === 1 ? '1 yes.' : `${n} yes.`), outOf: (n: number) => `Out of ${n} votes. One of them is the house’s.`, allSame: 'Every guess was as good as the next. Nobody pays.',
+  bossIs: 'is the boss', bossAsk: 'Pick an order.', number: (n: number) => `Number ${n}`, reshuffle: 'Three others', bossOrders: 'The boss says', whoAre: (a: string, b: string) => `${a} and ${b}`,
+  bothYes: 'We’re both in', rollThree: 'Roll all three', reroll: 'Roll again', askFirst: (n: string) => `Ask ${n} first.`,
+};
+
+const vi: typeof en = {
+  coat: 'Phòng gửi áo', coatPlain: 'Người chơi',
+  coatLead: 'Bàn mình có ai, và ai lái xe tối nay?',
+  addPlayer: 'Thêm người', namePh: 'Tên', guest: 'Khách', remove: 'Bỏ', needTwo: 'Cần ít nhất hai người.',
+  toGames: 'Chọn trò', pickGame: 'Chọn trò', editPlayers: 'Người chơi',
+  players: 'người', min: 'phút', resume: 'Chơi tiếp ván đang dở', needMore: (n) => `Cần ${n} người`,
+  roleDrinks: 'Có uống', roleDry: 'Không cồn', roleDriver: 'Lái xe', away: 'Đang vắng', back: 'Vào lại bàn', here: 'Tạm rời bàn',
+  bar: 'Quầy bar', cardRoom: 'Phòng bài', backRoom: 'Phòng trong', level: 'Mức',
+  levels: ['Nhẹ nhàng', 'Khởi động', 'Ganh đua', 'Táo bạo', 'Thác loạn'],
+  exit: 'Thoát', holdExit: 'Giữ để thoát', undo: 'Hoàn tác', tableBtn: 'Bàn', close: 'Đóng', next: 'Tiếp',
+  leaveGame: 'Rời trò này', turn: 'tới lượt', dealer: 'cầm cái', skip: 'Bỏ qua', done: 'Xong',
+  howTo: 'Cách chơi', houseRules: 'Luật nhà', settings: 'Cài đặt', whoHere: 'Trong bàn',
+  sound: 'Âm thanh', slow: 'Đồng hồ chậm', language: 'Ngôn ngữ', on: 'Bật', off: 'Tắt',
+  hr: [
+    'Uống hay không là tùy bạn. Nước lọc lúc nào cũng tính là một ngụm.',
+    'Bỏ qua là miễn phí. Không ai phải giải thích.',
+    'Mỗi lần nhiều nhất một ngụm. Quá sáu ngụm trong một giờ, nhà cái rót nước lọc.',
+    'Người lái xe và người không uống không bao giờ bị giao rượu.',
+  ],
+  trouble: 'Có người không ổn',
+  troubleBody: 'Gọi cấp cứu ngay nếu ai đó lú lẫn, gọi không tỉnh, nôn, co giật, thở chậm hoặc ngưng tới mười giây, da tái hoặc xanh. Đừng chờ đủ mọi dấu hiệu. Ở lại với họ và đặt họ nằm nghiêng.',
+  troubleTel: 'Việt Nam 115 · Mỹ, Canada 911 · Anh 999 · EU 112 · Úc 000',
+  pays: (k) => ({ sip: 'một ngụm', soft: 'một ngụm không cồn', rest: 'nước lọc, nghỉ một lát' })[k],
+  driving: 'lái xe', payNote: 'Nước lọc lúc nào cũng tính.', took: 'Xong', nobody: 'Không ai trả.',
+  whoPays: 'Ai trả?', sipOne: 'Uống một ngụm', sipSoft: 'Một ngụm không cồn', sipRest: 'Một ngụm nước',
+  water: 'Vòng nước', waterBody: 'Cả bàn uống nước lọc rồi mới tới lượt kế.', waterDone: 'Ai cũng uống rồi',
+  rbAsk: 'Đỏ hay đen?', rbHelp: 'Chạm vào màu từng người gọi.', red: 'Đỏ', black: 'Đen', flip: 'Lật bài',
+  rbSweep: 'Cả bàn đều sai. Nhà cái trả.', rbHit: 'Ai cũng gọi đúng.', rbNone: 'Không ai gọi màu.', rbMiss: 'Gọi sai.',
+  nextRound: 'Ván kế',
+  draw: 'Rút bài', drawn: 'lá còn lại', ruleNow: 'Luật nhà', askerNow: 'Đừng trả lời', pairNow: 'Cặp',
+  dTitle: {
+    1: 'Nâng ly', 2: 'Bạn chọn', 3: 'Phần bạn', 4: 'Tay lên bàn', 5: 'Luật nhà mới', 6: 'Kể tên', 7: 'Ngẩng lên',
+    8: 'Kết đôi', 9: 'Bắt vần', 10: 'Nước lọc', 11: 'Ai dễ nhất', 12: 'Đừng trả lời', 13: 'Mười giây', 14: 'Lá Già cuối',
+  },
+  dBody: {
+    1: 'Cả bàn nâng ly. Một ngụm, uống gì cũng được.',
+    2: 'Chọn một người uống một ngụm. Không cần lý do.',
+    3: 'Một ngụm. Nhà cái cảm ơn.',
+    4: 'Úp tay lên bàn, ngay bây giờ. Ai chậm nhất thì trả.',
+    5: 'Chọn một luật cho cả bàn. Ai phạm thì trả.',
+    6: 'Kể lần lượt quanh bàn. Trùng hoặc bí thì trả:',
+    7: 'Cúi đầu. Đếm tới ba, nhìn một người. Chạm mắt thì cả hai trả.',
+    8: 'Chọn một người kết đôi. Người này trả thì người kia cũng trả, tới lá 8 kế tiếp.',
+    9: 'Lần lượt quanh bàn, nói một chữ cùng vần với',
+    10: 'Nhà cái rót nước lọc cho cả bàn.',
+    11: 'Đếm tới ba, cả bàn cùng chỉ. Ai bị chỉ nhiều nhất thì trả.',
+    12: 'Cứ hỏi bất kỳ ai bất kỳ điều gì. Ai lỡ trả lời thì trả, tới lá Đầm kế tiếp.',
+    13: '', 14: 'Hết bài. Nâng ly lần cuối rồi nhà cái đóng cửa.',
+  },
+  dealerEnd: 'Nhà cái đóng bài.', dealerEndBody: 'Bốn lá Già đã lên bàn. Cảm ơn cả bàn đã ngồi cùng.', again: 'Bộ bài mới', otherGame: 'Trò khác',
+  shipSlots: ['Tàu', 'Thuyền trưởng', 'Thủy thủ'], cargo: 'Hàng', roll: 'Đổ xí ngầu', rollAgain: 'Đổ lại', keep: 'Giữ hàng', sitOut: 'Bỏ qua',
+  rollsLeft: (n) => `Còn ${n} lần đổ`, rollFirst: 'Tìm 6, rồi 5, rồi 4.',
+  need: ['Đang tìm 6', 'Giờ tìm 5', 'Giờ tìm 4', 'Đủ người. Giữ hàng hay đổ lại?'],
+  noCrew: 'Thiếu người, không chở được gì.', cargoIs: (n) => `Chở được ${n}.`, pass: 'Chuyền máy', shipRound: 'Tàu về bến', level0: 'Cả bàn bằng nhau. Không ai trả.', sat: 'đứng ngoài', toBeat: 'Đang thấp nhất',
+  nameA: 'Nghĩ ra', openBar: 'Mở cửa quán', newTopic: 'Đổi chủ đề', passIt: 'Nói rồi, chuyền', stepOut: 'Bỏ qua ván này',
+  closed: 'Đóng cửa', closedBody: 'đang cầm máy.', shutEarly: 'Quán đóng cửa sớm. Không ai trả.', ready: 'cầm máy trước',
+  answered: 'Trả lời rồi',
+  vice: { truth: 'Thật', dare: 'Thách', toast: 'Nâng ly', water: 'Nước lọc', free: 'Thoát' }, spin: 'Quay',
+  viceWater: 'Nước lọc cho bạn. Cứ từ từ.', viceFree: 'Bạn thoát rồi. Không phải làm gì, không phải uống gì.', did: 'Xong',
+  cTitle: 'Trước khi vào Phòng trong', cPass: (n) => `Đưa máy cho ${n}`, cPrivate: 'Màn hình kế tiếp chỉ mình bạn xem.', cIam: (n) => `Tôi là ${n}`,
+  cAsk: 'Bạn vào chứ?', cWild: 'Câu hỏi và thử thách táo bạo. Lúc nào cũng bỏ qua được.', cLimits: 'Bỏ ra những thứ này:', cYes: 'Tôi vào', cNo: 'Tối nay thì không',
+  cShut: 'Phòng trong đóng cửa tối nay.', cShutBody: 'Không ai hỏi lý do. Quầy bar vẫn còn nhiều trò.', cBack: 'Về danh sách trò', cReady: 'Cả bàn đều vào.',
+  cReadyBody: 'Bộ bài đã bỏ ra mọi thứ mà bàn này không muốn.', cEnter: 'Vào phòng',
+  reads: 'đọc', neverLead: 'Tôi chưa từng', neverAsk: 'Ai đã từng? Chạm tên.', likelyLead: 'Ai dễ', likelyAsk: 'Ai bị chỉ nhiều nhất?',
+  a: 'A', b: 'B', splitHelp: 'Chạm lựa chọn của từng người.', reveal: 'Đếm phiếu', even: 'Huề. Không ai trả.', fewA: 'Phe A ít người hơn.', fewB: 'Phe B ít người hơn.',
+  shakes: 'cầm xí ngầu', smallBig: 'Tài hay xỉu?', small: 'Xỉu', big: 'Tài', smallRange: '4 đến 10', bigRange: '11 đến 17', shake: 'Lắc', total: (n) => `${n} điểm`, triple: 'Ba viên giống nhau. Cả bàn nâng ly.',
+  bowl: 'cầm bát', pickFor: (n) => `${n}, chọn một ô`, sitThis: 'Đứng ngoài', lift: 'Mở bát', allIn: 'Ai cũng chọn rồi.', bcMiss: 'Trật rồi.', bcHit: 'Ai cũng trúng.', bcNone: 'Không ai chọn.',
+  sym: { deer: 'Nai', gourd: 'Bầu', rooster: 'Gà', fish: 'Cá', crab: 'Cua', shrimp: 'Tôm' },
+  range: (a, b) => `${a} đến ${b}`, bombAsk: 'Nói một số. Đừng trúng số bị giấu.', say: (n) => `Nói ${n}`, less: 'Nhỏ hơn', more: 'Lớn hơn', boom: (n) => `${n}. Trúng rồi.`, lastSaid: (w, n) => `${w} vừa nói ${n}`,
+  showMe: 'Xem thẻ của tôi', hidePass: 'Che lại rồi chuyền', yourWord: 'Từ khóa là', youAre: 'Bạn là kẻ mạo danh.', youAreBody: (k) => `Mọi người đều có từ khóa. Đó là ${k}. Hòa vào mà diễn.`,
+  kinds: { place: 'một nơi', food: 'đồ ăn hoặc thức uống', thing: 'một món đồ', job: 'một nghề', animal: 'một con vật', occasion: 'một dịp' },
+  clues: 'Mỗi người gợi ý một chữ, đi hai vòng.', starts: 'nói trước', accuse: 'Là ai? Chạm tên cả bàn chọn.', newWord: 'Từ khác', caught: 'Bắt được rồi.', caughtBody: (n) => `${n} được đoán từ khóa một lần.`, rightGuess: 'Đoán đúng', wrongGuess: 'Đoán sai',
+  wrongMan: (a, b) => `Không phải ${a}. Là ${b}.`, itWas: (w) => `Từ khóa là “${w}”.`, slipped: 'Đoán trúng từ khóa. Không ai trả.',
+  book: 'Sổ luật', bookLead: 'Chơi bằng bài, xí ngầu, ly hoặc tay không.', nothing: 'Không cần gì', bring: 'Cần có', differs: 'Mỗi nơi một khác', changed: 'Chúng tôi đã đổi gì', sources: 'Nguồn', backList: 'Tất cả trò',
+  onlyEyes: 'Chỉ mình bạn xem', sayName: 'Nói to một cái tên rồi chạm tên đó.', newQ: 'Câu khác', cameUp: (n) => `${n}, có người gọi tên bạn.`, wantWhy: 'Tung xu để biết câu hỏi?', noThanks: 'Thôi khỏi', flipCoin: 'Tung đồng xu', heads: 'Sấp.', tails: 'Ngửa.', staysSecret: 'Giữ bí mật. Mãi mãi.', askedWas: 'Câu hỏi là',
+  bottleTo: (n) => `${n}. Thật hay thách?`, spinBottle: 'Xoay chai', spinner: 'xoay chai',
+  yes: 'Có', no: 'Không', blank: 'Bỏ trống', betAsk: 'Tổng cộng bao nhiêu phiếu “có”?', betNote: 'Nhà cái cũng bỏ thêm một phiếu.', noBet: 'Không đoán', drop: 'Bỏ vào thùng phiếu', yesCount: (n) => `${n} phiếu “có”.`, outOf: (n) => `Trong ${n} phiếu. Một phiếu là của nhà cái.`, allSame: 'Ai cũng đoán lệch như nhau. Không ai trả.',
+  bossIs: 'là ông trùm', bossAsk: 'Chọn một lệnh.', number: (n) => `Số ${n}`, reshuffle: 'Ba lệnh khác', bossOrders: 'Ông trùm ra lệnh', whoAre: (a, b) => `${a} và ${b}`,
+  bothYes: 'Cả hai đồng ý', rollThree: 'Đổ cả ba viên', reroll: 'Đổ lại', askFirst: (n) => `Hỏi ${n} trước đã.`,
+};
+
+export type UI = typeof en;
+export const ui: Record<Lang, UI> = { en, vi };
+
+export const roleLabel = (t: UI, r: Role) => ({ drinks: t.roleDrinks, dry: t.roleDry, driver: t.roleDriver })[r];
+
+export const limitLabel: Record<LimitTag, Record<Lang, string>> = {
+  touch: { en: 'Touching anyone', vi: 'Chạm vào người khác' },
+  flirt: { en: 'Flirting', vi: 'Tán tỉnh' },
+  ex: { en: 'Past relationships', vi: 'Chuyện tình cũ' },
+  perform: { en: 'Performing for the table', vi: 'Diễn trước cả bàn' },
+  phone: { en: 'My phone', vi: 'Điện thoại của tôi' },
+};

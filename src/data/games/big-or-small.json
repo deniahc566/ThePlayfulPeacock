@@ -1,0 +1,67 @@
+{
+  "slug": "big-or-small",
+  "name": {
+    "en": "Big or Small",
+    "vi": "Tài xỉu"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "Three dice under a cup. Call it.",
+    "vi": "Ba viên xí ngầu dưới bát. Gọi đi."
+  },
+  "minPlayers": 2,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 10,
+  "spice": 1,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "One person holds the phone. Everyone else calls big or small.",
+      "vi": "Một người cầm máy. Những người còn lại gọi tài hoặc xỉu."
+    },
+    {
+      "en": "Roll three dice: 4 to 10 is small, 11 to 17 is big.",
+      "vi": "Lắc ba viên: 4 đến 10 là xỉu, 11 đến 17 là tài."
+    },
+    {
+      "en": "Wrong callers take one sip.",
+      "vi": "Ai gọi sai trả một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Three of a kind is neither. The whole table raises a glass instead.",
+      "vi": "Ba viên giống nhau thì không tính tài hay xỉu. Cả bàn cùng nâng ly."
+    },
+    {
+      "en": "The person with the phone doesn’t call. The phone moves on each round.",
+      "vi": "Người cầm máy không gọi. Mỗi ván đổi người cầm máy."
+    },
+    {
+      "en": "Sips only. This is never played for money here.",
+      "vi": "Chỉ tính ngụm. Ở đây không chơi ăn tiền."
+    }
+  ],
+  "variants": [
+    {
+      "en": "A Hong Kong bar version uses six dice: 20 or less is small, 21 or more is big.",
+      "vi": "Bản quán bar Hồng Kông dùng sáu viên: từ 20 trở xuống là xỉu, từ 21 trở lên là tài."
+    }
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Sic_bo",
+    "https://www.hangoverhk.com/drink-games/guess-big-small-dice",
+    "https://www.hangoverhk.com/drink-games/hoo-hey-how"
+  ],
+  "verified": true,
+  "note": "Cách tính tài và xỉu theo Wikipedia. Luật ai sai người đó uống theo hai trang Hồng Kông; chưa tìm được nguồn tiếng Việt nào ghi luật tài xỉu trên bàn nhậu. Ba viên giống nhau: casino tính nhà cái thắng, bản này cả bàn nâng ly.",
+  "aka": [
+    "Tai xiu",
+    "Sic Bo",
+    "Dai siu"
+  ],
+  "kit": "phone"
+}

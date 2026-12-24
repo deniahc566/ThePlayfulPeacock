@@ -1,0 +1,419 @@
+import { describe, expect, it } from 'vitest';
+import { decks } from '../src/data/decks';
+import * as closing from '../src/engine/closing';
+import * as dealer from '../src/engine/dealer';
+import { allowed } from '../src/engine/decks';
+import { SIPS_PER_HOUR, after, payKind, settle, waterDue, WATER_EVERY_MS } from '../src/engine/house';
+import { SYMBOLS } from '../src/engine/baucua';
+import * as baucua from '../src/engine/baucua';
+import * as bomb from '../src/engine/bomb';
+import * as ballot from '../src/engine/ballot';
+import * as boss from '../src/engine/boss';
+import * as bottle from '../src/engine/bottle';
+import * as informant from '../src/engine/informant';
+import * as loaded from '../src/engine/loaded';
+import { Rng } from '../src/engine/rng';
+import { fill } from '../src/play/games/TheBoss';
+import * as redblack from '../src/engine/redblack';
+import { play, reseat, start, waterServed, type Move, type Round } from '../src/engine/session';
+import * as ship from '../src/engine/ship';
+import * as split from '../src/engine/split';
+import type { Ctx, GameId, LimitTag, Player } from '../src/engine/types';
+import * as wheel from '../src/engine/wheel';
+
+const p = (id: string, role: Player['role'] = 'drinks', away = false): Player => ({ id, name: id, role, away });
+const table = (...players: Player[]): Ctx => ({ players, limits: [] });
+const four = table(p('a'), p('b', 'driver'), p('c', 'dry'), p('d'));
+
+describe('house rules', () => {
+  it('never hands alcohol to a driver or a non-drinker', () => {
+    const ledger = settle(['a', 'b', 'c', 'd'], four.players, [], 0);
+    expect(ledger.map((x) => x.kind)).toEqual(['sip', 'soft', 'soft', 'sip']);
+  });
+  it('pours water after the hourly cap, then allows a sip again an hour later', () => {
+    let ledger = settle([], four.players, [], 0);
+    for (let i = 0; i < SIPS_PER_HOUR; i++) ledger = settle(['a'], four.players, ledger, i);
+    expect(payKind(four.players[0]!, ledger, 10)).toBe('rest');
+    expect(payKind(four.players[0]!, ledger, 3_600_000 + 10)).toBe('sip');
+  });
+  it('serves water on time or after enough sips', () => {
+    expect(waterDue(four.players, [], 0, WATER_EVERY_MS)).toBe(true);
+    let ledger = settle([], four.players, [], 0);
+    for (let i = 0; i < 6; i++) ledger = settle([i % 2 ? 'a' : 'd'], four.players, ledger, 1);
+    expect(waterDue(four.players, ledger, 0, 2)).toBe(true);
+    expect(waterDue(four.players, ledger, 2, 3)).toBe(false);
+  });
+  it('skips people who stepped away', () => {
+    expect(after([p('a'), p('b', 'drinks', true), p('c')], 'a')).toBe('c');
+  });
+});
+
+describe('red or black', () => {
+  const calls = (ctx: Ctx, color: 'red' | 'black') => {
+    let s = redblack.init(ctx, 7);
+    for (const x of ctx.players.slice(1)) s = redblack.move(s, { type: 'call', player: x.id, color }, ctx).state;
+    return redblack.move(s, { type: 'flip' }, ctx).state;
+  };
+  it('dealer pays when the whole table misses, otherwise only the wrong callers', () => {
+    const [r, b] = [calls(four, 'red'), calls(four, 'black')];
+    const [miss, hit] = r.sweep ? [r, b] : [b, r];
+    expect(miss.payers).toEqual(['a']);
+    expect(hit.payers).toEqual([]);
+  });
+  it('a lone caller who misses pays for themselves', () => {
+    const duo = table(p('a'), p('b'));
+    const both = [calls(duo, 'red'), calls(duo, 'black')].map((s) => s.payers);
+    expect(both).toContainEqual(['b']);
+    expect(both).toContainEqual([]);
+  });
+  it('not calling is free', () => {
+    const s = redblack.move(redblack.init(four, 1), { type: 'flip' }, four).state;
+    expect(s.payers).toEqual([]);
+  });
+});
+
+describe('ship, captain, crew', () => {
+  it('boards strictly in order', () => {
+    expect(ship.board(0, [6, 4, 3, 3, 1])).toEqual({ aboard: 1, loose: [4, 3, 3, 1] });
+    expect(ship.board(1, [6, 5, 4, 1])).toEqual({ aboard: 3, loose: [6, 1] });
+    expect(ship.board(0, [5, 4, 3, 2, 1])).toEqual({ aboard: 0, loose: [5, 4, 3, 2, 1] });
+    expect(ship.board(0, [4, 5, 6, 6, 6])).toEqual({ aboard: 3, loose: [6, 6] });
+  });
+  const over = (scores: ship.Ship['scores']) => {
+    const s: ship.Ship = { ...ship.init(four, 1), turn: 'd', phase: 'done', scores };
+    return ship.move(s, { type: 'next' }, four).state;
+  };
+  it('lowest pays, ties share, a level table pays nothing', () => {
+    expect(over({ a: 8, b: 0, c: 5, d: 9 }).payers).toEqual(['b']);
+    expect(over({ a: 8, b: 3, c: 3, d: 9 }).payers).toEqual(['b', 'c']);
+    expect(over({ a: 0, b: 0, c: 0, d: 0 }).payers).toEqual([]);
+  });
+  it('someone who sat out is never the loser', () => {
+    expect(over({ a: 8, b: null, c: 5, d: 9 }).payers).toEqual(['c']);
+    expect(over({ a: null, b: null, c: null, d: 2 }).payers).toEqual([]);
+  });
+});
+
+describe('closing time', () => {
+  it('stepping out is free and the phone never returns to that person', () => {
+    let s = closing.move(closing.init(four, 3, decks.topics), { type: 'open' }, four, decks.topics).state;
+    s = closing.move(s, { type: 'skip' }, four, decks.topics).state;
+    for (let i = 0; i < 9; i++) {
+      s = closing.move(s, { type: 'pass' }, four, decks.topics).state;
+      expect(s.turn).not.toBe('a');
+    }
+  });
+  it('shuts early with no payer when one person is left', () => {
+    let s = closing.move(closing.init(four, 3, decks.topics), { type: 'open' }, four, decks.topics).state;
+    for (let i = 0; i < 3; i++) s = closing.move(s, { type: 'skip' }, four, decks.topics).state;
+    expect(s).toMatchObject({ phase: 'closed', payers: [] });
+  });
+  it('keeps the clock inside its window', () => {
+    for (const f of [0, 0.5, 0.999]) {
+      expect(closing.fuseMs(f, false)).toBeGreaterThanOrEqual(18_000);
+      expect(closing.fuseMs(f, true)).toBeLessThanOrEqual(90_000);
+    }
+  });
+});
+
+describe('house dealer', () => {
+  it('ends on the fourth King, with a toast at most', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      let s = dealer.init(four, seed, decks.dealer);
+      let turns = 0;
+      while (s.phase !== 'end') {
+        s = dealer.move(s, { type: 'draw' }, four, decks.dealer).state;
+        s = dealer.move(s, { type: 'settle' }, four, decks.dealer).state;
+        expect(++turns).toBeLessThanOrEqual(52);
+      }
+      expect(s.kings).toBe(4);
+    }
+  });
+  it('partners pay together', () => {
+    const s = { ...dealer.init(four, 1, decks.dealer), pair: ['a', 'b'] as [string, string], payers: ['b'] };
+    expect(dealer.payersOf(s, four).sort()).toEqual(['a', 'b']);
+  });
+});
+
+describe('wheel of vice', () => {
+  it('stops with the chosen segment under the lamp', () => {
+    let s = wheel.init(four, 99);
+    for (let i = 0; i < 200; i++) {
+      s = wheel.move(s, { type: 'spin' }, four, decks.wheel).state;
+      const under = Math.round((360 - (s.angle % 360)) / 45) % 8;
+      expect(under).toBe(s.segment);
+      s = wheel.move(s, { type: 'done' }, four, decks.wheel).state;
+    }
+  });
+});
+
+describe('private limits', () => {
+  const tags: LimitTag[] = ['touch', 'flirt', 'ex', 'perform', 'phone'];
+  it('leave enough to play with even when every limit is on', () => {
+    expect(allowed(decks.questions, tags).length).toBeGreaterThanOrEqual(15);
+    expect(allowed(decks.wheel.dares, tags).length).toBeGreaterThanOrEqual(8);
+    expect(allowed(decks.wheel.truths, tags).length).toBeGreaterThanOrEqual(8);
+    expect(allowed(decks.paranoia, tags).length).toBeGreaterThanOrEqual(12);
+    expect(allowed(decks.neverDark, tags).length).toBeGreaterThanOrEqual(12);
+    expect(allowed(decks.ballot, tags).length).toBeGreaterThanOrEqual(10);
+    expect(allowed(decks.bottle.truths, tags).length).toBeGreaterThanOrEqual(8);
+    expect(allowed(decks.bottle.dares, tags).length).toBeGreaterThanOrEqual(5);
+    expect(allowed(decks.boss, tags).length).toBeGreaterThanOrEqual(6);
+    expect(allowed(decks.dice.deeds, tags).length).toBeGreaterThanOrEqual(3);
+  });
+  it('a barred prompt is never drawn', () => {
+    const ctx: Ctx = { ...four, limits: ['touch', 'flirt', 'ex'] };
+    for (const id of ['truth-or-drink', 'wheel-of-vice'] as GameId[]) {
+      let r = start(id, ctx, 5, 0);
+      const pool = [...decks.questions, ...decks.wheel.dares, ...decks.wheel.truths];
+      for (let i = 0; i < 300; i++) {
+        const g = r.game;
+        const shown = g.id === 'truth-or-drink' ? g.questionId : g.id === 'wheel-of-vice' ? g.promptId : undefined;
+        const tagged = pool.find((q) => q.id === shown)?.tags ?? [];
+        expect(tagged.some((t) => ctx.limits.includes(t))).toBe(false);
+        r = play(r, (id === 'wheel-of-vice' && i % 2 === 0 ? { type: 'spin' } : { type: 'skip' }) as Move, ctx, i);
+      }
+    }
+  });
+});
+
+describe('would you rather', () => {
+  const votes = (v: string) => {
+    const ctx = table(...[...v].map((_, i) => p(`p${i}`)));
+    let s = split.init('would-you-rather', ctx, 1, decks.rather);
+    [...v].forEach((side, i) => { if (side !== '-') s = split.move(s, { type: 'call', player: `p${i}`, side: side as 'a' | 'b' }, ctx, decks.rather).state; });
+    return split.move(s, { type: 'reveal' }, ctx, decks.rather).state.payers;
+  };
+  it('the smaller side pays; ties and full agreement are free', () => {
+    expect(votes('aab')).toEqual(['p2']);
+    expect(votes('abbb-')).toEqual(['p0']);
+    expect(votes('aabb')).toEqual([]);
+    expect(votes('aaaa')).toEqual([]);
+    expect(votes('----')).toEqual([]);
+  });
+});
+
+describe('big or small', () => {
+  it('reads three dice the way tai xiu does', () => {
+    expect(split.readDice([1, 1, 2])).toBe('a');
+    expect(split.readDice([4, 5, 1])).toBe('a');
+    expect(split.readDice([4, 6, 1])).toBe('b');
+    expect(split.readDice([6, 6, 5])).toBe('b');
+    expect(split.readDice([3, 3, 3])).toBe('triple');
+  });
+  it('the person with the dice cannot call', () => {
+    const s = split.move(split.init('big-or-small', four, 1, []), { type: 'call', player: 'a', side: 'a' }, four, []).state;
+    expect(s.calls).toEqual({});
+  });
+});
+
+describe('bau cua', () => {
+  it('goes round everyone except the bowl, then pays only the misses', () => {
+    for (let seed = 1; seed < 60; seed++) {
+      let s = baucua.init(four, seed);
+      for (const symbol of ['deer', 'crab', 'fish'] as const) s = baucua.move(s, { type: 'pick', symbol }, four).state;
+      expect(baucua.picking(s, four)).toBeUndefined();
+      expect(s.picks).toEqual({ b: 'deer', c: 'crab', d: 'fish' });
+      s = baucua.move(s, { type: 'lift' }, four).state;
+      expect(s.payers).toEqual(['b', 'c', 'd'].filter((id) => !s.dice!.includes(s.picks[id]!)));
+    }
+  });
+});
+
+describe('number bomb', () => {
+  it('closes in on the hidden number and never leaves it outside', () => {
+    for (let seed = 1; seed < 200; seed++) {
+      let s = bomb.init(four, seed);
+      let guard = 0;
+      while (s.phase === 'guess' && guard++ < 100) {
+        expect(s.secret).toBeGreaterThanOrEqual(s.low);
+        expect(s.secret).toBeLessThanOrEqual(s.high);
+        const by = s.turn;
+        s = bomb.move(s, { type: 'guess', n: Math.floor((s.low + s.high) / 2) }, four).state;
+        if (s.phase === 'boom') expect(s.payers).toEqual([by]);
+      }
+      expect(s.phase).toBe('boom');
+    }
+  });
+  it('ignores a number outside the range', () => {
+    const s = { ...bomb.init(four, 1), low: 40, high: 60 };
+    expect(bomb.move(s, { type: 'guess', n: 61 }, four).state).toBe(s);
+  });
+});
+
+describe('the informant', () => {
+  const dealt = (seed: number) => {
+    let s = informant.init(four, seed, decks.words);
+    for (let i = 0; i < 4; i++) s = informant.move(s, { type: 'seen' }, four, decks.words).state;
+    return s;
+  };
+  it('shows the phone to everyone once, then talks', () => {
+    const s = dealt(3);
+    expect([...s.seen].sort()).toEqual(['a', 'b', 'c', 'd']);
+    expect(s.phase).toBe('talk');
+  });
+  it('a wrong accusation costs everyone but the informant', () => {
+    const s = dealt(5);
+    const wrong = ['a', 'b', 'c', 'd'].find((id) => id !== s.informant)!;
+    const r = informant.move(s, { type: 'accuse', player: wrong }, four, decks.words).state;
+    expect(r.payers).toHaveLength(3);
+    expect(r.payers).not.toContain(s.informant);
+  });
+  it('caught, the informant can still get out by naming the word', () => {
+    const c = informant.move(dealt(5), { type: 'accuse', player: dealt(5).informant }, four, decks.words).state;
+    expect(informant.move(c, { type: 'guessed', right: true }, four, decks.words).state.payers).toEqual([]);
+    expect(informant.move(c, { type: 'guessed', right: false }, four, decks.words).state.payers).toEqual([c.informant]);
+  });
+  it('deals again if somebody leaves mid-round', () => {
+    const s = dealt(5);
+    const gone: Ctx = { ...four, players: four.players.map((q) => (q.id === s.informant ? { ...q, away: true } : q)) };
+    const r = informant.reseat(s, gone, decks.words);
+    expect(r.phase).toBe('deal');
+    expect(r.informant).not.toBe(s.informant);
+  });
+});
+
+describe('secret ballot', () => {
+  it('never lands on a total that gives everyone away', () => {
+    for (let votes = 1; votes <= 12; votes++)
+      for (let yes = 0; yes <= votes; yes++)
+        for (let seed = 0; seed < 20; seed++) {
+          const total = yes + ballot.houseVote(yes, votes, new Rng(seed));
+          expect(total).toBeGreaterThan(0);
+          expect(total).toBeLessThan(votes + 1);
+        }
+  });
+  const vote = (rows: [boolean | null, number | null][]) => {
+    let s = ballot.init(four, 2, decks.ballot);
+    for (const [yes, bet] of rows) s = ballot.move(s, { type: 'ballot', yes, bet }, four, decks.ballot).state;
+    return s;
+  };
+  it('keeps the count and nothing about who said what', () => {
+    const s = vote([[true, 1], [false, 2], [true, 2], [null, null]]);
+    expect(s.phase).toBe('result');
+    expect(s.yes).toBe(2);
+    expect(s.votes).toBe(3);
+    expect(JSON.stringify(s)).not.toMatch(/true|false|null/);
+  });
+  it('the furthest guess pays, a blank guess never does, and level guesses are free', () => {
+    const s = vote([[true, 0], [true, 0], [true, 0], [true, 4]]);
+    expect(s.total).toBe(4);
+    expect(s.payers).toEqual(['a', 'b', 'c']);
+    expect(vote([[true, 4], [true, 4], [true, 4], [true, 4]]).payers).toEqual([]);
+    expect(vote([[true, 3], [true, 3], [true, 3], [true, null]]).payers).toEqual([]);
+  });
+});
+
+describe('the boss', () => {
+  it('never orders the boss about, and always picks two different people', () => {
+    let s = boss.init(four, 3, decks.boss);
+    for (let i = 0; i < 300; i++) {
+      expect(s.targets).not.toContain(s.turn);
+      expect(new Set(s.targets).size).toBe(2);
+      expect(new Set(s.offers).size).toBe(3);
+      const last = s.turn;
+      s = boss.move(s, { type: 'done' }, four, decks.boss).state;
+      expect(s.turn).not.toBe(last);
+    }
+  });
+  it('writes the order out properly', () => {
+    expect(fill('{a} proposes to {b}. {b} must answer.', 'number 3', 'number 1')).toBe('Number 3 proposes to number 1. Number 1 must answer.');
+  });
+});
+
+describe('spin the bottle', () => {
+  it('points at the person it picks, never at whoever spun', () => {
+    let s = bottle.init(four, 8);
+    for (let i = 0; i < 200; i++) {
+      const by = s.turn;
+      s = bottle.move(s, { type: 'spin' }, four, decks.bottle).state;
+      expect(s.target).not.toBe(by);
+      expect(['a', 'b', 'c', 'd'][Math.round((s.angle % 360) / 90) % 4]).toBe(s.target);
+      s = bottle.move(s, { type: 'done' }, four, decks.bottle).state;
+      expect(s.turn).not.toBe(by);
+    }
+  });
+});
+
+describe('loaded dice', () => {
+  it('drops the faces somebody ruled out', () => {
+    const ctx: Ctx = { ...four, limits: ['touch', 'flirt'] };
+    let s = loaded.init(ctx, 4);
+    for (let i = 0; i < 200; i++) {
+      s = loaded.move(s, { type: 'reroll' }, ctx, decks.dice).state;
+      expect(decks.dice.deeds.find((d) => d.id === s.deed)?.tags).toBeUndefined();
+      expect(s.whom).not.toBe(s.turn);
+    }
+  });
+});
+
+describe('a long random night', () => {
+  const MOVES: Record<GameId, Move['type'][]> = {
+    'red-or-black': ['flip', 'settle', 'skip'],
+    'house-dealer': ['draw', 'settle', 'skip'],
+    'ship-captain-crew': ['roll', 'stop', 'next', 'skip', 'settle'],
+    'closing-time': ['open', 'pass', 'pass', 'skip', 'close', 'settle'],
+    'truth-or-drink': ['answer', 'sip', 'skip'],
+    'wheel-of-vice': ['spin', 'done', 'skip'],
+    'never-have-i-ever': ['payer', 'settle', 'skip'],
+    'most-likely-to': ['payer', 'payer', 'settle', 'skip'],
+    'would-you-rather': ['call', 'call', 'call', 'reveal', 'settle', 'skip'],
+    'big-or-small': ['call', 'call', 'call', 'roll', 'settle', 'skip'],
+    'bau-cua': ['pick', 'pick', 'pass-pick', 'lift', 'settle', 'skip'],
+    'number-bomb': ['guess', 'guess', 'guess', 'aim', 'settle', 'skip'],
+    'the-informant': ['seen', 'seen', 'seen', 'accuse', 'guessed', 'settle', 'skip'],
+    paranoia: ['name', 'flip-coin', 'done', 'skip'],
+    'never-after-dark': ['payer', 'settle', 'skip'],
+    'spin-the-bottle': ['spin', 'choose', 'done', 'skip'],
+    'secret-ballot': ['ballot', 'ballot', 'ballot', 'settle', 'skip'],
+    'the-boss': ['order', 'reshuffle', 'done', 'skip'],
+    'loaded-dice': ['roll', 'reroll', 'done', 'skip'],
+  };
+  /** Fill in whatever a move needs, from the state it is played on. */
+  const dress = (r: Round, t: string, ctx: Ctx, rnd: (n: number) => number): Move => {
+    const here = ctx.players.filter((q) => !q.away);
+    const player = here[rnd(here.length)]!.id;
+    const g = r.game;
+    const n = g.id === 'number-bomb' ? g.low + rnd(g.high - g.low + 1) : 0;
+    return { type: t, player, side: rnd(2) ? 'a' : 'b', symbol: SYMBOLS[rnd(6)], n, right: rnd(2) === 0, kind: rnd(2) ? 'truths' : 'dares', yes: [true, false, null][rnd(3)], bet: rnd(6), id: g.id === 'the-boss' ? g.offers[rnd(3)] : '' } as unknown as Move;
+  };
+  const legal = (r: Round, t: string) => {
+    const g = r.game;
+    if (g.id === 'red-or-black') return t === 'flip' ? g.phase === 'call' : t === 'skip' || g.phase === 'result';
+    if (g.id === 'house-dealer') return t === 'draw' ? g.phase === 'back' : t === 'skip' || g.phase === 'card';
+    if (g.id === 'ship-captain-crew') return t === 'settle' ? g.phase === 'result' : t === 'skip' ? g.phase !== 'done' : true;
+    if (g.id === 'closing-time') return t === 'settle' ? g.phase === 'closed' : true;
+    if (g.id === 'wheel-of-vice') return t === 'spin' ? g.phase === 'idle' : t === 'skip' || g.phase === 'landed';
+    if (g.id === 'would-you-rather' || g.id === 'big-or-small' || g.id === 'bau-cua' || g.id === 'the-informant' || g.id === 'secret-ballot') return t !== 'settle' || g.phase === 'result';
+    return true;
+  };
+  it.each(Object.keys(MOVES) as GameId[])('%s: turns stay with people present, caps hold, no driver gets a sip', (id) => {
+    for (let run = 0; run < 25; run++) {
+      let x = run * 7919 + 1;
+      const rnd = (n: number) => (x = (x * 48271) % 2147483647) % n;
+      let ctx: Ctx = { ...four, players: four.players.map((q) => ({ ...q })) };
+      let r = start(id, ctx, run, 0);
+      for (let i = 0; i < 250; i++) {
+        const now = i * 9000;
+        if (r.water) r = waterServed(r, now);
+        if (rnd(20) === 0) {
+          const k = rnd(4);
+          const players = ctx.players.map((q, j) => (j === k ? { ...q, away: !q.away } : q));
+          if (players.filter((q) => !q.away).length >= 2) {
+            ctx = { ...ctx, players };
+            r = reseat(r, ctx);
+          }
+        }
+        const t = MOVES[id][rnd(MOVES[id].length)]!;
+        if (legal(r, t)) r = play(r, dress(r, t, ctx, rnd), ctx, now);
+        const turn = ctx.players.find((q) => q.id === r.game.turn);
+        expect(turn && !turn.away).toBe(true);
+        if (r.game.id === 'house-dealer' && r.game.phase === 'end') r = start(id, ctx, i, now, r.ledger);
+      }
+      const end = 250 * 9000;
+      expect(r.ledger.filter((y) => ['b', 'c'].includes(y.playerId) && y.kind === 'sip')).toEqual([]);
+      for (const who of ['a', 'd'])
+        expect(r.ledger.filter((y) => y.playerId === who && y.kind === 'sip' && end - y.at < 3_600_000).length).toBeLessThanOrEqual(SIPS_PER_HOUR);
+    }
+  });
+});

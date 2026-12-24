@@ -1,0 +1,61 @@
+{
+  "slug": "truth-or-drink",
+  "name": {
+    "en": "Truth or Drink",
+    "vi": "Thật hay uống"
+  },
+  "room": "back-room",
+  "hook": {
+    "en": "One question. Three ways out, all of them fine.",
+    "vi": "Một câu hỏi. Ba cách trả lời, cách nào cũng được."
+  },
+  "minPlayers": 2,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 20,
+  "spice": 4,
+  "drinkLevel": 2,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Everyone agrees in private first.",
+      "vi": "Trước hết mỗi người đồng ý riêng trên máy."
+    },
+    {
+      "en": "Read your question aloud.",
+      "vi": "Đọc to câu hỏi của bạn."
+    },
+    {
+      "en": "Answer it, take a sip, or skip.",
+      "vi": "Trả lời, uống một ngụm, hoặc bỏ qua."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Skipping is free. Nobody asks why.",
+      "vi": "Bỏ qua là miễn phí. Không ai hỏi lý do."
+    },
+    {
+      "en": "Questions that touch anyone’s private limits are taken out of the deck for the whole table.",
+      "vi": "Câu hỏi chạm vào giới hạn riêng của bất kỳ ai sẽ bị rút khỏi bộ bài của cả bàn."
+    },
+    {
+      "en": "Answers stay at the table. The app records none of them.",
+      "vi": "Chuyện trong bàn ở lại trong bàn. Máy không ghi lại câu trả lời nào."
+    },
+    {
+      "en": "Leave out the names of people who aren’t here.",
+      "vi": "Đừng nêu tên người không có mặt."
+    }
+  ],
+  "sources": [
+    "https://dronkapp.com/vi/drinking-game/"
+  ],
+  "verified": true,
+  "note": "Catalogue #62. Câu hỏi tự viết. Thêm lựa chọn bỏ qua miễn phí theo quy tắc nội dung.",
+  "aka": [
+    "Truth or Dare"
+  ],
+  "kit": "phone"
+}

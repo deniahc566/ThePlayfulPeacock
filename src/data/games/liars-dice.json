@@ -1,0 +1,90 @@
+{
+  "slug": "liars-dice",
+  "name": {
+    "en": "Liar’s Dice",
+    "vi": "Xí ngầu nói dối"
+  },
+  "room": "card-room",
+  "hook": {
+    "en": "Count everyone’s dice. You can only see yours.",
+    "vi": "Đếm xí ngầu cả bàn. Bạn chỉ thấy của mình."
+  },
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "props": [
+    {
+      "en": "five dice each",
+      "vi": "mỗi người năm viên xí ngầu"
+    },
+    {
+      "en": "a cup each",
+      "vi": "mỗi người một ly"
+    }
+  ],
+  "minutes": 25,
+  "spice": 3,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Everyone shakes five dice under a cup and peeks.",
+      "vi": "Mỗi người lắc năm viên dưới ly rồi nhìn trộm."
+    },
+    {
+      "en": "Bid on the whole table: “five fours” means at least five.",
+      "vi": "Đoán cho cả bàn: “năm con bốn” nghĩa là có ít nhất năm."
+    },
+    {
+      "en": "Raise the bid or call it. Loser of the call takes one sip.",
+      "vi": "Nói cao hơn hoặc bắt bài. Ai thua trả một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Raise the number of dice, or keep the number and raise the face.",
+      "vi": "Tăng số viên, hoặc giữ số viên và tăng mặt."
+    },
+    {
+      "en": "Ones are wild and count as any face.",
+      "vi": "Mặt 1 là quân tự do, tính là mặt nào cũng được."
+    },
+    {
+      "en": "On a call, all cups lift. Enough dice: the caller pays. Too few: the bidder pays.",
+      "vi": "Bắt bài thì cả bàn mở ly. Đủ số thì người bắt trả. Thiếu thì người đoán trả."
+    },
+    {
+      "en": "The loser starts the next round.",
+      "vi": "Người thua mở ván kế."
+    }
+  ],
+  "variants": [
+    {
+      "en": "At many Asian tables, once someone bids on ones they stop being wild for that round.",
+      "vi": "Ở nhiều bàn châu Á, khi có người gọi mặt 1 thì ván đó mặt 1 hết làm quân tự do."
+    },
+    {
+      "en": "Longer version: the loser also gives up a die, and the last player with dice wins.",
+      "vi": "Bản dài: người thua mất thêm một viên, ai còn xí ngầu cuối cùng thì thắng."
+    }
+  ],
+  "changed": {
+    "en": "One sip a round. GameRules gives three.",
+    "vi": "Mỗi ván một ngụm. GameRules ghi ba ngụm."
+  },
+  "sources": [
+    "https://gamerules.com/rules/liars-dice-drinking-game/",
+    "https://www.hangoverhk.com/drink-games/liars-dice",
+    "https://en.wikipedia.org/wiki/Dudo",
+    "https://dronkapp.com/vi/drinking-game/"
+  ],
+  "verified": true,
+  "note": "Catalogue #25, #131. Bài Wikipedia về Dudo không có luật uống; phần phạt lấy từ GameRules và trang Hồng Kông.",
+  "aka": [
+    "Perudo",
+    "Dudo",
+    "Bluff",
+    "大话骰"
+  ],
+  "kit": "dice"
+}
