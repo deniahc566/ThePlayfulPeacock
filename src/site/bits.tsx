@@ -9,7 +9,7 @@ import { Title } from '../posters/type';
 import { Lockup } from './Lockup';
 import { url } from './nav';
 
-const people = (g: GameInfo) => (g.minPlayers === g.maxPlayers ? `${g.minPlayers}` : `${g.minPlayers}–${g.maxPlayers}`);
+export const people = (g: GameInfo) => (g.minPlayers === g.maxPlayers ? `${g.minPlayers}` : `${g.minPlayers}–${g.maxPlayers}`);
 export function Facts({ g, lang }: { g: GameInfo; lang: Lang }) {
   const t = ui[lang];
   return (
