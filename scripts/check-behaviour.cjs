@@ -5,7 +5,7 @@ const dist = path.join(__dirname, '../dist');
 const T = { html: 'text/html', js: 'text/javascript', css: 'text/css', woff2: 'font/woff2', mp3: 'audio/mpeg', svg: 'image/svg+xml', png: 'image/png', webmanifest: 'application/manifest+json', json: 'application/json', md: 'text/markdown', txt: 'text/plain', xml: 'application/xml', jpg: 'image/jpeg' };
 const srv = http.createServer((q, r) => {
   let f = path.join(dist, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
-  fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': e ? 'text/html' : T[f.split('.').pop()] || 'text/plain' }); r.end(e ? fs.readFileSync(path.join(dist, '404.html')) : b); });
+  fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': e ? 'text/html' : T[f.split('.').pop()] || 'text/plain' }); r.end(e ? fs.readFileSync(path.join(dist, q.url.startsWith('/vi/') ? 'vi/404.html' : '404.html')) : b); });
 });
 const ok = []; const bad = [];
 const check = (n, c, x = '') => (c ? ok : bad).push(n + (c ? '' : ' -> ' + x));
@@ -50,7 +50,7 @@ srv.listen(0, async () => {
   await Promise.all([
     guard('door: every way in', async () => {
       const html = fs.readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html')); const open = html.filter((f) => { const h = fs.readFileSync(path.join(dist, f), 'utf8'); return !/id="door"/.test(h) || !/<div id="inside" inert>/.test(h); }).sort();
-      check('door: closed on all 88 pages about games, open only for privacy and not found', html.length === 91 && open.join() === '404.html,privacy/index.html,vi/privacy/index.html', html.length + ' ' + open.join());
+      check('door: closed on all 88 pages about games, open only for privacy and not found', html.length === 92 && open.join() === '404.html,privacy/index.html,vi/404.html,vi/privacy/index.html', html.length + ' ' + open.join());
       for (const u of ['/', '/games/?room=back-room', '/games/the-boss/', '/play/?game=the-boss&n=4', '/vi/play/?resume=1']) { const p = await street({}, u); const top = await p.evaluate(() => [[195, 20], [195, 420], [195, 800], [20, 300]].every(([x, y]) => document.elementFromPoint(x, y)?.closest('#door'))); check(`door: covers ${u}`, top && (await p.locator('#inside[inert]').count()) === 1); await p.context().close(); }
       const p = await street({ javaScriptEnabled: false }, '/play/?game=loaded-dice'); check('door: stays shut without JavaScript, and says why', (await p.locator('#door').isVisible()) && (await p.locator('#door .btn').isDisabled()) && (await p.locator('#door noscript').count()) === 1);
     }),
@@ -229,7 +229,7 @@ srv.listen(0, async () => {
         for (const [, ld] of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) if (!JSON.parse(ld)['@graph'].length) wrong.push('data ' + u);
         if (/\/games\/./.test(u) && !/"@type":"Game"/.test(h)) wrong.push('no game data ' + u);
       }
-      check('search: addresses, languages, titles, pictures and data agree on every page', !wrong.length, wrong.slice(0, 6).join('; ')); check('search: only play and not found are left out', hidden.sort().join() === '/404.html,/play/,/vi/play/', hidden.join());
+      check('search: addresses, languages, titles, pictures and data agree on every page', !wrong.length, wrong.slice(0, 6).join('; ')); check('search: only play and not found are left out', hidden.sort().join() === '/404.html,/play/,/vi/404.html,/vi/play/', hidden.join());
       const map = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]); check('search: the site map lists exactly the open pages', map.length === seen.size && [...seen.values()].every((u) => map.includes(site + u)), map.length + ' / ' + seen.size);
     }),
     guard('assistants', async () => {
@@ -249,6 +249,7 @@ srv.listen(0, async () => {
     }),
     guard('street pages', async () => {
       const p = await fresh().then((c) => c.newPage()); p.setDefaultTimeout(4000); const r = await p.goto(base + '/nowhere/'); check('not found: says so, in both languages, with a way back', r.status() === 404 && /no page here/.test(await text(p, 'h1')) && (await p.locator('main .btn').count()) === 4);
+      const v = await p.goto(base + '/vi/nowhere/'); check('not found: under /vi/ the whole page is in Vietnamese', v.status() === 404 && /không có trang nào/.test(await text(p, 'h1')) && (await p.locator('html').getAttribute('lang')) === 'vi' && (await text(p, '.bar nav a')) === 'Trò chơi' && (await p.locator('main .btn').count()) === 2);
       await p.goto(base + '/vi/privacy/'); check('privacy: can be read before the age check', (await p.locator('#door').count()) === 0 && (await p.locator('.prose').isVisible())); await p.locator('.prose').waitFor(); await p.locator('.foot a').first().click(); check('privacy: but the way in still leads past the doorman', (await at(p, '/vi/games/')) && (await p.locator('#door').isVisible()));
     }),
     guard('home', async () => {

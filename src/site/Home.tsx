@@ -116,7 +116,7 @@ export default function Home({ lang }: { lang: Lang }) {
       {(['bar', 'card-room'] as const).map((r) => (
         <section key={r} class="room-row" data-room={r}>
           <Head r={r} />
-          <ul class="wall-grid">{inRoom(r).map((g) => <li key={g.slug}><Hung g={g} lang={lang} as="h3" /></li>)}</ul>
+          <ul class="wall-grid">{inRoom(r).map((g, i, all) => <li key={g.slug}><Hung g={g} lang={lang} as="h3" hook={i === 0 && all.length % 2 === 1} /></li>)}</ul>
         </section>
       ))}
 

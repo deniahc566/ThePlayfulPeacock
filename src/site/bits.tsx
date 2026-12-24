@@ -22,14 +22,14 @@ export function Facts({ g, lang }: { g: GameInfo; lang: Lang }) {
 }
 
 /** A poster on the wall with its name underneath: the drawing gives the rule away, the words make sure. */
-export function Hung({ g, lang, line, as: Tag = 'b' }: { g: GameInfo; lang: Lang; line?: boolean; as?: 'b' | 'h3' }) {
+export function Hung({ g, lang, line, hook = line, as: Tag = 'b' }: { g: GameInfo; lang: Lang; line?: boolean; hook?: boolean; as?: 'b' | 'h3' }) {
   const t = ui[lang];
   return (
     <a class="on-wall" href={url(lang, 'games', g.slug)}>
       <Poster g={g} lang={lang} />
       <span class="words">
         <Tag class="big">{g.name[lang]}</Tag>
-        {line && <span class="hook">{g.hook[lang]}</span>}
+        {hook && <span class="hook">{g.hook[lang]}</span>}
         <span class="when">{people(g)} {t.players}, {g.minutes} {t.min}</span>
         {line && <span class="when">{g.kit === 'phone' ? site[lang].phone : site[lang].kit[g.kit]}</span>}
       </span>

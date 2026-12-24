@@ -41,13 +41,13 @@ export function Privacy({ lang }: { lang: Lang }) {
   );
 }
 
-/** One page for both languages: whoever lands here gave us no language to go by. */
-export function Missing() {
+/** Under /vi/ the address gives the language. Anywhere else it doesn't, so the page speaks both. */
+export function Missing({ lang: known }: { lang: Lang }) {
   return (
-    <Frame lang="en" path={[]} class="plain-page missing" paper="red">
-      {(['en', 'vi'] as const).map((lang) => {
+    <Frame lang={known} path={[]} class="plain-page missing" paper="red">
+      {(known === 'vi' ? (['vi'] as const) : (['en', 'vi'] as const)).map((lang) => {
         const t = pages[lang].missing;
-        const Head = lang === 'en' ? 'h1' : 'h2';
+        const Head = lang === known ? 'h1' : 'h2';
         return (
           <div class="page-head" lang={lang} key={lang}>
             <Title as={Head} size="hero">{t.h1}</Title>
