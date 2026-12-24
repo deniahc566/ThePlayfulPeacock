@@ -88,7 +88,7 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 - Nút trên các trang cao 56px. Nút khi chơi cao 60px, trên máy thấp 58px. Nút nằm trong lề trang, cách nhau 8px.
 - Nút chính đổ màu, nút còn lại chỉ có viền. "Bỏ qua" luôn to bằng nút chính. Có ba lối ra thì ba nút nằm cạnh nhau, rộng bằng nhau.
 - Hàng nút dưới cùng của màn chơi không quá một phần mười chiều cao màn hình.
-- Nút "Vào Phòng trong" ở đầu trang chủ to bằng nút "Chọn giúp một trò", cùng kiểu đổ màu nhưng in màu mận của Phòng trong.
+- Nút "Trò táo bạo hơn" ở đầu trang chủ dẫn vào Phòng trong. Nút này to bằng nút "Chọn giúp một trò", cùng kiểu đổ màu nhưng in màu mận của Phòng trong.
 - Ô chọn: viền 2px, chọn rồi thì đổ đầy mực. Không chỉ dựa vào màu, luôn có `aria-pressed` hoặc nút radio thật.
 - Vùng bấm nhỏ nhất 48px.
 
