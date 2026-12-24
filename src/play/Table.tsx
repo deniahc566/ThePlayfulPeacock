@@ -28,13 +28,14 @@ import { splitView } from './games/Split';
 import { tapView } from './games/Tap';
 import { threeManView } from './games/ThreeMan';
 import { truthView } from './games/TruthDrink';
-import { useSettled, wheelView } from './games/WheelOfVice';
+import { SPIN_MS, useSettled, wheelView } from './games/WheelOfVice';
 import { WerewolfNight, WerewolfRole, werewolfView } from './games/Werewolf';
 import { XiDachHand, xiDachView } from './games/XiDach';
 import type { View, ViewProps } from './games/view';
 import { Title } from '../posters/type';
-import { Bill, Btn, HoldToExit, Say, Stage } from './parts';
-import { play as sound, type Sound } from './sound';
+import { Bill, Btn, HoldToExit, Say, SoundChip, Stage, reducedMotion } from './parts';
+import { cuesFor } from './cues';
+import { hush, play as sound } from './sound';
 import { loadDoor, loadNight, saveDoor, saveNight, saveRound, type Door, type Settings } from './store';
 import { TableSheet } from './TableSheet';
 
@@ -44,8 +45,6 @@ const TOGGLES: Move['type'][] = ['call', 'payer', 'rule', 'partner', 'aim', 'sus
 const IDLE: Move['type'][] = ['aim', 'suspect', 'point', 'narrator', 'extra'];
 const GUARD_MS = 320;
 const KEEP_UNDO = 20;
-
-const CUES: Partial<Record<Move['type'], Sound>> = { flip: 'card', draw: 'card', roll: 'dice', open: 'lamp', reveal: 'card', lift: 'dice', guess: 'tick', order: 'bell', 'flip-coin': 'clink', ballot: 'card', close: 'bell', step: 'card', say: 'dice', trust: 'dice', doubt: 'lamp', bid: 'dice', 'call-bluff': 'lamp', hit: 'card', stand: 'card', 'next-card': 'card', take: 'clink', 'answer-card': 'card', 'wake-next': 'lamp', 'vote-out': 'bell', sip: 'clink', spin: 'lamp' };
 
 const MAX = 18;
 const join = (d: Door, w: Wishes): Door => ({ ...d, limits: [...new Set([...d.limits, ...w.limits])], apart: [...d.apart, ...w.apart] });
@@ -137,20 +136,22 @@ export function Table(props: {
         const next = play(r, m, ctx, now);
         if (next !== r && !IDLE.includes(m.type)) {
           setPast((h) => (sealed(r, m) ? [] : [...h, r].slice(-KEEP_UNDO)));
-          if (settings.sound && CUES[m.type]) sound(CUES[m.type]!);
         }
+        if (next !== r) sound(...cuesFor(r.game, m, next.game, { ms: SPIN_MS, still: reducedMotion() }));
         return next;
       });
     },
-    [ctx, settings.sound],
+    [ctx],
   );
   const undo = () => {
     const last = past[past.length - 1];
     if (!last) return;
+    hush();
     setRound(reseat(last, ctx));
     setPast(past.slice(0, -1));
   };
   const restart = () => {
+    hush();
     setPast([]);
     setRound((r) => start(props.gameId, ctx, newSeed(), Date.now(), r?.ledger, r?.waterAt));
   };
@@ -164,6 +165,7 @@ export function Table(props: {
     setAside(undefined);
   };
   const leave = () => {
+    hush();
     saveRound(undefined);
     props.onExit();
   };
@@ -180,6 +182,7 @@ export function Table(props: {
     <>
       <HoldToExit t={t} onExit={leave} onKeyboard={() => setSheet(true)} />
       <button type="button" class="chip" onClick={undo} disabled={!past.length || asking.length > 0}>{t.undo}</button>
+      <SoundChip t={t} on={settings.sound} onTap={() => props.setSettings({ ...settings, sound: !settings.sound })} />
       <button type="button" class="chip" onClick={() => setSheet(true)}>{t.tableBtn}</button>
     </>
   );

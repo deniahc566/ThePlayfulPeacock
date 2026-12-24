@@ -97,7 +97,7 @@ Bốn việc trước khi tan cuộc, rồi chọn cho từng người về bằ
 
 - 19 trò đầu đã chơi thử bằng trợ lý AI đóng vai người chơi, không phải người thật. Các trò bài và xí ngầu thêm sau mới chỉ có kiểm thử tự động.
 - Chưa thử trên điện thoại thật, chưa thử trong phòng tối với 4 đến 6 người.
-- Âm thanh đã nối vào nhưng chưa ai nghe thử.
+- Bộ tiếng mới (18 tiếng) chưa ai nghe thử trên điện thoại thật.
 - Chưa thử trên Safari, mới chạy bằng Chromium.
 - Chưa tra cứu nhãn hiệu cho tên The Playful Peacock. Mới tìm nhanh trên mạng và chưa thấy ai dùng đúng tên này.
 - Bảng tuổi tối thiểu và quy định về nội dung rượu bia ở từng nước cần người có chuyên môn pháp lý xem.

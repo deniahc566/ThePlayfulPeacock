@@ -148,6 +148,16 @@ export function NamePicker(props: { ask: string; people: Player[]; on: string[];
   );
 }
 
+/** Sound is off until somebody asks for it, so the way to ask is always in sight. */
+export const SoundChip = ({ t, on, onTap }: { t: UI; on: boolean; onTap: () => void }) => (
+  <button type="button" class="chip ear" aria-label={t.sound} aria-pressed={on} onClick={onTap}>
+    <svg viewBox="0 0 28 24" aria-hidden="true">
+      <path d="M2 8H7L14 2V22L7 16H2Z" fill="currentColor" />
+      <path d={on ? 'M18 8Q20.5 12 18 16M22 4.5Q27 12 22 19.5' : 'M18 8.5 25 15.5M25 8.5 18 15.5'} fill="none" stroke="currentColor" stroke-width="2.5" />
+    </svg>
+  </button>
+);
+
 /** A stray tap must not end the night: leaving takes a hold, or the Table menu. */
 export function HoldToExit({ t, onExit, onKeyboard }: { t: UI; onExit: () => void; onKeyboard: () => void }) {
   const [state, set] = useState<'idle' | 'holding' | 'hint'>('idle');

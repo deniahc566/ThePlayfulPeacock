@@ -31,7 +31,7 @@ export function useClosingClock(s: Closing | undefined, running: boolean, slow: 
         close.current();
       } else if (sinceTick >= 1000) {
         sinceTick = 0;
-        play('tick', 0.35);
+        play({ sound: 'tick' });
       }
     }, 100);
     return () => clearInterval(id);

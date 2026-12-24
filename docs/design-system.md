@@ -118,7 +118,16 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 - Xí ngầu, bánh xe, chai xoay có chuyển động riêng vì đó là trò chơi.
 - Máy bật chế độ giảm chuyển động thì bỏ hết, kết quả hiện ngay.
 
-## 7. Vẽ một áp phích mới
+## 7. Âm thanh
+
+- Tắt sẵn. Nút loa ở hàng trên cùng của màn chơi luôn thấy được, bật lên là nghe thử hai nốt.
+- Tiếng nào cũng phải đi kèm thứ đã hiện trên màn hình. Tắt tiếng thì không mất gì.
+- "Uống rồi" và "Bỏ qua" kêu giống hệt nhau. Không có tiếng khen người uống.
+- Màn riêng của một người không được kêu khác đi theo bài hay vai họ cầm.
+- Trò nào kêu gì nằm ở `src/play/cues.ts`, độ to từng tiếng ở `src/play/sound.ts`, cách cắt tiếng ở `scripts/sound/make.py`.
+- Dùng tiếng của vật thật trên bàn: bài, xí ngầu, chai, chuông, con dấu. Không dùng tiếng máy điện tử.
+
+## 8. Vẽ một áp phích mới
 
 1. Khổ 900 x 1200. 90 đơn vị dưới cùng dành cho dòng số người và đồ cần có.
 2. Tìm hình nào nói được luật mà không cần chữ. Chưa tìm ra thì chưa vẽ.

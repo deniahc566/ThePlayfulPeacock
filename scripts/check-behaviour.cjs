@@ -427,6 +427,14 @@ srv.listen(0, async () => {
       const c = await b.newContext({ viewport: { width: 360, height: 740 } }); const p = await c.newPage(); p.setDefaultTimeout(4000); await p.goto(base + '/vi/play/?n=12'); await p.goto(base + '/vi/play/?game=house-dealer&n=12'); await p.locator('.tickets li').nth(11).waitFor(); check('seats: a game for ten says so when twelve sit down', /nhiều nhất 10 người/.test(await text(p, '.coat-side')) && (await p.locator('.dock .btn').isDisabled()));
       for (let i = 0; i < 2; i++) await p.locator('.tickets li').nth(i).locator('.away').click(); check('seats: two can sit out and the rest play', await p.locator('.dock .btn').isEnabled());
     }),
+    guard('sound', async () => {
+      const p = await open(); await p.context().addInitScript(() => { window.heard = []; const go = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (at = 0) { window.heard.push([this.buffer.duration, at - this.context.currentTime, this.context.state]); return go.call(this, at); }; });
+      await games(p, 'wheel'); await agree(p); const ear = p.locator('.top .ear'); const heard = () => p.evaluate(() => window.heard); check('sound: off until asked for, silent until then', (await ear.getAttribute('aria-pressed')) === 'false' && (await heard()).length === 0);
+      await ear.click(); await p.waitForFunction(() => window.heard.length > 0); check('sound: says so when it comes on', (await ear.getAttribute('aria-pressed')) === 'true' && (await heard())[0][2] === 'running');
+      await main(p); await p.waitForFunction(() => window.heard.length > 20); const spin = (await heard()).slice(1).map((x) => x[1]); check('sound: the wheel clicks until it stops', spin.length > 20 && spin.at(-1) > 3 && spin.at(-1) < 3.6, JSON.stringify(spin.at(-1)));
+      await p.reload(); await p.locator('.stage').waitFor(); await p.waitForTimeout(400); await main(p); await p.waitForFunction(() => window.heard.length > 0).catch(() => {}); const back = await heard(); check('sound: still on after a reload, from the first tap', back.length > 0, back.length);
+      const n = back.length; await p.locator('.top .ear').click(); await p.waitForTimeout(3600); await p.locator('.actions .btn').first().click(); check('sound: off means off', (await heard()).length === n); await p.context().close();
+    }),
     guard('keyboard', async () => {
       const p = await open(); await games(p, 'rb'); await p.locator('.exit').focus(); await p.keyboard.press('Enter');
       check('keyboard: Exit opens the menu', (await count(p.locator('.sheet[open]'), 1))); await p.keyboard.press('Escape'); check('keyboard: Escape closes it', (await count(p.locator('.sheet[open]'), 0)));

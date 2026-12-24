@@ -10,7 +10,7 @@ import { nav, playUrl, url } from '../site/nav';
 import { present } from '../engine/house';
 import { tidy } from './names';
 import { CoatCheck } from './Setup';
-import { enableSound } from './sound';
+import { play, setSound } from './sound';
 import { loadPlayers, loadRound, loadSettings, saveDoor, savePlayers, saveRound, saveSettings, seatedTonight, takeSeats, type Settings } from './store';
 import { Table } from './Table';
 import { blank } from './TableSheet';
@@ -26,7 +26,7 @@ function ask() {
 
 export default function App({ lang }: { lang: Lang }) {
   const [want] = useState(ask);
-  const [settings, setSettings] = useState<Settings>(() => ({ sound: false, slow: false, ...loadSettings(), lang }));
+  const [settings, keepSettings] = useState<Settings>(() => ({ sound: false, slow: false, ...loadSettings(), lang }));
   const [players, setPlayers] = useState<Player[]>(() => {
     const known = loadPlayers();
     // On a new night everybody on the list is asked again; tonight, whoever left stays away.
@@ -48,14 +48,13 @@ export default function App({ lang }: { lang: Lang }) {
     // Each language has its own address, so a shared link opens in the right one.
     if (settings.lang !== lang) nav.replace(want.id ? playUrl(settings.lang, want.id) : url(settings.lang, 'play'));
   }, [settings]);
-  // A saved "on" needs one tap before the browser allows audio.
-  useEffect(() => {
-    if (!settings.sound) return;
-    enableSound();
-    const once = () => enableSound();
-    addEventListener('pointerdown', once, { once: true });
-    return () => removeEventListener('pointerdown', once);
-  }, [settings.sound]);
+  // Saved as "on" from last time. The first tap lets the browser play it.
+  useEffect(() => void setSound(settings.sound), []);
+  const setSettings = (s: Settings) => {
+    // Inside the tap, or the browser refuses. Two notes say that it works and how loud the phone is.
+    if (s.sound !== settings.sound) setSound(s.sound).then(() => s.sound && play({ sound: 'right' }));
+    keepSettings(s);
+  };
 
   const home = () => nav.go(url(settings.lang, 'games'));
   if (!want.id || !seated) {

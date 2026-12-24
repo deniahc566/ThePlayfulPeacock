@@ -3,6 +3,7 @@
 .hung { display: none; }
 .desk { min-height: 0; min-width: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
 .top { height: 52px; padding: 2px 6px 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ear { width: var(--tap); justify-content: center; } .ear svg { width: 28px; height: 24px; }
 .exit { position: relative; isolation: isolate; user-select: none; -webkit-user-select: none; touch-action: none; }
 .exit::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ink); opacity: .28; transform: scaleX(0); transform-origin: left; }
 .exit[data-state='holding']::before { transform: none; transition: transform .8s linear; }

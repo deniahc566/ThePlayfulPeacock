@@ -55,4 +55,4 @@ The site lives at https://theplayfulpeacock.app, set as a custom domain on the W
 
 ## Licences of what's inside
 
-Fonts: SIL Open Font License, with the licences beside the files. Posters, logo and the night wall were made for this site. Sounds: public domain (CC0), listed in `src/assets/sounds/CREDITS.md`.
+Fonts: SIL Open Font License, with the licences beside the files. Posters, logo and the night wall were made for this site. Sounds: public domain (CC0) or made for this site, listed in `src/assets/sounds/CREDITS.md`.
