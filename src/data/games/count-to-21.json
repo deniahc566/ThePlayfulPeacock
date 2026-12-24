@@ -7,7 +7,7 @@
   "room": "bar",
   "mood": "quick",
   "hook": {
-    "en": "Say one, two or three numbers. Never the last.",
+    "en": "Say up to three numbers at a time, and try not to be the one who says 21.",
     "vi": "Cùng đếm tới 21, ai phải nói 21 là thua."
   },
   "minPlayers": 3,
@@ -34,8 +34,8 @@
   ],
   "rules": [
     {
-      "en": "Rules change a number: 5 becomes a word, 10 is a clap, 15 turns the direction round.",
-      "vi": "Luật thường gắn vào một số. Ví dụ tới 10 thì vỗ tay, tới 15 thì đổi chiều."
+      "en": "Each added rule changes what you do on one number, like saying a word instead of 5, clapping on 10 or switching direction on 15.",
+      "vi": "Luật thường đặt theo số, ví dụ tới 10 thì vỗ tay, tới 15 thì đổi chiều."
     },
     {
       "en": "Break an added rule and you pay, then start again from 1.",
@@ -48,7 +48,7 @@
       "vi": "Hàn Quốc đếm tới 31."
     },
     {
-      "en": "In Cheers to the Governor each person says one number, and reaching 21 is a success the whole table toasts.",
+      "en": "In Cheers to the Governor everyone says one number each, and if you get to 21 the whole table has a toast.",
       "vi": "Bản Cheers to the Governor: mỗi người nói một số, đếm được tới 21 thì cả bàn nâng ly."
     }
   ],

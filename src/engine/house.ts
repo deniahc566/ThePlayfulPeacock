@@ -1,3 +1,4 @@
+import type { Rng } from './rng';
 import type { Ctx, Payment, PayKind, Player } from './types';
 
 const HOUR = 60 * 60 * 1000;
@@ -61,4 +62,16 @@ export const before = (players: Player[], id: string): string => after([...playe
 export function seated(players: Player[], id: string): string {
   const p = players.find((x) => x.id === id);
   return p && !p.away ? id : after(players, id);
+}
+
+/** Whose turn it is and who they get: `id`, or the next person round the table who may be paired with somebody. */
+export function matched(ctx: Ctx, id: string, rng: Rng): [string, string] {
+  const here = present(ctx.players);
+  let who = seated(ctx.players, id);
+  for (let i = 0; i < here.length; i++, who = after(ctx.players, who)) {
+    const fit = here.filter((p) => mayPair(ctx, who, p.id));
+    if (fit.length) return [who, fit[rng.int(fit.length)]!.id];
+  }
+  const rest = here.filter((p) => p.id !== who);
+  return [who, rest[rng.int(rest.length)]!.id];
 }

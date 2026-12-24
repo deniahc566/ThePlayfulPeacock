@@ -8,7 +8,7 @@ Hệ này nằm trong code, không có file thiết kế riêng. Sửa ở đún
 |---|---|
 | Màu, chữ, nút, bảng trượt | `src/styles/base.css` |
 | Mỗi trò in trên giấy nào | `src/posters/ink.ts` |
-| 39 áp phích | `src/posters/art.tsx` |
+| 46 áp phích | `src/posters/art.tsx` |
 | Cách xếp chữ khít khổ | `src/posters/type.tsx` |
 | Màn chơi | `src/play/play.css`, `src/play/parts.tsx` |
 | Các trang | `src/site/site.css`, `src/site/bits.tsx` |
@@ -123,7 +123,7 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 - Vào trò: con công xòe sáu lá bài, 0,64 giây. Chạm một cái là qua. Chơi lại ván mới thì không xòe nữa.
 - Số bom trúng thì con số đập xuống, tờ giấy giật một lần. Bom xịt chỉ rơi bẹp.
 - Đóng cửa: đèn cúp, tối 0,9 giây, đèn bắt ở lần thứ hai. Không thứ gì nháy tới ba lần trong một giây.
-- Vòng nước: cái ly đầy dần. Đây là thứ uống duy nhất được vẽ đang rót.
+- Lượt cả bàn nghỉ uống nước: cái ly đầy dần. Đây là thứ uống duy nhất được vẽ đang rót.
 - Nút, ô chọn đứng riêng lún còn 97% khi bấm. Các ô dính liền một hàng thì đứng yên.
 - Bảng menu và bộ lọc trên điện thoại kéo lên từ mép dưới, 0,26 giây. Trên máy tính thì đóng xuống giữa màn như tờ giấy.
 - Bảng neon trang chủ bật sáng khi khách từ ngoài vào, đi lại trong trang thì nó sáng sẵn. Bấm một áp phích thì chính tờ đó được mang sang trang luật, và về chỗ cũ khi quay lại.

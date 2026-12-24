@@ -7,7 +7,7 @@
   "room": "card-room",
   "mood": "bluff",
   "hook": {
-    "en": "Have the card, or say you do.",
+    "en": "If you haven’t got the card, say you have.",
     "vi": "Có lá trùng thì mời người khác uống. Nói xạo cũng được."
   },
   "minPlayers": 3,
@@ -29,7 +29,7 @@
       "vi": "Úp 15 lá thành hàng 5, 4, 3, 2, 1. Chia mỗi người bốn lá."
     },
     {
-      "en": "Turn cards from the bottom up. Claim a match to hand someone a sip.",
+      "en": "Turn the cards over from the bottom row up. If you’ve got a match, or say you have, give someone a sip.",
       "vi": "Lật từ hàng dưới lên. Có lá trùng, hoặc nói là có, thì mời một người uống."
     },
     {
@@ -47,8 +47,8 @@
       "vi": "Lá trùng là lá cùng số với lá vừa lật."
     },
     {
-      "en": "Called and lying: you pay. Called and honest: they pay. Show the card to prove it, then set it aside.",
-      "vi": "Bị bắt bài thì lật lá đó ra rồi bỏ riêng. Có thật thì người bắt uống, nói xạo thì bạn uống."
+      "en": "If someone calls you and you were lying, you pay. If you weren’t, show the card and they pay, then put that card aside.",
+      "vi": "Xạo mà bị bắt bài thì bạn uống. Có thật thì lật lá đó cho cả bàn coi rồi để riêng một bên, người bắt uống."
     },
     {
       "en": "The game ends when the top card is turned.",
@@ -62,7 +62,7 @@
     }
   ],
   "changed": {
-    "en": "Every claim is one sip. The original grows by one each row and doubles when a bluff is called, up to ten.",
+    "en": "Every claim is worth one sip. In the original it goes up by one each row and doubles when somebody calls a bluff, up to ten.",
     "vi": "Bản gốc càng lên cao càng nhiều ngụm, bắt bài thì gấp đôi, có khi tới mười. Ở đây lần nào cũng một ngụm."
   },
   "sources": [

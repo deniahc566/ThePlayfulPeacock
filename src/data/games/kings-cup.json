@@ -76,7 +76,7 @@
     {
       "on": "8",
       "en": "Choose a mate. Whenever one of you pays, so does the other",
-      "vi": "Chọn một người kết đôi. Người này uống thì người kia cũng uống"
+      "vi": "Chọn một người bắt cặp. Người này uống thì người kia cũng uống"
     },
     {
       "on": "9",
@@ -100,21 +100,21 @@
     },
     {
       "on": "K",
-      "en": "The first three: make a toast, nobody pays. The fourth: everyone raises a glass and the game is over",
-      "vi": "Ba lá đầu: nói một lời chúc, không ai uống. Lá thứ tư: cả bàn nâng ly, hết ván"
+      "en": "The first three: make a toast, nobody pays. The fourth: one sip each for the whole table, and the game is over",
+      "vi": "Ba lá đầu: nói một lời chúc, không ai uống. Lá thứ tư: cả bàn nâng ly uống một ngụm, hết ván"
     }
   ],
   "rules": [
     {
-      "en": "Paying is one sip of anything, and water counts.",
+      "en": "If you pay, you take one sip of anything. Water counts.",
       "vi": "Mỗi lần uống một ngụm, nước lọc cũng được."
     },
     {
-      "en": "No list is official and most tables have their own. This one works as it stands, so change what you like before you start.",
+      "en": "There’s no official list and most tables have their own. This one works as it is, but change anything you like before you start.",
       "vi": "Mỗi bàn chơi một kiểu. Muốn đổi lá nào thì đổi trước khi chơi."
     },
     {
-      "en": "6 is up to the table. Older lists tie 5 and 6 to men and women; many groups have dropped that.",
+      "en": "What 6 does is up to you. In older lists 5 and 6 are for men and women, but a lot of groups have dropped that.",
       "vi": "Lá 6 để bàn tự đặt luật. Bản cũ chia lá 5 và 6 theo nam nữ, giờ nhiều nhóm bỏ rồi."
     },
     {
@@ -128,17 +128,17 @@
       "vi": "Lá Bồi có nơi là đặt luật, có nơi là chơi Tôi chưa từng."
     },
     {
-      "en": "Queen: either you must answer a question with a question, or nobody may answer the person who drew it.",
-      "vi": "Lá Đầm có nơi phải trả lời bằng một câu hỏi khác, có nơi không ai được trả lời người rút."
+      "en": "Queen: at some tables you have to answer a question with a question. At others, like this one, you just don’t answer whoever drew it.",
+      "vi": "Lá Đầm thì có nơi ai hỏi gì cũng phải hỏi ngược lại, có nơi cấm cả bàn trả lời người rút lá đó."
     },
     {
-      "en": "Break the ring of cards and you pay, in many versions.",
+      "en": "In a lot of versions, you pay if you break the ring of cards.",
       "vi": "Nhiều nơi phạt người làm đứt vòng bài."
     }
   ],
   "changed": {
-    "en": "No centre cup and no waterfall. The original has one person empty a shared cup; here the last King is a toast. The first three Kings are toasts too, because they filled that cup.",
-    "vi": "Bản gốc rút lá Già thì rót vào ly giữa bàn, ai rút lá Già cuối phải uống hết ly đó. Ở đây bỏ ly chung và bỏ uống nối đuôi."
+    "en": "We took out the centre cup and the waterfall. In the original, the first three Kings fill a shared cup and whoever draws the last one has to empty it. Here the first three are just toasts, and the last one is one sip each.",
+    "vi": "Bản gốc rút lá Già thì rót vào ly giữa bàn, ai rút lá Già cuối phải uống hết ly đó. Ở đây bỏ ly chung, cũng không bắt cả bàn uống liền một hơi."
   },
   "sources": [
     "https://blog.xdares.com/drinking-game-rules-compendium/",

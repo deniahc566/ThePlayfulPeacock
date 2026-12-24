@@ -7,7 +7,7 @@
   "room": "bar",
   "mood": "talk",
   "hook": {
-    "en": "Own up with a sip.",
+    "en": "If you’ve done it, take a sip.",
     "vi": "Nghe một câu, ai từng làm thì uống."
   },
   "minPlayers": 3,
@@ -20,7 +20,7 @@
   "play": "one-phone",
   "steps": [
     {
-      "en": "The reader reads the line aloud.",
+      "en": "One person reads the line aloud.",
       "vi": "Người cầm máy đọc to câu trên thẻ."
     },
     {
@@ -44,7 +44,7 @@
   ],
   "variants": [
     {
-      "en": "Finger version: everyone holds up five or ten fingers and folds one for each yes. The first to run out pays.",
+      "en": "With fingers: everyone holds up five or ten and puts one down each time they’ve done it. The first to run out pays.",
       "vi": "Bản đếm ngón: mỗi người giơ năm hoặc mười ngón, từng làm thì gập một ngón. Ai hết ngón trước thì uống."
     }
   ],

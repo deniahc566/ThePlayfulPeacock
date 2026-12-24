@@ -1,0 +1,78 @@
+{
+  "slug": "on-a-scale",
+  "name": {
+    "en": "On a Scale",
+    "vi": "Mức mấy?"
+  },
+  "room": "back-room",
+  "mood": "brave",
+  "hook": {
+    "en": "Get someone to guess your number from 1 to 10 without saying what it is.",
+    "vi": "Nói sao cho người ta đoán ra bạn đang ở mức mấy."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 20,
+  "spice": 4,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "The phone gives you a topic and a number from 1 to 10. Don’t let anyone else see.",
+      "vi": "Máy cho riêng bạn xem một đề và một số từ 1 tới 10."
+    },
+    {
+      "en": "Say or act out something you’d give that number.",
+      "vi": "Nói hoặc diễn một câu theo đề, sao cho đúng với con số đó."
+    },
+    {
+      "en": "The phone picks someone to guess your number. If they’re more than one out, you both take a sip.",
+      "vi": "Máy chọn một người đoán số của bạn. Đoán lệch hơn một số thì cả hai uống một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Don’t say the number, or show it on your fingers.",
+      "vi": "Không được nói con số, cũng không giơ ngón tay."
+    },
+    {
+      "en": "Anyone can argue, but the person guessing has the last word.",
+      "vi": "Cả bàn cãi thoải mái, nhưng người được chọn mới là người chốt."
+    },
+    {
+      "en": "Stuck on a topic? Swap it.",
+      "vi": "Bí đề này thì đổi đề khác."
+    },
+    {
+      "en": "It starts off tame and gets bolder as you go.",
+      "vi": "Mấy thẻ đầu còn nhẹ, chơi một hồi mới nóng."
+    },
+    {
+      "en": "If there’s someone you’d rather not be paired with, tell the phone in private.",
+      "vi": "Không muốn ghép với ai thì dặn riêng với máy."
+    }
+  ],
+  "variants": [
+    {
+      "en": "In the Japanese card game ito, everybody holds a number from 1 to 100 and the table lines them up in order.",
+      "vi": "Trong bộ bài ito của Nhật, ai cũng giữ một số từ 1 tới 100, rồi cả bàn cùng xếp từ nhỏ tới lớn."
+    }
+  ],
+  "changed": {
+    "en": "There’s one number and one person guessing at a time, so you only need one phone.",
+    "vi": "Mỗi lượt chỉ một con số và một người đoán, nên một máy là đủ."
+  },
+  "sources": [
+    "https://arcanewonders.com/wp-content/uploads/2024/09/ito_Rules_V2.pdf",
+    "https://boardgameguys.com/ito"
+  ],
+  "verified": true,
+  "note": "Cùng họ với ito và Wavelength. Đề tự viết.",
+  "aka": [
+    "ito",
+    "Wavelength"
+  ],
+  "kit": "phone"
+}

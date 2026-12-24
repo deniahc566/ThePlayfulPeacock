@@ -39,15 +39,21 @@ export const MOVES: Record<GameId, Move['type'][]> = {
   mia: ['say', 'say', 'trust', 'doubt', 'fold', 'settle', 'skip'],
   'liars-dice': ['bid', 'bid', 'bid', 'call-bluff', 'settle', 'skip'],
   'kings-cup': ['draw', 'foul', 'payer', 'partner', 'settle', 'skip'],
+  'read-me': ['lock', 'swap', 'call', 'call', 'call', 'reveal', 'settle', 'skip'],
+  'straight-face': ['payer', 'settle', 'skip'],
+  'secret-mission': ['seen', 'seen', 'swap', 'mine', 'shut', 'report', 'settle', 'skip'],
+  'on-a-scale': ['swap', 'seen', 'seen', 'aim', 'guess', 'settle', 'skip'],
+  'two-letters': ['turn-over', 'payer', 'settle', 'skip'],
+  'finger-of-fate': ['turn-over', 'payer', 'settle', 'skip'],
 };
 /** Fill in whatever a move needs, from the state it is played on. */
 export const dress = (r: Round, t: string, ctx: Ctx, rnd: (n: number) => number): Move => {
   const here = ctx.players.filter((q) => !q.away);
   const player = here[rnd(here.length)]!.id;
   const g = r.game;
-  const n = g.id === 'number-bomb' ? g.low + rnd(g.high - g.low + 1) : g.id === 'liars-dice' ? (g.bid?.n ?? 0) + rnd(3) : 0;
+  const n = g.id === 'number-bomb' ? g.low + rnd(g.high - g.low + 1) : g.id === 'liars-dice' ? (g.bid?.n ?? 0) + rnd(3) : g.id === 'on-a-scale' ? rnd(10) + 1 : 0;
   const value = g.id === 'mia' ? mia.higher(g.said)[rnd(3)] : 0;
-  return { type: t, player, side: rnd(2) ? 'a' : 'b', symbol: SYMBOLS[rnd(6)], suit: SUITS[rnd(4)], on: rnd(2) === 0, n, value, face: rnd(6) + 1, pick: g.id === 'ride-the-bus' ? bus.ANSWERS[g.q]![rnd(2)] : '', role: rnd(2) ? 'seer' : 'guard', right: rnd(2) === 0, kind: rnd(2) ? 'truths' : 'dares', yes: [true, false, null][rnd(3)], bet: rnd(6), id: g.id === 'the-boss' ? g.offers[rnd(3)] : '' } as unknown as Move;
+  return { type: t, player, side: rnd(2) ? 'a' : 'b', symbol: SYMBOLS[rnd(6)], suit: SUITS[rnd(4)], on: rnd(2) === 0, n, value, face: rnd(6) + 1, pick: g.id === 'ride-the-bus' ? bus.ANSWERS[g.q]![rnd(2)] : '', role: rnd(2) ? 'seer' : 'guard', right: rnd(2) === 0, found: rnd(2) === 0, kind: rnd(2) ? 'truths' : 'dares', yes: [true, false, null][rnd(3)], bet: rnd(6), id: g.id === 'the-boss' ? g.offers[rnd(3)] : '' } as unknown as Move;
 };
 export const legal = (r: Round, t: string) => {
   const g = r.game;
@@ -58,5 +64,7 @@ export const legal = (r: Round, t: string) => {
   if (g.id === 'closing-time') return t === 'settle' ? g.phase === 'closed' : true;
   if (g.id === 'wheel-of-vice') return t === 'spin' ? g.phase === 'idle' : t === 'skip' || g.phase === 'landed';
   if (g.id === 'would-you-rather' || g.id === 'big-or-small' || g.id === 'bau-cua' || g.id === 'the-informant' || g.id === 'secret-ballot') return t !== 'settle' || g.phase === 'result';
+  if (g.id === 'read-me' || g.id === 'on-a-scale' || g.id === 'secret-mission') return t !== 'settle' || g.phase === 'result';
+  if (g.id === 'two-letters' || g.id === 'finger-of-fate') return t !== 'settle' || g.phase === 'open';
   return true;
 };

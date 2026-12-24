@@ -23,6 +23,12 @@ import deeds from './decks/dice-deeds.json';
 import spots from './decks/dice-spots.json';
 import neverDark from './decks/never-dark.json';
 import paranoia from './decks/paranoia-questions.json';
+import readMe from './decks/read-me.json';
+import lines2 from './decks/face-lines.json';
+import ways from './decks/face-ways.json';
+import missions from './decks/missions.json';
+import scale from './decks/scale-topics.json';
+import letters from './decks/letter-pairs.json';
 
 export const decks = {
   dealer: { categories, likely, rhymes, kings, lines, rules },
@@ -39,6 +45,11 @@ export const decks = {
   ballot,
   boss,
   dice: { deeds, spots },
+  readMe,
+  face: { lines: lines2, ways },
+  missions,
+  scale,
+  letters,
 } as unknown as {
   dealer: Record<'categories' | 'likely' | 'rhymes' | 'kings' | 'lines' | 'rules', Prompt[]>;
   topics: Prompt[];
@@ -54,6 +65,11 @@ export const decks = {
   ballot: Prompt[];
   boss: Prompt[];
   dice: Record<'deeds' | 'spots', Prompt[]>;
+  readMe: Prompt[];
+  face: Record<'lines' | 'ways', Prompt[]>;
+  missions: Prompt[];
+  scale: Prompt[];
+  letters: Prompt[];
 };
 
 export const find = (deck: Prompt[], id?: string): Prompt | undefined => deck.find((p) => p.id === id);

@@ -7,7 +7,7 @@
   "room": "back-room",
   "mood": "brave",
   "hook": {
-    "en": "Orders go to numbers. Only the phone knows whose.",
+    "en": "The boss gives the orders without knowing who’ll get them.",
     "vi": "Ông trùm ra lệnh cho hai con số mà không biết là ai."
   },
   "minPlayers": 4,
@@ -34,20 +34,24 @@
   ],
   "rules": [
     {
-      "en": "Either of the two can refuse for free, and that settles it. Anyone can also ask the phone in private not to be paired with somebody.",
-      "vi": "Một người không muốn thì bỏ lệnh đó. Không muốn bị ghép với ai thì chọn riêng trên máy."
+      "en": "Either of you can say no without drinking, and that’s the end of it. If there’s someone you’d rather not be paired with, tell the phone in private.",
+      "vi": "Một trong hai người không chịu thì bỏ lệnh đó, khỏi uống. Không muốn ghép với ai thì dặn riêng với máy."
     },
     {
       "en": "Don’t like the three orders? Ask for three more.",
       "vi": "Không thích cả ba lệnh thì đổi ba lệnh khác."
     },
     {
-      "en": "Orders that touch anyone’s private limits never come up.",
-      "vi": "Không muốn đụng tới chuyện gì thì chọn riêng trên máy, máy bỏ mấy lệnh đó ra."
+      "en": "If anyone’s asked to leave something out, it won’t come up.",
+      "vi": "Không muốn đụng tới chuyện gì thì dặn riêng với máy, máy sẽ né mấy lệnh đó."
     },
     {
       "en": "“Until the next order” means until the next round ends.",
-      "vi": "“Tới lệnh kế tiếp” là tới khi xong ván sau."
+      "vi": "Lệnh nào ghi “tới lệnh kế tiếp” thì giữ tới hết ván sau."
+    },
+    {
+      "en": "It starts off tame and gets bolder as you go.",
+      "vi": "Mấy lệnh đầu còn nhẹ, chơi một lúc mới bạo."
     }
   ],
   "variants": [
@@ -57,7 +61,7 @@
     }
   ],
   "changed": {
-    "en": "Orders come from a fixed set, and refusing never costs a drink.",
+    "en": "The orders come from a set list, and you never have to drink for refusing.",
     "vi": "Lệnh có sẵn trong máy. Từ chối thì không phải uống."
   },
   "sources": [

@@ -7,7 +7,7 @@
   "room": "back-room",
   "mood": "brave",
   "hook": {
-    "en": "Truth, dare, toast, water or a clean getaway.",
+    "en": "Spin for a truth, a dare, a toast, some water or nothing at all.",
     "vi": "Quay trúng ô nào thì làm ô đó."
   },
   "minPlayers": 3,
@@ -20,34 +20,38 @@
   "play": "one-phone",
   "steps": [
     {
-      "en": "Everyone agrees in private first.",
-      "vi": "Mỗi người bấm đồng ý riêng trên máy."
-    },
-    {
       "en": "Spin. Whatever stops under the lamp is yours.",
       "vi": "Quay. Ô dừng dưới đèn là của bạn."
     },
     {
       "en": "Do it or skip it. Skipping is free.",
       "vi": "Làm, hoặc bỏ qua."
+    },
+    {
+      "en": "Pass the phone to the next person.",
+      "vi": "Xong thì chuyền máy cho người kế."
     }
   ],
   "rules": [
     {
-      "en": "Refusing never costs a sip. Only the toast involves a drink, and water counts.",
+      "en": "You never have to drink for saying no. The only time you’d owe a sip is the toast, and water counts.",
       "vi": "Từ chối thì không phải uống. Chỉ ô nâng ly mới uống, nước lọc cũng được."
     },
     {
-      "en": "A dare that involves someone else needs their yes as well.",
+      "en": "If a dare involves someone else, they have to say yes too.",
       "vi": "Thử thách có thêm người khác thì người đó cũng phải đồng ý."
     },
     {
-      "en": "Dares stay at this table: no strangers, no photos of others, nothing posted.",
+      "en": "Keep dares to this table. Don’t involve strangers, take photos of anyone or post anything online.",
       "vi": "Không kéo người ngoài bàn vào, không chụp hình người khác, không đăng lên mạng."
     },
     {
-      "en": "Dares that touch anyone’s private limits never come up.",
-      "vi": "Không muốn đụng tới chuyện gì thì chọn riêng trên máy, máy bỏ mấy thử thách đó ra."
+      "en": "If anyone’s asked to leave something out, it won’t come up.",
+      "vi": "Không muốn đụng tới chuyện gì thì dặn riêng với máy, máy sẽ né mấy thử thách đó."
+    },
+    {
+      "en": "It starts off tame and gets bolder as you go.",
+      "vi": "Mấy thẻ đầu còn nhẹ, chơi một hồi mới nóng."
     }
   ],
   "sources": [

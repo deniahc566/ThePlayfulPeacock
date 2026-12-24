@@ -3,8 +3,13 @@ import { decks } from '../src/data/decks';
 import * as bus from '../src/engine/bus';
 import * as closing from '../src/engine/closing';
 import * as dealer from '../src/engine/dealer';
-import { SUITS, allowed } from '../src/engine/decks';
+import { SUITS, allowed, draw, heatOf } from '../src/engine/decks';
 import { SIPS_PER_HOUR, after, payKind, settle, waterDue, WATER_EVERY_MS } from '../src/engine/house';
+import * as call from '../src/engine/call';
+import * as face from '../src/engine/face';
+import * as mission from '../src/engine/mission';
+import * as readme from '../src/engine/readme';
+import * as scale from '../src/engine/scale';
 import * as baucua from '../src/engine/baucua';
 import * as bomb from '../src/engine/bomb';
 import * as ballot from '../src/engine/ballot';
@@ -175,9 +180,14 @@ describe('private limits', () => {
     expect(allowed(decks.bottle.dares, tags).length).toBeGreaterThanOrEqual(5);
     expect(allowed(decks.boss, tags).length).toBeGreaterThanOrEqual(6);
     expect(allowed(decks.dice.deeds, tags).length).toBeGreaterThanOrEqual(3);
+    expect(allowed(decks.readMe, tags).length).toBeGreaterThanOrEqual(12);
+    expect(allowed(decks.face.lines, tags).length).toBeGreaterThanOrEqual(8);
+    expect(allowed(decks.face.ways, tags).length).toBeGreaterThanOrEqual(8);
+    expect(allowed(decks.missions, tags).length).toBeGreaterThanOrEqual(12);
+    expect(allowed(decks.scale, tags).length).toBeGreaterThanOrEqual(10);
   });
   it('cover every card that is plainly about love, kisses or touching', () => {
-    const all = [decks.questions, decks.wheel.truths, decks.wheel.dares, decks.paranoia, decks.neverDark, decks.ballot, decks.bottle.truths, decks.bottle.dares, decks.boss, decks.dice.deeds].flat();
+    const all = [decks.questions, decks.wheel.truths, decks.wheel.dares, decks.paranoia, decks.neverDark, decks.ballot, decks.bottle.truths, decks.bottle.dares, decks.boss, decks.dice.deeds, decks.readMe, decks.face.lines, decks.face.ways, decks.missions, decks.scale].flat();
     const love = /\b(exe?s?|crush|dat(e|ing|es)|kiss(ed|es)?|break-up|lover|relationship|single|flirt\w*|seduc\w*)\b/i;
     expect(all.filter((q) => love.test(q.en) && !q.tags?.some((t) => ['ex', 'flirt'].includes(t))).map((q) => q.id)).toEqual([]);
   });
@@ -385,7 +395,7 @@ describe('loaded dice', () => {
     let s = loaded.init(ctx, 4);
     for (let i = 0; i < 200; i++) {
       s = loaded.move(s, { type: 'reroll' }, ctx, decks.dice).state;
-      expect(decks.dice.deeds.find((d) => d.id === s.deed)?.tags).toBeUndefined();
+      expect(decks.dice.deeds.find((d) => d.id === s.deed)?.tags?.some((t) => ctx.limits.includes(t)) ?? false).toBe(false);
       expect(s.whom).not.toBe(s.turn);
     }
   });
@@ -404,6 +414,21 @@ describe('people who asked not to be paired', () => {
         l = loaded.move(l, { type: 'roll' }, ctx, decks.dice).state;
         expect(apart(l.turn, l.whom)).toBe(false);
         l = loaded.move(l, { type: 'done' }, ctx, decks.dice).state;
+      }
+    }
+  });
+  it('are never given to each other in the games that pick two people', () => {
+    for (let seed = 0; seed < 40; seed++) {
+      let f = face.init(ctx, seed, decks.face);
+      let n = scale.init(ctx, seed, decks.scale);
+      let m = mission.init(ctx, seed, decks.missions);
+      for (let i = 0; i < 40; i++) {
+        expect(apart(f.turn, f.target)).toBe(false);
+        expect(apart(n.turn, n.guesser)).toBe(false);
+        for (const [id, j] of Object.entries(m.jobs)) expect(apart(id, j.target)).toBe(false);
+        f = face.move(f, { type: 'settle' }, ctx, decks.face).state;
+        n = scale.move(n, { type: 'skip' }, ctx, decks.scale).state;
+        m = mission.move(m, { type: 'skip' }, ctx, decks.missions).state;
       }
     }
   });
@@ -828,6 +853,162 @@ describe('werewolf', () => {
   });
 });
 
+describe('decks that warm up', () => {
+  const bold = {
+    questions: decks.questions, 'wheel truths': decks.wheel.truths, 'wheel dares': decks.wheel.dares, 'bottle truths': decks.bottle.truths, 'bottle dares': decks.bottle.dares,
+    ballot: decks.ballot, paranoia: decks.paranoia, 'after dark': decks.neverDark, boss: decks.boss, 'read me': decks.readMe, 'straight face': decks.face.lines, missions: decks.missions, scale: decks.scale,
+  };
+  it.each(Object.entries(bold))('%s: every card says how bold it is, and no step is thin', (_, deck) => {
+    expect(deck.filter((c) => !c.heat)).toEqual([]);
+    for (const h of [1, 2, 3]) expect(deck.filter((c) => c.heat === h).length).toBeGreaterThanOrEqual(6);
+  });
+  const heat = (id?: string) => decks.questions.find((q) => q.id === id)!.heat!;
+  it('open mild, and get bold once everybody has had a turn at each step', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      let r = start('truth-or-drink', four, seed, 0);
+      const seen: number[] = [];
+      for (let i = 0; i < 40; i++) {
+        if (r.game.id === 'truth-or-drink') seen.push(heat(r.game.questionId));
+        r = { ...play(r, { type: 'answer' }, four, i), water: false };
+      }
+      expect(Math.max(...seen.slice(0, 4))).toBe(1);
+      expect(Math.max(...seen.slice(0, 8))).toBeLessThanOrEqual(2);
+      expect(seen).toContain(3);
+    }
+  });
+  it('stay where they are for a table that keeps skipping', () => {
+    let r = start('truth-or-drink', four, 3, 0);
+    for (let i = 0; i < 20; i++) {
+      if (r.game.id === 'truth-or-drink') expect(heat(r.game.questionId)).toBe(1);
+      r = play(r, { type: 'skip' }, four, i);
+    }
+  });
+  it('never repeat a card before the deck is through', () => {
+    const rng = new Rng(4);
+    let used: string[] = [];
+    for (let i = 0; i < decks.questions.length; i++) {
+      const d = draw(decks.questions, used, [], rng, heatOf(i, four.players));
+      expect(used).not.toContain(d.id);
+      used = d.used;
+    }
+    expect(used).toHaveLength(decks.questions.length);
+  });
+});
+
+describe('read me', () => {
+  const told = (calls: Record<string, 'a' | 'b'>) => {
+    let s = readme.move(readme.init(four, 5, decks.readMe), { type: 'lock', side: 'a' }, four, decks.readMe).state;
+    for (const [player, side] of Object.entries(calls)) s = readme.move(s, { type: 'call', player, side }, four, decks.readMe).state;
+    return readme.move(s, { type: 'reveal' }, four, decks.readMe).state;
+  };
+  it('whoever misread them pays, an open book pays for being read, and no guess costs nothing', () => {
+    expect(told({ b: 'a', c: 'b', d: 'b' }).payers).toEqual(['c', 'd']);
+    expect(told({ b: 'a', c: 'a' }).payers).toEqual(['a']);
+    expect(told({}).payers).toEqual([]);
+  });
+  it('the person being read has no guess of their own', () => expect(told({ a: 'b', b: 'a' }).calls).toEqual({ b: 'a' }));
+  it('swapping keeps the turn and brings a question they have not seen', () => {
+    const s = readme.init(four, 5, decks.readMe);
+    const n = readme.move(s, { type: 'swap' }, four, decks.readMe).state;
+    expect(n.turn).toBe(s.turn);
+    expect(n.questionId).not.toBe(s.questionId);
+  });
+  it('every question has two answers to pick from', () => expect(decks.readMe.filter((q) => q.picks?.length !== 2)).toEqual([]));
+});
+
+describe('straight face', () => {
+  it('only the two of them can pay, and both can', () => {
+    let s = face.init(four, 2, decks.face);
+    const other = ['a', 'b', 'c', 'd'].find((id) => id !== s.turn && id !== s.target)!;
+    for (const player of [other, s.turn, s.target]) s = face.move(s, { type: 'payer', player }, four, decks.face).state;
+    expect(face.move(s, { type: 'settle' }, four, decks.face).paid).toEqual([s.turn, s.target]);
+  });
+});
+
+describe('on a scale', () => {
+  const said = (n: number) => {
+    const s = scale.move({ ...scale.init(four, 2, decks.scale), number: 7 }, { type: 'seen' }, four, decks.scale).state;
+    return scale.move(s, { type: 'guess', n }, four, decks.scale).state;
+  };
+  it('one out is close enough; further out and they both pay', () => {
+    for (const n of [6, 7, 8]) expect(said(n).payers).toEqual([]);
+    for (const n of [1, 5, 9]) expect(said(n).payers).toEqual([said(n).turn, said(n).guesser]);
+  });
+  it('gives every number its chance', () => {
+    const seen = new Set(Array.from({ length: 200 }, (_, i) => scale.init(four, i * 7919 + 1, decks.scale).number));
+    expect([...seen].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  });
+  it('every topic says what a 1 and a 10 are', () => expect(decks.scale.filter((q) => q.picks?.length !== 2)).toEqual([]));
+});
+
+describe('secret mission', () => {
+  const go = (s: mission.Mission, m: mission.MissionMove, ctx = four) => mission.move(s, m, ctx, decks.missions).state;
+  const live = (ctx = four, seed = 3) => {
+    let s = mission.init(ctx, seed, decks.missions);
+    while (s.phase === 'deal') s = go(s, { type: 'seen' }, ctx);
+    return s;
+  };
+  it('gives everybody a mission of their own, never about themselves', () => {
+    for (let seed = 0; seed < 60; seed++) {
+      const s = live(four, seed);
+      expect(Object.keys(s.jobs).sort()).toEqual(['a', 'b', 'c', 'd']);
+      expect(new Set(Object.values(s.jobs).map((j) => j.id)).size).toBe(4);
+      for (const [id, j] of Object.entries(s.jobs)) expect(j.target).not.toBe(id);
+    }
+  });
+  it('done, the one it was about pays; caught, the owner does; and only the owner gets a new one', () => {
+    const s = go(live(), { type: 'mine', player: 'c' });
+    const job = { id: 'sm01', target: 'd' };
+    const own: mission.Mission = { ...s, jobs: { ...s.jobs, c: job } };
+    expect(go(own, { type: 'report', found: false }).payers).toEqual(['d']);
+    const caught = go(own, { type: 'report', found: true });
+    expect(caught.payers).toEqual(['c']);
+    const next = go(caught, { type: 'settle' });
+    expect(next).toMatchObject({ phase: 'deal', turn: 'c', todo: ['c'] });
+    expect(next.jobs.c!.id).not.toBe('sm01');
+    for (const id of ['a', 'b', 'd']) expect(next.jobs[id]).toEqual(own.jobs[id]);
+  });
+  it('one about the whole table is paid by everybody else', () => {
+    const s = go(live(), { type: 'mine', player: 'a' });
+    expect(go({ ...s, jobs: { ...s.jobs, a: { id: 'sm41' } } }, { type: 'report', found: false }).payers).toEqual(['b', 'c', 'd']);
+  });
+  it('when somebody leaves, only whoever was after them gets a new mission', () => {
+    const s = live(four, 8);
+    const gone: Ctx = { ...four, players: four.players.map((q) => (q.id === 'd' ? { ...q, away: true } : q)) };
+    const n = mission.reseat(s, gone, decks.missions);
+    for (const id of ['a', 'b', 'c']) {
+      expect(n.jobs[id]!.target).not.toBe('d');
+      if (s.jobs[id]!.target !== 'd') expect(n.jobs[id]).toEqual(s.jobs[id]);
+    }
+    expect(n.jobs.d).toBeUndefined();
+  });
+  it('a private wish means new missions for everybody, so nobody can tell whose it was', () => {
+    const s = live(four, 8);
+    const wish: Ctx = { ...four, apart: [['a', s.jobs.a!.target ?? 'b']] };
+    for (const n of [go(s, { type: 'skip' }, wish), mission.reseat({ ...s, jobs: { ...s.jobs, a: { id: 'sm01', target: wish.apart![0]![1]! } } }, wish, decks.missions)]) {
+      expect(n).toMatchObject({ phase: 'deal', todo: ['a', 'b', 'c', 'd'] });
+      expect(n.jobs.a!.target).not.toBe(wish.apart![0]![1]);
+    }
+  });
+});
+
+describe('one thing turned over for everybody', () => {
+  it('counts from 5 to 15, and one person pays', () => {
+    const seen = new Set<number>();
+    for (let i = 0; i < 300; i++) seen.add(call.move(call.init('finger-of-fate', four, i * 7919 + 1), { type: 'turn-over' }, four, decks.letters).state.number!);
+    expect([Math.min(...seen), Math.max(...seen), seen.size]).toEqual([5, 15, 11]);
+    let s = call.move(call.init('two-letters', four, 1), { type: 'turn-over' }, four, decks.letters).state;
+    for (const player of ['a', 'c']) s = call.move(s, { type: 'payer', player }, four, decks.letters).state;
+    expect(call.move(s, { type: 'settle' }, four, decks.letters).paid).toEqual(['c']);
+  });
+  it('has two letters in both languages, and no pair twice', () => {
+    for (const lang of ['en', 'vi'] as const) {
+      for (const c of decks.letters) expect(c[lang]).toMatch(/^\p{Lu}+ \p{Lu}+$/u);
+      expect(new Set(decks.letters.map((c) => c[lang])).size).toBe(decks.letters.length);
+    }
+  });
+});
+
 describe('undo and secrets', () => {
   it('cannot cross a secret somebody has seen, but can cross an ordinary skip', () => {
     const at = (id: GameId) => start(id, four, 1, 0);
@@ -841,6 +1022,10 @@ describe('undo and secrets', () => {
     expect(sealed(at('pyramid'), { type: 'seen' })).toBe(true);
     expect(sealed(at('werewolf'), { type: 'wake-next' })).toBe(true);
     expect(sealed(at('horse-race'), { type: 'step' })).toBe(true);
+    for (const id of ['read-me', 'on-a-scale', 'secret-mission'] as GameId[]) expect(sealed(at(id), { type: 'skip' })).toBe(true);
+    expect(sealed(at('read-me'), { type: 'reveal' })).toBe(true);
+    expect(sealed(at('on-a-scale'), { type: 'guess', n: 3 })).toBe(true);
+    expect(sealed(at('secret-mission'), { type: 'report', found: true })).toBe(true);
     expect(sealed(at('truth-or-drink'), { type: 'skip' })).toBe(false);
     expect(sealed(at('red-or-black'), { type: 'settle' })).toBe(false);
   });

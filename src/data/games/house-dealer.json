@@ -28,7 +28,7 @@
       "vi": "Làm theo lời trên máy. Ai phải uống thì chạm tên người đó."
     },
     {
-      "en": "The fourth King closes the deck.",
+      "en": "The fourth King ends the game.",
       "vi": "Ra lá Già thứ tư là hết ván."
     }
   ],
@@ -39,19 +39,19 @@
     },
     {
       "en": "4: hands on the table, last one pays. 5: set a house rule that stays until the next 5.",
-      "vi": "4: úp tay lên bàn, ai chậm nhất thì uống. 5: đặt một luật, giữ tới lá 5 sau."
+      "vi": "4: úp tay lên bàn, ai chậm nhất thì uống. 5: đặt một luật, giữ tới khi có người rút lá 5 nữa."
     },
     {
-      "en": "6: name things in a category. 7: everyone looks up at someone, locked eyes pay. 8: choose a partner, you pay together until the next 8.",
-      "vi": "6: kể tên theo chủ đề. 7: cùng ngẩng lên nhìn một người, nhìn trúng nhau thì uống. 8: chọn một người kết đôi, hai người uống chung tới lá 8 sau."
+      "en": "6: take turns to name things in a category, and if you repeat one or get stuck, you pay. 7: everyone looks up at someone, and if your eyes meet you both pay. 8: choose a partner, and you pay together until the next 8.",
+      "vi": "6: kể tên theo chủ đề. 7: cả bàn ngẩng lên, mỗi người nhìn một người, hai người nhìn trúng nhau thì cùng uống. 8: chọn một người bắt cặp, người này uống thì người kia cũng uống, tới khi có người rút lá 8 nữa."
     },
     {
-      "en": "9: rhyme. 10: water for everyone. Jack: point at the most likely person. Queen: whoever answers your questions pays, until the next Queen.",
-      "vi": "9: bắt vần. 10: cả bàn uống nước lọc. Bồi: ai bị chỉ nhiều nhất thì uống. Đầm: ai lỡ trả lời câu hỏi của bạn thì uống, tới lá Đầm sau."
+      "en": "9: take turns to rhyme, and if you get stuck, you pay. 10: water for everyone. Jack: read out a “who’s most likely to”, everybody points, and whoever gets the most fingers pays. Queen: whoever answers your questions pays, until the next Queen.",
+      "vi": "9: bắt vần. 10: cả bàn uống nước lọc. Bồi: ai bị chỉ nhiều nhất thì uống. Đầm: ai lỡ trả lời câu hỏi của bạn thì uống, tới khi có người rút lá Đầm nữa."
     },
     {
-      "en": "King: a ten-second speech. No centre cup and no waterfall in this house.",
-      "vi": "Già: nói mười giây. Ở đây không có ly chung giữa bàn và không uống nối đuôi."
+      "en": "King: give a ten-second speech. The fourth one is a toast for the whole table instead. We don’t play with a centre cup or a waterfall.",
+      "vi": "Già: nói mười giây theo đề, lá Già thứ tư thì cả bàn nâng ly. Ở đây không có ly chung giữa bàn, cũng không bắt cả bàn uống liền một hơi."
     },
     {
       "en": "Someone broke a house rule between cards? Tap “Someone broke a rule?” and pick the name.",

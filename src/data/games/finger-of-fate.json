@@ -1,0 +1,71 @@
+{
+  "slug": "finger-of-fate",
+  "name": {
+    "en": "Finger of Fate",
+    "vi": "Chỉ trúng ai"
+  },
+  "room": "bar",
+  "mood": "luck",
+  "hook": {
+    "en": "Everyone points at someone, then you follow the fingers to see who drinks.",
+    "vi": "Chỉ người ta một hồi lại trúng mình."
+  },
+  "minPlayers": 4,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 5,
+  "spice": 1,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "On three, everybody points at one person and keeps still.",
+      "vi": "Đếm tới ba, ai cũng chỉ tay vào một người rồi giữ yên."
+    },
+    {
+      "en": "The phone turns over a number from 5 to 15.",
+      "vi": "Máy ra một số từ 5 tới 15."
+    },
+    {
+      "en": "Follow the fingers that many steps. Whoever you land on takes one sip.",
+      "vi": "Đi theo ngón tay đúng chừng đó bước. Trúng ai thì người đó uống một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Whoever tapped the phone starts. The person they point at is 1.",
+      "vi": "Bắt đầu từ người bấm máy. Người này đang chỉ ai thì người đó là số 1."
+    },
+    {
+      "en": "Two people pointing at each other? The count bounces between them.",
+      "vi": "Hai người chỉ nhau thì đếm qua đếm lại giữa hai người."
+    },
+    {
+      "en": "Once the number’s up, nobody moves their finger.",
+      "vi": "Ra số rồi thì không ai được đổi tay."
+    }
+  ],
+  "variants": [
+    {
+      "en": "In Korea one person calls the number, always above 5 so that nobody can aim it.",
+      "vi": "Bên Hàn thì một người hô số. Phải hô lớn hơn 5, không thì nhắm trước được ai dính."
+    }
+  ],
+  "changed": {
+    "en": "The phone picks the number, so nobody can be singled out.",
+    "vi": "Máy chọn số, nên không ai cố ý nhắm ai được."
+  },
+  "sources": [
+    "https://koreanlocal.com/korean-drinking-games-to-play-with-friends/",
+    "https://www.adaymag.com/2016/01/05/korea-drinking-games-get-drunk.html",
+    "https://sites.ualberta.ca/~acexc/presentaitons/DrinkingGames.pdf"
+  ],
+  "verified": true,
+  "note": "Dựa trên 더 게임 오브 데스 của Hàn Quốc.",
+  "aka": [
+    "The Game of Death",
+    "더 게임 오브 데스"
+  ],
+  "kit": "phone"
+}

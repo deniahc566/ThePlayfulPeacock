@@ -32,16 +32,16 @@ export interface GameInfo {
   verified: boolean;
 }
 /** The day the rules were last compared with their sources. */
-export const CHECKED = '2026-12-23';
+export const CHECKED = '2026-12-24';
 
 const files = import.meta.glob('./games/*.json', { eager: true, import: 'default' }) as Record<string, GameInfo>;
 const all = Object.values(files);
 
 const PLAYABLE: GameId[] = [
-  'number-bomb', 'would-you-rather', 'never-have-i-ever', 'most-likely-to', 'the-informant', 'closing-time',
+  'number-bomb', 'two-letters', 'finger-of-fate', 'would-you-rather', 'never-have-i-ever', 'most-likely-to', 'the-informant', 'closing-time',
   'red-or-black', 'big-or-small', 'bau-cua', 'house-dealer', 'ship-captain-crew',
   'horse-race', 'three-man', 'kings-cup', 'mia', 'liars-dice', 'xi-dach', 'pyramid', 'ride-the-bus', 'werewolf',
-  'truth-or-drink', 'paranoia', 'never-after-dark', 'spin-the-bottle', 'secret-ballot', 'wheel-of-vice', 'the-boss', 'loaded-dice',
+  'truth-or-drink', 'read-me', 'straight-face', 'on-a-scale', 'secret-mission', 'paranoia', 'never-after-dark', 'spin-the-bottle', 'secret-ballot', 'wheel-of-vice', 'the-boss', 'loaded-dice',
 ];
 /** Games the phone can run, in the order they appear. */
 export const games: GameInfo[] = PLAYABLE.map((id) => all.find((g) => g.slug === id)!);

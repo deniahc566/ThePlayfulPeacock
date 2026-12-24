@@ -7,7 +7,7 @@
   "room": "bar",
   "mood": "bluff",
   "hook": {
-    "en": "Everybody knows the word. Except one.",
+    "en": "Everyone knows the word except one person. Work out who.",
     "vi": "Một người không biết từ khóa. Tìm ra người đó."
   },
   "minPlayers": 3,
@@ -42,7 +42,7 @@
       "vi": "Không được nói thẳng từ khóa hay một phần của nó."
     },
     {
-      "en": "Caught? The informant gets one guess at the word. Right means nobody pays, wrong means one sip.",
+      "en": "If you catch the informant, they get one guess at the word. If they get it, nobody pays. If they don’t, they take one sip.",
       "vi": "Kẻ mạo danh bị bắt thì được đoán từ khóa một lần. Đúng thì không ai uống, sai thì uống một ngụm."
     },
     {
@@ -52,7 +52,7 @@
   ],
   "variants": [
     {
-      "en": "In a common variant the odd one out gets a similar word and doesn’t know it.",
+      "en": "In another common version, the odd one out gets a similar word and doesn’t know theirs is different.",
       "vi": "Có bản đưa cho một người từ gần giống, người đó không biết mình khác."
     }
   ],

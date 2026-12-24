@@ -1,6 +1,6 @@
 # The Playful Peacock
 
-Drinking games for whoever's at the table, in English and Vietnamese. 39 games: 28 run on one phone that goes round the table, card and dice games included, and every one comes with full rules for playing with the real thing. Every game works without alcohol, and nothing here rewards drinking more.
+Drinking games for whoever's at the table, in English and Vietnamese. 46 games: 34 run on one phone that goes round the table, card and dice games included, and every one comes with full rules for playing with the real thing. Every game works without alcohol, and nothing here rewards drinking more.
 
 A static site: Astro and Preact, no server code, no accounts, no tracking. After the first visit the games work offline.
 
@@ -24,7 +24,7 @@ npm run test:site  # plays the built site in a browser (needs Playwright)
 | `src/data/games` | One JSON file per game: rules in both languages, sources, players, time |
 | `src/data/decks` | Questions and dares for the phone games |
 | `src/engine` | The rules as plain functions, with no interface in them |
-| `src/posters` | The 39 posters. Each one draws its game's rule |
+| `src/posters` | The 46 posters. Each one draws its game's rule |
 | `src/play` | The playing screen. `motion.ts` says when things land |
 | `src/play/sound` | Which move sounds like what, the sound engine and the player for the background music |
 | `src/site`, `src/pages` | Home, catalogue, rule pages, last call, about, privacy |
@@ -36,6 +36,8 @@ npm run test:site  # plays the built site in a browser (needs Playwright)
 | `scripts/art` | Draws the logo and icons, photographs the share pictures, renders the wall on the home page |
 
 To add a game, add its JSON file, choose its paper in `src/posters/ink.ts` and draw its poster in `src/posters/art.tsx`. Run `npm test` and `npm run build`, then `node scripts/art/share.cjs` for its share pictures. The page, site map and assistant files follow from the data.
+
+`npm run decks` counts the cards in every deck and lists the ones that sound alike. The whole way of adding a game or writing cards is written down in `.claude/skills/them-tro-viet-the` (in Vietnamese).
 
 ## Search engines and AI assistants
 

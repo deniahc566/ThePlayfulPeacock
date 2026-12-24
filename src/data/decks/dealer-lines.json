@@ -1,14 +1,14 @@
 [
-  {"id": "ln01", "en": "The house is never in a hurry.", "vi": "Từ từ thôi, tôi có đi đâu đâu."},
-  {"id": "ln02", "en": "Cards don’t lie. People do.", "vi": "Bài thì thật, còn người thì chưa chắc."},
-  {"id": "ln03", "en": "Go on. The night is long.", "vi": "Rút đi, còn sớm mà."},
-  {"id": "ln04", "en": "I’ve seen worse hands. Not many.", "vi": "Bài này chưa phải xấu nhất tôi từng chia đâu."},
-  {"id": "ln05", "en": "Take your time. The card won’t change.", "vi": "Nghĩ lâu cỡ nào thì vẫn là lá đó thôi."},
+  {"id": "ln01", "en": "No rush. I’m here all night.", "vi": "Từ từ thôi, tôi có đi đâu đâu."},
+  {"id": "ln02", "en": "The card’s fine. It’s you lot I don’t trust.", "vi": "Bài này bài thật. Người ngồi đây thì tôi không dám chắc."},
+  {"id": "ln03", "en": "Go on, we’ve got all night.", "vi": "Rút đi, còn sớm mà."},
+  {"id": "ln04", "en": "I’ve seen worse hands. Not often, mind.", "vi": "Bài này chưa xấu đâu, tôi từng chia xấu hơn nhiều."},
+  {"id": "ln05", "en": "Take your time. It’ll still be the same card.", "vi": "Nghĩ lâu cỡ nào thì vẫn là lá đó thôi."},
   {"id": "ln06", "en": "Someone here looks nervous.", "vi": "Hình như có người đang run."},
-  {"id": "ln07", "en": "You touch it, you own it.", "vi": "Đụng lá nào là lấy lá đó nha."},
-  {"id": "ln08", "en": "Luck just stepped out. Try anyway.", "vi": "Bài đang xấu đó. Rút thử coi."},
-  {"id": "ln09", "en": "The last one said that too.", "vi": "Người hồi nãy cũng nói y vậy."},
+  {"id": "ln07", "en": "You touched it, it’s yours.", "vi": "Đụng lá nào là lấy lá đó nha."},
+  {"id": "ln08", "en": "You’re not having much luck, are you? Go on, try another one.", "vi": "Bài đang xấu đó. Rút thử coi."},
+  {"id": "ln09", "en": "That’s what the last one said.", "vi": "Người hồi nãy cũng nói y vậy."},
   {"id": "ln10", "en": "Eyes on the table, please.", "vi": "Rồi, cả bàn nhìn xuống đây giùm tôi."},
-  {"id": "ln11", "en": "I only deal them. You live with them.", "vi": "Tôi chia thôi, xui ráng chịu."},
-  {"id": "ln12", "en": "Nice poker face. Shame about the ears.", "vi": "Mặt thì tỉnh đó, mà tai đỏ hết rồi."}
+  {"id": "ln11", "en": "Don’t blame me, I just deal them.", "vi": "Tôi chia thôi, xui ráng chịu."},
+  {"id": "ln12", "en": "Nice poker face. Shame your ears have gone red.", "vi": "Mặt thì tỉnh đó, mà tai đỏ hết rồi."}
 ]

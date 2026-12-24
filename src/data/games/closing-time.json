@@ -7,7 +7,7 @@
   "room": "bar",
   "mood": "quick",
   "hook": {
-    "en": "Answer, pass the phone, don’t be holding it when the lights go out.",
+    "en": "Say an answer, pass the phone on, and hope you’re not holding it when the lights go out.",
     "vi": "Nói lẹ rồi chuyền máy trước khi đèn tắt."
   },
   "minPlayers": 3,
@@ -20,7 +20,7 @@
   "play": "one-phone",
   "steps": [
     {
-      "en": "Read the topic aloud and open the bar.",
+      "en": "Read the topic aloud, then tap “Open the bar”.",
       "vi": "Đọc to chủ đề rồi bấm Mở cửa quán."
     },
     {
@@ -28,21 +28,21 @@
       "vi": "Nói một câu đúng chủ đề rồi chuyền máy."
     },
     {
-      "en": "Whoever holds it when the lights go out pays one sip.",
+      "en": "Whoever’s holding it when the lights go out takes one sip.",
       "vi": "Đèn tắt, ai đang cầm máy thì uống một ngụm."
     }
   ],
   "rules": [
     {
       "en": "Nobody sees the clock. A round lasts 18 to 45 seconds, or 45 to 90 with slow clocks on.",
-      "vi": "Không ai biết chừng nào đèn tắt. Thường từ 18 đến 45 giây, bật đồng hồ chậm thì từ 45 đến 90 giây."
+      "vi": "Không ai biết chừng nào đèn tắt. Thường từ 18 đến 45 giây, bật “Cho thêm giờ” thì từ 45 đến 90 giây."
     },
     {
       "en": "No repeats. The table decides whether an answer counts.",
       "vi": "Không được nói trùng. Cãi nhau thì cả bàn quyết."
     },
     {
-      "en": "Skip takes you out of this round for free.",
+      "en": "Tap “Skip this round” and you’re out until the next one, no sip.",
       "vi": "Bỏ qua thì nghỉ ván này, không phải uống."
     },
     {

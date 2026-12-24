@@ -33,6 +33,6 @@ describe('words about the games', () => {
     expect(pages.vi.lastCall.list).toHaveLength(pages.en.lastCall.list.length);
     expect(pages.vi.privacy.on).toHaveLength(pages.en.privacy.on.length);
     expect(pages.vi.about.parts).toHaveLength(pages.en.about.parts.length);
-    expect(site.vi.faq(39, 19)).toHaveLength(site.en.faq(39, 19).length);
+    expect(site.vi.faq(46, 20)).toHaveLength(site.en.faq(46, 20).length);
   });
 });

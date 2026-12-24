@@ -25,16 +25,16 @@
     },
     {
       "en": "Tap each person’s call, then turn the card.",
-      "vi": "Chạm màu từng người chọn rồi lật bài."
+      "vi": "Ai đoán màu nào thì chạm màu đó, rồi lật bài."
     },
     {
-      "en": "Wrong callers pay one sip. The deal moves left.",
+      "en": "Anyone who got it wrong takes one sip. Then the person on the left deals.",
       "vi": "Đoán sai thì uống một ngụm. Rồi đổi nhà cái."
     }
   ],
   "rules": [
     {
-      "en": "Not calling is allowed and costs nothing.",
+      "en": "You can sit a card out. You won’t have to drink for it.",
       "vi": "Không muốn đoán thì ngồi xem ván đó."
     },
     {
@@ -46,7 +46,7 @@
       "vi": "Cơ, rô là đỏ. Bích, chuồn là đen. Không có joker."
     },
     {
-      "en": "Cards are not returned until the deck runs out, so counting helps.",
+      "en": "Used cards don’t go back in until the deck runs out, so it helps to keep count.",
       "vi": "Lá lật rồi thì tới hết bộ mới quay lại, nên nhớ bài sẽ dễ đoán hơn."
     }
   ],

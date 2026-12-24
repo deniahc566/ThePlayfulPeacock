@@ -1,0 +1,53 @@
+# Cách viết thẻ
+
+## Một thẻ hay
+
+- **Có thật và cụ thể.** Một cảnh, một món đồ, một giờ trong đêm. "Bạn từng tốn nhiều tiền nhất bao nhiêu để lấy le với một người?" kể ra được chuyện. "Bạn có lãng mạn không?" thì chỉ có "có" hoặc "không".
+- **Về người đang ngồi đây.** Khoảng một nửa số thẻ hỏi về bàn này, tối nay, hoặc người bên cạnh.
+- **Cả bàn có phần.** Đoán, chấm điểm, bỏ phiếu, làm chứng. Một người trả lời mà năm người ngồi chờ là thẻ yếu.
+- **Một khúc quanh.** Đang nghe bình thường thì rẽ một cái. Hai khúc quanh là rối.
+- **Dễ bắt đầu.** Người ngại vẫn có một nấc thấp để đáp: nói chữ cái đầu, gật hoặc lắc, kể tới đâu thì tới.
+- **Ngắn.** Người đọc to một hơi là hết. Trần là 140 ký tự.
+
+Câu trả lời của thẻ phải là chuyện của chính người trả lời. Câu ép khai bí mật của người khác, đoán xu hướng tính dục, chê ngoại hình, nhắc bệnh, tiền lương, mất mát thì bỏ.
+
+## Thử nhanh từng thẻ
+
+1. Tưởng tượng người ít nói nhất bàn rút trúng thẻ này. Họ đáp được gì?
+2. Cả bàn cười vì chuyện, hay cười vì người đó khó xử?
+3. Bản tiếng Việt có phải câu một người bạn thật sự nói lúc mười một giờ đêm không? Nghe như dịch thì viết lại từ đầu, đừng sửa chữ.
+
+## Độ nóng `heat`
+
+| `heat` | Là gì | Ví dụ |
+|---|---|---|
+| 1 | Vui, ai cũng đáp được, chưa ai đỏ mặt | Bị mẹ hỏi cung, ai khai trước? |
+| 2 | Chạm tới tình cảm, hoặc tới một người trong bàn | Đi xe giường nằm đường dài, bạn muốn nằm cạnh ai? |
+| 3 | Táo bạo nhất trang cho phép: gợi, không tả | Kể một buổi tối đi với bạn sẽ ra sao. Tới khúc hay nhất thì dừng. |
+
+Chia khoảng 45 / 35 / 20 phần trăm. Máy tự đi từ 1 lên 3 và giữ nguyên mức khi có người bỏ qua (`src/engine/decks.ts`). Nóng dần là lựa chọn để bàn kịp quen, nghiên cứu chưa chứng minh nó vui hơn thứ tự khác.
+
+## Nhãn `tags`
+
+Nhãn cho phép từng người tắt riêng một loại chuyện trên máy, nên thiếu nhãn là hỏng lời hứa đó.
+
+| Nhãn | Khi |
+|---|---|
+| `touch` | Có chạm vào nhau, kể cả nắm tay |
+| `flirt` | Có thả thính, thích, hôn mà chưa phải chuyện cũ |
+| `ex` | Người yêu, hẹn hò, người yêu cũ |
+| `perform` | Phải diễn, hát, đứng lên trước cả bàn |
+| `phone` | Đụng tới điện thoại của người chơi |
+
+Thẻ tiếng Anh có chữ như kiss, date, ex, crush mà thiếu `ex` hoặc `flirt` thì `npm test` báo lỗi.
+
+## Tiếng Việt
+
+- "Người yêu cũ", "thả thính", "để ý", "lấy le", "hóng chuyện", "xạo": dùng khi hợp, một thẻ một từ là đủ.
+- "Bạn", "họ", "người ta". Không đoán giới tính của ai.
+- Thả thính cần dí dỏm trước, ngọt sau. Câu sến thì phải cố tình sến, như trong Mặt lạnh.
+- Trò bắt phải uống mới được im và trò đụng chạm bị ép là hai thứ người Việt ghét nhất ở tiệc. Chữ trên thẻ luôn chừa đường từ chối: "người chịu chơi", "xin phép rồi".
+
+## Khung chữ cố định
+
+Vài bộ có khuôn riêng để máy ghép câu. Mở bộ đó ra xem ba thẻ trước khi viết: `never-dark` là phần sau của "Tôi chưa từng", `boss-orders` dùng `{a}` và `{b}`, thẻ nhắm vào một người dùng `{p}`, `read-me` và `scale-topics` có `picks`.

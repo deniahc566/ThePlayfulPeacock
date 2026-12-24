@@ -7,7 +7,7 @@
   "room": "card-room",
   "mood": "luck",
   "hook": {
-    "en": "Three rolls to crew the ship and fill the hold.",
+    "en": "You get three rolls to find a 6, a 5 and a 4.",
     "vi": "Đổ ba lần, tìm cho đủ 6, 5 và 4."
   },
   "minPlayers": 2,
@@ -24,7 +24,7 @@
       "vi": "Đổ năm viên, tối đa ba lần."
     },
     {
-      "en": "Find a 6, then a 5, then a 4, in that order. They lock themselves.",
+      "en": "You need a 6, then a 5, then a 4, in that order. The phone keeps them for you.",
       "vi": "Tìm 6 trước, rồi 5, rồi 4. Máy giữ lại giúp."
     },
     {
@@ -34,19 +34,19 @@
   ],
   "rules": [
     {
-      "en": "6 is the ship, 5 the captain, 4 the crew. A 5 can’t board before a 6, and a 4 can’t board before a 5. All three may come from one roll.",
+      "en": "6 is the ship, 5 the captain, 4 the crew. A 5 can’t board before a 6, and a 4 can’t board before a 5. You can get all three in one roll.",
       "vi": "6 là tàu, 5 là thuyền trưởng, 4 là thủy thủ. Chưa có 6 thì 5 chưa tính, chưa có 5 thì 4 chưa tính. Đổ một lần ra đủ cả ba cũng được."
     },
     {
-      "en": "With a full crew you may stop, or roll both cargo dice again. The new roll replaces the old one.",
+      "en": "Once you’ve got a full crew you can stop, or roll both cargo dice again. The new roll replaces the old one.",
       "vi": "Đủ 6, 5, 4 rồi thì dừng, hoặc đổ lại cả hai viên hàng. Đổ lại thì lấy số mới."
     },
     {
-      "en": "No full crew after three rolls scores zero.",
+      "en": "If you haven’t got a full crew after three rolls, you score zero.",
       "vi": "Ba lần vẫn chưa đủ thì không có điểm."
     },
     {
-      "en": "Tied for lowest: each of them pays. If the whole table ties, nobody does.",
+      "en": "If people tie for lowest, they all pay. If the whole table ties, nobody does.",
       "vi": "Mấy người cùng thấp nhất thì cùng uống. Cả bàn bằng nhau thì không ai uống."
     }
   ],

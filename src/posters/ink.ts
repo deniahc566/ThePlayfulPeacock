@@ -12,5 +12,6 @@ export const PAPER: Record<string, Paper> = {
   'most-likely-to': 'cream', 'never-after-dark': 'plum', 'never-have-i-ever': 'cream', paranoia: 'rose', pyramid: 'teal', quarters: 'red', 'secret-ballot': 'plum',
   sevens: 'night', 'ship-captain-crew': 'sage', 'spin-the-bottle': 'red', 'the-boss': 'amber', 'three-man': 'amber', 'truth-or-drink': 'red', 'wheel-of-vice': 'night',
   'word-chain': 'teal', 'would-you-rather': 'rose', 'xi-dach': 'red',
+  'read-me': 'rose', 'straight-face': 'cream', 'secret-mission': 'sage', 'on-a-scale': 'amber', 'two-letters': 'red', 'finger-of-fate': 'plum', nunchi: 'rose',
 };
 export const paperOf = (slug: string): Paper => PAPER[slug] ?? 'cream';

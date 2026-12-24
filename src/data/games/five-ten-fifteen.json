@@ -7,7 +7,7 @@
   "room": "bar",
   "mood": "quick",
   "hook": {
-    "en": "Two people, four hands, one number.",
+    "en": "Guess how many fingers the two of you are about to hold up.",
     "vi": "Hai người cùng ra tay, ai hô đúng tổng thì thắng."
   },
   "minPlayers": 2,
@@ -24,7 +24,7 @@
       "vi": "Hai người ngồi đối diện. Nắm tay là 0, xòe tay là 5."
     },
     {
-      "en": "On the beat, both show their hands and call a total: 0, 5, 10, 15 or 20.",
+      "en": "Count yourselves in, then both show your hands and call a total at the same time: 0, 5, 10, 15 or 20.",
       "vi": "Cùng lúc ra hai tay và hô một số: 0, 5, 10, 15 hoặc 20."
     },
     {
@@ -38,11 +38,11 @@
       "vi": "Cùng sai hoặc hô giống nhau thì ra lại."
     },
     {
-      "en": "Don’t call what can’t happen. With both hands open the total is at least 10. That mistake costs a sip.",
-      "vi": "Đừng hô số không thể có. Mình xòe hai tay là đã 10 rồi, hô 5 thì phải uống."
+      "en": "Don’t call a total that can’t happen. If both your hands are open, it’s at least 10. Get that wrong and you take a sip.",
+      "vi": "Hô số vô lý thì phải uống, ví dụ mình xòe hai tay là đã 10 rồi mà lại hô 5."
     },
     {
-      "en": "More players: winner stays, next challenger sits down.",
+      "en": "With more players, the winner stays on and the next person sits down.",
       "vi": "Đông người thì ai thắng ngồi lại, người khác vào đấu."
     }
   ],

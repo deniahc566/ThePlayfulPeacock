@@ -7,7 +7,7 @@
   "room": "back-room",
   "mood": "brave",
   "hook": {
-    "en": "It points. You choose: truth or dare.",
+    "en": "Truth or dare, and the bottle decides who’s next.",
     "vi": "Chơi thật hay thách, để cái chai chọn người."
   },
   "minPlayers": 4,
@@ -34,26 +34,30 @@
   ],
   "rules": [
     {
-      "en": "Many dares involve the person who spun. Both have to be happy with it.",
+      "en": "A lot of the dares involve whoever spun the bottle. You both have to be happy with it.",
       "vi": "Có thử thách cần cả người xoay chai. Hai người cùng đồng ý mới làm."
     },
     {
-      "en": "Skipping is free and needs no reason.",
+      "en": "You can always skip, and you don’t have to say why.",
       "vi": "Muốn bỏ qua thì bỏ, khỏi giải thích."
     },
     {
-      "en": "Truths and dares that touch anyone’s private limits never come up.",
-      "vi": "Không muốn đụng tới chuyện gì thì chọn riêng trên máy, máy bỏ mấy câu đó ra."
+      "en": "If anyone’s asked to leave something out, it won’t come up.",
+      "vi": "Không muốn đụng tới chuyện gì thì dặn riêng với máy, máy sẽ né mấy câu đó."
+    },
+    {
+      "en": "It starts off tame and gets bolder as you go.",
+      "vi": "Mấy thẻ đầu còn nhẹ, chơi một hồi mới nóng."
     }
   ],
   "variants": [
     {
-      "en": "In the old kissing version the bottle picks who you kiss. This one doesn’t ask for that.",
+      "en": "In the old kissing version you kiss whoever the bottle picks. You don’t have to do that here.",
       "vi": "Bản cũ chai chỉ ai thì hôn người đó. Ở đây không bắt vậy."
     }
   ],
   "changed": {
-    "en": "Refusing never costs a sip.",
+    "en": "You never have to drink for saying no.",
     "vi": "Từ chối thì không phải uống."
   },
   "sources": [

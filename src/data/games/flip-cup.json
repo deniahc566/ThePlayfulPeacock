@@ -7,7 +7,7 @@
   "room": "card-room",
   "mood": "quick",
   "hook": {
-    "en": "A relay for steady hands.",
+    "en": "A relay race where you flip a plastic cup.",
     "vi": "Hai đội thi hất ly, úp được thì tới người sau."
   },
   "minPlayers": 6,
@@ -47,8 +47,8 @@
       "vi": "Chỉ được dùng một tay. Hất tới khi nào úp thì thôi."
     },
     {
-      "en": "Going early means starting your cup again.",
-      "vi": "Hất trước lượt thì làm lại."
+      "en": "If you go too early, you have to start your cup again.",
+      "vi": "Chưa tới lượt mà hất thì làm lại."
     },
     {
       "en": "The losing team takes one sip each, after the race.",
@@ -56,7 +56,7 @@
     }
   ],
   "changed": {
-    "en": "Cups are empty. The original has everyone drink at speed before flipping, so we took that part out.",
+    "en": "The cups are empty. In the original you have to drink as fast as you can before you flip, so we took that part out.",
     "vi": "Bản gốc phải uống thật nhanh rồi mới hất. Ở đây bỏ phần đó, ly để rỗng."
   },
   "sources": [

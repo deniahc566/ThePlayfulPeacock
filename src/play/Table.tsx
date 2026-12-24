@@ -28,6 +28,11 @@ import { splitView } from './games/Split';
 import { tapView } from './games/Tap';
 import { threeManView } from './games/ThreeMan';
 import { truthView } from './games/TruthDrink';
+import { MissionCard, missionView } from './games/SecretMission';
+import { ReadMePick, readMeView } from './games/ReadMe';
+import { ScaleLook, scaleView } from './games/OnAScale';
+import { faceView } from './games/StraightFace';
+import { callView } from './games/TurnOver';
 import { useSettled, wheelView } from './games/WheelOfVice';
 import { WerewolfNight, WerewolfRole, werewolfView } from './games/Werewolf';
 import { XiDachHand, xiDachView } from './games/XiDach';
@@ -117,7 +122,7 @@ export function Table(props: {
   const works = (apart: Door['apart']) => {
     const c = { ...ctx, apart: [...door.apart, ...apart] };
     if (props.gameId === 'the-boss') return present(players).some((p) => anyPair(c, p.id));
-    return props.gameId !== 'loaded-dice' || anyPair(c);
+    return !['loaded-dice', 'straight-face', 'on-a-scale'].includes(props.gameId) || anyPair(c);
   };
   const stuck = bold && !round && !asking.length && !works([]);
 
@@ -292,6 +297,9 @@ export function Table(props: {
     : game.id === 'pyramid' && game.phase === 'look' ? <PyramidLook key={game.turn} s={game} {...eyes} />
     : game.id === 'werewolf' && game.phase === 'deal' ? <WerewolfRole key={`${game.turn}-${game.seed}`} s={game} {...eyes} />
     : game.id === 'werewolf' && game.phase === 'night' ? <WerewolfNight key={`night-${game.night}`} s={game} {...eyes} />
+    : game.id === 'read-me' && game.phase === 'pick' ? <ReadMePick key={game.turn} s={game} {...eyes} />
+    : game.id === 'on-a-scale' && game.phase === 'look' ? <ScaleLook key={game.turn} s={game} {...eyes} />
+    : game.id === 'secret-mission' && (game.phase === 'deal' || game.phase === 'own') ? <MissionCard key={game.phase + game.turn} s={game} {...eyes} />
     : null;
   if (secret) return <>{secret}{menu}</>;
 
@@ -326,6 +334,12 @@ export function Table(props: {
     case 'secret-ballot': view = ballotView({ ...vp, s: game }); break;
     case 'the-boss': view = bossView({ ...vp, s: game }); break;
     case 'loaded-dice': view = loadedView({ ...vp, s: game }); break;
+    case 'read-me': view = readMeView({ ...vp, s: game }); break;
+    case 'straight-face': view = faceView({ ...vp, s: game }); break;
+    case 'secret-mission': view = missionView({ ...vp, s: game }); break;
+    case 'on-a-scale': view = scaleView({ ...vp, s: game }); break;
+    case 'two-letters':
+    case 'finger-of-fate': view = callView({ ...vp, s: game }); break;
   }
 
   // A red sheet under a card that is still face down would give it away.
@@ -337,7 +351,7 @@ export function Table(props: {
       <Stage
         slug={info.slug} paper={held.current} air={drop?.thing} down={drop?.down} lamp={closing && !dark && closing.phase !== 'ready'} lang={settings.lang} dark={view.dark} top={top} actions={view.actions}
         // When the lights come back, a thumb still passing the phone must not press Done.
-        hold={closing?.phase === 'closed' ? `lights-${dark}` : ['the-informant', 'secret-ballot', 'paranoia', 'mia', 'liars-dice', 'xi-dach', 'pyramid', 'werewolf'].includes(game.id) && 'phase' in game ? game.phase : undefined}
+        hold={closing?.phase === 'closed' ? `lights-${dark}` : ['the-informant', 'secret-ballot', 'paranoia', 'mia', 'liars-dice', 'xi-dach', 'pyramid', 'werewolf', 'read-me', 'on-a-scale', 'secret-mission', 'two-letters', 'finger-of-fate'].includes(game.id) && 'phase' in game ? game.phase : undefined}
         holdMs={closing ? 1000 : undefined}
       >
         {view.body}

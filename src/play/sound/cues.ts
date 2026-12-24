@@ -48,7 +48,7 @@ function heard(m: Move, was: Round, now: Round): Cue[] {
   const b = now.game;
   switch (m.type) {
     // Marking a name or a side
-    case 'call': case 'partner': case 'rule': case 'suspect': case 'narrator': case 'extra': case 'pick': case 'pass-pick': case 'back': case 'claim':
+    case 'call': case 'partner': case 'rule': case 'suspect': case 'narrator': case 'extra': case 'pick': case 'pass-pick': case 'back': case 'claim': case 'mine':
       return [cue('tap')];
     // The narrator points while everybody else sits with their eyes shut. A tap would give the wolves away.
     case 'point': return a.id === 'werewolf' && a.phase === 'night' ? [] : [cue('tap')];
@@ -107,7 +107,7 @@ function heard(m: Move, was: Round, now: Round): Cue[] {
 
     // Verdicts everybody has been waiting for
     case 'accuse': case 'order': case 'reveal': case 'choose': return [cue('strike')];
-    case 'guessed': return [cue('stamp')];
+    case 'guessed': case 'turn-over': return [cue('stamp')];
     case 'vote-out': return [cue('bell')];
     case 'wake-next': return b.id === 'werewolf' && b.phase !== 'night' ? [cue('bell')] : [cue('page')];
     case 'ballot': return b.id === 'secret-ballot' && b.phase === 'result' ? [cue('page'), cue('stamp', 160)] : [cue('page')];

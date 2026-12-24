@@ -1,0 +1,79 @@
+{
+  "slug": "straight-face",
+  "name": {
+    "en": "Straight Face",
+    "vi": "Mặt lạnh"
+  },
+  "room": "back-room",
+  "mood": "brave",
+  "hook": {
+    "en": "Say something ridiculous without smiling.",
+    "vi": "Nói câu sến nhất đời mà không được cười."
+  },
+  "minPlayers": 2,
+  "maxPlayers": 10,
+  "props": [],
+  "minutes": 15,
+  "spice": 4,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "The phone picks two people, a line and a way to say it.",
+      "vi": "Máy chọn hai người, một câu và một kiểu nói."
+    },
+    {
+      "en": "One says it. The other asks “Really?”, and it has to be said again.",
+      "vi": "Một người nói. Người kia hỏi “Thiệt không?” thì phải nói lại."
+    },
+    {
+      "en": "Whoever smiles or blushes first takes one sip.",
+      "vi": "Ai cười hoặc đỏ mặt trước thì uống một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "You say it three times at most. If nobody cracks, nobody pays.",
+      "vi": "Nói nhiều nhất ba lần. Không ai cười thì không ai uống."
+    },
+    {
+      "en": "The rest of the table are the judges. A twitch counts.",
+      "vi": "Cả bàn làm trọng tài. Nhếch môi cũng tính là cười."
+    },
+    {
+      "en": "Words and eyes only. No touching.",
+      "vi": "Chỉ nói và nhìn, không đụng vào nhau."
+    },
+    {
+      "en": "It starts off tame and gets bolder as you go.",
+      "vi": "Mấy thẻ đầu còn nhẹ, chơi một hồi mới nóng."
+    },
+    {
+      "en": "If there’s someone you’d rather not be paired with, tell the phone in private.",
+      "vi": "Không muốn ghép với ai thì dặn riêng với máy."
+    }
+  ],
+  "variants": [
+    {
+      "en": "The Japanese original has one line, “I love you”, going round the circle. Laugh and you’re out, and the last one left wins.",
+      "vi": "Bản gốc ở Nhật chỉ có một câu “yêu lắm”, nói vòng quanh bàn. Ai cười thì ra, còn lại một người là thắng."
+    }
+  ],
+  "changed": {
+    "en": "The phone picks the line and how to say it, so it’s different every time.",
+    "vi": "Máy ghép câu với kiểu nói, nên hiếm khi nghe lại y như cũ."
+  },
+  "sources": [
+    "https://smartlog.jp/229458",
+    "https://news.mynavi.jp/article/20230905-2739923/"
+  ],
+  "verified": true,
+  "note": "Dựa trên 愛してるゲーム. Câu và kiểu nói tự viết.",
+  "aka": [
+    "I Love You Game",
+    "Aishiteru Game",
+    "愛してるゲーム"
+  ],
+  "kit": "phone"
+}

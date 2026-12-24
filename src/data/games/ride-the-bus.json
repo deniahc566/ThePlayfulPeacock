@@ -7,8 +7,8 @@
   "room": "card-room",
   "mood": "luck",
   "hook": {
-    "en": "Four guesses, a pyramid, and one unlucky passenger.",
-    "vi": "Đúng liền bốn câu mới được xuống xe."
+    "en": "Get rid of your cards, or you’ll be the one riding the bus.",
+    "vi": "Đúng liền bốn câu là được xuống xe."
   },
   "minPlayers": 3,
   "maxPlayers": 8,
@@ -64,7 +64,7 @@
     },
     {
       "en": "Same number of cards left? Each draws one, and the lowest rides. If the deck runs out, shuffle the cards already turned.",
-      "vi": "Nhiều người còn số bài bằng nhau thì mỗi người rút một lá, lá nhỏ nhất lên xe. Hết bài thì xáo lại mấy lá đã lật."
+      "vi": "Có mấy người cùng ôm nhiều bài nhất thì mỗi người rút một lá, ai nhỏ nhất lên xe. Hết bài thì xáo lại mấy lá đã lật."
     }
   ],
   "variants": [
@@ -82,7 +82,7 @@
     }
   ],
   "changed": {
-    "en": "One sip a time, and the bus stops after three misses. The original counts up to five sips a card and has no limit.",
+    "en": "One sip a time, and the bus stops after three misses. In the original a card can cost you up to five sips, and you keep going until you get all four right.",
     "vi": "Bản gốc phạt tới năm ngụm một lá và chơi tới khi đúng hết mới thôi. Ở đây mỗi lần một ngụm, sai ba lần thì dừng."
   },
   "sources": [

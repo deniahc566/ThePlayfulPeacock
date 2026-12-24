@@ -7,7 +7,7 @@
   "room": "card-room",
   "mood": "bluff",
   "hook": {
-    "en": "Two dice, one cup, no witnesses.",
+    "en": "Roll in secret, then say what you got. You’re allowed to lie.",
     "vi": "Lắc hai viên rồi nói điểm, nói xạo cũng được."
   },
   "minPlayers": 3,
@@ -19,7 +19,7 @@
     },
     {
       "en": "a cup you can’t see through",
-      "vi": "một ly không nhìn xuyên được"
+      "vi": "một cái ly đục, ngoài nhìn vào không thấy"
     }
   ],
   "minutes": 15,
@@ -30,7 +30,7 @@
   "steps": [
     {
       "en": "Roll two dice under the cup and peek.",
-      "vi": "Úp ly lắc hai viên rồi nhìn trộm."
+      "vi": "Úp ly lắc hai viên rồi hé ly coi một mình."
     },
     {
       "en": "Announce a score, true or not. The next player must beat it or call you a liar.",
@@ -55,7 +55,7 @@
       "vi": "Trong ly bằng hoặc cao hơn điểm đã nói thì người mở uống."
     },
     {
-      "en": "Nobody can beat Mia, so the next player either folds for one sip or looks.",
+      "en": "Nobody can beat Mia, so the next player either gives in and takes one sip, or lifts the cup.",
       "vi": "Không điểm nào cao hơn Mia. Gặp Mia thì chịu thua uống một ngụm, hoặc mở ly."
     },
     {
@@ -70,7 +70,7 @@
     },
     {
       "en": "The full game gives everyone six lives instead of sips. Losing to a real Mia costs two.",
-      "vi": "Bản đầy đủ cho mỗi người sáu mạng, không tính ngụm. Thua trước Mia thật thì mất hai mạng."
+      "vi": "Bản đầy đủ thì mỗi người có sáu mạng, không tính ngụm. Gặp Mia thật mà thua thì mất hai mạng."
     }
   ],
   "changed": {

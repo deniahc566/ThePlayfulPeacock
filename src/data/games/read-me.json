@@ -1,0 +1,71 @@
+{
+  "slug": "read-me",
+  "name": {
+    "en": "Read Me",
+    "vi": "Đọc vị"
+  },
+  "room": "back-room",
+  "mood": "brave",
+  "hook": {
+    "en": "See how well your friends really know you.",
+    "vi": "Chơi với nhau lâu vậy, có hiểu nhau không?"
+  },
+  "minPlayers": 3,
+  "maxPlayers": 10,
+  "props": [],
+  "minutes": 20,
+  "spice": 4,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "One person takes the phone and secretly picks one of two answers.",
+      "vi": "Một người cầm máy, lén chọn một trong hai câu trả lời."
+    },
+    {
+      "en": "Everyone else guesses which one it was.",
+      "vi": "Mấy người còn lại đoán xem người đó chọn câu nào."
+    },
+    {
+      "en": "Guess wrong and you take one sip. If everyone gets it right, the person who picked the answer takes it.",
+      "vi": "Đoán sai thì uống một ngụm. Cả bàn đoán đúng hết thì người bị đoán uống."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Swap the question as often as you like. The table never sees what you passed on.",
+      "vi": "Đổi câu mấy lần cũng được, không ai biết bạn né câu nào."
+    },
+    {
+      "en": "It starts off tame and gets bolder as you go.",
+      "vi": "Mấy thẻ đầu còn nhẹ, chơi một hồi mới nóng."
+    },
+    {
+      "en": "If anyone’s asked to leave something out, it won’t come up.",
+      "vi": "Không muốn đụng tới chuyện gì thì dặn riêng với máy, máy sẽ né mấy câu đó."
+    }
+  ],
+  "variants": [
+    {
+      "en": "With paper: everyone writes an answer as if they were that person, then guesses which one is real.",
+      "vi": "Chơi bằng giấy: người tới lượt viết câu trả lời thật, mấy người kia viết thử người đó sẽ trả lời sao, rồi cả bàn đoán tờ nào là thật."
+    }
+  ],
+  "changed": {
+    "en": "You pick from two answers, so nobody has to write anything, and there are no points.",
+    "vi": "Chỉ có hai câu để chọn nên khỏi phải viết. Không tính điểm."
+  },
+  "sources": [
+    "https://gamerules.com/rules/hot-seat/",
+    "https://ultraboardgames.com/hot-seat/game-rules.php"
+  ],
+  "verified": true,
+  "note": "Trò nguyên bản, dựa trên Hot Seat và Newlywed. Câu tự viết.",
+  "aka": [
+    "Hot Seat",
+    "Newlywed",
+    "Hiểu nhau tới đâu"
+  ],
+  "kit": "phone"
+}

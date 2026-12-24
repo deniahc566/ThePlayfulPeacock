@@ -1,5 +1,5 @@
 import { after, mayPair, present, seated } from './house';
-import { allowed } from './decks';
+import { allowed, heatOf, near } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Outcome, Prompt } from './types';
 
@@ -17,6 +17,8 @@ export interface Loaded {
   deed?: string;
   spot?: string;
   whom?: string;
+  /** Throws both people said yes to, which is what warms the dice up. */
+  played: number;
 }
 export type LoadedMove = { type: 'roll' } | { type: 'reroll' } | { type: 'done' } | { type: 'skip' };
 
@@ -27,7 +29,7 @@ const roller = (ctx: Ctx, id: string): string => {
   for (let i = 0; i < ctx.players.length; i++, who = after(ctx.players, who)) if (partners(ctx, who).length) return who;
   return id;
 };
-export const init = (ctx: Ctx, seed: number): Loaded => ({ id: 'loaded-dice', seed, turn: roller(ctx, present(ctx.players)[0]!.id), phase: 'idle', roll: 0 });
+export const init = (ctx: Ctx, seed: number): Loaded => ({ id: 'loaded-dice', seed, turn: roller(ctx, present(ctx.players)[0]!.id), phase: 'idle', roll: 0, played: 0 });
 
 export function move(s: Loaded, m: LoadedMove, ctx: Ctx, decks: LoadedDecks): Outcome<Loaded> {
   if (m.type === 'roll' || m.type === 'reroll') {
@@ -38,13 +40,14 @@ export function move(s: Loaded, m: LoadedMove, ctx: Ctx, decks: LoadedDecks): Ou
       return rest[rng.int(rest.length)]!.id;
     };
     const mates = partners(ctx, s.turn);
-    const deeds = allowed(decks.deeds, ctx.limits);
-    const deed = pick(mates.length ? deeds : deeds.filter((d) => !d.tags?.length), s.deed);
-    const spot = pick(decks.spots, s.spot);
+    const heat = heatOf(s.played, ctx.players);
+    const deeds = near(allowed(decks.deeds, ctx.limits), heat, rng);
+    const deed = pick(mates.length ? deeds : near(allowed(decks.deeds, ctx.limits).filter((d) => !d.tags?.length), heat, rng), s.deed);
+    const spot = pick(near(decks.spots, heat, rng), s.spot);
     const whom = pick(mates.length ? mates : present(ctx.players).filter((p) => p.id !== s.turn), s.whom);
     return { state: { ...s, seed: rng.seed, phase: 'rolled', roll: s.roll + 1, deed, spot, whom } };
   }
-  return { state: { ...s, phase: 'idle', turn: roller(ctx, after(ctx.players, s.turn)), deed: undefined, spot: undefined, whom: undefined }, between: true };
+  return { state: { ...s, played: s.played + (m.type === 'done' ? 1 : 0), phase: 'idle', turn: roller(ctx, after(ctx.players, s.turn)), deed: undefined, spot: undefined, whom: undefined }, between: true };
 }
 
 export const reseat = (s: Loaded, ctx: Ctx): Loaded => {

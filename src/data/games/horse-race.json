@@ -7,7 +7,7 @@
   "room": "card-room",
   "mood": "luck",
   "hook": {
-    "en": "Four aces. One finish line.",
+    "en": "Back a suit and see if its ace gets there first.",
     "vi": "Mỗi lá Át là một con ngựa. Đoán xem con nào về nhất."
   },
   "minPlayers": 3,
@@ -29,7 +29,7 @@
       "vi": "Xếp bốn lá Át thành hàng ngang. Đặt bảy lá dọc bên cạnh làm đường đua."
     },
     {
-      "en": "Everyone backs a suit. Turn the deck: each card moves its suit one step.",
+      "en": "Everyone backs a suit. Turn over cards one at a time, and each one moves the ace of its suit a step.",
       "vi": "Mỗi người chọn một chất. Lật từng lá, ra chất nào thì ngựa đó tiến một bước."
     },
     {
@@ -39,8 +39,8 @@
   ],
   "rules": [
     {
-      "en": "Backers of the winner give one sip to somebody else. Everyone else is safe.",
-      "vi": "Ai chọn trúng ngựa về nhất thì mời một người khác uống một ngụm."
+      "en": "If you backed the winner, give one sip to somebody else. Losing doesn’t cost you anything.",
+      "vi": "Ai chọn trúng ngựa về nhất thì mời một người khác uống một ngụm. Chọn trật thì không sao."
     },
     {
       "en": "If five or more track cards share a suit, shuffle again: that horse can’t win.",
@@ -50,15 +50,15 @@
   "variants": [
     {
       "en": "Face-down track: once every horse has passed a track card, turn it over and the horse of that suit goes back one.",
-      "vi": "Có bản úp bài đường đua. Khi con nào cũng qua một lá rồi thì lật lá đó, con cùng chất lùi một bước."
+      "vi": "Có bản úp mấy lá đường đua. Cả bốn con qua khỏi lá nào thì lật lá đó, con cùng chất phải lùi một bước."
     },
     {
-      "en": "Track length runs from six to twelve cards. In one older version a horse only has to reach the last card.",
+      "en": "The track can be anything from six to twelve cards long. In one older version, the first horse to reach the last card wins.",
       "vi": "Đường đua dài từ sáu đến mười hai lá. Có bản chạm lá cuối là thắng."
     }
   ],
   "changed": {
-    "en": "A flat one-sip prize. The original has players bet a number of drinks and pay half of it before the race.",
+    "en": "The prize is always one sip. In the original you bet a number of drinks and have to get through half of them before the race.",
     "vi": "Bản gốc cược nhiều ngụm và phải uống trước một nửa. Ở đây chỉ một ngụm."
   },
   "sources": [

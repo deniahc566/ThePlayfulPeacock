@@ -1,7 +1,7 @@
 [
-  {"id": "kg01", "en": "Ten seconds: toast the person on your left. If the words don’t come, one sip.", "vi": "Chúc người bên trái một câu. Bí thì uống một ngụm."},
-  {"id": "kg02", "en": "Ten seconds: tell the table what you’d name this bar. If you stall, one sip.", "vi": "Đặt tên quán nhậu nếu bàn này mở chung. Ấp úng thì uống một ngụm."},
-  {"id": "kg03", "en": "Ten seconds: introduce the person on your right as if they were famous. If you stall, one sip.", "vi": "Giới thiệu người bên phải như MC giới thiệu ngôi sao. Bí thì uống một ngụm."},
-  {"id": "kg04", "en": "Ten seconds: one good thing that happened this week. If nothing comes, one sip.", "vi": "Kể một chuyện vui trong tuần này. Nghĩ không ra thì uống một ngụm."},
-  {"id": "kg05", "en": "Ten seconds: confess a harmless crime. If you’re innocent, one sip.", "vi": "Thú nhận một tội nhỏ xíu. Không có tội nào thì uống một ngụm."}
+  {"id": "kg01", "en": "You’ve got ten seconds to toast the person on your left. Can’t think of anything? One sip.", "vi": "Chúc người bên trái một câu. Bí thì uống một ngụm."},
+  {"id": "kg02", "en": "What should we call this bar? You’ve got ten seconds, or it’s one sip.", "vi": "Bàn này mà mở chung quán nhậu thì đặt tên gì? Ấp úng thì uống một ngụm."},
+  {"id": "kg03", "en": "You’ve got ten seconds to introduce the person on your right like they’re famous. Dry up and it’s one sip.", "vi": "Giới thiệu người bên phải như MC giới thiệu ngôi sao. Bí thì uống một ngụm."},
+  {"id": "kg04", "en": "You’ve got ten seconds to tell us one good thing about your week. If there isn’t one, have a sip.", "vi": "Kể một chuyện vui trong tuần này. Nghĩ không ra thì uống một ngụm."},
+  {"id": "kg05", "en": "Own up to a harmless crime, like nicking a pint glass. You’ve got ten seconds. Never done one? Have a sip.", "vi": "Thú nhận một tội nhỏ xíu. Không có tội nào thì uống một ngụm."}
 ]

@@ -19,7 +19,7 @@
     },
     {
       "en": "two table-tennis balls",
-      "vi": "hai quả bóng bàn"
+      "vi": "hai trái bóng bàn"
     },
     {
       "en": "a long table",
@@ -37,7 +37,7 @@
       "vi": "Chia hai đội. Mỗi đầu bàn xếp mười ly thành tam giác, đổ nước lọc."
     },
     {
-      "en": "Take turns throwing. Hit a cup and it comes off the table.",
+      "en": "Take turns throwing. If the ball lands in a cup, that cup comes off the table.",
       "vi": "Thay phiên ném. Trúng ly nào thì bỏ ly đó ra."
     },
     {
@@ -48,18 +48,18 @@
   "rules": [
     {
       "en": "When your cup is hit, one person on your team takes one sip from their own glass.",
-      "vi": "Ly bên mình bị trúng thì một người trong đội uống một ngụm trong ly của mình."
+      "vi": "Đội nào bị trúng ly thì một người trong đội uống một ngụm, uống bằng ly riêng của mình."
     },
     {
       "en": "Elbows stay behind the edge of the table.",
-      "vi": "Khuỷu tay không được qua mép bàn."
+      "vi": "Cùi chỏ không được qua khỏi mép bàn."
     },
     {
-      "en": "A bounced ball may be swatted away. If it lands anyway, two cups come off.",
+      "en": "If the ball bounces, the other side can swat it away. If it still goes in, two cups come off.",
       "vi": "Bóng nảy trên bàn thì được gạt. Gạt không kịp mà bóng vào ly thì bỏ hai ly."
     },
     {
-      "en": "If both teammates score in a turn, they throw again.",
+      "en": "Two people from the team throw each turn, one ball each. If both go in, they throw again.",
       "vi": "Hai người cùng đội đều ném trúng thì được ném thêm lượt nữa."
     }
   ],
@@ -70,7 +70,7 @@
     }
   ],
   "changed": {
-    "en": "Water in the cups, and sips from your own glass. It’s cleaner, and nobody has to empty a cup.",
+    "en": "The cups have water in them and you sip from your own glass. It’s cleaner, and nobody has to empty a cup.",
     "vi": "Bản gốc trúng ly nào phải uống hết ly đó. Ở đây ly trên bàn chỉ đựng nước lọc, mỗi lần uống một ngụm từ ly của mình."
   },
   "sources": [

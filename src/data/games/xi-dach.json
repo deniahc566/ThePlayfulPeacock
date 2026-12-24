@@ -33,13 +33,13 @@
       "vi": "Lần lượt rút thêm hoặc dằn. Từ 16 điểm mới được dằn."
     },
     {
-      "en": "The dealer goes last and compares with each player. The loser of each pair takes one sip.",
+      "en": "The dealer goes last, then compares hands with each player. Whoever loses takes one sip.",
       "vi": "Nhà cái rút sau cùng rồi so với từng người. Ai thua thì uống một ngụm."
     }
   ],
   "rules": [
     {
-      "en": "Cut the deck for the first deal: highest card is the dealer.",
+      "en": "To see who deals first, everyone cuts the deck. Highest card deals.",
       "vi": "Mỗi người rút một lá, lá lớn nhất làm cái trước."
     },
     {
@@ -51,11 +51,11 @@
       "vi": "Hai lá Át là xì bàng, lớn nhất. Át với lá 10 điểm là xì dách, lớn nhì. Có thì lật liền."
     },
     {
-      "en": "Five cards that total under 21 is ngu linh, and wins. Five cards that make exactly 21 count as an ordinary 21.",
-      "vi": "Năm lá mà dưới 21 điểm là ngũ linh, thắng luôn. Năm lá đúng 21 thì tính như 21 thường."
+      "en": "Five cards that come to less than 21 are called ngu linh. They beat everything except two aces, or an ace with a ten-point card. Five cards that make exactly 21 are just an ordinary 21.",
+      "vi": "Năm lá mà dưới 21 điểm là ngũ linh, chỉ thua xì bàng và xì dách. Năm lá đúng 21 thì tính như 21 thường."
     },
     {
-      "en": "Over 21 loses. A tie costs nobody anything, and so does going over together with the dealer. The deal then moves on.",
+      "en": "Go over 21 and you lose. But if the dealer goes over too, or you tie, nobody drinks. Someone else deals the next round.",
       "vi": "Quá 21 là quắc, thua. Hòa hoặc cùng quắc với nhà cái thì không ai uống. Hết ván đổi nhà cái."
     },
     {
@@ -63,7 +63,7 @@
       "vi": "Nhà cái thua bao nhiêu người cũng uống một ngụm thôi."
     },
     {
-      "en": "Sips only. This is never played for money here.",
+      "en": "We only play for sips here, never money.",
       "vi": "Không chơi ăn tiền."
     }
   ],
@@ -74,7 +74,7 @@
     }
   ],
   "changed": {
-    "en": "One sip for any loss, and one a round for the dealer. The bar version charges two for going over 21.",
+    "en": "However you lose, it’s one sip, and the dealer takes one a round at most. In the bar version, going over 21 costs two.",
     "vi": "Thua kiểu nào cũng một ngụm. Quán bar hay phạt hai ngụm khi quắc."
   },
   "sources": [
