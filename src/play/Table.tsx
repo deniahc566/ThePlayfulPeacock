@@ -20,6 +20,8 @@ import { bombView } from './games/NumberBomb';
 import { kingsView } from './games/KingsCup';
 import { redBlackView } from './games/RedBlack';
 import { shipView } from './games/ShipCrew';
+import { LiarBid, liarView } from './games/LiarsDice';
+import { MiaClaim, miaView } from './games/Mia';
 import { splitView } from './games/Split';
 import { tapView } from './games/Tap';
 import { threeManView } from './games/ThreeMan';
@@ -39,7 +41,7 @@ const IDLE: Move['type'][] = ['aim', 'suspect'];
 const GUARD_MS = 320;
 const KEEP_UNDO = 20;
 
-const CUES: Partial<Record<Move['type'], Sound>> = { flip: 'card', draw: 'card', roll: 'dice', open: 'lamp', reveal: 'card', lift: 'dice', guess: 'tick', order: 'bell', 'flip-coin': 'clink', ballot: 'card', close: 'bell', step: 'card', sip: 'clink', spin: 'lamp' };
+const CUES: Partial<Record<Move['type'], Sound>> = { flip: 'card', draw: 'card', roll: 'dice', open: 'lamp', reveal: 'card', lift: 'dice', guess: 'tick', order: 'bell', 'flip-coin': 'clink', ballot: 'card', close: 'bell', step: 'card', say: 'dice', trust: 'dice', doubt: 'lamp', bid: 'dice', 'call-bluff': 'lamp', sip: 'clink', spin: 'lamp' };
 
 const MAX = 12;
 const join = (d: Door, w: Wishes): Door => ({ ...d, limits: [...new Set([...d.limits, ...w.limits])], apart: [...d.apart, ...w.apart] });
@@ -241,6 +243,8 @@ export function Table(props: {
     game.id === 'the-informant' && game.phase === 'deal' ? <InformantDeal key={game.turn + game.wordId} s={game} {...eyes} />
     : game.id === 'paranoia' && game.phase === 'read' ? <ParanoiaRead key={game.turn + game.questionId} s={game} {...eyes} />
     : game.id === 'secret-ballot' && game.phase === 'vote' ? <BallotVote key={game.turn + game.questionId} s={game} {...eyes} />
+    : game.id === 'mia' && game.phase === 'claim' ? <MiaClaim key={game.turn + game.seed} s={game} {...eyes} />
+    : game.id === 'liars-dice' && game.phase === 'bid' ? <LiarBid key={`${game.turn}-${game.seed}-${game.bid?.n}-${game.bid?.face}`} s={game} {...eyes} />
     : null;
   if (secret) return <>{secret}{menu}</>;
 
@@ -253,6 +257,8 @@ export function Table(props: {
     case 'horse-race': view = horseView({ ...vp, s: game }); break;
     case 'three-man': view = threeManView({ ...vp, s: game }); break;
     case 'kings-cup': view = kingsView({ ...vp, s: game }); break;
+    case 'mia': view = miaView({ ...vp, s: game }); break;
+    case 'liars-dice': view = liarView({ ...vp, s: game }); break;
     case 'closing-time': view = closingView({ ...vp, s: game }, dark); break;
     case 'truth-or-drink': view = truthView({ ...vp, s: game }); break;
     case 'wheel-of-vice': view = wheelView({ ...vp, s: game }, settled); break;
@@ -276,7 +282,7 @@ export function Table(props: {
       <Stage
         slug={info.slug} paper={view.paper} lang={settings.lang} dark={view.dark} top={top} actions={view.actions}
         // When the lights come back, a thumb still passing the phone must not press Done.
-        hold={closing?.phase === 'closed' ? `lights-${dark}` : ['the-informant', 'secret-ballot', 'paranoia'].includes(game.id) && 'phase' in game ? game.phase : undefined}
+        hold={closing?.phase === 'closed' ? `lights-${dark}` : ['the-informant', 'secret-ballot', 'paranoia', 'mia', 'liars-dice'].includes(game.id) && 'phase' in game ? game.phase : undefined}
         holdMs={closing ? 1000 : undefined}
       >
         {view.body}
