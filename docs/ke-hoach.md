@@ -45,14 +45,19 @@ Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Ph
 | Giới hạn mỗi người | Quá 6 ngụm có cồn trong 1 giờ thì đổi sang nước lọc | `src/engine/house.ts` |
 | Vòng nước cả bàn | Mỗi 20 phút, hoặc khi trung bình 3 ngụm mỗi người uống | `src/engine/house.ts` |
 | Giờ đóng cửa | 18 đến 45 giây, chế độ chậm 45 đến 90 giây | `src/engine/closing.ts` |
-| Tài xỉu | Ba viên giống nhau thì cả bàn nâng ly. Sòng bài tính nhà cái thắng | `src/engine/split.ts` |
+| Tài xỉu | Ba viên giống nhau thì cả bàn nâng ly, kể cả người cầm xí ngầu. Sòng bài tính nhà cái thắng | `src/engine/split.ts` |
 | Kẻ mạo danh | Bị bắt thì được đoán từ khóa một lần để thoát | `src/engine/informant.ts` |
 | Đỏ hay đen | Cả bàn sai thì nhà cái trả thay. Nguồn không nói rõ trả thay hay trả thêm | `src/engine/redblack.ts` |
 | Ship Captain Crew | Ít hàng nhất trả. Wikipedia ghi mọi người trừ người thắng đều uống | `src/engine/ship.ts` |
-| Phiếu kín | Nhà cái bỏ thêm một phiếu để tổng số không bao giờ là "tất cả" hay "không ai", nên không ai bị lộ | `src/engine/ballot.ts` |
+| Bầu cua | Từ hai người chọn trở lên mà ai cũng trúng thì người cầm bát trả | `src/engine/baucua.ts` |
+| Số bom | Khoảng mở ra ngẫu nhiên, còn một số thì hết ván, không ai bị ép chọn trúng bom | `src/engine/bomb.ts` |
+| Phiếu kín | Nhà cái bỏ thêm hai phiếu bí mật, nên không ai suy chắc được người khác bỏ gì | `src/engine/ballot.ts` |
 | Hỏi ai lái xe | Mỗi đêm một lần, sau 8 tiếng hỏi lại | `src/play/store.ts` |
 | Nút "Chọn giúp một trò" | Chỉ chọn trò mức 1 đến 3, không bao giờ tự đưa vào Phòng trong | `src/site/Home.tsx` |
-| Phòng trong | Một người từ chối là không vào, máy không nói ai từ chối | `src/play/Consent.tsx` |
+| Phòng trong | Một người từ chối là không vào, máy không nói ai từ chối. Đồng ý một lần dùng cho các trò cùng mức hoặc nhẹ hơn, tới khi đóng tab. Giới hạn đổi được giữa chừng | `src/play/Consent.tsx` |
+| Đừng ghép tôi với ai | Mỗi người chọn riêng, máy không ghép hai người đó và không nói ra | `src/engine/house.ts` |
+| Số ngụm | Tính chung cả đêm, đổi trò không tính lại từ đầu, xóa sau 8 tiếng. Chỉ nằm trên máy | `src/play/store.ts` |
+| Màn chỉ một người xem | Nửa giây đầu không nhận bấm, để bấm đúp không lật bài người sau | `src/play/parts.tsx` |
 
 Con số 6 ngụm, 20 phút và 3 ngụm là lựa chọn thiết kế, không lấy từ khuyến cáo y tế.
 
@@ -68,7 +73,7 @@ Con số 6 ngụm, 20 phút và 3 ngụm là lựa chọn thiết kế, không l
 
 ## Trang Giờ về
 
-Bốn việc trước khi tan cuộc, rồi chọn cho từng người về bằng gì. Chỉ người lái xe hoặc người không uống mới có lựa chọn tự lái. Không lưu lại gì. Câu "chỉ có thời gian mới giải rượu" dẫn nguồn NIAAA.
+Bốn việc trước khi tan cuộc, rồi chọn cho từng người về bằng gì. Chỉ người không uống ngụm có cồn nào trong đêm mới có lựa chọn tự lái, kể cả khi họ được đánh dấu lái xe. Không ai lái thì lựa chọn "Đi với người lái" cũng mất. Không lưu lại gì. Câu "chỉ có thời gian mới giải rượu" dẫn nguồn NIAAA.
 
 ## Cho Google và trợ lý AI
 
@@ -79,6 +84,7 @@ Bốn việc trước khi tan cuộc, rồi chọn cho từng người về bằ
 
 ## Chưa kiểm được
 
+- Đã chơi thử cả 19 trò bằng trợ lý AI đóng vai người chơi, không phải người thật.
 - Chưa thử trên điện thoại thật, chưa thử trong phòng tối với 4 đến 6 người.
 - Âm thanh đã nối vào nhưng chưa ai nghe thử.
 - Chưa thử trên Safari, mới chạy bằng Chromium.

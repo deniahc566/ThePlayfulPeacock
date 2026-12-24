@@ -42,8 +42,12 @@
       "vi": "Chỉ xem bài của mình một lần rồi giấu đi."
     },
     {
-      "en": "Called and lying: you pay. Called and honest: they pay. Show the card to prove it.",
-      "vi": "Bị bắt mà nói dối thì bạn trả. Bị bắt mà nói thật thì người bắt trả. Lật lá đó ra để chứng minh."
+      "en": "A match is a card of the same rank as the one just turned.",
+      "vi": "Lá trùng là lá cùng số với lá vừa lật."
+    },
+    {
+      "en": "Called and lying: you pay. Called and honest: they pay. Show the card to prove it, then set it aside.",
+      "vi": "Bị bắt mà nói dối thì bạn trả. Bị bắt mà nói thật thì người bắt trả. Lật lá đó ra để chứng minh, rồi bỏ riêng ra ngoài."
     },
     {
       "en": "The game ends when the top card is turned.",

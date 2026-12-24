@@ -20,6 +20,18 @@ describe('catalogue filters', () => {
     expect(slugs('ring of fire')).toEqual(['kings-cup']);
     expect(slugs('ma soi')[0]).toBe('werewolf');
     expect(slugs('liars')[0]).toBe('liars-dice');
+    expect(slugs('xúc xắc').sort()).toEqual(slugs('xí ngầu').sort());
+    expect(slugs('xuc xac').length).toBeGreaterThan(2);
+    expect(slugs('thật hay thách')).toContain('spin-the-bottle');
+    expect(slugs('thuỷ thủ')).toEqual(['ship-captain-crew']);
+  });
+  it('match from the start of a word, and keep the accents that were typed', () => {
+    const slugs = (q: string) => search(everything, { ...NONE, q }, 'vi').map((g) => g.slug);
+    expect(slugs('sâm')).toEqual([]);
+    expect(slugs('acket')).toEqual([]);
+  });
+  it('answer "no alcohol" with every game', () => {
+    for (const q of ['không cồn', 'khong con', 'no alcohol', 'non-alcoholic']) expect(search(everything, { ...NONE, q }, 'vi')).toHaveLength(everything.length);
   });
   it('only return games that fit', () => {
     for (let n = 2; n <= 20; n++)

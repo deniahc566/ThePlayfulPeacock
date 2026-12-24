@@ -1,4 +1,4 @@
-import type { Payment, PayKind, Player } from './types';
+import type { Ctx, Payment, PayKind, Player } from './types';
 
 const HOUR = 60 * 60 * 1000;
 
@@ -9,6 +9,15 @@ export const WATER_EVERY_MS = 20 * 60 * 1000;
 export const WATER_EVERY_SIPS = 3;
 
 export const present = (players: Player[]): Player[] => players.filter((p) => !p.away);
+
+/** False when either of the two asked, in private, not to be paired with the other. */
+export const mayPair = (ctx: Ctx, a: string, b: string): boolean =>
+  a !== b && !ctx.apart?.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+/** Whether the phone can still pick two people at this table, leaving `out` aside. */
+export const anyPair = (ctx: Ctx, out?: string): boolean => {
+  const here = present(ctx.players).filter((p) => p.id !== out);
+  return here.some((a) => here.some((b) => mayPair(ctx, a.id, b.id)));
+};
 
 export function payKind(player: Player, ledger: Payment[], now: number): PayKind {
   if (player.role !== 'drinks') return 'soft';

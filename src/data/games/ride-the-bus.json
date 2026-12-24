@@ -42,6 +42,10 @@
       "vi": "Để bốn lá của mình ngửa trước mặt. Át là lớn nhất."
     },
     {
+      "en": "Third card: in between means its number falls between your first two. Anything else is outside.",
+      "vi": "Lá thứ ba: số nằm giữa hai lá đầu là trong, không thì là ngoài."
+    },
+    {
       "en": "A wrong guess is one sip. A right one lets you give a sip away.",
       "vi": "Đoán sai trả một ngụm. Đoán đúng được giao một ngụm."
     },
@@ -56,6 +60,10 @@
     {
       "en": "Three misses and the ride is over, whatever happens.",
       "vi": "Sai ba lần thì xe dừng, dù chưa qua hết."
+    },
+    {
+      "en": "Same number of cards left? Each draws one, and the lowest rides. If the deck runs out, shuffle the cards already turned.",
+      "vi": "Nhiều người còn số bài bằng nhau thì mỗi người rút một lá, thấp nhất lên xe. Hết bài thì xáo lại những lá đã lật."
     }
   ],
   "variants": [

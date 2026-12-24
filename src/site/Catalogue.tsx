@@ -5,7 +5,7 @@ import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
 import { Title } from '../posters/type';
 import { Frame, Hung } from './bits';
-import { KITS, NONE, TIMES, parse, parts, search, serialize, type Filters } from './filter';
+import { KITS, NONE, TIMES, parse, parts, search, serialize, wantsSoft, type Filters } from './filter';
 import { nav, url } from './nav';
 
 const flip = <T,>(list: T[], x: T): T[] => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
@@ -93,7 +93,7 @@ export default function Catalogue({ lang }: { lang: Lang }) {
             <button type="button" class="filter-btn" onClick={() => setOpen(true)}>{s.filters}{active.filter((a) => a.key !== 'q').length > 0 && <b>{active.filter((a) => a.key !== 'q').length}</b>}</button>
           </div>
           <div class="active">
-            <p role="status">{s.count(list.length)}</p>
+            <p role="status">{s.count(list.length)}{wantsSoft(f.q) && `. ${s.noAlcohol}`}</p>
             {active.map((a) => <button key={a.key} type="button" aria-label={s.drop(name(a.key))} onClick={() => set(a.without)}>{name(a.key)}<span aria-hidden="true"> ×</span></button>)}
             {active.length > 1 && <button type="button" class="all" onClick={() => set(NONE)}>{s.clear}</button>}
           </div>

@@ -24,8 +24,8 @@
   "play": "rules-only",
   "steps": [
     {
-      "en": "One person runs the game. Deal secret roles: two or three wolves, the rest villagers.",
-      "vi": "Một người làm quản trò. Chia vai kín: hai hoặc ba sói, còn lại là dân làng."
+      "en": "One person runs the game and has no role. Deal secret roles to the rest: one to three wolves, everyone else a villager.",
+      "vi": "Một người làm quản trò, không có vai. Chia vai kín cho những người còn lại: một đến ba sói, ai còn lại là dân làng."
     },
     {
       "en": "Night: everyone shuts their eyes. The wolves open theirs and point at a victim.",
@@ -38,12 +38,16 @@
   ],
   "rules": [
     {
-      "en": "Two wolves for up to 11 players, three from 12. An ace can mark a wolf.",
-      "vi": "Tới 11 người thì hai sói, từ 12 người thì ba sói. Dùng lá Át làm sói cũng được."
+      "en": "Not counting whoever runs the game: one wolf for 6 to 8 players, two for 9 to 14, three from 15. An ace can mark a wolf.",
+      "vi": "Không tính quản trò: 6 đến 8 người chơi thì một sói, 9 đến 14 người thì hai sói, từ 15 người thì ba sói. Dùng lá Át làm sói cũng được."
     },
     {
-      "en": "Whoever is out, by night or by vote, takes one sip and says nothing more.",
-      "vi": "Ai bị loại, dù ban đêm hay do bỏ phiếu, trả một ngụm rồi im lặng tới hết ván."
+      "en": "Whoever is out, by night or by vote, shows their role, takes one sip and says nothing more.",
+      "vi": "Ai bị loại, dù ban đêm hay do bỏ phiếu, thì lật vai, trả một ngụm rồi im lặng tới hết ván."
+    },
+    {
+      "en": "A tied vote sends nobody out. Night falls again.",
+      "vi": "Hòa phiếu thì không ai bị loại, trời lại tối."
     },
     {
       "en": "The village wins when every wolf is out. The wolves win once they equal the villagers.",
@@ -56,8 +60,8 @@
   ],
   "variants": [
     {
-      "en": "Tables differ on whether you reveal your role when you’re out, and on how a tied vote is settled.",
-      "vi": "Mỗi nơi một khác: bị loại có lộ vai không, và hòa phiếu thì xử thế nào."
+      "en": "Some tables keep the role of whoever is out hidden, or vote again between the two who tied.",
+      "vi": "Có nơi không cho lộ vai người bị loại, hoặc bỏ phiếu lại giữa hai người hòa nhau."
     }
   ],
   "sources": [
@@ -65,7 +69,7 @@
     "https://www.hangoverhk.com/drink-games/killer-mafia"
   ],
   "verified": true,
-  "note": "Mới. Cơ chế dân gian Mafia/Werewolf. Ma Sói cũng là tên bán ở Việt Nam của hộp The Werewolves of Millers Hollow, nên không dùng hình, nhân vật hoặc chữ của hộp đó.",
+  "note": "Mới. Cơ chế dân gian Mafia/Werewolf. Ma Sói cũng là tên bán ở Việt Nam của hộp The Werewolves of Millers Hollow, nên không dùng hình, nhân vật hoặc chữ của hộp đó. Số sói chọn theo phép tính bỏ phiếu ngẫu nhiên: sáu người chơi với hai sói thì dân thắng 13%, với một sói thì 47%.",
   "aka": [
     "Mafia",
     "Killer"

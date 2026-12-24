@@ -2,7 +2,7 @@ import { SYMBOLS, picking, type BauCua } from '../../engine/baucua';
 import { present } from '../../engine/house';
 import { SYMBOL } from '../../posters/symbols';
 import { Title } from '../../posters/type';
-import { Bill, Btn, PayList, Who, nameOf } from '../parts';
+import { Bill, Btn, Name, PayList, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
 type Beast = (typeof SYMBOLS)[number];
@@ -16,7 +16,7 @@ export function bauCuaView({ s, ctx, ledger, t, send }: ViewProps<BauCua>): View
 
   if (s.phase === 'result') {
     const picked = Object.values(s.picks).some(Boolean);
-    const line = !picked ? t.bcNone : s.payers.length ? t.bcMiss : t.bcHit;
+    const line = !picked ? t.bcNone : s.sweep ? t.bcSweep : s.payers.length ? t.bcMiss : t.bcHit;
     return {
       say: `${s.dice!.map((d) => t.sym[d]).join(', ')}. ${line}`,
       body: (
@@ -50,7 +50,7 @@ export function bauCuaView({ s, ctx, ledger, t, send }: ViewProps<BauCua>): View
             <button key={sym} type="button" data-beast={sym} disabled={!who} onClick={() => send({ type: 'pick', symbol: sym })}>
               <Beast s={sym} />
               <span>{t.sym[sym]}</span>
-              <small>{on(sym).map((p) => <i key={p.id}>{p.name}</i>)}</small>
+              <small>{on(sym).map((p) => <i key={p.id}><Name of={p.name} among={ctx.players} max={10} /></i>)}</small>
             </button>
           ))}
         </div>

@@ -68,6 +68,8 @@ export interface Ctx {
   players: Player[];
   /** Union of everyone's private limits. Prompts carrying any of these are never drawn. */
   limits: LimitTag[];
+  /** Pairs the phone must not put together, in no order and without saying who asked. */
+  apart?: [string, string][];
 }
 
 /** What a move did, beyond the new state. */

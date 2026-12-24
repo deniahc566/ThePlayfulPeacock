@@ -1,5 +1,5 @@
 import type { Round } from '../engine/session';
-import type { Lang, Player } from '../engine/types';
+import type { Lang, LimitTag, Payment, Player } from '../engine/types';
 
 export interface Settings {
   lang: Lang;
@@ -8,18 +8,18 @@ export interface Settings {
 }
 
 // Storage can be blocked (private mode, embedded preview). The game must still run.
-const read = <T>(key: string): T | undefined => {
+const read = <T>(key: string, from: () => Storage = () => localStorage): T | undefined => {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = from().getItem(key);
     return raw ? (JSON.parse(raw) as T) : undefined;
   } catch {
     return undefined;
   }
 };
-const write = (key: string, value: unknown) => {
+const write = (key: string, value: unknown, to: () => Storage = () => localStorage) => {
   try {
-    if (value === undefined) localStorage.removeItem(key);
-    else localStorage.setItem(key, JSON.stringify(value));
+    if (value === undefined) to().removeItem(key);
+    else to().setItem(key, JSON.stringify(value));
   } catch {
     /* nothing to do */
   }
@@ -29,11 +29,39 @@ export const loadPlayers = () => read<Player[]>('table.v1');
 export const savePlayers = (p: Player[]) => write('table.v1', p);
 /** Seats hold for the night. After eight hours the coat check asks again who is driving. */
 export const takeSeats = () => write('seated.v1', Date.now());
-export const seatedTonight = () => Date.now() - (read<number>('seated.v1') ?? 0) < 8 * 60 * 60 * 1000;
+const NIGHT = 8 * 60 * 60 * 1000;
+export const seatedTonight = () => Date.now() - (read<number>('seated.v1') ?? 0) < NIGHT;
+
+/**
+ * Who took a sip, when, and what was in it, across every game of the night. The hourly cap, the water
+ * round and the last call read it. It never says which game it was, and nothing on screen adds it up.
+ */
+export interface Night {
+  ledger: Payment[];
+  waterAt: number;
+}
+export function loadNight(now = Date.now()): Night {
+  const n = read<Night>('night.v1');
+  const ledger = (n?.ledger ?? []).filter((x) => now - x.at < NIGHT);
+  return { ledger, waterAt: n && now - n.waterAt < NIGHT ? n.waterAt : now };
+}
+export const saveNight = (n: Night) => write('night.v1', n);
 
 export const loadSettings = () => read<Settings>('settings.v1');
 export const saveSettings = (s: Settings) => write('settings.v1', s);
 
-/** Only levels 1-3 are kept for resuming. Back Room games leave nothing behind. */
+/**
+ * The Back Room asks once an evening, not once a game. Kept until the tab closes: how far each person agreed to go,
+ * and what the whole table leaves out, never whose wish it was.
+ */
+export interface Door {
+  agreed: Record<string, number>;
+  limits: LimitTag[];
+  apart: [string, string][];
+}
+export const loadDoor = (): Door => read<Door>('room.v1', () => sessionStorage) ?? { agreed: {}, limits: [], apart: [] };
+export const saveDoor = (d: Door) => write('room.v1', d, () => sessionStorage);
+
+/** Only levels 1-3 are kept for resuming. Which Back Room game was played, and what came up, is never written down. */
 export const loadRound = () => read<Round>('round.v1');
 export const saveRound = (r: Round | undefined) => write('round.v1', r);

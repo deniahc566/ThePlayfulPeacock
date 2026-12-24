@@ -54,8 +54,16 @@
       "vi": "Đổ đôi: đưa xí ngầu cho một người đổ lại. Nếu lại ra đôi thì bạn trả, không thì họ trả."
     },
     {
-      "en": "Three Man passes the hat on when they roll a 3 themselves.",
-      "vi": "Người số ba tự đổ ra 3 thì được chuyển mũ cho người khác."
+      "en": "If a roll fits two rules, both count, but nobody pays more than one sip for one roll.",
+      "vi": "Một lần đổ trúng hai luật thì tính cả hai, nhưng mỗi người chỉ trả nhiều nhất một ngụm cho một lần đổ."
+    },
+    {
+      "en": "Three Man passes the hat on after rolling a 3 themselves, or after paying three times.",
+      "vi": "Người số ba được chuyển mũ khi tự đổ ra 3, hoặc khi đã trả ba lần."
+    },
+    {
+      "en": "The game is over once the hat has changed heads three times.",
+      "vi": "Mũ đổi đầu ba lần là hết ván."
     }
   ],
   "variants": [
@@ -69,8 +77,8 @@
     }
   ],
   "changed": {
-    "en": "One sip a time. The original counts the total on the dice when doubles are handed over, up to twelve.",
-    "vi": "Mỗi lần một ngụm. Bản gốc phạt theo tổng xí ngầu khi đổ đôi, có thể tới mười hai."
+    "en": "One sip a time, and the hat moves on after three. The original counts the total on the dice when doubles are handed over, up to twelve, and one unlucky person can wear the hat all night.",
+    "vi": "Mỗi lần một ngụm, và trả ba lần thì được chuyển mũ. Bản gốc phạt theo tổng xí ngầu khi đổ đôi, có thể tới mười hai, và một người xui có thể đội mũ cả buổi."
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Three_man",

@@ -22,7 +22,7 @@ export const gameSchema = z
     play: z.enum(['one-phone', 'many-phones', 'rules-only']),
     steps: z.array(text).length(3),
     /** One rule per card, die or number, for games that are a list. */
-    table: z.array(z.object({ on: z.string().max(3), en: z.string().min(1).max(60), vi: z.string().min(1).max(60) }).strict()).optional(),
+    table: z.array(z.object({ on: z.string().max(3), en: z.string().min(1).max(110), vi: z.string().min(1).max(110) }).strict()).optional(),
     rules: z.array(text).min(1),
     /** Where sources or regions disagree. */
     variants: z.array(text).optional(),

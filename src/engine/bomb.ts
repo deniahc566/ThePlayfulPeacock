@@ -23,7 +23,9 @@ function hide(seed: number, turn: string): Bomb {
   const rng = new Rng(seed);
   // Never on the very edge, so the first guess can't be a free win.
   const secret = rng.int(TOP - 2) + 2;
-  return { id: 'number-bomb', seed: rng.seed, turn, phase: 'guess', secret, low: 1, high: TOP, aim: TOP / 2, payers: [] };
+  // The dial starts anywhere. Always starting in the middle would play the best move for everybody.
+  const aim = rng.int(TOP) + 1;
+  return { id: 'number-bomb', seed: rng.seed, turn, phase: 'guess', secret, low: 1, high: TOP, aim, payers: [] };
 }
 export const init = (ctx: Ctx, seed: number): Bomb => hide(seed, present(ctx.players)[0]!.id);
 
@@ -35,8 +37,11 @@ export function move(s: Bomb, m: BombMove, ctx: Ctx): Outcome<Bomb> {
     if (m.n === s.secret) return { state: { ...s, phase: 'boom', last, payers: [s.turn] } };
     const low = m.n > s.secret ? s.low : m.n + 1;
     const high = m.n > s.secret ? m.n - 1 : s.high;
-    return { state: { ...s, low, high, aim: Math.floor((low + high) / 2), last, turn: after(ctx.players, s.turn) } };
+    const rng = new Rng(s.seed);
+    return { state: { ...s, low, high, aim: low + rng.int(high - low + 1), seed: rng.seed, last, turn: after(ctx.players, s.turn) } };
   }
+  // One number left and nobody has to say it: skipping ends the round, free, and the next person opens the next one.
+  if (s.phase === 'guess' && m.type === 'skip' && s.low === s.high) return { state: { ...s, phase: 'boom', turn: after(ctx.players, s.turn), payers: [] } };
   // Skipping mid-round only passes the turn along. Whoever hit the number opens the next round.
   if (s.phase === 'guess') return { state: m.type === 'skip' ? { ...s, turn: after(ctx.players, s.turn) } : s };
   return { state: hide(s.seed, s.turn), paid: m.type === 'settle' ? s.payers : [], between: true };

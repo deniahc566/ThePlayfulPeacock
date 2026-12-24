@@ -14,8 +14,9 @@ import * as informant from '../src/engine/informant';
 import * as loaded from '../src/engine/loaded';
 import { Rng } from '../src/engine/rng';
 import { fill } from '../src/play/games/TheBoss';
+import { brief, briefAt, tidy } from '../src/play/names';
 import * as redblack from '../src/engine/redblack';
-import { play, reseat, start, waterServed, type Move, type Round } from '../src/engine/session';
+import { play, reseat, sealed, start, waterServed, type Move, type Round } from '../src/engine/session';
 import * as ship from '../src/engine/ship';
 import * as split from '../src/engine/split';
 import type { Ctx, GameId, LimitTag, Player } from '../src/engine/types';
@@ -129,6 +130,15 @@ describe('house dealer', () => {
       expect(s.kings).toBe(4);
     }
   });
+  it('takes a sip for a broken rule between cards, and the turn stays put', () => {
+    const s = { ...dealer.init(four, 1, decks.dealer), rule: { id: 'rl01', by: 'a' } };
+    let f = dealer.move(s, { type: 'foul' }, four, decks.dealer).state;
+    f = dealer.move(f, { type: 'payer', player: 'd' }, four, decks.dealer).state;
+    const o = dealer.move(f, { type: 'settle' }, four, decks.dealer);
+    expect(o.paid).toEqual(['d']);
+    expect(o.state).toMatchObject({ phase: 'back', turn: s.turn, payers: [], deck: s.deck });
+    expect(dealer.move(dealer.init(four, 1, decks.dealer), { type: 'foul' }, four, decks.dealer).state.phase).toBe('back');
+  });
   it('partners pay together', () => {
     const s = { ...dealer.init(four, 1, decks.dealer), pair: ['a', 'b'] as [string, string], payers: ['b'] };
     expect(dealer.payersOf(s, four).sort()).toEqual(['a', 'b']);
@@ -160,6 +170,11 @@ describe('private limits', () => {
     expect(allowed(decks.bottle.dares, tags).length).toBeGreaterThanOrEqual(5);
     expect(allowed(decks.boss, tags).length).toBeGreaterThanOrEqual(6);
     expect(allowed(decks.dice.deeds, tags).length).toBeGreaterThanOrEqual(3);
+  });
+  it('cover every card that is plainly about love, kisses or touching', () => {
+    const all = [decks.questions, decks.wheel.truths, decks.wheel.dares, decks.paranoia, decks.neverDark, decks.ballot, decks.bottle.truths, decks.bottle.dares, decks.boss, decks.dice.deeds].flat();
+    const love = /\b(exe?s?|crush|dat(e|ing|es)|kiss(ed|es)?|break-up|lover|relationship|single|flirt\w*|seduc\w*)\b/i;
+    expect(all.filter((q) => love.test(q.en) && !q.tags?.some((t) => ['ex', 'flirt'].includes(t))).map((q) => q.id)).toEqual([]);
   });
   it('a barred prompt is never drawn', () => {
     const ctx: Ctx = { ...four, limits: ['touch', 'flirt', 'ex'] };
@@ -215,7 +230,15 @@ describe('bau cua', () => {
       expect(baucua.picking(s, four)).toBeUndefined();
       expect(s.picks).toEqual({ b: 'deer', c: 'crab', d: 'fish' });
       s = baucua.move(s, { type: 'lift' }, four).state;
-      expect(s.payers).toEqual(['b', 'c', 'd'].filter((id) => !s.dice!.includes(s.picks[id]!)));
+      const misses = ['b', 'c', 'd'].filter((id) => !s.dice!.includes(s.picks[id]!));
+      expect(s.payers).toEqual(misses.length ? misses : ['a']);
+    }
+  });
+  it('a lone pick that hits costs the bowl nothing', () => {
+    for (let seed = 1; seed < 60; seed++) {
+      let s = baucua.move(baucua.init(four, seed), { type: 'pick', symbol: 'deer' }, four).state;
+      for (let i = 0; i < 2; i++) s = baucua.move(s, { type: 'pass-pick' }, four).state;
+      expect(baucua.move(s, { type: 'lift' }, four).state.payers).not.toContain('a');
     }
   });
 });
@@ -234,6 +257,15 @@ describe('number bomb', () => {
       }
       expect(s.phase).toBe('boom');
     }
+  });
+  it('with one number left, skipping ends the round for free and the next person opens', () => {
+    const last = { ...bomb.init(four, 1), low: 40, high: 40, secret: 40, aim: 40 };
+    const s = bomb.move(last, { type: 'skip' }, four).state;
+    expect(s).toMatchObject({ phase: 'boom', payers: [], turn: 'b' });
+    expect(bomb.move(s, { type: 'settle' }, four)).toMatchObject({ paid: [], state: { phase: 'guess', turn: 'b' } });
+  });
+  it('does not always suggest the middle', () => {
+    expect(new Set(Array.from({ length: 30 }, (_, i) => bomb.init(four, i).aim)).size).toBeGreaterThan(10);
   });
   it('ignores a number outside the range', () => {
     const s = { ...bomb.init(four, 1), low: 40, high: 60 };
@@ -274,14 +306,21 @@ describe('the informant', () => {
 });
 
 describe('secret ballot', () => {
-  it('never lands on a total that gives everyone away', () => {
-    for (let votes = 1; votes <= 12; votes++)
+  it('never lets anybody work out for certain how the others voted, whatever they said themselves', () => {
+    for (let votes = 2; votes <= 12; votes++) {
+      // Every total each true count can lead to.
+      const from = new Map<number, Set<number>>();
       for (let yes = 0; yes <= votes; yes++)
-        for (let seed = 0; seed < 20; seed++) {
-          const total = yes + ballot.houseVote(yes, votes, new Rng(seed));
-          expect(total).toBeGreaterThan(0);
-          expect(total).toBeLessThan(votes + 1);
+        for (let seed = 0; seed < 60; seed++) {
+          const total = yes + ballot.houseYes(yes, votes, new Rng(seed));
+          from.set(total, (from.get(total) ?? new Set()).add(yes));
         }
+      for (const [, counts] of from)
+        for (const mine of [0, 1]) {
+          const others = [...counts].map((yes) => yes - mine).filter((n) => n >= 0 && n <= votes - 1);
+          expect(others.length).toBeGreaterThanOrEqual(2);
+        }
+    }
   });
   const vote = (rows: [boolean | null, number | null][]) => {
     let s = ballot.init(four, 2, decks.ballot);
@@ -347,10 +386,82 @@ describe('loaded dice', () => {
   });
 });
 
+describe('people who asked not to be paired', () => {
+  const ctx: Ctx = { ...four, apart: [['a', 'b'], ['a', 'c']] };
+  const apart = (x?: string, y?: string) => ctx.apart!.some((q) => q.includes(x!) && q.includes(y!));
+  it('are never put in one order by the boss, or on one throw of the dice', () => {
+    for (let seed = 0; seed < 40; seed++) {
+      let b = boss.init(ctx, seed, decks.boss);
+      let l = loaded.init(ctx, seed);
+      for (let i = 0; i < 40; i++) {
+        expect(apart(...b.targets)).toBe(false);
+        b = boss.move(b, { type: 'done' }, ctx, decks.boss).state;
+        l = loaded.move(l, { type: 'roll' }, ctx, decks.dice).state;
+        expect(apart(l.turn, l.whom)).toBe(false);
+        l = loaded.move(l, { type: 'done' }, ctx, decks.dice).state;
+      }
+    }
+  });
+  it('never get a bottle dare about each other', () => {
+    let s = bottle.init(ctx, 5);
+    let met = 0;
+    for (let i = 0; i < 400; i++) {
+      s = bottle.move(s, { type: 'spin' }, ctx, decks.bottle).state;
+      const pair = apart(s.turn, s.target);
+      s = bottle.move(s, { type: 'choose', kind: 'dares' }, ctx, decks.bottle).state;
+      const text = decks.bottle.dares.find((d) => d.id === s.promptId)!;
+      if (pair) met++;
+      if (pair) expect(text.en + text.vi).not.toContain('{p}');
+      s = bottle.move(s, { type: 'done' }, ctx, decks.bottle).state;
+    }
+    expect(met).toBeGreaterThan(20);
+  });
+});
+
+describe('undo and secrets', () => {
+  it('cannot cross a secret somebody has seen, but can cross an ordinary skip', () => {
+    const at = (id: GameId) => start(id, four, 1, 0);
+    expect(sealed(at('paranoia'), { type: 'skip' })).toBe(true);
+    expect(sealed(at('the-informant'), { type: 'skip' })).toBe(true);
+    expect(sealed(at('secret-ballot'), { type: 'skip' })).toBe(true);
+    expect(sealed(at('the-boss'), { type: 'order', id: 'bo01' })).toBe(true);
+    expect(sealed(at('truth-or-drink'), { type: 'skip' })).toBe(false);
+    expect(sealed(at('red-or-black'), { type: 'settle' })).toBe(false);
+  });
+});
+
+describe('one ledger for the night', () => {
+  it('keeps the hourly cap and the water clock when the game changes', () => {
+    let r = start('most-likely-to', four, 1, 0);
+    for (let i = 0; i < SIPS_PER_HOUR; i++) r = play(play(waterServed(r, i), { type: 'payer', player: 'a' }, four, i), { type: 'settle' }, four, i);
+    const next = start('never-have-i-ever', four, 2, 100, r.ledger, r.waterAt);
+    expect(payKind(four.players[0]!, next.ledger, 100)).toBe('rest');
+    expect(next.waterAt).toBe(r.waterAt);
+  });
+});
+
+describe('names', () => {
+  it('fills blanks and tells two people with one name apart', () => {
+    expect(tidy([p('Minh'), p(' minh '), p(''), p('Minh 2')], 'Khách').map((x) => x.name)).toEqual(['Minh', 'minh 2', 'Khách 3', 'Minh 2 2']);
+  });
+  it('shortens from the front, so the name people are called by stays', () => {
+    expect(brief('Nguyễn Hoàng Bảo Quyên', 14)).toBe('N. H. B. Quyên');
+    expect(brief('Nguyễn Hoàng Bảo Quyên', 10)).toBe('B. Quyên');
+    expect(brief('Trần Thị Mỹ Duyên 2', 10)).toBe('M. Duyên 2');
+    expect(brief('An', 10)).toBe('An');
+    const alike = ['Nguyễn Bảo Quyên', 'Ngô Bảo Quyên', 'Nguyễn Thị Bích Ngọc', 'Nguyễn Thu Bảo Ngọc', 'An'];
+    const shown = alike.map((n) => briefAt(n, alike, 10));
+    expect(new Set(shown).size).toBe(alike.length);
+    expect(shown[0]).toBe('B. Quyên (1)');
+    expect(shown[1]).toBe('Ngô Quyên');
+    expect(shown[4]).toBe('An');
+  });
+});
+
 describe('a long random night', () => {
   const MOVES: Record<GameId, Move['type'][]> = {
     'red-or-black': ['flip', 'settle', 'skip'],
-    'house-dealer': ['draw', 'settle', 'skip'],
+    'house-dealer': ['draw', 'foul', 'payer', 'settle', 'skip'],
     'ship-captain-crew': ['roll', 'stop', 'next', 'skip', 'settle'],
     'closing-time': ['open', 'pass', 'pass', 'skip', 'close', 'settle'],
     'truth-or-drink': ['answer', 'sip', 'skip'],
@@ -380,7 +491,7 @@ describe('a long random night', () => {
   const legal = (r: Round, t: string) => {
     const g = r.game;
     if (g.id === 'red-or-black') return t === 'flip' ? g.phase === 'call' : t === 'skip' || g.phase === 'result';
-    if (g.id === 'house-dealer') return t === 'draw' ? g.phase === 'back' : t === 'skip' || g.phase === 'card';
+    if (g.id === 'house-dealer') return t === 'draw' ? g.phase === 'back' : t !== 'settle' || g.phase !== 'back';
     if (g.id === 'ship-captain-crew') return t === 'settle' ? g.phase === 'result' : t === 'skip' ? g.phase !== 'done' : true;
     if (g.id === 'closing-time') return t === 'settle' ? g.phase === 'closed' : true;
     if (g.id === 'wheel-of-vice') return t === 'spin' ? g.phase === 'idle' : t === 'skip' || g.phase === 'landed';

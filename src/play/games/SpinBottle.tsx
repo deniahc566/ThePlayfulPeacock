@@ -9,7 +9,7 @@ export function bottleView({ s, ctx, t, lang, send }: ViewProps<Bottle>, settled
   const people = present(ctx.players);
   const target = nameOf(ctx.players, s.target);
   if (s.phase === 'card') {
-    const text = find(decks.bottle[s.kind!], s.promptId)?.[lang] ?? '';
+    const text = find(decks.bottle[s.kind!], s.promptId)?.[lang].replaceAll('{p}', nameOf(ctx.players, s.turn)) ?? '';
     return {
       say: `${target}. ${text}`,
       paper: s.kind === 'truths' ? 'rose' : 'amber',

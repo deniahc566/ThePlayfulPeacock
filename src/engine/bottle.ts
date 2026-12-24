@@ -1,4 +1,4 @@
-import { present, seated } from './house';
+import { mayPair, present, seated } from './house';
 import { draw } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Outcome, Prompt } from './types';
@@ -16,6 +16,8 @@ export interface Bottle {
   target?: string;
   kind?: BottleKind;
   promptId?: string;
+  /** How many sat round the bottle when it was spun. */
+  seats?: number;
   used: Record<string, string[]>;
 }
 export type BottleMove = { type: 'spin' } | { type: 'choose'; kind: BottleKind } | { type: 'done' } | { type: 'skip' };
@@ -32,12 +34,14 @@ export function move(s: Bottle, m: BottleMove, ctx: Ctx, decks: BottleDecks): Ou
     const slice = 360 / people.length;
     const seat = people.findIndex((p) => p.id === target) * slice;
     const angle = Math.ceil(s.angle / 360) * 360 + 360 * 3 + seat + (rng.next() - 0.5) * slice * 0.5;
-    return { state: { ...s, seed: rng.seed, phase: 'picked', target, angle } };
+    return { state: { ...s, seed: rng.seed, phase: 'picked', target, angle, seats: people.length } };
   }
   if (m.type === 'choose') {
     if (s.phase !== 'picked') return { state: s };
     const rng = new Rng(s.seed);
-    const d = draw(decks[m.kind], s.used[m.kind] ?? [], ctx.limits, rng);
+    // Some dares are about whoever spun. If one of the two asked not to be paired, those stay in the box.
+    const pair = !s.target || mayPair(ctx, s.turn, s.target);
+    const d = draw(pair ? decks[m.kind] : decks[m.kind].filter((x) => !x.en.includes('{p}')), s.used[m.kind] ?? [], ctx.limits, rng);
     return { state: { ...s, seed: rng.seed, phase: 'card', kind: m.kind, promptId: d.id, used: { ...s.used, [m.kind]: d.used } } };
   }
   return { state: { ...s, turn: seated(ctx.players, s.target ?? s.turn), phase: 'idle', target: undefined, kind: undefined, promptId: undefined }, between: true };
@@ -45,6 +49,8 @@ export function move(s: Bottle, m: BottleMove, ctx: Ctx, decks: BottleDecks): Ou
 
 export const reseat = (s: Bottle, ctx: Ctx): Bottle => {
   const turn = seated(ctx.players, s.turn);
-  const gone = s.target && !present(ctx.players).some((p) => p.id === s.target);
+  const here = present(ctx.players);
+  // A changed circle would leave the bottle pointing at the wrong seat.
+  const gone = s.target && (!here.some((p) => p.id === s.target) || (s.phase === 'picked' && s.seats !== here.length));
   return gone ? { ...s, turn, phase: 'idle', target: undefined, kind: undefined, promptId: undefined } : { ...s, turn };
 };

@@ -1,7 +1,7 @@
 import { decks } from '../../data/decks';
 import { callers, type Split } from '../../engine/split';
 import { Title } from '../../posters/type';
-import { Bill, Btn, PayList, Who, nameOf } from '../parts';
+import { Bill, Btn, Name, PayList, Who, nameOf } from '../parts';
 import { Die } from './ShipCrew';
 import type { View, ViewProps } from './view';
 
@@ -9,6 +9,9 @@ import type { View, ViewProps } from './view';
 export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): View {
   const dice = s.id === 'big-or-small';
   const q = decks.rather.find((p) => p.id === s.promptId);
+  // Vietnamese says "tài xỉu", big before small, so that is the order on the buttons.
+  const sides = dice && lang === 'vi' ? (['b', 'a'] as const) : (['a', 'b'] as const);
+  const range = { a: `${t.small}: ${t.smallRange}.`, b: `${t.big}: ${t.bigRange}.` };
   const label = dice ? { a: t.small, b: t.big } : { a: t.a, b: t.b };
 
   if (s.phase === 'call') {
@@ -16,11 +19,11 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
       say: dice ? t.smallBig : `${t.a}: ${q?.[lang]}. ${t.b}: ${q?.or?.[lang]}`,
       body: (
         <Bill key={s.promptId ?? s.turn}>
-          <Who name={nameOf(ctx.players, s.turn)} does={dice ? t.shakes : t.reads} />
+          <Who name={nameOf(ctx.players, s.turn)} does={dice ? t.shakes : t.rather} />
           {dice ? (
             <>
               <Title class="title" size="hero">{t.smallBig}</Title>
-              <p class="help">{t.small}: {t.smallRange}. {t.big}: {t.bigRange}.</p>
+              <p class="help">{sides.map((x) => range[x]).join(' ')}</p>
             </>
           ) : (
             <h1 class="sides"><span><b>A</b>{q?.[lang]}</span><span><b>B</b>{q?.or?.[lang]}</span></h1>
@@ -28,8 +31,8 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
           <ul class="calls">
             {callers(s, ctx).map((p) => (
               <li key={p.id}>
-                <span class="nm">{p.name}</span>
-                {(['a', 'b'] as const).map((side) => (
+                <span class="nm"><Name of={p.name} among={ctx.players} /></span>
+                {sides.map((side) => (
                   <button key={side} type="button" class="call" data-side={side} aria-pressed={s.calls[p.id] === side} aria-label={`${p.name}: ${label[side]}`} onClick={() => send({ type: 'call', player: p.id, side })}>
                     {label[side]}
                   </button>
@@ -49,7 +52,8 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
   }
 
   const sum = s.dice?.reduce((a, b) => a + b, 0) ?? 0;
-  const title = dice ? (s.outcome === 'triple' ? t.total(sum) : `${s.outcome === 'a' ? t.small : t.big}, ${t.total(sum)}`) : s.outcome === 'a' ? t.fewA : s.outcome === 'b' ? t.fewB : t.even;
+  const said = Object.values(s.calls);
+  const title = dice ? (s.outcome === 'triple' ? t.total(sum) : `${s.outcome === 'a' ? t.small : t.big}, ${t.total(sum)}`) : s.outcome === 'a' ? t.fewA : s.outcome === 'b' ? t.fewB : !said.length ? t.bcNone : new Set(said).size === 1 ? t.oneSide : t.even;
   const triple = s.outcome === 'triple';
   const line = triple ? t.triple : dice ? (Object.keys(s.calls).length === 0 ? t.rbNone : s.payers.length ? t.rbMiss : t.rbHit) : '';
   return {
@@ -68,7 +72,7 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
           </>
         )}
         {line && <p class="line">{line}</p>}
-        {s.payers.length > 0 && !triple ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{triple ? t.payNote : dice ? t.nobody : ''}</p>}
+        {s.payers.length > 0 ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{dice ? t.nobody : ''}</p>}
       </Bill>
     ),
     actions: s.payers.length ? (

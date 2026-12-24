@@ -31,7 +31,7 @@ export interface Round {
   water: boolean;
 }
 
-export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: Payment[] = []): Round {
+export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: Payment[] = [], waterAt = now): Round {
   const make = {
     'red-or-black': () => redblack.init(ctx, seed),
     'house-dealer': () => dealer.init(ctx, seed, decks.dealer),
@@ -53,7 +53,7 @@ export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: P
     'the-boss': () => boss.init(ctx, seed, decks.boss),
     'loaded-dice': () => loaded.init(ctx, seed),
   } satisfies Record<GameId, () => GameState>;
-  return { game: make[id](), ledger, waterAt: now, water: false };
+  return { game: make[id](), ledger, waterAt, water: false };
 }
 
 export type Move =
@@ -98,6 +98,17 @@ function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
     case 'the-boss': return boss.move(g, m as boss.BossMove, ctx, decks.boss);
     case 'loaded-dice': return loaded.move(g, m as loaded.LoadedMove, ctx, decks.dice);
   }
+}
+
+/**
+ * Moves that undo may not cross: a clock that ran out, or a secret somebody has already seen.
+ * Taking one of those back would hand the next person a card that wasn't theirs.
+ */
+export function sealed(r: Round, m: Move): boolean {
+  if (['close', 'seen', 'name', 'ballot', 'order', 'accuse'].includes(m.type)) return true;
+  const g = r.game;
+  const secret = (g.id === 'paranoia' && g.phase === 'read') || (g.id === 'the-informant' && g.phase === 'deal') || (g.id === 'secret-ballot' && g.phase === 'vote');
+  return m.type === 'skip' && secret;
 }
 
 export function play(r: Round, m: Move, ctx: Ctx, now: number): Round {

@@ -1,4 +1,4 @@
-import { after, present, seated } from './house';
+import { after, mayPair, present, seated } from './house';
 import { allowed } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Outcome, Prompt } from './types';
@@ -20,7 +20,14 @@ export interface Loaded {
 }
 export type LoadedMove = { type: 'roll' } | { type: 'reroll' } | { type: 'done' } | { type: 'skip' };
 
-export const init = (ctx: Ctx, seed: number): Loaded => ({ id: 'loaded-dice', seed, turn: present(ctx.players)[0]!.id, phase: 'idle', roll: 0 });
+const partners = (ctx: Ctx, id: string) => present(ctx.players).filter((p) => mayPair(ctx, id, p.id));
+/** `id`, or the next person who has somebody they may be paired with. */
+const roller = (ctx: Ctx, id: string): string => {
+  let who = id;
+  for (let i = 0; i < ctx.players.length; i++, who = after(ctx.players, who)) if (partners(ctx, who).length) return who;
+  return id;
+};
+export const init = (ctx: Ctx, seed: number): Loaded => ({ id: 'loaded-dice', seed, turn: roller(ctx, present(ctx.players)[0]!.id), phase: 'idle', roll: 0 });
 
 export function move(s: Loaded, m: LoadedMove, ctx: Ctx, decks: LoadedDecks): Outcome<Loaded> {
   if (m.type === 'roll' || m.type === 'reroll') {
@@ -30,17 +37,19 @@ export function move(s: Loaded, m: LoadedMove, ctx: Ctx, decks: LoadedDecks): Ou
       const rest = list.length > 1 ? list.filter((x) => x.id !== last) : list;
       return rest[rng.int(rest.length)]!.id;
     };
-    const deed = pick(allowed(decks.deeds, ctx.limits), s.deed);
+    const mates = partners(ctx, s.turn);
+    const deeds = allowed(decks.deeds, ctx.limits);
+    const deed = pick(mates.length ? deeds : deeds.filter((d) => !d.tags?.length), s.deed);
     const spot = pick(decks.spots, s.spot);
-    const whom = pick(present(ctx.players).filter((p) => p.id !== s.turn), s.whom);
+    const whom = pick(mates.length ? mates : present(ctx.players).filter((p) => p.id !== s.turn), s.whom);
     return { state: { ...s, seed: rng.seed, phase: 'rolled', roll: s.roll + 1, deed, spot, whom } };
   }
-  return { state: { ...s, phase: 'idle', turn: after(ctx.players, s.turn), deed: undefined, spot: undefined, whom: undefined }, between: true };
+  return { state: { ...s, phase: 'idle', turn: roller(ctx, after(ctx.players, s.turn)), deed: undefined, spot: undefined, whom: undefined }, between: true };
 }
 
 export const reseat = (s: Loaded, ctx: Ctx): Loaded => {
   const here = present(ctx.players).map((p) => p.id);
-  const turn = seated(ctx.players, s.turn);
+  const turn = s.phase === 'idle' ? roller(ctx, seated(ctx.players, s.turn)) : seated(ctx.players, s.turn);
   if (turn === s.turn && (!s.whom || here.includes(s.whom))) return s;
   return { ...s, turn, phase: 'idle', deed: undefined, spot: undefined, whom: undefined };
 };

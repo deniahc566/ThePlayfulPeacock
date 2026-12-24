@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { decks, find } from '../../data/decks';
-import type { Ballot } from '../../engine/ballot';
+import { HOUSE_VOTES, type Ballot } from '../../engine/ballot';
 import { present } from '../../engine/house';
 import { Private, type Eyes } from '../Private';
 import { Title } from '../../posters/type';
@@ -10,7 +10,7 @@ import type { View, ViewProps } from './view';
 /** The choices live only on this screen until the ballot drops, then only the count goes on. */
 export function BallotVote({ s, ...eyes }: { s: Ballot } & Eyes) {
   const { t, lang, send } = eyes;
-  const max = present(eyes.players).length + 1;
+  const max = present(eyes.players).length + HOUSE_VOTES;
   const [yes, setYes] = useState<boolean | null>(null);
   const [bet, setBet] = useState<number | null>(null);
   const shown = bet ?? Math.round(max / 2);
@@ -41,8 +41,8 @@ export function ballotView({ s, ctx, ledger, t, lang, send }: ViewProps<Ballot>)
       <Bill key="count">
         <p class="line">{q}</p>
         <Title class="title huge" size="result">{t.yesCount(s.total!)}</Title>
-        <p class="line">{t.outOf(s.votes + 1)}</p>
-        {s.payers.length ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{t.allSame}</p>}
+        <p class="line">{t.outOf(s.votes + HOUSE_VOTES)}</p>
+        {s.payers.length ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{Object.keys(s.bets).length ? t.allSame : t.noGuess}</p>}
       </Bill>
     ),
     actions: s.payers.length ? (
