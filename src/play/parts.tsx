@@ -7,7 +7,7 @@ import type { UI } from '../i18n/ui';
 import { paperOf, type Paper } from '../posters/ink';
 import { Poster } from '../posters/Poster';
 import { SYMBOL } from '../posters/symbols';
-import { sayAt, setBlock } from '../posters/type';
+import { sayAt } from '../posters/type';
 
 export const reducedMotion = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
@@ -19,7 +19,7 @@ export function Stage(props: { slug: string; paper?: Paper; dark?: boolean; top:
   return (
     <main class="stage" data-paper={paper} data-dark={props.dark ? '' : undefined}>
       <aside class="hung" aria-hidden="true"><Poster g={gameById(props.slug as GameId)} lang={props.lang} /></aside>
-      <div class="desk paper">
+      <div class="desk">
         <header class="top">{props.top}</header>
         <div class="play">{props.children}</div>
         <div class="actions">{props.actions}</div>
@@ -32,10 +32,10 @@ export function Stage(props: { slug: string; paper?: Paper; dark?: boolean; top:
 export function Bill(props: { children: ComponentChildren; class?: string }) {
   return <section class={`bill stamped ${props.class ?? ''}`}>{props.children}</section>;
 }
-/** A sentence to read aloud, as large as its length allows. `tall` is the room it has, in px, on an ordinary phone. */
-export const Say = ({ children, tall, as: Tag = 'h1' }: { children: string; tall?: number; as?: 'h1' | 'p' }) => <Tag class="prompt" style={{ '--say': sayAt(children, tall) }}>{children}</Tag>;
+/** A sentence to read aloud. Short ones are set larger. */
+export const Say = ({ children, as: Tag = 'h1' }: { children: string; as?: 'h1' | 'p' }) => <Tag class="prompt" data-fit={sayAt(children)}>{children}</Tag>;
 /** Whose turn it is, and what they do. */
-export const Who = ({ name, does }: { name: string; does?: string }) => <p class="who"><b style={{ '--w': setBlock(name, 0.01).w }}>{name}</b>{does && <span> {does}</span>}</p>;
+export const Who = ({ name, does }: { name: string; does?: string }) => <p class="who"><b>{name}</b>{does && <span> {does}</span>}</p>;
 
 export const RANK = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 const SUITS: Record<Suit, string> = { heart: SYMBOL.suit.h, diamond: SYMBOL.suit.d, spade: SYMBOL.suit.s, club: SYMBOL.suit.c };

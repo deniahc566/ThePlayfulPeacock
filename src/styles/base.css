@@ -9,7 +9,10 @@
   --slab: 'Alfa Slab One', 'Rockwell', serif;
   --brand: 'Chonburi', 'Georgia', serif;
   --body: 'Be Vietnam Pro', system-ui, sans-serif;
-  --tap: 48px; --tap-play: 72px; --rule: 4px; --gut: 18px;
+  /* Sizes. Everything on the site takes one of these; the posters are the only place that sets its own. */
+  --hero: 38px; --title: 28px; --sub: 21px; --label: 19px; --text: 17px; --small: 15px; --result: 76px;
+  --say-l: 40px; --say-m: 35px; --say-s: 30px;
+  --btn: 56px; --tap: 48px; --rule: 3px; --gut: 16px;
   --stamp: cubic-bezier(.2, 1.4, .4, 1); --out: cubic-bezier(.23, 1, .32, 1);
   --grain: url(../assets/paper/grain.webp) 0 0 / 256px;
 }
@@ -26,7 +29,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--street); -webkit-text-size-adjust: 100%; }
-body { margin: 0; color: var(--ink); font: 400 17px/1.55 var(--body); overflow-wrap: break-word; }
+body { margin: 0; color: var(--ink); font: 400 var(--text)/1.55 var(--body); overflow-wrap: break-word; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 button, input, select { font: inherit; color: inherit; border-radius: 0; }
@@ -37,54 +40,58 @@ button:disabled { cursor: default; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .paper { background: var(--grain), var(--sheet); color: var(--ink); }
 
-/* Wood type. Each line is measured and set to the full width, so headlines come out as blocks. */
-.shout { font: 900 1em/1.06 var(--big); font-size: min(var(--max, 400px), calc(100cqw / var(--w))); text-transform: uppercase; }
-.shout > span { display: block; white-space: nowrap; } .shout:lang(vi) { line-height: 1.12; padding-top: .07em; }
-.big { font: 800 28px/1.12 var(--big); text-transform: uppercase; }
+/* Wood type, in four sizes. One hero to a page, one result to a playing screen. */
+.t-hero, .t-title, .t-sub, .t-result { font-family: var(--big); font-weight: 900; line-height: 1.06; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+.t-hero { font-size: var(--hero); } .t-title { font-size: var(--title); line-height: 1.1; } .t-sub { font-size: var(--sub); line-height: 1.14; } .t-result { font-size: var(--result); line-height: 1; }
+/* Capitals with two marks, as in Ấ and Ộ, need the extra room. */
+:is(.t-hero, .t-title, .t-result):lang(vi) { line-height: 1.16; }
+.big { font: 800 var(--sub)/1.14 var(--big); text-transform: uppercase; }
 
+/* The main button is filled, the other is outlined. They are always the same size, so skipping is never the lesser choice. */
 .btn {
-  min-height: var(--tap-play); padding: 8px 14px; border: 0; background: var(--alt); color: var(--alt-ink);
-  display: grid; place-items: center; font: 900 30px/1.06 var(--big); text-transform: uppercase; text-align: center; text-decoration: none; text-wrap: balance; letter-spacing: .005em;
+  min-height: var(--btn); padding: 6px 14px; border: var(--rule) solid var(--ink); background: none; color: var(--ink);
+  display: grid; place-items: center; font: 800 var(--label)/1.12 var(--big); text-transform: uppercase; text-align: center; text-decoration: none; text-wrap: balance; letter-spacing: .015em;
 }
-.btn.main { background: var(--go); color: var(--go-ink); }
-.btn:active:not(:disabled) { transform: translateY(2px) scale(.985); }
-.btn:focus-visible { outline: 4px solid var(--ink); outline-offset: -10px; outline-color: currentColor; }
+.btn.main { background: var(--go); border-color: var(--go); color: var(--go-ink); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
 .btn:disabled { opacity: .45; }
-@media (hover: hover) and (pointer: fine) { .btn:hover:not(:disabled) { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; } }
+@media (hover: hover) and (pointer: fine) { .btn:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--sheet); } }
 .chip { min-height: var(--tap); padding: 0 10px; border: 0; background: none; display: inline-flex; align-items: center; font: 600 16px/1 var(--body); white-space: nowrap; color: inherit; text-decoration: none; }
 .chip:disabled { opacity: .4; }
 @media (hover: hover) and (pointer: fine) { .chip:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; } }
 
-.mark { min-height: 48px; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 400 17px/1.1 var(--brand); white-space: nowrap; color: inherit; }
-.mark i { width: 50px; aspect-ratio: 64 / 44; flex: none; background: currentColor; -webkit-mask: url(../assets/art/mark.svg) center / contain no-repeat; mask: url(../assets/art/mark.svg) center / contain no-repeat; } .mark > span > span { display: block; }
-@media (max-width: 379px) { .mark { gap: 8px; font-size: 16px; } .mark i { width: 44px; } }
-@media (min-width: 720px) { .mark { font-size: 21px; } .mark i { width: 58px; } .mark > span > span { display: inline; } }
+.mark { min-height: 48px; display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font: 400 16px/1.12 var(--brand); white-space: nowrap; color: inherit; }
+.mark i { width: 44px; aspect-ratio: 64 / 44; flex: none; background: currentColor; -webkit-mask: url(../assets/art/mark.svg) center / contain no-repeat; mask: url(../assets/art/mark.svg) center / contain no-repeat; } .mark > span > span { display: block; }
+@media (min-width: 720px) { .mark { font-size: 19px; } .mark i { width: 50px; } .mark > span > span { display: inline; } }
 
 /* Whoever pays, one stripe each. The colour says what is in the glass. */
-.pays { display: grid; }
-.pays li { min-height: 76px; padding: 10px var(--gut); background: var(--amber); color: var(--night); display: grid; grid-template-columns: minmax(0, auto) minmax(7.5em, 1fr); gap: 14px; align-items: center; }
-.pays li + li { border-top: var(--rule) solid var(--sheet); }
+.pays { display: grid; gap: 4px; }
+.pays li { min-height: 52px; padding: 6px 14px; background: var(--amber); color: var(--night); display: grid; grid-template-columns: minmax(0, auto) minmax(7.5em, 1fr); gap: 14px; align-items: center; }
 .pays li[data-kind='soft'] { background: var(--teal); color: var(--bright); } .pays li[data-kind='rest'] { background: var(--sage); }
 /* Anything that cuts off long names needs headroom, or the cut takes the accents off Ấ and Ộ too. */
-.pays strong { min-width: 0; padding: .32em 0 .08em; margin: -.32em 0 -.08em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 900 42px/1.12 var(--big); text-transform: uppercase; }
-.pays span { text-align: right; font-weight: 600; font-size: 17px; line-height: 1.3; }
+.pays strong { min-width: 0; padding: .32em 0 .08em; margin: -.32em 0 -.08em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 900 24px/1.12 var(--big); text-transform: uppercase; }
+.pays span { text-align: right; font-weight: 500; font-size: 16px; line-height: 1.3; }
 
 /* Sheets that come up from the edge */
-.sheet { --gut: 20px; width: 100%; max-width: 620px; max-height: 90dvh; margin: auto auto 0; padding: 0; border: 0; background: var(--grain), var(--sheet); color: var(--ink); overscroll-behavior: contain; }
+.sheet { width: 100%; max-width: 560px; max-height: 88dvh; margin: auto auto 0; padding: 0; border: 0; background: var(--grain), var(--sheet); color: var(--ink); overscroll-behavior: contain; }
 .sheet::backdrop { background: rgb(13 9 15 / .78); }
 .sheet[open] { animation: stamp .2s var(--out); }
-.sheet-in { padding: 0 var(--gut) 24px; display: grid; gap: 30px; }
-.sheet header { position: sticky; top: 0; z-index: 2; margin: 0 calc(var(--gut) * -1); padding: 14px 10px 10px var(--gut); display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--sheet); border-bottom: var(--rule) solid var(--ink); }
-.sheet h2 { font: 900 34px/1.08 var(--big); text-transform: uppercase; }
-.sheet h3 { font: 900 26px/1.1 var(--big); text-transform: uppercase; margin-bottom: 10px; }
+.sheet-in { padding: 0 var(--gut) 20px; display: grid; gap: 26px; }
+.sheet header { position: sticky; top: 0; z-index: 2; margin: 0 calc(var(--gut) * -1); padding: 6px 6px 6px var(--gut); display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--sheet); border-bottom: var(--rule) solid var(--ink); }
+.sheet h2 { font: 900 24px/1.16 var(--big); text-transform: uppercase; }
+.sheet h3 { font: 900 var(--sub)/1.14 var(--big); text-transform: uppercase; margin-bottom: 8px; }
 
-.trouble { margin-top: 18px; border: var(--rule) solid currentColor; padding: 0 14px; }
-.trouble summary { min-height: 54px; display: flex; align-items: center; font: 800 24px/1.1 var(--big); text-transform: uppercase; cursor: pointer; list-style: none; }
+.trouble { border: 2px solid currentColor; padding: 0 14px; }
+.trouble summary { min-height: var(--tap); display: flex; align-items: center; font-weight: 600; cursor: pointer; list-style: none; }
 .trouble summary::-webkit-details-marker { display: none; }
-.trouble summary::after { content: '+'; margin-left: auto; font-size: 34px; } .trouble[open] summary::after { content: '–'; }
-.trouble p { padding-bottom: 14px; }
+.trouble summary::after { content: '+'; margin-left: auto; font: 800 24px/1 var(--big); } .trouble[open] summary::after { content: '–'; }
+.trouble p { padding-bottom: 12px; font-size: 16px; }
 
 /* Ink meets paper: big, then flat. Nothing slides. */
 @keyframes stamp { from { opacity: 0; transform: scale(1.035); } }
 .stamped { animation: stamp .18s var(--out); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
+@media (min-width: 960px) {
+  :root { --hero: 60px; --title: 40px; --sub: 25px; --label: 20px; --text: 18px; --small: 16px; --result: 116px; --say-l: 52px; --say-m: 44px; --say-s: 36px; --gut: 40px; }
+  .sheet { --gut: 28px; margin: auto; }
+}

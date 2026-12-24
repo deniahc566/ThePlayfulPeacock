@@ -1,5 +1,5 @@
 import type { Bomb } from '../../engine/bomb';
-import { Shout } from '../../posters/type';
+import { Title } from '../../posters/type';
 import { Bill, Btn, PayList, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -11,7 +11,7 @@ export function bombView({ s, ctx, ledger, t, send }: ViewProps<Bomb>): View {
       body: (
         <Bill key="boom">
           <p class="blast">{s.secret}</p>
-          <Shout class="title" max={84}>{t.boomWord}</Shout>
+          <Title class="title">{t.boomWord}</Title>
           <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />
         </Bill>
       ),

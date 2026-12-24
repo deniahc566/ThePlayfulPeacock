@@ -4,7 +4,7 @@ import { words } from '../door/words';
 import { site } from '../i18n/site';
 import type { UI } from '../i18n/ui';
 import { Poster } from '../posters/Poster';
-import { Shout } from '../posters/type';
+import { Title } from '../posters/type';
 import { url } from '../site/nav';
 import type { Settings } from './store';
 import { LangPicker, RolePicker, SettingsRows } from './TableSheet';
@@ -29,7 +29,7 @@ export function CoatCheck(props: { players: Player[]; setPlayers: (p: Player[]) 
       </div>
         {game && <p class="next-up"><Poster g={game} lang={lang} bare /><span>{s.next}<b>{game.name[lang]}</b></span></p>}
         {short && <p class="short" role="status">{s.need(game.minPlayers, game.name[lang])}</p>}
-        <div class="coat-head"><Shout max={170} box={0.25}>{t.coat}</Shout><p class="lead">{t.coatLead} {words[lang].everyone}</p></div>
+        <div class="coat-head"><Title size="hero">{t.coat}</Title><p class="lead">{t.coatLead} {words[lang].everyone}</p></div>
       </div>
       <div class="coat-list">
         <form onSubmit={(e) => { e.preventDefault(); props.onDone(); }}>

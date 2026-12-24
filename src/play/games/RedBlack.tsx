@@ -1,6 +1,6 @@
 import { present } from '../../engine/house';
 import type { RedBlack } from '../../engine/redblack';
-import { Shout } from '../../posters/type';
+import { Title } from '../../posters/type';
 import { Bill, Btn, CardFace, PayList, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -11,7 +11,7 @@ export function redBlackView({ s, ctx, ledger, t, send }: ViewProps<RedBlack>): 
       body: (
         <Bill key={`${s.turn}-call`}>
           <Who name={nameOf(ctx.players, s.turn)} does={t.dealer} />
-          <Shout class="title" max={112} box={0.5}>{t.rbAsk}</Shout>
+          <Title class="title" size="hero">{t.rbAsk}</Title>
           <p class="help">{t.rbHelp}</p>
           <ul class="calls">
             {present(ctx.players).filter((p) => p.id !== s.turn).map((p) => (
@@ -47,7 +47,7 @@ export function redBlackView({ s, ctx, ledger, t, send }: ViewProps<RedBlack>): 
     say: `${color}. ${line}`,
     body: (
       <Bill key="up">
-        <div class="turned"><CardFace card={s.card!} /><Shout class="title">{color}</Shout></div>
+        <div class="turned"><CardFace card={s.card!} /><Title class="title" size="result">{color}</Title></div>
         <p class="line">{line}</p>
         {s.payers.length > 0 ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{t.nobody}</p>}
       </Bill>

@@ -2,7 +2,7 @@ import { decks, find } from '../../data/decks';
 import { present } from '../../engine/house';
 import type { Informant } from '../../engine/informant';
 import { Private, type Eyes } from '../Private';
-import { Shout } from '../../posters/type';
+import { Title } from '../../posters/type';
 import { Bill, Btn, PayList, Say, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -12,9 +12,9 @@ export function InformantDeal({ s, ...eyes }: { s: Informant } & Eyes) {
   return (
     <Private {...eyes} turn={s.turn} actions={<Btn kind="main" onClick={() => eyes.send({ type: 'seen' })}>{t.hidePass}</Btn>}>
       {s.informant === s.turn ? (
-        <><Shout class="title key">{t.youAre}</Shout><Say as="p" tall={170}>{t.youAreBody(t.kinds[word.kind!]!)}</Say></>
+        <><Title class="title key">{t.youAre}</Title><Say as="p">{t.youAreBody(t.kinds[word.kind!]!)}</Say></>
       ) : (
-        <><p class="line">{t.yourWord}</p><Shout class="title" max={200}>{word[lang]}</Shout></>
+        <><p class="line">{t.yourWord}</p><Title class="title" size="result">{word[lang]}</Title></>
       )}
     </Private>
   );
@@ -29,7 +29,7 @@ export function informantView({ s, ctx, ledger, t, lang, send }: ViewProps<Infor
       body: (
         <Bill key="talk">
           <Who name={nameOf(ctx.players, s.turn)} does={t.starts} />
-          <Shout class="title" max={84}>{t.clues}</Shout>
+          <Title class="title">{t.clues}</Title>
           <p class="ask">{t.accuse}</p>
           <div class="chips">
             {present(ctx.players).map((p) => <button key={p.id} type="button" onClick={() => send({ type: 'accuse', player: p.id })}>{p.name}</button>)}
@@ -42,7 +42,7 @@ export function informantView({ s, ctx, ledger, t, lang, send }: ViewProps<Infor
   if (s.phase === 'caught') {
     return {
       say: `${t.caught} ${t.caughtBody(who)}`,
-      body: <Bill key="caught"><Shout class="title">{t.caught}</Shout><Say as="p" tall={200}>{t.caughtBody(who)}</Say></Bill>,
+      body: <Bill key="caught"><Title class="title">{t.caught}</Title><Say as="p">{t.caughtBody(who)}</Say></Bill>,
       actions: (
         <>
           <Btn onClick={() => send({ type: 'guessed', right: true })}>{t.rightGuess}</Btn>
@@ -56,7 +56,7 @@ export function informantView({ s, ctx, ledger, t, lang, send }: ViewProps<Infor
     say: `${title} ${t.itWas(word)}`,
     body: (
       <Bill key="over">
-        <Shout class="title" max={96} box={0.8}>{title}</Shout>
+        <Title class="title">{title}</Title>
         {s.ending !== 'caught' && <p class="line">{t.itWas(word)}</p>}
         {s.payers.length > 0 && <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />}
       </Bill>

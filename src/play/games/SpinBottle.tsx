@@ -1,7 +1,7 @@
 import { decks, find } from '../../data/decks';
 import type { Bottle } from '../../engine/bottle';
 import { present } from '../../engine/house';
-import { Shout } from '../../posters/type';
+import { Title } from '../../posters/type';
 import { Bill, Btn, Say, Who, initial, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -16,8 +16,8 @@ export function bottleView({ s, ctx, t, lang, send }: ViewProps<Bottle>, settled
       body: (
         <Bill key={s.promptId}>
           <Who name={target} />
-          <Shout class="title" max={150} box={0.4}>{s.kind === 'truths' ? t.vice.truth : t.vice.dare}</Shout>
-          <Say as="p" tall={230}>{text}</Say>
+          <Title class="title" size="result">{s.kind === 'truths' ? t.vice.truth : t.vice.dare}</Title>
+          <Say as="p">{text}</Say>
         </Bill>
       ),
       actions: (
@@ -34,7 +34,7 @@ export function bottleView({ s, ctx, t, lang, send }: ViewProps<Bottle>, settled
     say: landed ? t.bottleTo(target) : spinning ? '' : nameOf(ctx.players, s.turn),
     body: (
       <Bill class="wheel">
-        <Shout class="title" max={84} box={0.4}>{landed ? t.bottleTo(target) : nameOf(ctx.players, s.turn)}</Shout>
+        <Title class="title">{landed ? t.bottleTo(target) : nameOf(ctx.players, s.turn)}</Title>
         <div class="ring" aria-hidden="true">
           {people.map((p, i) => (
             <span key={p.id} style={{ '--at': `${(360 / people.length) * i}deg` }} data-hit={landed && p.id === s.target ? '' : undefined}>{initial(p.name)}</span>

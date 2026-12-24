@@ -4,7 +4,7 @@ import { site, summary } from '../i18n/site';
 import { ui } from '../i18n/ui';
 import { paperOf } from '../posters/ink';
 import { Poster } from '../posters/Poster';
-import { Shout } from '../posters/type';
+import { Title } from '../posters/type';
 import { Facts, Frame, Hung } from './bits';
 import { playUrl, url } from './nav';
 
@@ -27,9 +27,12 @@ export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
         <div class="pinned"><Poster g={g} lang={lang} /></div>
         <article class="rulebook">
           <header>
+            <div class="thumb"><Poster g={g} lang={lang} bare /></div>
+            <div class="name">
             <p class="crumb"><a href={url(lang, 'games')}>{s.games}</a></p>
-            <Shout max={150} box={0.3}>{g.name[lang]}</Shout>
+            <Title size="hero">{g.name[lang]}</Title>
             <p class="hook">{g.hook[lang]}</p>
+            </div>
             <Facts g={g} lang={lang} />
             {phone && <p><a class="btn main" href={playUrl(lang, g.slug)}>{s.play}</a></p>}
             {g.spice >= 4 && phone && <p class="private">{s.private}</p>}
@@ -52,7 +55,7 @@ export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
         </article>
       </div>
       <section class="alike paper" data-paper="street">
-        <Shout as="h2" max={130} box={0.3}>{s.more}</Shout>
+        <Title as="h2">{s.more}</Title>
         <ul class="wall-grid">{alike(g).map((x) => <li key={x.slug}><Hung g={x} lang={lang} as="h3" /></li>)}</ul>
       </section>
     </Frame>

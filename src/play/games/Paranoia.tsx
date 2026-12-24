@@ -2,7 +2,7 @@ import { decks, find } from '../../data/decks';
 import { present } from '../../engine/house';
 import type { Paranoia } from '../../engine/paranoia';
 import { Private, type Eyes } from '../Private';
-import { Shout } from '../../posters/type';
+import { Title } from '../../posters/type';
 import { Bill, Btn, Say, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -11,7 +11,7 @@ export function ParanoiaRead({ s, ...eyes }: { s: Paranoia } & Eyes) {
   return (
     <Private {...eyes} turn={s.turn} actions={<Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn>}>
       <p class="line">{t.onlyEyes}</p>
-      <Say tall={250}>{find(decks.paranoia, s.questionId)?.[lang] ?? ''}</Say>
+      <Say>{find(decks.paranoia, s.questionId)?.[lang] ?? ''}</Say>
       <p class="ask">{t.sayName}</p>
       <div class="chips">
         {present(eyes.players).filter((p) => p.id !== s.turn).map((p) => <button key={p.id} type="button" onClick={() => send({ type: 'name', player: p.id })}>{p.name}</button>)}
@@ -28,7 +28,7 @@ export function paranoiaView({ s, ctx, t, lang, send }: ViewProps<Paranoia>): Vi
   if (s.phase === 'named') {
     return {
       say: t.cameUp(who),
-      body: <Bill key="named"><Redacted /><Shout class="title" max={120}>{t.cameUp(who)}</Shout><p class="line">{t.wantWhy}</p></Bill>,
+      body: <Bill key="named"><Redacted /><Title class="title">{t.cameUp(who)}</Title><p class="line">{t.wantWhy}</p></Bill>,
       actions: (
         <>
           <Btn onClick={() => send({ type: 'skip' })}>{t.noThanks}</Btn>
@@ -42,8 +42,8 @@ export function paranoiaView({ s, ctx, t, lang, send }: ViewProps<Paranoia>): Vi
     say: s.told ? `${t.heads} ${q}` : `${t.tails} ${t.staysSecret}`,
     body: (
       <Bill key="coin">
-        <Shout class="title" max={170} box={0.5}>{s.told ? t.heads : t.tails}</Shout>
-        {s.told ? <><p class="line">{t.askedWas}</p><Say as="p" tall={260}>{q}</Say></> : <><Say as="p" tall={150}>{t.staysSecret}</Say><Redacted /></>}
+        <Title class="title" size="result">{s.told ? t.heads : t.tails}</Title>
+        {s.told ? <><p class="line">{t.askedWas}</p><Say as="p">{q}</Say></> : <><Say as="p">{t.staysSecret}</Say><Redacted /></>}
       </Bill>
     ),
     actions: <Btn kind="main" onClick={() => send({ type: 'done' })}>{t.next}</Btn>,

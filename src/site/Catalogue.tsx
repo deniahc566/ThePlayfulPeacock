@@ -3,7 +3,7 @@ import { everything, games } from '../data';
 import type { Lang } from '../engine/types';
 import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
-import { Shout } from '../posters/type';
+import { Title } from '../posters/type';
 import { Frame, Hung } from './bits';
 import { KITS, NONE, TIMES, parse, parts, search, serialize, type Filters } from './filter';
 import { nav, url } from './nav';
@@ -84,7 +84,7 @@ export default function Catalogue({ lang }: { lang: Lang }) {
 
   return (
     <Frame lang={lang} path={['games']} class="catalogue">
-      <div class="cat-head"><Shout max={210} box={0.3}>{s.catTitle}</Shout><p class="lead">{s.catLead(everything.length, games.length)} {s.noAlcohol}</p></div>
+      <div class="cat-head"><Title size="hero">{s.catTitle}</Title><p class="lead">{s.catLead(everything.length, games.length)} {s.noAlcohol}</p></div>
           <div class="finder">
             <label class="search"><span class="sr">{s.search}</span>
               <input type="search" value={f.q} placeholder={s.searchPh} autocomplete="off" enterkeyhint="search" onInput={(e) => set({ ...f, q: e.currentTarget.value })} />

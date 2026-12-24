@@ -21,8 +21,8 @@ const css = `
   .share{width:1200px;height:630px;display:grid;grid-template-columns:473px 1fr} .share .poster,.share .poster svg{height:630px;width:473px}
   .share .side{padding:34px 48px 40px 50px;display:flex;flex-direction:column;border-left:6px solid var(--ink);min-width:0}
   .share .mark{font-size:27px;min-height:0} .share .mark i{width:74px} .share .mark>span>span{display:inline}
-  .share .name{container-type:inline-size;margin:auto 0} .share .shout{--max:190px!important} .share .hook{margin:14px 0 0;font:800 40px/1.16 var(--big);text-wrap:balance} .share .facts{border-bottom:0} .share .facts b{font-size:52px} .share .facts li{font-size:23px;padding:12px 22px 0} .share .facts li:first-child{padding-left:0}
-  .front{position:relative;width:1200px;height:630px;background:#0d090f;color:var(--bright)} .front img{position:absolute;inset:0;width:1200px;height:750px;top:-52px} .front .shout{position:absolute;left:46px;top:78px;font-size:70px;line-height:1.1}`;
+  .share .name{margin:auto 0} .share .t-hero{font-size:180px;overflow-wrap:normal} .share .hook{margin:14px 0 0;font:800 40px/1.16 var(--big);text-wrap:balance} .share .facts{border-bottom:0;border-top-width:4px} .share .facts li+li{border-left-width:4px} .share .facts b{font-size:52px} .share .facts li{font-size:23px;padding:12px 22px 0} .share .facts li:first-child{padding-left:0}
+  .front{position:relative;width:1200px;height:630px;background:#0d090f;color:var(--bright)} .front img{position:absolute;inset:0;width:1200px;height:750px;top:-52px} .front .t-hero{position:absolute;left:46px;top:78px;width:520px;font-size:70px;line-height:1.1}`;
 
 (async () => {
   fs.mkdirSync(out, { recursive: true });
@@ -45,6 +45,12 @@ const css = `
           ? `<div class="share paper site" data-paper="${paper}">${q('.pinned .poster')}<div class="side"><span class="mark">${document.querySelector('.bar .mark').innerHTML}</span><div class="name">${q('h1')}${q('.hook')}</div>${q('.facts')}</div></div>`
           : `<div class="front"><img src="${document.querySelector('.wall source').getAttribute('srcset')}">${q('h1')}</div>`;
       }, slug);
+      // As large as fits: up to three lines, and no word wider than its column.
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        const h = document.querySelector('.share .t-hero');
+        for (let size = 180; h && size > 60 && (h.scrollWidth > h.clientWidth || h.offsetHeight > 270); size -= 4) h.style.fontSize = `${size}px`;
+      });
       await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]));
       await page.screenshot({ path: path.join(out, `${slug ?? 'home'}-${lang}.jpg`), type: 'jpeg', quality: 82 });
     }

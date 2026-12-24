@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Lang, Player } from '../engine/types';
 import { pages } from '../i18n/pages';
 import { loadPlayers } from '../play/store';
-import { Shout } from '../posters/type';
+import { Title } from '../posters/type';
 import { Frame } from './bits';
 import { url } from './nav';
 
@@ -21,12 +21,12 @@ export default function LastCall({ lang }: { lang: Lang }) {
   return (
     <Frame lang={lang} path={['last-call']} class="plain-page last-call" paper="teal">
       <div class="page-head">
-        <Shout max={300} box={0.5}>{t.h1}</Shout>
+        <Title size="hero">{t.h1}</Title>
         <p class="lead">{t.lead}</p>
       </div>
       <ol class="four">{t.list.map(([what, more]) => <li key={what}><h2>{what}</h2><p>{more}</p></li>)}</ol>
       <section class="ways">
-        <Shout as="h2" max={130} box={0.4}>{t.how}</Shout>
+        <Title as="h2">{t.how}</Title>
         {people.length ? (
           <>
             <p>{t.howLead}</p>

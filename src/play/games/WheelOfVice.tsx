@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { decks, find } from '../../data/decks';
 import { SEGMENTS, type Vice, type Wheel } from '../../engine/wheel';
 import type { Paper } from '../../posters/ink';
-import { Shout } from '../../posters/type';
+import { Title } from '../../posters/type';
 import { Bill, Btn, Say, Who, nameOf, reducedMotion } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -63,8 +63,8 @@ export function wheelView({ s, ctx, t, lang, send }: ViewProps<Wheel>, settled: 
       body: (
         <Bill key={s.promptId ?? vice}>
           <Who name={name} />
-          <Shout class="title" max={150} box={0.4}>{t.vice[vice]}</Shout>
-          <Say as="p" tall={230}>{text}</Say>
+          <Title class="title" size="result">{t.vice[vice]}</Title>
+          <Say as="p">{text}</Say>
           {vice === 'toast' && <p class="fine">{t.payNote}</p>}
         </Bill>
       ),
@@ -83,7 +83,7 @@ export function wheelView({ s, ctx, t, lang, send }: ViewProps<Wheel>, settled: 
     say: spinning ? '' : name,
     body: (
       <Bill key={s.turn} class="wheel">
-        <Shout class="title" max={96} box={0.3}>{name}</Shout>
+        <Title class="title">{name}</Title>
         <Dial s={s} labels={t.vice} />
       </Bill>
     ),

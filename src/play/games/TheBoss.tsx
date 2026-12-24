@@ -1,6 +1,6 @@
 import { decks, find } from '../../data/decks';
 import type { Boss } from '../../engine/boss';
-import { Shout } from '../../posters/type';
+import { Title } from '../../posters/type';
 import { Bill, Btn, Say, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -20,7 +20,7 @@ export function bossView({ s, ctx, t, lang, send }: ViewProps<Boss>): View {
       body: (
         <Bill key={s.offers.join()}>
           <Who name={boss} does={t.bossIs} />
-          <Shout class="title" max={84} box={0.4}>{t.bossAsk}</Shout>
+          <Title class="title">{t.bossAsk}</Title>
           <div class="orders">
             {s.offers.map((id) => <button key={id} type="button" onClick={() => send({ type: 'order', id })}>{fill(order(id), num(a), num(b))}</button>)}
           </div>

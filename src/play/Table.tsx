@@ -23,7 +23,7 @@ import { tapView } from './games/Tap';
 import { truthView } from './games/TruthDrink';
 import { useSettled, wheelView } from './games/WheelOfVice';
 import type { View, ViewProps } from './games/view';
-import { Shout } from '../posters/type';
+import { Title } from '../posters/type';
 import { Bill, Btn, HoldToExit, Say, Stage } from './parts';
 import { play as sound, type Sound } from './sound';
 import { saveRound, type Settings } from './store';
@@ -187,7 +187,7 @@ export function Table(props: {
     return (
       <>
         <Stage slug={info.slug} paper="sage" lang={settings.lang} top={top} actions={<><Btn onClick={served}>{t.skip}</Btn><Btn kind="main" onClick={served}>{t.waterDone}</Btn></>}>
-          <Bill key="water"><Shout class="title">{t.water}</Shout><Say as="p" tall={180}>{t.waterBody}</Say></Bill>
+          <Bill key="water"><Title class="title">{t.water}</Title><Say as="p">{t.waterBody}</Say></Bill>
         </Stage>
         {menu}
       </>

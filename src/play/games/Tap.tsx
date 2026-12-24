@@ -15,7 +15,7 @@ export function tapView({ s, ctx, ledger, t, lang, send }: ViewProps<Tap>): View
     body: (
       <Bill key={s.promptId}>
         <Who name={nameOf(ctx.players, s.turn)} does={t.reads} />
-        <Say tall={230}>{`${lead} ${p}${end}`}</Say>
+        <Say>{`${lead} ${p}${end}`}</Say>
         <NamePicker ask={never ? t.neverAsk : t.likelyAsk} people={present(ctx.players)} on={s.payers} ledger={ledger} t={t} onTap={(player) => send({ type: 'payer', player })} />
       </Bill>
     ),

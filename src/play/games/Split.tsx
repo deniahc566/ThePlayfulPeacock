@@ -1,6 +1,6 @@
 import { decks } from '../../data/decks';
 import { callers, type Split } from '../../engine/split';
-import { Shout } from '../../posters/type';
+import { Title } from '../../posters/type';
 import { Bill, Btn, PayList, Who, nameOf } from '../parts';
 import { Die } from './ShipCrew';
 import type { View, ViewProps } from './view';
@@ -19,7 +19,7 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
           <Who name={nameOf(ctx.players, s.turn)} does={dice ? t.shakes : t.reads} />
           {dice ? (
             <>
-              <Shout class="title" max={112} box={0.5}>{t.smallBig}</Shout>
+              <Title class="title" size="hero">{t.smallBig}</Title>
               <p class="help">{t.small}: {t.smallRange}. {t.big}: {t.bigRange}.</p>
             </>
           ) : (
@@ -58,13 +58,13 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
       <Bill key="result">
         {dice ? (
           <>
-            <Shout class="title" max={330} box={0.8}>{triple ? t.total(sum) : s.outcome === 'a' ? t.small : t.big}</Shout>
+            <Title class="title" size="result">{triple ? t.total(sum) : s.outcome === 'a' ? t.small : t.big}</Title>
             <div class="rolled">{s.dice!.map((v, i) => <Die key={i} v={v} tumble i={i} />)}{!triple && <b class="big">{t.total(sum)}</b>}</div>
           </>
         ) : (
           <>
             {(s.outcome === 'a' || s.outcome === 'b') && <p class="side-big" aria-hidden="true">{s.outcome === 'a' ? t.a : t.b}</p>}
-            <Shout class="title" max={72}>{title}</Shout>
+            <Title class="title">{title}</Title>
           </>
         )}
         {line && <p class="line">{line}</p>}

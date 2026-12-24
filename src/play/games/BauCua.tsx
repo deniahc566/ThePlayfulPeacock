@@ -1,7 +1,7 @@
 import { SYMBOLS, picking, type BauCua } from '../../engine/baucua';
 import { present } from '../../engine/house';
 import { SYMBOL } from '../../posters/symbols';
-import { Shout } from '../../posters/type';
+import { Title } from '../../posters/type';
 import { Bill, Btn, PayList, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -21,7 +21,7 @@ export function bauCuaView({ s, ctx, ledger, t, send }: ViewProps<BauCua>): View
       say: `${s.dice!.map((d) => t.sym[d]).join(', ')}. ${line}`,
       body: (
         <Bill key="result">
-          <Shout class="title" max={84} box={0.6}>{s.dice!.map((d) => t.sym[d]).join(', ')}</Shout>
+          <Title class="title">{s.dice!.map((d) => t.sym[d]).join(', ')}</Title>
           <div class="beasts">{s.dice!.map((d, i) => <span key={i} data-beast={d} style={{ '--i': i }}><Beast s={d} /></span>)}</div>
           <p class="line">{line}</p>
           {s.payers.length ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{t.nobody}</p>}
@@ -44,7 +44,7 @@ export function bauCuaView({ s, ctx, ledger, t, send }: ViewProps<BauCua>): View
     body: (
       <Bill>
         <Who name={nameOf(ctx.players, s.turn)} does={t.bowl} />
-        <Shout class="prompt title" max={68} box={0.45}>{title}</Shout>
+        <Title class="prompt title">{title}</Title>
         <div class="board">
           {SYMBOLS.map((sym) => (
             <button key={sym} type="button" data-beast={sym} disabled={!who} onClick={() => send({ type: 'pick', symbol: sym })}>

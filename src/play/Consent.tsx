@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { Lang, LimitTag, Player } from '../engine/types';
 import { limitLabel, type UI } from '../i18n/ui';
-import { Shout } from '../posters/type';
+import { Title } from '../posters/type';
 import { Bill, Btn, Stage } from './parts';
 
 const TAGS = Object.keys(limitLabel) as LimitTag[];
@@ -41,11 +41,11 @@ export function Consent(props: {
   if (!who) {
     return no
       ? stage(
-          <Bill key="shut"><Shout class="title">{t.cShut}</Shout><p class="line">{t.cShutBody}</p></Bill>,
+          <Bill key="shut"><Title class="title" size="hero">{t.cShut}</Title><p class="line">{t.cShutBody}</p></Bill>,
           <Btn kind="main" onClick={props.onShut}>{t.cBack}</Btn>,
         )
       : stage(
-          <Bill key="ready"><Shout class="title">{t.cReady}</Shout><p class="line">{t.cReadyBody}</p></Bill>,
+          <Bill key="ready"><Title class="title" size="hero">{t.cReady}</Title><p class="line">{t.cReadyBody}</p></Bill>,
           <Btn kind="main" onClick={() => props.onOpen(limits)}>{t.cEnter}</Btn>,
         );
   }
@@ -53,7 +53,7 @@ export function Consent(props: {
     return stage(
       <Bill key={who.id}>
         <p class="big">{t.cTitle}</p>
-        <Shout class="title" max={150}>{t.cPass(who.name)}</Shout>
+        <Title class="title" size="hero">{t.cPass(who.name)}</Title>
         <p class="line">{t.cWild}</p>
         <p class="line">{t.cPrivate}</p>
       </Bill>,
@@ -62,7 +62,7 @@ export function Consent(props: {
   }
   return stage(
     <Bill key={`${who.id}-ask`}>
-      <Shout class="title" max={112} box={0.6}>{t.cAsk}</Shout>
+      <Title class="title">{t.cAsk}</Title>
       <p class="ask">{t.cLimits}</p>
       <div class="limits">
         {TAGS.map((tag) => (

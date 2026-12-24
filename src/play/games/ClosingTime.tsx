@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { decks, find } from '../../data/decks';
 import { fuseMs, type Closing } from '../../engine/closing';
-import { Shout } from '../../posters/type';
+import { Title } from '../../posters/type';
 import { Bill, Btn, PayList, Say, Who, nameOf } from '../parts';
 import { play } from '../sound';
 import type { View, ViewProps } from './view';
@@ -60,10 +60,10 @@ export function closingView({ s, ctx, ledger, t, lang, send }: ViewProps<Closing
       say: early ? t.shutEarly : `${t.closed}. ${name} ${t.closedBody}`,
       body: dark ? null : (
         <Bill key="closed">
-          <Shout class="title" max={150}>{t.closed}</Shout>
+          <Title class="title" size="result">{t.closed}</Title>
           {early ? <p class="line">{t.shutEarly}</p> : (
             <>
-              <Say as="p" tall={90}>{`${name} ${t.closedBody}`}</Say>
+              <Say as="p">{`${name} ${t.closedBody}`}</Say>
               <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />
             </>
           )}
@@ -85,9 +85,9 @@ export function closingView({ s, ctx, ledger, t, lang, send }: ViewProps<Closing
     say: ready ? `${t.nameA} ${topic}. ${name} ${t.ready}` : name,
     body: (
       <Bill key={`${s.turn}-${s.topicId}-${s.phase}`}>
-        {ready ? <Who name={name} does={t.ready} /> : <Shout class="title" max={132} box={0.4}>{name}</Shout>}
+        {ready ? <Who name={name} does={t.ready} /> : <Title class="title">{name}</Title>}
         <p class="line">{t.nameA}</p>
-        <Say as="p" tall={ready ? 330 : 210}>{topic}</Say>
+        <Say as="p">{topic}</Say>
         {ready && <button type="button" class="text" onClick={() => send({ type: 'topic' })}>{t.newTopic}</button>}
       </Bill>
     ),

@@ -1,6 +1,6 @@
 import { decks, find } from '../../data/decks';
 import type { Loaded } from '../../engine/loaded';
-import { Shout } from '../../posters/type';
+import { Title } from '../../posters/type';
 import { Bill, Btn, Say, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -11,8 +11,8 @@ export function loadedView({ s, ctx, t, lang, send }: ViewProps<Loaded>): View {
       say: name,
       body: (
         <Bill key={`${s.turn}-idle`}>
-          <Shout class="title" max={120} box={0.4}>{name}</Shout>
-          <div class="worddice" data-idle aria-hidden="true">{t.diceAsk.map((w) => <span key={w}><Shout as="b" max={92} box={0.4}>{w}</Shout></span>)}</div>
+          <Title class="title">{name}</Title>
+          <div class="worddice" data-idle aria-hidden="true">{t.diceAsk.map((w) => <span key={w}><Title as="b" size="sub">{w}</Title></span>)}</div>
         </Bill>
       ),
       actions: (
@@ -32,8 +32,8 @@ export function loadedView({ s, ctx, t, lang, send }: ViewProps<Loaded>): View {
     body: (
       <Bill key={s.roll}>
         <Who name={name} />
-        <div class="worddice" aria-hidden="true">{[deed.short![lang], spot, whom].map((w, i) => <span key={i} style={{ '--i': i }}><Shout as="b" max={46} box={0.9}>{w!}</Shout></span>)}</div>
-        <Say tall={170}>{`${text}.`}</Say>
+        <div class="worddice" aria-hidden="true">{[deed.short![lang], spot, whom].map((w, i) => <span key={i} style={{ '--i': i }}><Title as="b" size="sub">{w!}</Title></span>)}</div>
+        <Say>{`${text}.`}</Say>
         <p class="fine">{t.askFirst(whom)}</p>
       </Bill>
     ),

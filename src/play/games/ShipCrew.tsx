@@ -1,6 +1,6 @@
 import { present } from '../../engine/house';
 import { CREW, MAX_ROLLS, cargo, type Ship } from '../../engine/ship';
-import { Shout } from '../../posters/type';
+import { Title } from '../../posters/type';
 import { Bill, Btn, nameOf, payText } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -24,7 +24,7 @@ export function shipView({ s, ctx, ledger, t, send }: ViewProps<Ship>): View {
       say: s.payers.length ? s.payers.map((id) => nameOf(ctx.players, id)).join(', ') : t.level0,
       body: (
         <Bill key="result">
-          <Shout class="title" max={96}>{t.shipRound}</Shout>
+          <Title class="title">{t.shipRound}</Title>
           <ol class="scores">
             {rows.map((p) => (
               <li key={p.id} data-low={s.payers.includes(p.id) ? '' : undefined}>
@@ -59,7 +59,7 @@ export function shipView({ s, ctx, ledger, t, send }: ViewProps<Ship>): View {
     say: `${name}. ${status}`,
     body: (
       <Bill key={s.turn} class="ship">
-        <Shout class="title" max={84} box={0.3}>{name}</Shout>
+        <Title class="title">{name}</Title>
         <p class="line">{status}</p>
         <ul class="berths">
           {CREW.map((v, i) => <li key={v} data-aboard={s.aboard > i ? '' : undefined}><b aria-hidden="true">{v}</b><span>{t.shipSlots[i]}</span><Die v={v} ghost={s.aboard <= i} /></li>)}

@@ -50,10 +50,11 @@ Chủ dự án chỉ thích phần mềm mã nguồn mở. Astro, Preact, TypeSc
 ## Quy tắc giao diện
 
 - Thiết kế cho điện thoại trước, dùng trong phòng tối, chuyền tay quanh bàn.
-- Theo `docs/design-system.md`. Tóm tắt: một tờ giấy, hai mực, chữ lớn khít khổ, nút là mảng màu sát mép, không bo góc, không đổ bóng, không bộ biểu tượng có sẵn.
+- Theo `docs/design-system.md`. Tóm tắt: một tờ giấy, hai mực, mỗi màn chỉ một thứ lớn, không bo góc, không đổ bóng, không bộ biểu tượng có sẵn.
+- Chủ dự án đã chê bản chữ và nút chiếm hết màn hình. Cỡ chữ và nút chỉ lấy từ thang ở đầu `src/styles/base.css`, không đặt cỡ riêng cho từng chỗ.
 - Áp phích luôn đi kèm tên trò và số người bằng chữ. Hình gợi luật, chữ nói chắc.
 - Font: Big Shoulders Display, Be Vietnam Pro, Alfa Slab One, Chonburi (chỉ cho tên trang). Tự host.
-- Nút tối thiểu 48px, nút khi chơi 72px trở lên. Đạt WCAG 2.2 AA. Có chế độ giảm chuyển động. Âm thanh tắt sẵn.
+- Vùng bấm tối thiểu 48px, nút khi chơi 52 đến 56px. Đạt WCAG 2.2 AA. Có chế độ giảm chuyển động. Âm thanh tắt sẵn.
 
 ## Hỏi chủ dự án trước khi
 

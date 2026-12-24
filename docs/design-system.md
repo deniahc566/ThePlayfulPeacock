@@ -30,7 +30,7 @@ Mỗi bề mặt là một tờ giấy, chọn bằng `data-paper`. Tờ giấy 
 | `night` | #1B1420 | #EBE0C9 | #EBA237 | hổ phách | kem |
 | `street` | #17111B | #EBE0C9 | #EBA237 | son | kem |
 
-- Chữ để đọc luôn dùng mực `--ink` của tờ giấy, đạt tương phản 4,5:1 trở lên. Mực nhấn `--key` chỉ dành cho chữ từ 24px.
+- Chữ để đọc luôn dùng mực `--ink` của tờ giấy, đạt tương phản 4,5:1 trở lên. Mực nhấn `--key` chỉ dành cho chữ đậm từ 19px.
 - Mỗi trò giữ một loại giấy ở mọi nơi: áp phích, trang luật, màn chơi, ảnh chia sẻ.
 - Màu trong ly không đổi: hổ phách là có uống, xanh cổ vịt là không cồn, xanh lá nhạt là nước lọc. Trên giấy trùng màu thì đổi sang đêm hoặc kem.
 - Giấy có hạt mịn (`--grain`), mực trên áp phích có chỗ mòn (`wear.webp`). Chữ để đọc thì không bao giờ bị mòn.
@@ -44,31 +44,46 @@ Mỗi bề mặt là một tờ giấy, chọn bằng `data-paper`. Tờ giấy 
 | Alfa Slab One | Chữ trên áp phích Hai thật một giả |
 | Chonburi | Chỉ tên The Playful Peacock |
 
-- Tiêu đề dùng `<Shout>`. Nó đo từng chữ cái rồi xếp dòng sao cho chữ to nhất có thể và khít bề ngang. `max` là cỡ tối đa, `box` là tỉ lệ cao trên rộng, số nhỏ thì ít dòng.
+Mọi cỡ chữ và cỡ nút lấy từ một thang duy nhất ở đầu `src/styles/base.css`. Chỉ áp phích mới được tự đặt cỡ.
+
+| Tên | Điện thoại | Máy tính | Dùng cho |
+|---|---|---|---|
+| `--hero` | 38 | 60 | Tiêu đề trang, mỗi trang một lần. Trang chủ và trang luật dùng nhỏ hơn một nấc |
+| `--title` | 28 | 40 | Tiêu đề phần, tên người tới lượt |
+| `--sub` | 21 | 25 | Tiêu đề nhỏ |
+| `--say-l / m / s` | 40 / 35 / 30 | 52 / 44 / 36 | Câu cả bàn cần đọc khi chơi, câu dài thì chữ nhỏ hơn |
+| `--result` | 76 | 116 | Một chữ kết quả: TÀI, ĐỎ, SẤP. Mỗi màn nhiều nhất một chữ |
+| `--label` | 19 | 20 | Chữ trên nút |
+| `--text` | 17 | 18 | Chữ để đọc |
+| `--small` | 15 | 16 | Số người, thời gian, nguồn |
+
+- Tiêu đề dùng `<Title size="hero | title | sub | result">`. Câu đọc khi chơi dùng `<Say>`.
+- Mỗi màn chỉ một thứ lớn. Đang chơi thì đó là câu hỏi hoặc kết quả, còn tên, nút và chú thích đều lùi lại.
+- Không kéo chữ cho đầy bề ngang màn hình. Muốn mạnh thì dùng màu giấy và nét đậm, không dùng cỡ.
 - Dùng dấu cách không ngắt khi hai chữ phải đi cùng nhau, ví dụ "bàn nhậu".
-- Câu đọc to khi chơi dùng `<Say>`: câu ngắn thì chữ lớn, câu dài thì nhỏ dần, thấp nhất 29px.
-- In hoa bằng CSS, dữ liệu vẫn viết thường. Tiêu đề tiếng Việt in hoa cần giãn dòng 1,12 để dấu hai tầng không chạm dòng trên.
-- Câu dài để đọc không in hoa. Chữ thường không nhỏ hơn 16px, trừ dòng số người và thời gian dưới áp phích là 15px.
+- In hoa bằng CSS, dữ liệu vẫn viết thường. Tiêu đề tiếng Việt in hoa cần giãn dòng 1,16 để dấu hai tầng không chạm dòng trên. Chỗ nào cắt tên dài thì chừa thêm khoảng phía trên, nếu không dấu của Ấ, Ộ sẽ bị cắt theo.
+- Câu dài để đọc không in hoa và không dùng Big Shoulders.
 
 ## 3. Hình khối
 
-- Không bo góc, không đổ bóng, không viền mảnh trang trí. Ngăn cách bằng nét dày 3 đến 5px hoặc bằng đổi màu giấy.
+- Không bo góc, không đổ bóng, không viền mảnh trang trí. Ngăn cách bằng nét 2 đến 3px hoặc bằng đổi màu giấy.
 - Hình tròn chỉ có khi chính vật đó tròn: mặt chai xoay, bánh xe, quả bom.
 - Biểu tượng tự vẽ, một nét dày, nằm ở `src/posters/symbols.ts`. Không dùng bộ biểu tượng có sẵn, không dùng emoji.
 
 ## 4. Nút và ô bấm
 
-- Nút là mảng màu đặc, sát mép dưới, tràn hết bề ngang. Khi chơi cao 88px trên điện thoại thường, 72px trên máy thấp.
-- "Bỏ qua" luôn to bằng nút chính. Có ba lối ra thì ba nút xếp chồng, cao bằng nhau.
-- Ô chọn: viền 3 đến 4px, chọn rồi thì đổ đầy mực. Không chỉ dựa vào màu, luôn có `aria-pressed` hoặc nút radio thật.
-- Khi bấm, nút lún xuống 2px. Khi rê chuột, chữ có gạch chân dày.
+- Nút cao 56px, trên máy thấp 52px. Nút nằm trong lề trang, cách nhau 8px.
+- Nút chính đổ màu, nút còn lại chỉ có viền. "Bỏ qua" luôn to bằng nút chính. Có ba lối ra thì ba nút nằm cạnh nhau, rộng bằng nhau.
+- Hàng nút dưới cùng của màn chơi không quá một phần mười chiều cao màn hình.
+- Ô chọn: viền 2px, chọn rồi thì đổ đầy mực. Không chỉ dựa vào màu, luôn có `aria-pressed` hoặc nút radio thật.
 - Vùng bấm nhỏ nhất 48px.
 
 ## 5. Bố cục
 
-- Điện thoại: một tờ giấy một việc. Tên người tới lượt ở trên, câu lệnh to ở giữa, tên để chạm và nút ở dưới, trong tầm ngón cái.
-- Máy tính, màn chơi và trang luật: áp phích treo bên trái, việc cần làm bên phải, cùng một loại giấy.
-- Danh mục: áp phích xếp lưới, vài tờ dán to gấp đôi. Dưới mỗi tờ luôn có tên, câu tóm tắt, số người, thời gian. Hình gợi luật, chữ nói chắc.
+- Màn chơi trên điện thoại: tên người tới lượt ở trên, câu chính ở giữa, tên để chạm và nút ở dưới, trong tầm ngón cái.
+- Trang luật trên điện thoại: áp phích thu nhỏ cạnh tên trò, để số người, nút chơi và các bước nằm ngay màn đầu.
+- Máy tính: nội dung nằm trong 1200px, cột chữ không quá 640px. Áp phích treo bên trái, việc cần làm bên phải, cùng một loại giấy.
+- Danh mục: áp phích xếp lưới đều. Dưới mỗi tờ luôn có tên, câu tóm tắt, số người, thời gian. Hình gợi luật, chữ nói chắc.
 - Bảng hiệu neon chỉ là cảnh. Trên máy tính, chữ của trang nằm ở phần tường tối bên trái, không đè lên đèn.
 
 ## 6. Chuyển động

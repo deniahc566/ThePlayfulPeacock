@@ -5,7 +5,7 @@ import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
 import type { Paper } from '../posters/ink';
 import { Poster } from '../posters/Poster';
-import { Shout } from '../posters/type';
+import { Title } from '../posters/type';
 import { Lockup } from './Lockup';
 import { url } from './nav';
 
@@ -57,7 +57,7 @@ export function Frame({ lang, path, class: cls, paper = 'street', children }: { 
       <main id="main">{children}</main>
       <footer class="last paper" data-paper="teal">
         <div class="call">
-          <Shout as="h2" max={300} box={0.5}>{s.last}</Shout>
+          <Title as="h2">{s.last}</Title>
           <p>{s.lastLine}</p>
           <p><a class="btn main" href={url(lang, 'last-call')}>{s.lastGo}</a></p>
         </div>

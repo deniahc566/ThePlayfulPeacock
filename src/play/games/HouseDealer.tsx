@@ -1,7 +1,7 @@
 import { decks, find } from '../../data/decks';
 import { payersOf, type Dealer } from '../../engine/dealer';
 import { present } from '../../engine/house';
-import { Shout } from '../../posters/type';
+import { Title } from '../../posters/type';
 import { Bill, Btn, CardFace, NamePicker, PayList, Say, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -21,7 +21,7 @@ export function houseDealerView({ s, ctx, ledger, t, lang, send, onExit, onResta
       say: t.dealerEnd,
       body: (
         <Bill key="end">
-          <Shout class="title">{t.dealerEnd}</Shout>
+          <Title class="title">{t.dealerEnd}</Title>
           <p class="line">{t.dealerEndBody}</p>
         </Bill>
       ),
@@ -49,7 +49,7 @@ export function houseDealerView({ s, ctx, ledger, t, lang, send, onExit, onResta
       say: `${name}. ${line}`,
       body: (
         <Bill key={`${s.turn}-back`}>
-          <Shout class="title" max={132} box={0.4}>{name}</Shout>
+          <Title class="title">{name}</Title>
           <p class="line">{line}</p>
           <Deck left={s.deck.length} />
           <p class="big">{s.deck.length} {t.drawn}</p>
@@ -79,11 +79,11 @@ export function houseDealerView({ s, ctx, ledger, t, lang, send, onExit, onResta
     say: `${name}. ${title}. ${rank === 11 ? prompt : ''} ${body}`,
     body: (
       <Bill key={`${s.turn}-${s.deck.length}`}>
-        <div class="turned"><CardFace card={s.card!} /><div><Who name={name} /><Shout class="title" max={84} box={0.9}>{title}</Shout></div></div>
-        {rank === 11 && <Say as="p" tall={120}>{prompt ?? ''}</Say>}
+        <div class="turned"><CardFace card={s.card!} /><div><Who name={name} /><Title class="title">{title}</Title></div></div>
+        {rank === 11 && <Say as="p">{prompt ?? ''}</Say>}
         {rank === 6 || rank === 9 ? (
-          <><p class="line">{t.dBody[rank]}</p><Say as="p" tall={90}>{prompt ?? ''}</Say></>
-        ) : rank === 11 ? <p class="line">{body}</p> : body && <Say as="p" tall={150}>{body}</Say>}
+          <><p class="line">{t.dBody[rank]}</p><Say as="p">{prompt ?? ''}</Say></>
+        ) : rank === 11 ? <p class="line">{body}</p> : body && <Say as="p">{body}</Say>}
         {rank === 5 && (
           <div class="pick" role="group" aria-label={title}>
             {s.offers.map((id) => (

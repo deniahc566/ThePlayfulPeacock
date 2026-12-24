@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import './door.css';
 import type { Lang } from '../engine/types';
 import { ui } from '../i18n/ui';
-import { Shout } from '../posters/type';
+import { Title } from '../posters/type';
 import { Lockup } from '../site/Lockup';
 import { nav, url } from '../site/nav';
 import { COUNTRIES, ageOn, guessCountry, minAge, readDate, today, type Field, type Problem } from './age';
@@ -96,7 +96,7 @@ export default function Doorman({ lang, onOpen }: { lang: Lang; onOpen?: () => v
       <div class="porch"><p class="mark"><Lockup /></p><button type="button" class="chip tongue" lang={other} onClick={() => nav.go(otherLanguage(nav.path(), other) + nav.query())}>{other === 'vi' ? 'Tiếng Việt' : 'English'}</button></div>
       {state === 'refused' ? (
         <div class="step">
-          <Shout as="h2" id="door-title" class="title" max={230}>{w.no}</Shout>
+          <Title as="h2" id="door-title" class="title">{w.no}</Title>
           <div class="ask-in">
             <p class="line">{w.noBody}</p>
             <p class="line">{w.talk} <a href="https://www.responsibility.org/" rel="noreferrer">responsibility.org</a>.</p>
@@ -105,7 +105,7 @@ export default function Doorman({ lang, onOpen }: { lang: Lang; onOpen?: () => v
         </div>
       ) : (
         <form class="step" ref={form} onSubmit={submit} noValidate autocomplete="off">
-          <div class="ask-out"><p class="line">{w.role}</p><Shout as="h2" id="door-title" class="title" max={260} box={0.86}>{w.ask}</Shout></div>
+          <div class="ask-out"><p class="line">{w.role}</p><Title as="h2" id="door-title" class="title" size="hero">{w.ask}</Title></div>
           <div class="ask-in">
             <div class="date">
               <label><span>{w.day}</span><input name="d" type="text" inputMode="numeric" maxLength={2} value={d} onInput={(e) => setD(e.currentTarget.value)} {...wrong('d')} /></label>

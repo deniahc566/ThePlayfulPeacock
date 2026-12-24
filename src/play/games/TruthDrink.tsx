@@ -13,7 +13,7 @@ export function truthView({ s, ctx, ledger, t, lang, send }: ViewProps<Truth>): 
     body: (
       <Bill key={s.questionId}>
         <Who name={nameOf(ctx.players, s.turn)} />
-        <Say tall={350}>{q}</Say>
+        <Say>{q}</Say>
       </Bill>
     ),
     actions: (

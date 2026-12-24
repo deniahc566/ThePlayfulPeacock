@@ -9,7 +9,7 @@ import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
 import { loadPlayers, loadRound } from '../play/store';
 import { Poster } from '../posters/Poster';
-import { Shout } from '../posters/type';
+import { Title } from '../posters/type';
 import { Frame, Hung } from './bits';
 import { nav, playUrl, url } from './nav';
 
@@ -36,7 +36,7 @@ function Deal({ lang }: { lang: Lang }) {
   return (
     <div class="deal" data-paper="cream">
       <div class="counter">
-        <p class="big">{s.howMany}</p>
+        <p>{s.howMany}</p>
         <button type="button" aria-label={s.fewer} disabled={n <= 2} onClick={() => count(n - 1)}>−</button>
         <output>{n}</output>
         <button type="button" aria-label={s.moreP} disabled={n >= 12} onClick={() => count(n + 1)}>+</button>
@@ -79,7 +79,7 @@ export default function Home({ lang }: { lang: Lang }) {
   const inRoom = (r: Room) => games.filter((g) => g.room === r);
   const Head = ({ r }: { r: Room }) => (
     <header>
-      <Shout as="h2" max={r === 'card-room' ? 260 : 230} box={r === 'card-room' ? 1.2 : 0.3}>{s.rooms[r].name}</Shout>
+      <Title as="h2">{s.rooms[r].name}</Title>
       <p>{s.rooms[r].line}</p>
     </header>
   );
@@ -95,7 +95,7 @@ export default function Home({ lang }: { lang: Lang }) {
           <img src={tall} width="780" height="860" alt={s.sign} fetchpriority="high" />
         </picture>
         <div class="hero-words paper" data-paper="cream">
-          <Shout max={104} box={0.5}>{s.h1}</Shout>
+          <Title size="hero">{s.h1}</Title>
           <p>{s.sub(everything.length)}</p>
         </div>
         <Deal lang={lang} />
@@ -110,7 +110,7 @@ export default function Home({ lang }: { lang: Lang }) {
 
       <section class="how" aria-labelledby="how">
         <h2 id="how" class="sr">{s.howH}</h2>
-        <ol>{s.how.map(([what, more], i) => <li key={what} class="paper" data-paper={HOW[i]}><Shout as="h3" max={86} box={0.5}>{what!}</Shout><p>{more}</p></li>)}</ol>
+        <ol>{s.how.map(([what, more], i) => <li key={what} class="paper" data-paper={HOW[i]}><Title as="h3" size="sub">{what!}</Title><p>{more}</p></li>)}</ol>
       </section>
 
       {(['bar', 'card-room'] as const).map((r) => (
@@ -127,7 +127,7 @@ export default function Home({ lang }: { lang: Lang }) {
       </section>
 
       <section class="on-table">
-        <header><Shout as="h2" max={190} box={0.3}>{s.kitAsk}</Shout><p>{s.kitLine}</p></header>
+        <header><Title as="h2">{s.kitAsk}</Title><p>{s.kitLine}</p></header>
         <ul>
           {table.map((k) => (
             <li key={k} data-paper={KIT_PAPER[k]}><a href={`${url(lang, 'games')}?kit=${k}`}><b>{s.kit[k]}</b><span>{s.count(rulebook.filter((g) => g.kit === k).length)}</span></a></li>
@@ -137,7 +137,7 @@ export default function Home({ lang }: { lang: Lang }) {
 
       <section class="house paper" data-paper="cream" id="house-rules">
         <div>
-          <Shout as="h2" max={230} box={0.3}>{t.houseRules}</Shout>
+          <Title as="h2">{t.houseRules}</Title>
           <ul class="law">{t.hr.map((r) => <li key={r}>{r}</li>)}</ul>
         </div>
         <figure>
@@ -151,7 +151,7 @@ export default function Home({ lang }: { lang: Lang }) {
       </section>
 
       <section class="faq">
-        <Shout as="h2" max={150} box={0.4}>{s.faqH}</Shout>
+        <Title as="h2">{s.faqH}</Title>
         <div>
           {s.faq(everything.length, games.length).map(([q, a]) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}
           <div>

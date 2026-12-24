@@ -38,46 +38,10 @@ export const Word = ({ x, y, s, fill, a = 'start', w = 900, children, turn }: { 
   <text x={n(x)} y={n(y)} class="p-big" font-size={s} font-weight={w} text-anchor={a} fill={fill} transform={turn}>{children}</text>
 );
 
-/**
- * Break a headline into lines and find how wide the widest one is, in ems.
- * A no-break space holds two words together. Every number of lines is tried; the one that lets the letters be largest in a box `box` times as tall as it is wide wins.
- * `cap` is the largest size worth having, so a line is never broken for letters that will not grow.
- */
-export function setBlock(text: string, box = 1.1, cap = Infinity): { lines: string[]; w: number } {
-  const words = text.trim().split(/ +/);
-  const upper = words.map((x) => x.replaceAll('\u00a0', ' ').toLocaleUpperCase());
-  const space = wide(' ', 'big');
-  const width = (a: number, b: number) => upper.slice(a, b).reduce((sum, x) => sum + wide(x, 'big'), 0) + space * (b - a - 1);
-  // best[k][j]: the narrowest that k lines can be when they hold the first j words, and where the last line starts.
-  let best: { lines: string[]; w: number } = { lines: [text.trim()], w: width(0, words.length) };
-  let size = Math.min(1 / best.w, box / 1.06, cap);
-  let prev = Array.from({ length: words.length + 1 }, (_, j) => ({ w: j ? width(0, j) : 0, cuts: [0] as number[] }));
-  for (let k = 2; k <= Math.min(7, words.length); k++) {
-    const next = prev.map(() => ({ w: Infinity, cuts: [] as number[] }));
-    for (let j = k; j <= words.length; j++)
-      for (let i = k - 1; i < j; i++) {
-        const w = Math.max(prev[i]!.w, width(i, j));
-        if (w < next[j]!.w) next[j] = { w, cuts: [...prev[i]!.cuts, i] };
-      }
-    prev = next;
-    const end = next[words.length]!;
-    const s = Math.min(1 / end.w, box / (k * 1.06), cap);
-    if (s > size * 1.02) {
-      size = s;
-      best = { w: end.w, lines: end.cuts.map((c, i) => words.slice(c, end.cuts[i + 1] ?? words.length).join(' ')) };
-    }
-  }
-  return best;
+export type Size = 'hero' | 'title' | 'sub' | 'result';
+/** A heading. Four sizes, set in base.css: one `hero` to a page, one `result` to a playing screen, `title` and `sub` for the rest. */
+export function Title({ children, as: Tag = 'h1', size = 'title', class: cls, id }: { children: string; as?: 'h1' | 'h2' | 'h3' | 'p' | 'b'; size?: Size; class?: string; id?: string }) {
+  return <Tag id={id} class={`t-${size} ${cls ?? ''}`}>{children}</Tag>;
 }
-/** A headline set to the full width of the nearest container. `max` caps the size in px. */
-export function Shout({ children, as: Tag = 'h1', max, box, class: cls, id }: { children: string; as?: 'h1' | 'h2' | 'h3' | 'p' | 'b'; max?: number; box?: number; class?: string; id?: string }) {
-  const { lines, w } = setBlock(children, box, max ? max / 354 : undefined);
-  return (
-    <Tag id={id} class={`shout ${cls ?? ''}`} style={{ '--w': n4(w * 1.012), ...(max ? { '--max': `${max}px` } : {}) }}>
-      {lines.map((l, i) => <span key={i}>{l}{i < lines.length - 1 ? ' ' : ''}</span>)}
-    </Tag>
-  );
-}
-const n4 = (x: number) => Math.round(x * 1000) / 1000;
-/** Size in px that lets a sentence fill a phone screen 354 wide and `tall` high. The stylesheet scales it to the real one. */
-export const sayAt = (text: string, tall = 400): number => Math.round(Math.min(104, Math.max(30, Math.sqrt((354 * tall) / (Math.max(8, text.length) * 0.5)))));
+/** A sentence to read aloud: short ones can afford to be larger. */
+export const sayAt = (text: string): 's' | 'm' | 'l' => (text.length <= 34 ? 'l' : text.length <= 84 ? 'm' : 's');
