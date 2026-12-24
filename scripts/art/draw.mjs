@@ -111,9 +111,6 @@ export const colour = `${cut(3.6)}<g mask="url(#b)"><path d="${full.cards.join('
 
 const open = (view, more = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}"${more}>`;
 if (process.argv[1]?.endsWith('draw.mjs')) {
-  save('art/sign.svg', `${open(VIEW)}${sign}</svg>`);
-  // The building runs on below the sign, so a tall screen never shows its feet.
-  save('art/roof.svg', `${open('140 30 1380 1500')}${roof}</svg>`);
   // Cropped to the drawing, so it lines up with the words beside it.
   save('art/mark.svg', `${open('0 11 64 44', ' fill="#efe6d2" color="#efe6d2"')}${oneColour(3, 1.02, 5.4, 0.6)}</svg>`);
   // The tab icon follows the browser: ivory on dark tabs, eggplant on light ones.

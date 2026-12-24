@@ -19,6 +19,8 @@ export interface GameInfo {
   aka: string[];
   props: Text[];
   steps: Text[];
+  /** One rule per card, for games that are a list. */
+  table?: (Text & { on: string })[];
   rules: Text[];
   variants?: Text[];
   changed?: Text;

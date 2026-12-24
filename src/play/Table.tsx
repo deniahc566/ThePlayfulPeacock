@@ -1,4 +1,3 @@
-import { Undo2, Users } from 'lucide-preact';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { gameById } from '../data';
 import { present } from '../engine/house';
@@ -24,7 +23,8 @@ import { tapView } from './games/Tap';
 import { truthView } from './games/TruthDrink';
 import { useSettled, wheelView } from './games/WheelOfVice';
 import type { View, ViewProps } from './games/view';
-import { Btn, Card, HoldToExit, Stage } from './parts';
+import { Shout } from '../posters/type';
+import { Bill, Btn, HoldToExit, Say, Stage } from './parts';
 import { play as sound, type Sound } from './sound';
 import { saveRound, type Settings } from './store';
 import { TableSheet } from './TableSheet';
@@ -147,9 +147,8 @@ export function Table(props: {
   const top = (
     <>
       <HoldToExit t={t} onExit={leave} onKeyboard={() => setSheet(true)} />
-      <span class="gap" />
-      <button type="button" class="chip" onClick={undo} disabled={!past.length || asking.length > 0}><Undo2 size={18} aria-hidden="true" />{t.undo}</button>
-      <button type="button" class="chip" onClick={() => setSheet(true)}><Users size={18} aria-hidden="true" />{t.tableBtn}</button>
+      <button type="button" class="chip" onClick={undo} disabled={!past.length || asking.length > 0}>{t.undo}</button>
+      <button type="button" class="chip" onClick={() => setSheet(true)}>{t.tableBtn}</button>
     </>
   );
   const menu = (
@@ -163,7 +162,7 @@ export function Table(props: {
     return (
       <>
         <Consent
-          key={asking.map((p) => p.id).join()} asking={asking} players={players} level={info.spice} t={t} lang={settings.lang} top={top} onShut={leave}
+          key={asking.map((p) => p.id).join()} asking={asking} slug={info.slug} t={t} lang={settings.lang} top={top} onShut={leave}
           onOpen={(l) => {
             const all = [...new Set([...limits, ...l])];
             setLimits(all);
@@ -187,15 +186,15 @@ export function Table(props: {
     };
     return (
       <>
-        <Stage room={info.room} level={info.spice} players={players} top={top} actions={<><Btn onClick={served}>{t.skip}</Btn><Btn kind="main" onClick={served}>{t.waterDone}</Btn></>}>
-          <Card class="dealt"><h1 class="title">{t.water}</h1><p class="prompt">{t.waterBody}</p></Card>
+        <Stage slug={info.slug} paper="sage" lang={settings.lang} top={top} actions={<><Btn onClick={served}>{t.skip}</Btn><Btn kind="main" onClick={served}>{t.waterDone}</Btn></>}>
+          <Bill key="water"><Shout class="title">{t.water}</Shout><Say as="p" tall={180}>{t.waterBody}</Say></Bill>
         </Stage>
         {menu}
       </>
     );
   }
 
-  const eyes = { players, t, lang: settings.lang, top, room: info.room, level: info.spice, send, ctx };
+  const eyes = { players, t, lang: settings.lang, top, slug: info.slug, send, ctx };
   const secret =
     game.id === 'the-informant' && game.phase === 'deal' ? <InformantDeal key={game.turn + game.wordId} s={game} {...eyes} />
     : game.id === 'paranoia' && game.phase === 'read' ? <ParanoiaRead key={game.turn + game.questionId} s={game} {...eyes} />
@@ -229,7 +228,7 @@ export function Table(props: {
 
   return (
     <>
-      <Stage room={info.room} level={info.spice} players={players} turn={view.lit ?? game.turn} dark={view.dark} top={top} actions={view.actions}>
+      <Stage slug={info.slug} paper={view.paper} lang={settings.lang} dark={view.dark} top={top} actions={view.actions}>
         {view.body}
       </Stage>
       <p class="sr" role="status">{view.say}</p>

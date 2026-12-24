@@ -1,7 +1,8 @@
 import { decks, find } from '../../data/decks';
 import type { Bottle } from '../../engine/bottle';
 import { present } from '../../engine/house';
-import { Btn, Card, initial, nameOf } from '../parts';
+import { Shout } from '../../posters/type';
+import { Bill, Btn, Say, Who, initial, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
 export function bottleView({ s, ctx, t, lang, send }: ViewProps<Bottle>, settled: boolean): View {
@@ -11,13 +12,13 @@ export function bottleView({ s, ctx, t, lang, send }: ViewProps<Bottle>, settled
     const text = find(decks.bottle[s.kind!], s.promptId)?.[lang] ?? '';
     return {
       say: `${target}. ${text}`,
-      lit: s.target,
+      paper: s.kind === 'truths' ? 'rose' : 'amber',
       body: (
-        <Card class="dealt">
-          <p class="who"><b>{target}</b></p>
-          <h1 class="title">{s.kind === 'truths' ? t.vice.truth : t.vice.dare}</h1>
-          <p class="prompt big">{text}</p>
-        </Card>
+        <Bill key={s.promptId}>
+          <Who name={target} />
+          <Shout class="title" max={150} box={0.4}>{s.kind === 'truths' ? t.vice.truth : t.vice.dare}</Shout>
+          <Say as="p" tall={230}>{text}</Say>
+        </Bill>
       ),
       actions: (
         <>
@@ -31,22 +32,19 @@ export function bottleView({ s, ctx, t, lang, send }: ViewProps<Bottle>, settled
   const spinning = s.phase === 'picked' && !settled;
   return {
     say: landed ? t.bottleTo(target) : spinning ? '' : nameOf(ctx.players, s.turn),
-    lit: landed ? s.target : s.turn,
     body: (
-      <div class="wheel">
-        <h1 class="title on-dark">{landed ? t.bottleTo(target) : nameOf(ctx.players, s.turn)}</h1>
+      <Bill class="wheel">
+        <Shout class="title" max={84} box={0.4}>{landed ? t.bottleTo(target) : nameOf(ctx.players, s.turn)}</Shout>
         <div class="ring" aria-hidden="true">
           {people.map((p, i) => (
             <span key={p.id} style={{ '--at': `${(360 / people.length) * i}deg` }} data-hit={landed && p.id === s.target ? '' : undefined}>{initial(p.name)}</span>
           ))}
-          <svg viewBox="0 0 100 100" style={{ transform: `rotate(${s.angle}deg)` }} data-still={s.phase === 'idle' ? '' : undefined}>
-            <path d="M46 8h8v5h-1.500v17c0 6 7.5 9 7.5 18v40a5 5 0 0 1-5 5H45a5 5 0 0 1-5-5V48c0-9 7.5-12 7.5-18V13H46z" fill="#1d5547" stroke="#0c2a23" stroke-width="1.5" />
-            <path d="M43.5 52v32" stroke="#7fc0a8" stroke-width="2.5" stroke-linecap="round" opacity=".7" />
-            <path d="M40 58h20v20H40z" fill="#efe6d2" /><path d="M43 63h14M43 68h14M43 73h14" stroke="#1a1220" stroke-width="1.2" opacity=".7" />
-            <path d="M45.5 5h9v5h-9z" fill="#f2b45c" />
+          <svg viewBox="-110 -260 220 520" style={{ transform: `rotate(${s.angle}deg)` }} data-still={s.phase === 'idle' ? '' : undefined}>
+            <path d="M-26-236H26V-120C26-84 74-70 74-14V206A26 26 0 0 1 48 232H-48A26 26 0 0 1-74 206V-14C-74-70-26-84-26-120Z" fill="var(--bright)" />
+            <path d="M-36-256H36V-222H-36Z" fill="var(--amber)" /><path d="M-74 28H74V144H-74Z" fill="var(--red)" />
           </svg>
         </div>
-      </div>
+      </Bill>
     ),
     actions: landed ? (
       <>

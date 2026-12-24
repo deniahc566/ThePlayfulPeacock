@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Lang, Player } from '../engine/types';
 import { pages } from '../i18n/pages';
 import { loadPlayers } from '../play/store';
+import { Shout } from '../posters/type';
 import { Frame } from './bits';
 import { url } from './nav';
 
@@ -18,14 +19,14 @@ export default function LastCall({ lang }: { lang: Lang }) {
   const ways = (p: Player): Way[] => [...(p.role === 'drinks' ? [] : ['drive' as const]), 'car', ...(driver && p.role !== 'driver' ? ['with' as const] : []), 'walk', 'stay'];
   const left = people.filter((p) => !way[p.id]).length;
   return (
-    <Frame lang={lang} path={['last-call']} class="plain-page last-call">
+    <Frame lang={lang} path={['last-call']} class="plain-page last-call" paper="teal">
       <div class="page-head">
-        <h1>{t.h1}</h1>
+        <Shout max={300} box={0.5}>{t.h1}</Shout>
         <p class="lead">{t.lead}</p>
       </div>
       <ol class="four">{t.list.map(([what, more]) => <li key={what}><h2>{what}</h2><p>{more}</p></li>)}</ol>
       <section class="ways">
-        <h2>{t.how}</h2>
+        <Shout as="h2" max={130} box={0.4}>{t.how}</Shout>
         {people.length ? (
           <>
             <p>{t.howLead}</p>

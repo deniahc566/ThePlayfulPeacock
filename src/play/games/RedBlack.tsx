@@ -1,6 +1,7 @@
 import { present } from '../../engine/house';
 import type { RedBlack } from '../../engine/redblack';
-import { Btn, Card, PayList, nameOf } from '../parts';
+import { Shout } from '../../posters/type';
+import { Bill, Btn, CardFace, PayList, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
 export function redBlackView({ s, ctx, ledger, t, send }: ViewProps<RedBlack>): View {
@@ -8,9 +9,9 @@ export function redBlackView({ s, ctx, ledger, t, send }: ViewProps<RedBlack>): 
     return {
       say: t.rbAsk,
       body: (
-        <Card>
-          <p class="who"><b>{nameOf(ctx.players, s.turn)}</b> <span>{t.dealer}</span></p>
-          <h1 class="prompt">{t.rbAsk}</h1>
+        <Bill key={`${s.turn}-call`}>
+          <Who name={nameOf(ctx.players, s.turn)} does={t.dealer} />
+          <Shout class="title" max={112} box={0.5}>{t.rbAsk}</Shout>
           <p class="help">{t.rbHelp}</p>
           <ul class="calls">
             {present(ctx.players).filter((p) => p.id !== s.turn).map((p) => (
@@ -27,7 +28,7 @@ export function redBlackView({ s, ctx, ledger, t, send }: ViewProps<RedBlack>): 
               </li>
             ))}
           </ul>
-        </Card>
+        </Bill>
       ),
       actions: (
         <>
@@ -39,15 +40,17 @@ export function redBlackView({ s, ctx, ledger, t, send }: ViewProps<RedBlack>): 
   }
   const called = Object.keys(s.calls).length > 0;
   const line = !called ? t.rbNone : s.sweep ? t.rbSweep : s.payers.length ? t.rbMiss : t.rbHit;
-  const color = s.card!.suit === 'heart' || s.card!.suit === 'diamond' ? t.red : t.black;
+  const red = s.card!.suit === 'heart' || s.card!.suit === 'diamond';
+  const color = red ? t.red : t.black;
   return {
+    paper: red ? 'red' : 'night',
     say: `${color}. ${line}`,
     body: (
-      <Card face={s.card} class="dealt">
-        <h1 class="prompt big">{color}.</h1>
+      <Bill key="up">
+        <div class="turned"><CardFace card={s.card!} /><Shout class="title">{color}</Shout></div>
         <p class="line">{line}</p>
         {s.payers.length > 0 ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{t.nobody}</p>}
-      </Card>
+      </Bill>
     ),
     actions: s.payers.length ? (
       <>

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { decks, find } from '../../data/decks';
 import { fuseMs, type Closing } from '../../engine/closing';
-import { Btn, Card, PayList, nameOf } from '../parts';
+import { Shout } from '../../posters/type';
+import { Bill, Btn, PayList, Say, Who, nameOf } from '../parts';
 import { play } from '../sound';
 import type { View, ViewProps } from './view';
 
@@ -58,15 +59,15 @@ export function closingView({ s, ctx, ledger, t, lang, send }: ViewProps<Closing
       dark,
       say: early ? t.shutEarly : `${t.closed}. ${name} ${t.closedBody}`,
       body: dark ? null : (
-        <Card class="dealt">
-          <h1 class="title">{t.closed}</h1>
+        <Bill key="closed">
+          <Shout class="title" max={150}>{t.closed}</Shout>
           {early ? <p class="line">{t.shutEarly}</p> : (
             <>
-              <p class="prompt"><b>{name}</b> {t.closedBody}</p>
+              <Say as="p" tall={90}>{`${name} ${t.closedBody}`}</Say>
               <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />
             </>
           )}
-        </Card>
+        </Bill>
       ),
       actions: dark ? null : early ? (
         <Btn kind="main" onClick={() => send({ type: 'settle' })}>{t.nextRound}</Btn>
@@ -83,12 +84,12 @@ export function closingView({ s, ctx, ledger, t, lang, send }: ViewProps<Closing
   return {
     say: ready ? `${t.nameA} ${topic}. ${name} ${t.ready}` : name,
     body: (
-      <Card>
-        {ready ? <p class="who"><b>{name}</b> <span>{t.ready}</span></p> : <h1 class="title">{name}</h1>}
+      <Bill key={`${s.turn}-${s.topicId}-${s.phase}`}>
+        {ready ? <Who name={name} does={t.ready} /> : <Shout class="title" max={132} box={0.4}>{name}</Shout>}
         <p class="line">{t.nameA}</p>
-        <p class="prompt big">{topic}</p>
+        <Say as="p" tall={ready ? 330 : 210}>{topic}</Say>
         {ready && <button type="button" class="text" onClick={() => send({ type: 'topic' })}>{t.newTopic}</button>}
-      </Card>
+      </Bill>
     ),
     actions: ready ? (
       <>

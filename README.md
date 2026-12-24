@@ -24,14 +24,16 @@ npm run test:site  # plays the built site in a browser (needs Playwright)
 | `src/data/games` | One JSON file per game: rules in both languages, sources, players, time |
 | `src/data/decks` | Questions and dares for the phone games |
 | `src/engine` | The rules as plain functions, with no interface in them |
+| `src/posters` | The 39 posters. Each one draws its game's rule |
 | `src/play` | The playing screen |
 | `src/site`, `src/pages` | Home, catalogue, rule pages, last call, about, privacy |
 | `src/door` | The age check |
 | `src/agent` | Files and browser tools for AI assistants |
 | `src/i18n` | All other wording, in both languages |
-| `scripts/art` | Draws the roof sign, logo, icons and share pictures |
+| `src/styles` | Colours, type and controls. See `docs/design-system.md` (in Vietnamese) |
+| `scripts/art` | Draws the logo and icons, photographs the share pictures, renders the wall on the home page |
 
-To add a game, add its JSON file and an emblem in `src/assets/emblems`, run `npm test`, then `node scripts/art/share.cjs` for its share pictures. The page, site map and assistant files follow from the data.
+To add a game, add its JSON file, choose its paper in `src/posters/ink.ts` and draw its poster in `src/posters/art.tsx`. Run `npm test` and `npm run build`, then `node scripts/art/share.cjs` for its share pictures. The page, site map and assistant files follow from the data.
 
 ## Search engines and AI assistants
 
@@ -53,4 +55,4 @@ If you add your own domain, change `SITE` to it, and in Cloudflare check that "B
 
 ## Licences of what's inside
 
-Fonts: SIL Open Font License. Coaster emblems: Fluent Emoji, MIT. Sounds: public domain (CC0), listed in `src/assets/sounds/CREDITS.md`.
+Fonts: SIL Open Font License, with the licences beside the files. Posters, logo and the night wall were made for this site. Sounds: public domain (CC0), listed in `src/assets/sounds/CREDITS.md`.

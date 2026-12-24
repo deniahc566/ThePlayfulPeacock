@@ -3,7 +3,8 @@ import { decks, find } from '../../data/decks';
 import type { Ballot } from '../../engine/ballot';
 import { present } from '../../engine/house';
 import { Private, type Eyes } from '../Private';
-import { Btn, Card, PayList } from '../parts';
+import { Shout } from '../../posters/type';
+import { Bill, Btn, PayList, Say } from '../parts';
 import type { View, ViewProps } from './view';
 
 /** The choices live only on this screen until the ballot drops, then only the count goes on. */
@@ -15,7 +16,7 @@ export function BallotVote({ s, ...eyes }: { s: Ballot } & Eyes) {
   const shown = bet ?? Math.round(max / 2);
   return (
     <Private {...eyes} turn={s.turn} actions={<Btn kind="main" onClick={() => send({ type: 'ballot', yes, bet })}>{t.drop}</Btn>}>
-      <h1 class="prompt">{find(decks.ballot, s.questionId)?.[lang]}</h1>
+      <Say tall={180}>{find(decks.ballot, s.questionId)?.[lang] ?? ''}</Say>
       <div class="votes" role="group">
         <button type="button" aria-pressed={yes === true} onClick={() => setYes(true)}>{t.yes}</button>
         <button type="button" aria-pressed={yes === false} onClick={() => setYes(false)}>{t.no}</button>
@@ -37,12 +38,12 @@ export function ballotView({ s, ctx, ledger, t, lang, send }: ViewProps<Ballot>)
   return {
     say: `${q} ${t.yesCount(s.total!)}`,
     body: (
-      <Card class="dealt">
+      <Bill key="count">
         <p class="line">{q}</p>
-        <h1 class="title huge">{t.yesCount(s.total!)}</h1>
+        <Shout class="title huge" max={150} box={0.5}>{t.yesCount(s.total!)}</Shout>
         <p class="line">{t.outOf(s.votes + 1)}</p>
         {s.payers.length ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{t.allSame}</p>}
-      </Card>
+      </Bill>
     ),
     actions: s.payers.length ? (
       <>

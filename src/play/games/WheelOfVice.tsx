@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'preact/hooks';
 import { decks, find } from '../../data/decks';
 import { SEGMENTS, type Vice, type Wheel } from '../../engine/wheel';
-import { Btn, Card, nameOf, reducedMotion } from '../parts';
+import type { Paper } from '../../posters/ink';
+import { Shout } from '../../posters/type';
+import { Bill, Btn, Say, Who, nameOf, reducedMotion } from '../parts';
 import type { View, ViewProps } from './view';
 
 export const SPIN_MS = 3200;
@@ -18,42 +20,36 @@ export function useSettled(landed: boolean, angle: number | undefined): boolean 
   return landed && settled;
 }
 
-const FILL: Record<Vice, string> = { dare: '#7a1f2d', truth: '#3d2947', toast: '#6b4226', water: '#1d5547', free: '#c6c9c4' };
+const FILL: Record<Vice, [paper: string, ink: string]> = { dare: ['--red', '--bright'], truth: ['--rose', '--night'], toast: ['--amber', '--night'], water: ['--sage', '--night'], free: ['--cream', '--night'] };
 const point = (r: number, deg: number) => {
   const a = ((deg - 90) * Math.PI) / 180;
   return `${(200 + r * Math.cos(a)).toFixed(2)} ${(200 + r * Math.sin(a)).toFixed(2)}`;
 };
 
-/** A round dance floor. Whatever stops under the lamp is yours. */
-const Floor = ({ s, labels }: { s: Wheel; labels: Record<Vice, string> }) => {
+/** The wheel off the poster. Whatever stops under the arrow is yours. */
+const Dial = ({ s, labels }: { s: Wheel; labels: Record<Vice, string> }) => {
   const half = 360 / SEGMENTS.length / 2;
   return (
     <div class="floor">
       <svg viewBox="0 0 400 400" style={{ transform: `rotate(${s.angle}deg)`, transitionDuration: `${SPIN_MS}ms` }} data-still={s.phase === 'idle' ? '' : undefined} aria-hidden="true">
-        <circle cx="200" cy="200" r="198" fill="#c6c9c4" />
-        <circle cx="200" cy="200" r="190" fill="#120f14" />
         {SEGMENTS.map((v, i) => {
           const mid = i * half * 2;
           return (
             <g key={i}>
-              <path d={`M200 200L${point(186, mid - half)}A186 186 0 0 1 ${point(186, mid + half)}Z`} fill={FILL[v]} stroke="#120f14" stroke-width="3" />
-              <text x="200" y="66" transform={`rotate(${mid} 200 200)`} text-anchor="middle" fill={v === 'free' ? '#1a1220' : '#efe6d2'}>{labels[v]}</text>
+              <path d={`M200 200L${point(198, mid - half)}A198 198 0 0 1 ${point(198, mid + half)}Z`} fill={`var(${FILL[v][0]})`} stroke="var(--night)" stroke-width="5" />
+              <text x="200" y="54" transform={`rotate(${mid} 200 200)`} text-anchor="middle" fill={`var(${FILL[v][1]})`}>{labels[v]}</text>
             </g>
           );
         })}
-        <g fill="none" stroke="#c6c9c4">
-          <circle cx="200" cy="200" r="96" stroke-width="1.500" opacity=".55" />
-          <circle cx="200" cy="200" r="88" stroke-width="1.500" opacity=".55" />
-          <circle cx="200" cy="200" r="80" stroke-width="1.500" opacity=".55" />
-        </g>
-        <circle cx="200" cy="200" r="46" fill="#c6c9c4" />
-        <circle cx="200" cy="200" r="38" fill="#1a1220" />
-        <path d="M200 168l7 25 25 7-25 7-7 25-7-25-25-7 25-7z" fill="#c6c9c4" />
+        <circle cx="200" cy="200" r="34" fill="var(--night)" />
       </svg>
       <span class="pointer" />
     </div>
   );
 };
+
+/** The sheet that follows is printed on the colour the wheel stopped at. */
+const LANDS: Record<Vice, Paper> = { dare: 'red', truth: 'rose', toast: 'amber', water: 'sage', free: 'cream' };
 
 export function wheelView({ s, ctx, t, lang, send }: ViewProps<Wheel>, settled: boolean): View {
   const name = nameOf(ctx.players, s.turn);
@@ -63,13 +59,14 @@ export function wheelView({ s, ctx, t, lang, send }: ViewProps<Wheel>, settled: 
     const text = find(deck, s.promptId)?.[lang] ?? (vice === 'water' ? t.viceWater : t.viceFree);
     return {
       say: `${t.vice[vice]}. ${text}`,
+      paper: LANDS[vice],
       body: (
-        <Card class="dealt">
-          <p class="who"><b>{name}</b></p>
-          <h1 class="title">{t.vice[vice]}</h1>
-          <p class="prompt big">{text}</p>
+        <Bill key={s.promptId ?? vice}>
+          <Who name={name} />
+          <Shout class="title" max={150} box={0.4}>{t.vice[vice]}</Shout>
+          <Say as="p" tall={230}>{text}</Say>
           {vice === 'toast' && <p class="fine">{t.payNote}</p>}
-        </Card>
+        </Bill>
       ),
       actions: vice === 'free' ? (
         <Btn kind="main" onClick={() => send({ type: 'done' })}>{t.next}</Btn>
@@ -85,10 +82,10 @@ export function wheelView({ s, ctx, t, lang, send }: ViewProps<Wheel>, settled: 
   return {
     say: spinning ? '' : name,
     body: (
-      <div class="wheel">
-        <h1 class="title on-dark">{name}</h1>
-        <Floor s={s} labels={t.vice} />
-      </div>
+      <Bill key={s.turn} class="wheel">
+        <Shout class="title" max={96} box={0.3}>{name}</Shout>
+        <Dial s={s} labels={t.vice} />
+      </Bill>
     ),
     actions: (
       <>

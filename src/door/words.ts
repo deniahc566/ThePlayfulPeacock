@@ -3,7 +3,7 @@ import type { Lang } from '../engine/types';
 const missing = { d: 'Type the day you were born.', m: 'Choose the month.', y: 'Type the year with four digits, such as 1990.', country: 'Choose the country you’re in.' };
 const en = {
   role: 'Drinking games, for adults only',
-  ask: 'Evening. When were you born?',
+  ask: 'When were you born?',
   day: 'Day', month: 'Month', year: 'Year', country: 'Where are you tonight?', choose: 'Choose a country',
   open: 'Open the door',
   keep: 'This phone checks the date and forgets it. It only remembers that you were let in.', more: 'What this site keeps',
@@ -21,7 +21,7 @@ const en = {
 };
 const vi: typeof en = {
   role: 'Trò chơi bàn nhậu, chỉ dành cho người lớn',
-  ask: 'Chào bạn. Bạn sinh ngày nào?',
+  ask: 'Bạn sinh ngày nào?',
   day: 'Ngày', month: 'Tháng', year: 'Năm', country: 'Tối nay bạn đang ở đâu?', choose: 'Chọn quốc gia',
   open: 'Mở cửa',
   keep: 'Máy kiểm tra ngày sinh rồi quên ngay. Máy chỉ nhớ là bạn đã được vào.', more: 'Trang này lưu những gì',
