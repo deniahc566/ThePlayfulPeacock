@@ -50,7 +50,11 @@ export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
           {g.changed && <section><h2>{s.changed}</h2><p>{g.changed[lang]}</p></section>}
           <section class="small">
             <p>{summary(g, lang)} {ui[lang].payNote}</p>
-            <p><b>{s.sources}:</b> {[...new Map(g.sources.map((x) => [host(x), x]))].map(([h, x], i) => <span key={h}>{i > 0 && ', '}<a href={x} target="_blank" rel="noreferrer">{h}</a></span>)}. {g.verified && s.checked(day(lang))}</p>
+            <div class="sources">
+              <b>{s.sources}:</b>
+              <ul>{[...new Map(g.sources.map((x) => [host(x), x]))].map(([h, x]) => <li key={h}><a href={x} target="_blank" rel="noreferrer">{h}</a></li>)}</ul>
+            </div>
+            {g.verified && <p>{s.checked(day(lang))}</p>}
           </section>
         </article>
       </div>

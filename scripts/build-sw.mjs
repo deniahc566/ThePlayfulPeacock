@@ -1,11 +1,14 @@
 // Writes dist/sw.js: every built file is stored on first visit, so the games keep working with no network.
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, renameSync, rmdirSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
+// Cloudflare answers a wrong address with the nearest 404.html. Astro only names the top one that way.
+renameSync(join(dist, 'vi/404/index.html'), join(dist, 'vi/404.html'));
+rmdirSync(join(dist, 'vi/404'));
 /** Pages and what they need. Not the copies for assistants, the share pictures, or files Cloudflare reads itself. */
-const playable = (f) => !/^(_headers|404\.html|api\/|share\/)|\.(md|txt|xml|json|map)$/.test(f);
+const playable = (f) => !/^(_headers|(vi\/)?404\.html|api\/|share\/)|\.(md|txt|xml|json|map)$/.test(f);
 const files = readdirSync(dist, { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile() && f.name !== 'sw.js')
   .map((f) => join(f.parentPath, f.name))
