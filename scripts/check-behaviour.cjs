@@ -25,7 +25,7 @@ srv.listen(0, async () => {
     await p.locator('.tickets li').nth(1).locator('.roles input').nth(2).check(); // B drives
     return p;
   };
-  const SLUG = { rb: 'red-or-black', hd: 'house-dealer', ship: 'ship-captain-crew', ct: 'closing-time', td: 'truth-or-drink', wheel: 'wheel-of-vice', big: 'big-or-small', bau: 'bau-cua', bomb: 'number-bomb', inf: 'the-informant', rather: 'would-you-rather', boss: 'the-boss', ballot: 'secret-ballot', bottle: 'spin-the-bottle', dice: 'loaded-dice', para: 'paranoia', horse: 'horse-race', three: 'three-man', kings: 'kings-cup', mia: 'mia', liar: 'liars-dice', xi: 'xi-dach', pyr: 'pyramid' };
+  const SLUG = { rb: 'red-or-black', hd: 'house-dealer', ship: 'ship-captain-crew', ct: 'closing-time', td: 'truth-or-drink', wheel: 'wheel-of-vice', big: 'big-or-small', bau: 'bau-cua', bomb: 'number-bomb', inf: 'the-informant', rather: 'would-you-rather', boss: 'the-boss', ballot: 'secret-ballot', bottle: 'spin-the-bottle', dice: 'loaded-dice', para: 'paranoia', horse: 'horse-race', three: 'three-man', kings: 'kings-cup', mia: 'mia', liar: 'liars-dice', xi: 'xi-dach', pyr: 'pyramid', bus: 'ride-the-bus', wolf: 'werewolf' };
   /** Take seats, land on the catalogue, then open a game: seats already hold, so it starts at once. */
   const games = async (p, id) => {
     const vi = new URL(p.url()).pathname.startsWith('/vi'); await p.locator('.dock .btn').click(); await p.waitForURL('**/games/');
@@ -195,6 +195,7 @@ srv.listen(0, async () => {
         'three man, two pay': { id: 'three-man', phase: 'result', man: 'p3', dice: [3, 4], hits: 1, moves: 0, why: [{ id: 'p3', for: 'three' }, { id: 'p1', for: 'seven' }], payers: ['p3', 'p1'] },
         'liar’s dice, eight cups up': { id: 'liars-dice', phase: 'open', hands: all(ids, [1, 2, 4, 4, 6]), bid: { n: 9, face: 4 }, by: 'p1', payers: ['p1'] }, 'mia, somebody has to answer': { id: 'mia', phase: 'face', score: 43, said: 54, by: 'p1', payers: [] },
         'xi dach, eight hands down': { id: 'xi-dach', phase: 'result', dealer: 'p0', deck: [], out: [], hands: all(ids, [card, card, { suit: 'club', rank: 5 }]), payers: ['p1', 'p2', 'p0'] }, 'pyramid, who has it': { id: 'pyramid', phase: 'up', tower: Array(15).fill(card), at: 6, hands: all(ids, [card]), seen: ids, claimed: [], payers: [] },
+        'ride the bus, pyramid and hands': { id: 'ride-the-bus', phase: 'tower', q: 3, deck: [], hands: all(ids, [card]), tower: Array(15).fill(card), at: 6, givers: [], run: [], misses: 0, payers: [] },
         'kings cup, longest card with names': { id: 'kings-cup', phase: 'card', card: { suit: 'club', rank: 8 }, deck: [card], kings: 2, payers: [] }, 'kings cup, every rule in force': { id: 'kings-cup', phase: 'back', deck: [card], kings: 2, thumb: 'p0', rule: 'p1', asker: 'p2', pair: ['p0', 'p3'], payers: [] },
       };
       for (const [n, game] of Object.entries(rounds)) {
@@ -270,6 +271,24 @@ srv.listen(0, async () => {
         await slow(p);
       }
       check('pyramid: a call goes by the cards that were dealt', wrong === 0, `${wrong} of 6, ${proofs} proven`); check('pyramid: over at the top card', /top of the pyramid/.test(await text(p, '.title')));
+    }),
+    guard('ride the bus', async () => {
+      const p = await open({ reducedMotion: 'reduce' }); await games(p, 'bus'); let asked = 0, wrong = 0, laid = 0, n = 0; const high = (r) => (r === 'A' ? 14 : ({ J: 11, Q: 12, K: 13 })[r] ?? Number(r)); const btn = (x) => p.locator('.actions').getByRole('button', { name: x, exact: true });
+      const seenAt = () => p.locator('.hand .face-up text').allTextContents(); let before = [], q = '';
+      while (n++ < 220 && !(await btn('Play again').count())) {
+        const title = await text(p, '.title');
+        if (/Water round/.test(title)) await main(p);
+        else if (/\?$/.test(title) && !/match for/.test(title)) { q = title; before = await seenAt(); asked++; await p.waitForTimeout(335); await (/suit/.test(q) ? p.locator('.board button').first() : btn(/Red/.test(q) ? 'Red' : /Higher/.test(q) ? 'Higher' : 'Between')).click(); await p.locator('.turned').waitFor(); if (/Higher|between/.test(q)) { const v = high(await p.locator('.turned .face-up text').textContent()); const [a, b] = before.map(high); const right = /Higher/.test(q) ? v > a : v > Math.min(a, b) && v < Math.max(a, b); if (right !== (await text(p, '.title') === 'Right')) wrong++; } }
+        else { if (/lays down/.test(title)) laid++; await main(p); }
+      }
+      check('ride the bus: the phone marks higher and in between correctly', wrong === 0 && asked >= 17, `${wrong} of ${asked}`); check('ride the bus: goes through the pyramid to the last stop', n < 220, `${n} ${laid}`);
+    }),
+    guard('werewolf', async () => {
+      const c = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await c.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', (e) => bad.push('page error: ' + e.message)); await p.goto(base + '/play/?game=werewolf&n=9'); check('werewolf: nine chairs', await count(p.locator('.tickets li'), 9)); for (let i = 0; i < 9; i++) await p.locator('.tickets input[type=text]').nth(i).fill('ABCDEFGHI'[i] + 'nna');
+      await p.locator('.dock .btn').click(); await p.locator('.stage').waitFor(); check('werewolf: nobody is dealt in before there is a narrator', await p.locator('.actions .btn.main').isDisabled()); await p.waitForTimeout(540); await p.locator('.chips button').first().click(); check('werewolf: says what is in the pack', /1 wolf, seer, 6 villagers/.test(await text(p, '.play'))); await main(p);
+      const role = {}; for (let i = 0; i < 8; i++) { await slow(p); role[await text(p, '.who b')] = await text(p, '.title'); await slow(p); } const wolf = Object.keys(role).find((x) => role[x] === 'Wolf'); const folk = Object.keys(role).filter((x) => role[x] === 'Villager'); check('werewolf: one wolf, one seer, six villagers, and none for the narrator', folk.length === 6 && !!wolf && !role.Anna && Object.values(role).includes('Seer'));
+      check('werewolf: the night stays covered until every eye is shut', !(await text(p, '.play')).includes(wolf) && /eyes shut/i.test(await text(p, '.play'))); await slow(p); check('werewolf: the narrator sees who to wake', (await text(p, '.play .line')) === wolf); await p.waitForTimeout(540); await p.getByRole('button', { name: folk[0] }).click(); await slow(p); await p.waitForTimeout(540); await p.getByRole('button', { name: wolf }).click(); check('werewolf: the seer’s answer shows on the name', /a wolf/.test(await p.locator('.chips [aria-pressed=true]').textContent())); await slow(p);
+      check('werewolf: morning names who is out, and nothing leads back into the night', (await text(p, '.title')).includes(folk[0]) && (await p.locator('.top .chip').nth(1).isDisabled())); await slow(p); await p.waitForTimeout(540); await p.getByRole('button', { name: wolf }).click(); await slow(p); await slow(p); check('werewolf: the last wolf gone, the village wins', (await text(p, '.title')) === 'The village wins'); await c.close();
     }),
     guard('number bomb', async () => {
       const p = await open(); await games(p, 'bomb'); let n = 0; while (n++ < 40 && !(await p.locator('.pays').count())) await main(p);

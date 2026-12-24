@@ -23,7 +23,7 @@ function Deal({ lang }: { lang: Lang }) {
   const [g, setG] = useState<GameInfo>();
   useEffect(() => {
     const here = loadPlayers()?.filter((p) => !p.away).length;
-    if (here) setN(here);
+    if (here) setN(Math.min(here, 12));
   }, []);
   const deal = () => {
     const from = dealable(n, g?.slug);

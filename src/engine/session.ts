@@ -4,6 +4,7 @@ import * as baucua from './baucua';
 import * as bomb from './bomb';
 import * as boss from './boss';
 import * as bottle from './bottle';
+import * as bus from './bus';
 import * as closing from './closing';
 import * as dealer from './dealer';
 import * as horse from './horse';
@@ -20,6 +21,7 @@ import * as split from './split';
 import * as tap from './tap';
 import * as threeman from './threeman';
 import * as truth from './truth';
+import * as werewolf from './werewolf';
 import * as wheel from './wheel';
 import * as xidach from './xidach';
 import { settle, waterDue } from './house';
@@ -30,7 +32,7 @@ export type GameState =
   | tap.Tap | split.Split | baucua.BauCua | bomb.Bomb | informant.Informant
   | paranoia.Paranoia | bottle.Bottle | ballot.Ballot | boss.Boss | loaded.Loaded
   | horse.Horse | threeman.ThreeMan | kings.Kings | mia.Mia | liar.Liar
-  | xidach.XiDach | pyramid.Pyramid;
+  | xidach.XiDach | pyramid.Pyramid | bus.Bus | werewolf.Werewolf;
 
 /** Everything undo can take back. Players and settings live outside it. */
 export interface Round {
@@ -52,6 +54,8 @@ export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: P
     'liars-dice': () => liar.init(ctx, seed),
     'xi-dach': () => xidach.init(ctx, seed),
     pyramid: () => pyramid.init(ctx, seed),
+    'ride-the-bus': () => bus.init(ctx, seed),
+    werewolf: () => werewolf.init(ctx, seed),
     'closing-time': () => closing.init(ctx, seed, decks.topics),
     'truth-or-drink': () => truth.init(ctx, seed, decks.questions),
     'wheel-of-vice': () => wheel.init(ctx, seed),
@@ -95,7 +99,9 @@ export type Move =
   | mia.MiaMove
   | liar.LiarMove
   | xidach.XiDachMove
-  | pyramid.PyramidMove;
+  | pyramid.PyramidMove
+  | bus.BusMove
+  | werewolf.WerewolfMove;
 
 const tapDeck = (id: tap.Tap['id']) => ({ 'most-likely-to': decks.likely, 'never-have-i-ever': decks.never, 'never-after-dark': decks.neverDark })[id];
 
@@ -111,6 +117,8 @@ function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
     case 'liars-dice': return liar.move(g, m as liar.LiarMove, ctx);
     case 'xi-dach': return xidach.move(g, m as xidach.XiDachMove, ctx);
     case 'pyramid': return pyramid.move(g, m as pyramid.PyramidMove, ctx);
+    case 'ride-the-bus': return bus.move(g, m as bus.BusMove, ctx);
+    case 'werewolf': return werewolf.move(g, m as werewolf.WerewolfMove, ctx);
     case 'closing-time': return closing.move(g, m as closing.ClosingMove, ctx, decks.topics);
     case 'truth-or-drink': return truth.move(g, m as truth.TruthMove, ctx, decks.questions);
     case 'wheel-of-vice': return wheel.move(g, m as wheel.WheelMove, ctx, decks.wheel);
@@ -135,11 +143,13 @@ function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
  * Taking one of those back would hand the next person a card that wasn't theirs.
  */
 export function sealed(r: Round, m: Move): boolean {
-  if (['close', 'seen', 'name', 'ballot', 'order', 'accuse', 'run', 'step', 'say', 'trust', 'doubt', 'bid', 'call-bluff', 'hit', 'stand'].includes(m.type)) return true;
+  if (['close', 'seen', 'name', 'ballot', 'order', 'accuse', 'run', 'step', 'say', 'trust', 'doubt', 'bid', 'call-bluff', 'hit', 'stand', 'deal-roles', 'wake-next', 'vote-out'].includes(m.type)) return true;
   const g = r.game;
   const secret = (g.id === 'paranoia' && g.phase === 'read') || (g.id === 'the-informant' && g.phase === 'deal') || (g.id === 'secret-ballot' && g.phase === 'vote')
     || (g.id === 'mia' && g.phase === 'claim') || (g.id === 'liars-dice' && g.phase === 'bid')
     || (g.id === 'xi-dach' && g.phase === 'play') || (g.id === 'pyramid' && g.phase === 'look');
+  // The last night belongs to the narrator. Daylight can't lead back into it.
+  if (g.id === 'werewolf' && ['settle', 'skip'].includes(m.type)) return true;
   return m.type === 'skip' && secret;
 }
 
@@ -168,6 +178,8 @@ export function reseat(r: Round, ctx: Ctx): Round {
     case 'liars-dice': return { ...r, game: liar.reseat(g, ctx) };
     case 'xi-dach': return { ...r, game: xidach.reseat(g, ctx) };
     case 'pyramid': return { ...r, game: pyramid.reseat(g, ctx) };
+    case 'ride-the-bus': return { ...r, game: bus.reseat(g, ctx) };
+    case 'werewolf': return { ...r, game: werewolf.reseat(g, ctx) };
     case 'closing-time': return { ...r, game: closing.reseat(g, ctx) };
     case 'truth-or-drink': return { ...r, game: truth.reseat(g, ctx) };
     case 'wheel-of-vice': return { ...r, game: wheel.reseat(g, ctx) };
