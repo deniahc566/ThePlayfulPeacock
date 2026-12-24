@@ -72,6 +72,8 @@ export function move(s: Closing, m: ClosingMove, ctx: Ctx, topics: Prompt[]): Ou
 export function reseat(s: Closing, ctx: Ctx): Closing {
   const here = new Set(present(ctx.players).map((p) => p.id));
   if (here.has(s.turn)) return s;
+  // Everyone still here had stepped out: the round is over, and nobody pays.
+  if (s.phase === 'live' && [...here].every((id) => s.out.includes(id))) return { ...s, turn: seated(ctx.players, s.turn), phase: 'closed', payers: [] };
   const turn = s.phase === 'live' ? after(ctx.players, s.turn, s.out) : seated(ctx.players, s.turn);
   return { ...s, turn, payers: s.payers.filter((id) => here.has(id)) };
 }

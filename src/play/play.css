@@ -17,7 +17,7 @@
 /* The name stays at the top, the controls stay by the thumb, and what matters now sits between them. */
 .bill:not(.ship, .wheel, .bomb):not(:has(> .who, > .board))::before { content: ''; margin-top: auto; }
 .bill:not(.ship, .wheel, .bomb):not(:has(> .board)) > .who { margin-bottom: auto; }
-.bill:not(.ship, .wheel, .bomb):not(:has(> .ask, > .pays, > .calls, > .chips, > .orders, > .board, > .standing, > .scores, > .lanes))::after { content: ''; margin-bottom: auto; }
+.bill:not(.ship, .wheel, .bomb):not(:has(> .ask, > .pays, > .calls, > .chips, > .orders, > .board, > .standing, > .scores, > .lanes, > .ladder))::after { content: ''; margin-bottom: auto; }
 
 /* ---------- Words ---------- */
 .key { color: var(--key); }
@@ -104,6 +104,14 @@
 /* Kings Cup: the ring of cards, and nothing in the middle */
 .circle { width: min(100%, 100dvh - 420px, 300px); min-width: 190px; height: auto; margin-inline: auto; } .circle.small { width: clamp(104px, 100dvh - 560px, 260px); min-width: 0; } .circle text { font: 900 110px/1 var(--big); fill: var(--ink); }
 .dice { display: flex; align-items: center; gap: 12px; } .dice .die { width: 84px; } .dice .big { font-size: 34px; }
+.dice.five { gap: 8px; } .dice.five .die { width: min(58px, 18%); }
+.under { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.said { padding: 10px 14px; background: var(--night); color: var(--bright); font-weight: 600; font-size: 18px; line-height: 1.35; }
+/* What can be said over the last claim, lowest first */
+.ladder { margin-top: auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.ladder button, .faces button { min-height: 50px; padding: 0; border: 2px solid var(--ink); background: none; font: 900 22px/1 var(--big); } .faces .die { width: 32px; height: 32px; margin: auto; display: block; }
+.ladder [aria-pressed='true'], .faces [aria-pressed='true'] { background: var(--ink); color: var(--sheet); } .faces [aria-pressed='true'] .die rect { fill: var(--key); } .faces button:disabled { opacity: .35; }
+.cups { display: grid; gap: 5px; } .cups li { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .cups .nm { font-size: 19px; } .dice.spill { gap: 4px; flex: none; } .dice.spill .die { width: 28px; height: 28px; } .die[data-dim] { opacity: .32; }
 .hatted { padding: 8px 14px; background: var(--night); color: var(--amber); font-weight: 600; font-size: 16px; }
 
 /* Number bomb: the two ends squeeze in on the number in the middle */

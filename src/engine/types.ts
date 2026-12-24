@@ -28,6 +28,8 @@ export type GameId =
   | 'horse-race'
   | 'three-man'
   | 'kings-cup'
+  | 'mia'
+  | 'liars-dice'
   | 'closing-time'
   | 'truth-or-drink'
   | 'wheel-of-vice'

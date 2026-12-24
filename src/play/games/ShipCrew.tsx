@@ -8,8 +8,8 @@ const PIPS: Record<number, [number, number][]> = {
   1: [[2, 2]], 2: [[1, 1], [3, 3]], 3: [[1, 1], [2, 2], [3, 3]], 4: [[1, 1], [3, 1], [1, 3], [3, 3]],
   5: [[1, 1], [3, 1], [2, 2], [1, 3], [3, 3]], 6: [[1, 1], [3, 1], [1, 2], [3, 2], [1, 3], [3, 3]],
 };
-export const Die = ({ v, ghost, tumble, i = 0 }: { v?: number; ghost?: boolean; tumble?: boolean; i?: number }) => (
-  <svg class="die" data-ghost={ghost ? '' : undefined} data-tumble={tumble ? '' : undefined} style={{ '--i': i }} viewBox="0 0 48 48" width="48" height="48" role="img" aria-label={ghost ? '–' : String(v ?? '–')}>
+export const Die = ({ v, ghost, dim, tumble, i = 0 }: { v?: number; ghost?: boolean; /** Lifted cup: this one doesn't count. */ dim?: boolean; tumble?: boolean; i?: number }) => (
+  <svg class="die" data-ghost={ghost ? '' : undefined} data-dim={dim ? '' : undefined} data-tumble={tumble ? '' : undefined} style={{ '--i': i }} viewBox="0 0 48 48" width="48" height="48" role="img" aria-label={ghost ? '–' : String(v ?? '–')}>
     <rect x="1.5" y="1.5" width="45" height="45" rx="5" />
     {v && PIPS[v]!.map(([x, y]) => <circle key={`${x}${y}`} cx={x * 12} cy={y * 12} r="4.200" />)}
   </svg>
