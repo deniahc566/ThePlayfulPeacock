@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Call the next card. The dealer turns it over.",
-    "vi": "Gọi màu lá kế tiếp. Nhà cái lật bài."
+    "vi": "Đoán lá kế tiếp đỏ hay đen rồi chờ nhà cái lật."
   },
   "minPlayers": 2,
   "maxPlayers": 12,
@@ -34,7 +34,7 @@
   "rules": [
     {
       "en": "Not calling is allowed and costs nothing.",
-      "vi": "Không gọi màu cũng được và không mất gì."
+      "vi": "Không muốn gọi màu thì ngồi xem ván đó."
     },
     {
       "en": "If two or more people called and all of them were wrong, the dealer pays instead.",

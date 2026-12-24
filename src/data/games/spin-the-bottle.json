@@ -7,7 +7,7 @@
   "room": "back-room",
   "hook": {
     "en": "It points. You choose: truth or dare.",
-    "vi": "Chai chỉ ai, người đó chọn: thật hay thách."
+    "vi": "Chai chỉ trúng ai thì người đó chọn thật hay thách."
   },
   "minPlayers": 4,
   "maxPlayers": 12,
@@ -38,7 +38,7 @@
     },
     {
       "en": "Skipping is free and needs no reason.",
-      "vi": "Bỏ qua không mất gì, không cần lý do."
+      "vi": "Muốn bỏ qua thì cứ bỏ, khỏi giải thích."
     },
     {
       "en": "Truths and dares that touch anyone’s private limits never come up.",

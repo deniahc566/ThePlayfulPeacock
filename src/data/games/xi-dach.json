@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Vietnamese blackjack, for sips.",
-    "vi": "Xì dách tính ngụm, không tính tiền."
+    "vi": "Xì dách như ngày Tết, nhưng tính ngụm chứ không tính tiền."
   },
   "minPlayers": 2,
   "maxPlayers": 8,

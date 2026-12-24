@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { decks, find } from '../../data/decks';
 import { fuseMs, type Closing } from '../../engine/closing';
+import { INK as C } from '../../posters/ink';
 import { Title } from '../../posters/type';
 import { Bill, Btn, PayList, Say, Who, nameOf } from '../parts';
 import { play } from '../sound';
@@ -49,6 +50,14 @@ export function useLightsOut(closed: boolean): boolean {
   return dark;
 }
 
+/** The poster's clock face without its hand: nobody at the table can see the time. */
+const Clock = () => (
+  <span class="poster motif scene" aria-hidden="true"><svg viewBox="-400 -400 800 408">
+    <path d="M0 0V-400A400 400 0 0 0-400 0Z" fill={C.red} />
+    {Array.from({ length: 31 }, (_, i) => <rect key={i} x={i % 5 ? -4 : -9} y="-392" width={i % 5 ? 8 : 18} height={i % 5 ? 66 : 116} fill={C.night} transform={`rotate(${i * 6 - 90})`} />)}
+  </svg></span>
+);
+
 export function closingView({ s, ctx, ledger, t, lang, send }: ViewProps<Closing>, dark: boolean): View {
   const topic = find(decks.topics, s.topicId)?.[lang] ?? '';
   const name = nameOf(ctx.players, s.turn);
@@ -86,6 +95,7 @@ export function closingView({ s, ctx, ledger, t, lang, send }: ViewProps<Closing
     body: (
       <Bill key={`${s.turn}-${s.topicId}-${s.phase}`}>
         {ready ? <Who name={name} does={t.ready} /> : <Title class="title">{name}</Title>}
+        <Clock />
         <p class="line">{t.nameA}</p>
         <Say as="p">{topic}</Say>
         {ready && <button type="button" class="text" onClick={() => send({ type: 'topic' })}>{t.newTopic}</button>}

@@ -7,7 +7,7 @@
   "room": "back-room",
   "hook": {
     "en": "One question. Three ways out, all of them fine.",
-    "vi": "Một câu hỏi. Ba cách trả lời, cách nào cũng được."
+    "vi": "Trả lời thật, uống một ngụm hoặc bỏ qua, cách nào cũng được."
   },
   "minPlayers": 2,
   "maxPlayers": 12,
@@ -42,7 +42,7 @@
     },
     {
       "en": "Answers stay at the table. The app records none of them.",
-      "vi": "Chuyện trong bàn ở lại trong bàn. Máy không ghi lại câu trả lời nào."
+      "vi": "Nghe rồi thì để ở bàn, đừng đem kể. Máy cũng không ghi lại câu trả lời nào."
     },
     {
       "en": "Leave out the names of people who aren’t here.",

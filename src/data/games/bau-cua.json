@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Vietnam’s New Year dice. Pick your animal.",
-    "vi": "Xóc bầu cua, tính ngụm, không tính tiền."
+    "vi": "Chọn một ô, mở bát, trật thì một ngụm."
   },
   "minPlayers": 2,
   "maxPlayers": 12,
@@ -42,7 +42,7 @@
     },
     {
       "en": "You may sit a round out for free.",
-      "vi": "Được đứng ngoài một ván, không mất gì."
+      "vi": "Muốn nghỉ một ván thì cứ nghỉ."
     },
     {
       "en": "The bowl moves on after each round.",

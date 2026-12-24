@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Own up with a sip.",
-    "vi": "Đã từng thì trả một ngụm."
+    "vi": "Nghe một câu, ai từng làm rồi thì trả một ngụm."
   },
   "minPlayers": 3,
   "maxPlayers": 12,

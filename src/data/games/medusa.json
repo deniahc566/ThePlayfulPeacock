@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Don’t meet anyone’s eyes.",
-    "vi": "Đừng chạm mắt ai."
+    "vi": "Ngẩng lên nhìn một người, trúng người đang nhìn mình là cả hai cùng trả."
   },
   "minPlayers": 4,
   "maxPlayers": 12,

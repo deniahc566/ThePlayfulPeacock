@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Two people, four hands, one number.",
-    "vi": "Hai người, bốn bàn tay, một con số."
+    "vi": "Hai người cùng ra tay, ai hô đúng tổng thì thắng."
   },
   "minPlayers": 2,
   "maxPlayers": 2,

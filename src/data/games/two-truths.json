@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Three stories. One is invented.",
-    "vi": "Ba câu chuyện. Một câu bịa."
+    "vi": "Kể ba chuyện về mình, trong đó có một chuyện bịa."
   },
   "minPlayers": 3,
   "maxPlayers": 10,

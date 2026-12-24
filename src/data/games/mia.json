@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Two dice, one cup, no witnesses.",
-    "vi": "Hai xí ngầu, một cái ly, không nhân chứng."
+    "vi": "Lắc hai viên, nhìn một mình, rồi nói thật hay nói xạo tùy bạn."
   },
   "minPlayers": 3,
   "maxPlayers": 8,

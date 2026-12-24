@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Three dice under a cup. Call it.",
-    "vi": "Ba viên xí ngầu dưới bát. Gọi đi."
+    "vi": "Đoán ba viên xí ngầu dưới bát ra tài hay xỉu."
   },
   "minPlayers": 2,
   "maxPlayers": 12,

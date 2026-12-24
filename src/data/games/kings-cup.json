@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Every card has a rule.",
-    "vi": "Mỗi lá bài một luật."
+    "vi": "Rút bài quanh vòng tròn, mỗi lá là một luật khác nhau."
   },
   "minPlayers": 3,
   "maxPlayers": 12,

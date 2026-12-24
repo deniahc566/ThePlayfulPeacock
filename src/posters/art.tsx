@@ -212,14 +212,14 @@ export const ART: Record<string, Art> = {
   'never-have-i-ever': (l) => (
     <>
       <Block lines={l('NEVER|HAVE I|EVER', 'TÔI|CHƯA|TỪNG').split('|')} y={48} h={1010} fill={C.night} />
-      <path d={l('M24 330L880 130', 'M24 690L880 470')} stroke={C.red} stroke-width="62" />
+      <path class="strike" d={l('M24 330L880 130', 'M24 690L880 470')} stroke={C.red} stroke-width="62" />
     </>
   ),
   'never-after-dark': (l) => (
     <>
       <path d="M640 90A250 250 0 1 0 850 470A210 210 0 0 1 640 90Z" fill={C.rose} />
       <Block lines={l('NEVER|HAVE I|EVER', 'TÔI|CHƯA|TỪNG').split('|')} y={420} h={560} fill={C.rose} />
-      <path d={l('M24 640L880 500', 'M24 790L880 690')} stroke={C.red} stroke-width="44" /><Line x={48} y={1080} w={804} max={86} fill={C.amber}>{l('AFTER DARK', 'BẢN KHUYA')}</Line>
+      <path class="strike" d={l('M24 640L880 500', 'M24 790L880 690')} stroke={C.red} stroke-width="44" /><Line x={48} y={1080} w={804} max={86} fill={C.amber}>{l('AFTER DARK', 'BẢN KHUYA')}</Line>
     </>
   ),
   // You're allowed to see one word.

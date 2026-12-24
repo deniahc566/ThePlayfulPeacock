@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Four guesses, a pyramid, and one unlucky passenger.",
-    "vi": "Bốn câu đoán, một kim tự tháp, một hành khách xui."
+    "vi": "Đoán sai thì ở lại trên xe, đoán đúng bốn câu liền mới được xuống."
   },
   "minPlayers": 3,
   "maxPlayers": 8,

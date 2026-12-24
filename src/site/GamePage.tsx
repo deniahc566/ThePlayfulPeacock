@@ -1,7 +1,6 @@
 import { CHECKED, everything, type GameInfo } from '../data';
 import type { Lang } from '../engine/types';
 import { site, summary } from '../i18n/site';
-import { ui } from '../i18n/ui';
 import { paperOf } from '../posters/ink';
 import { Poster } from '../posters/Poster';
 import { Title } from '../posters/type';
@@ -49,7 +48,7 @@ export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
           {g.variants && <section><h2>{s.differs}</h2><ul class="law">{g.variants.map((x, i) => <li key={i}>{x[lang]}</li>)}</ul></section>}
           {g.changed && <section><h2>{s.changed}</h2><p>{g.changed[lang]}</p></section>}
           <section class="small">
-            <p>{summary(g, lang)} {ui[lang].payNote}</p>
+            <p>{summary(g, lang)}</p>
             <div class="sources">
               <b>{s.sources}:</b>
               <ul>{[...new Map(g.sources.map((x) => [host(x), x]))].map(([h, x]) => <li key={h}><a href={x} target="_blank" rel="noreferrer">{h}</a></li>)}</ul>

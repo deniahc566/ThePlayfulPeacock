@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Three, two, one, point.",
-    "vi": "Ba, hai, một, chỉ."
+    "vi": "Đọc câu hỏi, đếm tới ba rồi cả bàn cùng chỉ một người."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -42,7 +42,7 @@
     },
     {
       "en": "Keep it kind: the questions are jokes, not verdicts.",
-      "vi": "Vui thôi: câu hỏi để cười, không phải để phán xét."
+      "vi": "Chỉ để cười với nhau, đừng lấy câu hỏi ra chê ai."
     }
   ],
   "variants": [

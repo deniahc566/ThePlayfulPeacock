@@ -7,7 +7,7 @@
   "room": "back-room",
   "hook": {
     "en": "One says what. One says where. One says who.",
-    "vi": "Một viên nói làm gì. Một viên nói ở đâu. Một viên nói với ai."
+    "vi": "Ba viên xí ngầu ghép thành một việc để làm với một người trong bàn."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -34,7 +34,7 @@
   "rules": [
     {
       "en": "The other person’s yes counts as much as yours. Ask before you move.",
-      "vi": "Lời đồng ý của người kia quan trọng như của bạn. Hỏi trước rồi hãy làm."
+      "vi": "Phải hỏi người kia trước. Họ gật đầu thì mới làm."
     },
     {
       "en": "Roll again as often as you like.",

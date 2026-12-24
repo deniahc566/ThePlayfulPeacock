@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Every card is an order from the house.",
-    "vi": "Mỗi lá bài là một mệnh lệnh của nhà cái."
+    "vi": "Rút trúng lá nào thì làm theo lời nhà cái lá đó."
   },
   "minPlayers": 3,
   "maxPlayers": 10,

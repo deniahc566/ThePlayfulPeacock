@@ -3,6 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Move } from '../engine/session';
 import type { Ctx, Lang, Player } from '../engine/types';
 import type { UI } from '../i18n/ui';
+import { Scene } from '../posters/Scene';
 import { Title } from '../posters/type';
 import { Bill, Btn, Stage, nameOf } from './parts';
 
@@ -34,7 +35,7 @@ export function Private(props: Eyes & { turn: string; actions: ComponentChildren
       {open ? (
         <Bill key="open">{props.children}</Bill>
       ) : (
-        <Bill key="shut"><Title class="title" size="hero">{t.cPass(nameOf(players, turn))}</Title><p class="line">{t.cPrivate}</p></Bill>
+        <Bill key="shut"><Scene slug={props.slug} lang={props.lang} /><Title class="title" size="hero">{t.cPass(nameOf(players, turn))}</Title><p class="line">{t.cPrivate}</p></Bill>
       )}
     </Stage>
   );

@@ -150,7 +150,7 @@ srv.listen(0, async () => {
     }),
     guard('full deck', async () => {
       const p = await open({}, '/vi/play/'); await games(p, 'hd'); let n = 0;
-      while (n++ < 130 && !/đóng bài/.test(await text(p, '.bill'))) await main(p);
+      while (n++ < 130 && !/Hết ván/.test(await text(p, '.bill'))) await main(p);
       check('dealer: fourth King ends the deck', n < 130, n); await main(p); check('dealer: new deck starts', (await count(p.locator('.deck'), 1)));
     }),
     guard('informant', async () => {
@@ -311,7 +311,7 @@ srv.listen(0, async () => {
     }),
     guard('one night', async () => {
       const p = await open(); await p.locator('.tickets input[type=text]').first().focus(); await p.keyboard.press('Enter'); check('coat check: Enter goes to the next name, not into the game', (await count(p.locator('.tickets li'), 4)) && (await p.evaluate(() => document.activeElement.value)) === 'Bnna');
-      await p.locator('.dock .btn').click(); await p.waitForURL('**/games/'); await p.goto(base + '/play/?game=most-likely-to'); await p.locator('.stage').waitFor();
+      await p.locator('.dock .btn').click(); await p.waitForURL('**/games/'); await p.goto(base + '/play/?game=most-likely-to'); await p.locator('.stage').waitFor(); await p.waitForTimeout(400); // let the sheet finish landing
       const top0 = (await p.locator('.chips button').first().boundingBox()).y; for (let i = 0; i < 4; i++) await p.locator('.chips button').nth(i).click(); check('names: stay put while they are tapped', (await p.locator('.chips button').first().boundingBox()).y === top0); for (let i = 1; i < 4; i++) await p.locator('.chips button').nth(i).click();
       for (let i = 0; i < 6; i++) { if (i) await p.locator('.chips button').first().click(); await main(p); if (/Water round/.test(await text(p, '.play'))) await main(p); }
       await p.goto(base + '/play/?game=never-have-i-ever'); await p.locator('.chips button').first().click(); check('ledger: after six sips the next game pours water too', /water/.test(await text(p, '.chips button')), await text(p, '.chips button'));

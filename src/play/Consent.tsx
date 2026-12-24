@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { Lang, LimitTag, Player } from '../engine/types';
 import { limitLabel, type UI } from '../i18n/ui';
+import { Slot } from '../posters/Slot';
 import { Title } from '../posters/type';
 import { Bill, Btn, Names, Stage } from './parts';
 
@@ -23,7 +24,7 @@ interface Common {
 export function Shut({ slug, t, lang, top, onShut }: Common & { onShut: () => void }) {
   return (
     <Stage slug={slug} paper="plum" lang={lang} top={top} hold="shut" actions={<Btn kind="main" onClick={onShut}>{t.cBack}</Btn>}>
-      <Bill key="shut"><Title class="title" size="hero">{t.cShut}</Title><p class="line">{t.cShutBody}</p></Bill>
+      <Bill key="shut"><Slot look="shut" class="gate" /><Title class="title" size="hero">{t.cShut}</Title><p class="line">{t.cShutBody}</p></Bill>
     </Stage>
   );
 }
@@ -44,6 +45,7 @@ function Sheet(props: Common & { me: Player; people: Player[]; title: string; no
       }
     >
       <Bill key={`${me.id}-ask`}>
+        <Slot class="gate small" />
         <Title class="title">{props.title}</Title>
         {props.note && <p class="line">{props.note}</p>}
         <p class="ask">{t.cLimits}</p>
@@ -92,7 +94,7 @@ export function Consent(props: Common & {
     if (no || !works(wishes.apart)) return <Shut {...all} onShut={onShut} />;
     return (
       <Stage slug={props.slug} paper="plum" lang={props.lang} top={props.top} hold="ready" actions={<Btn kind="main" onClick={() => onOpen(wishes)}>{t.cEnter}</Btn>}>
-        <Bill key="ready"><Title class="title" size="hero">{t.cReady}</Title><p class="line">{t.cReadyBody}</p></Bill>
+        <Bill key="ready"><Slot look="wink" class="gate" /><Title class="title" size="hero">{t.cReady}</Title><p class="line">{t.cReadyBody}</p></Bill>
       </Stage>
     );
   }
@@ -100,6 +102,7 @@ export function Consent(props: Common & {
     return (
       <Stage slug={props.slug} paper="plum" lang={props.lang} top={props.top} hold={who.id} actions={<Btn kind="main" onClick={() => setMine(true)}>{t.cIam(who.name)}</Btn>}>
         <Bill key={who.id}>
+          <Slot class="gate" />
           <p class="big">{t.cTitle}</p>
           <Title class="title" size="hero">{t.cPass(who.name)}</Title>
           <p class="line">{t.cWild}</p>

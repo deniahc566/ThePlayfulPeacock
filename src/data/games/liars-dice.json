@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Count everyone’s dice. You can only see yours.",
-    "vi": "Đếm xí ngầu cả bàn. Bạn chỉ thấy của mình."
+    "vi": "Đoán xí ngầu cả bàn trong khi bạn chỉ thấy năm viên của mình."
   },
   "minPlayers": 2,
   "maxPlayers": 8,

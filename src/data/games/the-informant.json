@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Everybody knows the word. Except one.",
-    "vi": "Ai cũng biết từ khóa. Trừ một người."
+    "vi": "Ai cũng biết từ khóa, trừ một người đang giả bộ biết."
   },
   "minPlayers": 3,
   "maxPlayers": 12,

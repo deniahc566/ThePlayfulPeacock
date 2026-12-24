@@ -20,11 +20,11 @@ const en = {
   everyone: 'Everyone who sits down has to be of legal drinking age.',
 };
 const vi: typeof en = {
-  role: 'Trò chơi bàn nhậu, chỉ dành cho người lớn',
+  role: 'Trò chơi bàn nhậu cho người lớn',
   ask: 'Bạn sinh ngày nào?',
   day: 'Ngày', month: 'Tháng', year: 'Năm', country: 'Tối nay bạn đang ở đâu?', choose: 'Chọn quốc gia',
   open: 'Mở cửa',
-  keep: 'Máy kiểm tra ngày sinh rồi quên ngay. Máy chỉ nhớ là bạn đã được vào.', more: 'Trang này lưu những gì',
+  keep: 'Trang không lưu ngày sinh, chỉ nhớ là bạn đã được vào.', more: 'Trang này lưu những gì',
   problem: {
     d: { missing: 'Nhập ngày sinh của bạn.', unreal: 'Tháng đó không có ngày này. Xem lại giúp nhé.', year: '' },
     m: { missing: 'Chọn tháng sinh.', unreal: '', year: '' },
@@ -32,7 +32,7 @@ const vi: typeof en = {
     country: { missing: 'Chọn quốc gia bạn đang ở.', unreal: '', year: '' },
   },
   no: 'Hẹn bạn dịp khác.',
-  noBody: 'Bạn cần đủ tuổi uống hợp pháp ở nơi mình đang ở thì chúng tôi mới mở cửa được.',
+  noBody: 'Chỗ này chỉ dành cho người đủ tuổi uống rượu bia theo luật nơi bạn đang ở.',
   talk: 'Nơi đọc và trao đổi về rượu bia (tiếng Anh):',
   script: 'Cửa cần JavaScript để kiểm tra tuổi. Hãy bật JavaScript rồi tải lại trang.',
   everyone: 'Ai ngồi vào bàn cũng phải đủ tuổi uống hợp pháp.',

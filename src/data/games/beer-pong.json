@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Ten cups a side, one ball each.",
-    "vi": "Mỗi bên mười ly, mỗi người một bóng."
+    "vi": "Hai đội ném bóng vào ly của nhau, hết ly trước là thua."
   },
   "minPlayers": 4,
   "maxPlayers": 8,

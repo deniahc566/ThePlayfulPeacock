@@ -131,7 +131,7 @@ export function NamePicker(props: { ask: string; people: Player[]; on: string[];
     <>
       <p class="ask">{props.ask}</p>
       <Names ask={props.ask} people={people} on={on} under={(id) => t.glass(payText(id, people, ledger, t).kind)} onTap={props.onTap} />
-      <p class="fine">{t.payNote}</p>
+      <p class="fine" data-off={on.length ? undefined : ''}>{t.payNote}</p>
     </>
   );
 }

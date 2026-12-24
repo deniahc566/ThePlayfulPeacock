@@ -49,7 +49,7 @@ export function redBlackView({ s, ctx, ledger, t, send }: ViewProps<RedBlack>): 
       <Bill key="up">
         <div class="turned"><CardFace card={s.card!} /><Title class="title" size="result">{color}</Title></div>
         <p class="line">{line}</p>
-        {s.payers.length > 0 ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{t.nobody}</p>}
+        {s.payers.length > 0 ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : called && <p class="fine">{t.nobody}</p>}
       </Bill>
     ),
     actions: s.payers.length ? (
