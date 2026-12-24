@@ -2,10 +2,10 @@
 
     pip install bpy svgpathtools
     node scripts/art/wall/posters.cjs          # prints every poster to a texture, from the built site
-    python scripts/art/wall/wall.py home vi    # also: home en, hero vi, hero en (hero is the phone crop)
+    python scripts/art/wall/wall.py home vi    # also: home en
 
 Each picture takes a few minutes on a four-core machine. Save it as WebP in src/assets/art: wall-<lang>.webp at 1920x1200,
-and for phones the top 1000 rows of the 780-wide one as wall-tall-<lang>.webp.
+then run tall.py, which recuts it into the phone picture, wall-tall-<lang>.webp.
 """
 import sys, os, json as _j, re as _re, cmath as _c, math, random, time
 import bpy
@@ -14,7 +14,7 @@ from svgpathtools import parse_path
 
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 which, LG = sys.argv[1], sys.argv[2]
-spp, k = (72, 1.3334) if which == 'home' else (56, 2)
+spp, k = 72, 1.3334
 
 GAS={'T':(0.05,.92,.74),'B':(.12,.38,1.0),'A':(1.0,.42,.06),'R':(1.0,.07,.035),'P':(1.0,.13,.28),'W':(1.0,.72,.42),'V':(.5,.16,1.0)}
 def reset(engine='CYCLES',w=1440,h=900,spp=96):
@@ -140,7 +140,7 @@ def peacock(ox,oz,s,y=-.09,strength=13,tube=1.0,back=True):
                 for i,p in enumerate(P): sp.points[i].co=(p[0],p[2],0,1)
             o=bpy.data.objects.new('can',cu); o.rotation_euler=(math.pi/2,0,0); o.location=(0,y+.035,0); bpy.context.collection.objects.link(o); cu.materials.append(principled('can'+w['g'],(.045,.022,.018),.35,.3,Coat_Weight=.4))
 
-W,H=(1440,900) if which=='home' else (390,844); s=reset(w=int(W*k),h=int(H*k),spp=spp)
+W,H=1440,900; s=reset(w=int(W*k),h=int(H*k),spp=spp)
 def ply(m,nt,N,L):
     b=N['Principled BSDF']; tc=N.new('ShaderNodeTexCoord'); mp=N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1.2,1,14); n=N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=3; n.inputs['Detail'].default_value=9; L.new(tc.outputs['Object'],mp.inputs[0]); L.new(mp.outputs[0],n.inputs['Vector']); cr=N.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color=(.012,.010,.013,1); cr.color_ramp.elements[1].color=(.06,.045,.05,1); L.new(n.outputs[0],cr.inputs[0]); L.new(cr.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.4; bp=N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.4; bp.inputs['Distance'].default_value=.004; L.new(n.outputs[0],bp.inputs['Height']); L.new(bp.outputs[0],b.inputs['Normal'])
 def paste(f):
@@ -161,6 +161,5 @@ rrect(0,.05,14,.10,.02,-.20,.20,principled('kerb',(.05,.048,.055),.35))
 area((-3.4,-.95,2.62),(-3.2,.0,.5),2.6,30,(.06,.95,.74),.35); area((1.6,-.95,2.62),(1.6,0,.5),3.6,46,(1,.38,.07),.35); area((0,-5,3.2),(0,0,1.6),3.0,26,(1,.85,.74)); area((4.6,-.95,2.62),(4.6,0,.5),1.4,14,(1,.12,.22),.3)
 
 b=plane('up',16,8,(0,.12,6.0),(math.pi/2,0,0),brick_mat(col=(.10,.05,.065),wet=.3,scale=1.5)); rrect(0,2.60,14,.10,.02,-.10,.16,principled('ledge',(.05,.045,.05),.35))
-if which=='home': peacock(1.62,3.98,.00246,y=-.16,strength=11); cam((.0,-8.9,2.66),(0,0,2.87),37,s)
-else: peacock(0,4.55,.00212,y=-.16,strength=11,tube=1.2); cam((0,-9.0,2.4),(0,0,2.9),50,s)
+peacock(1.62,3.98,.00246,y=-.16,strength=11); cam((.0,-8.9,2.66),(0,0,2.87),37,s)
 t=time.time(); render(s,HERE+f'print/wall-{which}-{LG}.png'); print('sec',which,time.time()-t)
