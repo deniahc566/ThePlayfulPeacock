@@ -3,22 +3,23 @@ import wallEn from '../assets/art/wall-en.webp?url';
 import wallVi from '../assets/art/wall-vi.webp?url';
 import wallTallEn from '../assets/art/wall-tall-en.webp?url';
 import wallTallVi from '../assets/art/wall-tall-vi.webp?url';
-import { everything, gameById, games, type GameInfo, type Kit } from '../data';
+import { everything, gameById, games, onPhone, type GameInfo, type Kit } from '../data';
 import type { GameId, Lang } from '../engine/types';
 import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
 import { loadPlayers, loadRound } from '../play/store';
+import { Poster } from '../posters/Poster';
 import { Crop } from '../posters/Crop';
 import { Title } from '../posters/type';
 import { Frame } from './bits';
-import { nav, url } from './nav';
-import { BY_MOOD, MOODS, moodText, type Mood } from '../data/mood';
+import { nav, playUrl, url } from './nav';
+import { BY_MOOD, FIRST, MOODS, moodText, type Mood } from '../data/mood';
 import { Row } from './Row';
 
 /** Levels 1-3 that fit the table. The Back Room is never dealt by chance. */
 export const dealable = (n: number, not?: string): GameInfo[] => games.filter((g) => g.spice <= 3 && n >= g.minPlayers && n <= g.maxPlayers && g.slug !== not);
 
-/** How many you are and what you feel like: three games, never the whole wall. */
+/** Three games to start with, one of them in front. How many you are and what you feel like only change which three. */
 function Deal({ lang }: { lang: Lang }) {
   const s = site[lang];
   const m = moodText[lang];
@@ -27,31 +28,43 @@ function Deal({ lang }: { lang: Lang }) {
   const [at, setAt] = useState(0);
   useEffect(() => {
     const here = loadPlayers()?.filter((p) => !p.away).length;
-    if (here) setN(Math.min(here, 12));
+    if (here) setN(Math.min(here, 18));
   }, []);
-  const fits = mood ? BY_MOOD[mood].map((x) => everything.find((g) => g.slug === x)!).filter((g) => n >= g.minPlayers && n <= g.maxPlayers) : [];
-  const three = fits.length <= 3 ? fits : [0, 1, 2].map((i) => fits[(at + i) % fits.length]!);
+  const fitting = (slugs: string[]) => slugs.map((x) => everything.find((g) => g.slug === x)!).filter((g) => n >= g.minPlayers && n <= g.maxPlayers);
+  const moods = MOODS.filter((k) => fitting(BY_MOOD[k]).length > 0);
+  const now = mood && moods.includes(mood) ? mood : undefined;
+  const fits = fitting(now ? BY_MOOD[now] : [...new Set([...FIRST, ...dealable(n).map((g) => g.slug)])]);
+  // In threes to the end of the list, so nothing comes round again before everything has been seen.
+  const from = at < fits.length ? at : 0;
+  const [lead, ...rest] = fits.slice(from, from + 3);
+  const count = (to: number) => { setN(to); setAt(0); };
+  const pick = (k?: Mood) => { setMood(k); setAt(0); };
+  const ready = (g: GameInfo) => onPhone(g) || !g.props.length;
   return (
     <div class="deal" data-paper="cream">
       <div class="counter">
         <p>{s.howMany}</p>
-        <button type="button" aria-label={s.fewer} disabled={n <= 2} onClick={() => { setN(n - 1); setAt(0); }}>−</button>
+        <button type="button" aria-label={s.fewer} disabled={n <= 2} onClick={() => count(n - 1)}>−</button>
         <output>{n}</output>
-        <button type="button" aria-label={s.moreP} disabled={n >= 12} onClick={() => { setN(n + 1); setAt(0); }}>+</button>
+        <button type="button" aria-label={s.moreP} disabled={n >= 18} onClick={() => count(n + 1)}>+</button>
       </div>
-      {!mood && <p class="mood-ask">{m.ask}</p>}
-      <div class="moods" data-picked={mood}>
-        {MOODS.map((k) => <button key={k} type="button" data-mood={k} aria-pressed={mood === k} onClick={() => { setMood(k); setAt(0); }}>{m[k][0]}</button>)}
+      <div class="moods" role="group" aria-label={m.ask}>
+        <button type="button" aria-pressed={!now} onClick={() => pick()}>{m.any}</button>
+        {moods.map((k) => <button key={k} type="button" data-mood={k} aria-pressed={now === k} onClick={() => pick(k)}>{m[k][0]}</button>)}
       </div>
-      {mood && (
-        <div class="three" aria-live="polite">
-          <ul>{three.map((g) => <li key={g.slug} class="stamped"><Row g={g} lang={lang} /></li>)}</ul>
-          <div class="deal-actions">
-            {fits.length > 3 && <button type="button" class="btn plain" onClick={() => setAt((at + 3) % fits.length)}>{m.other}</button>}
-            <a class="btn plain" href={`${url(lang, 'games')}?n=${n}&mood=${mood}`}>{m.all(fits.length)}</a>
-          </div>
+      {lead && (
+        <div class="lead-game stamped" key={lead.slug}>
+          <a href={url(lang, 'games', lead.slug)}><Poster g={lead} lang={lang} />
+            <span><b class="title">{lead.name[lang]}</b><span>{lead.hook[lang]}</span></span></a>
+          <p>{m.round(lead.minutes)}{ready(lead) ? m.ready : m.bring(lead.props.map((x) => x[lang]).join(', '))}</p>
+          {onPhone(lead) ? <a class="btn main" href={playUrl(lang, lead.slug, n)}>{s.playThis}</a> : <a class="btn main" href={url(lang, 'games', lead.slug)}>{m.seeRules}</a>}
         </div>
       )}
+      {rest.length > 0 && <ul class="others">{rest.map((g) => <li key={g.slug}><Row g={g} lang={lang} /></li>)}</ul>}
+      <div class="deal-actions">
+        {fits.length > 3 && <button type="button" class="btn plain" onClick={() => setAt(from + 3 < fits.length ? from + 3 : 0)}>{m.other}</button>}
+        <a class="btn plain" href={url(lang, 'games')}>{m.all(everything.length)}</a>
+      </div>
     </div>
   );
 }
