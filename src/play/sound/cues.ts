@@ -1,0 +1,121 @@
+import type { Move, Round } from '../../engine/session';
+import { SEGMENTS } from '../../engine/wheel';
+import { DARK, LAND, SPIN, passes, type Thing } from '../motion';
+
+/** Every effect there is. The files are src/assets/sounds/<name>-<take>.mp3, built by scripts/sound/make.mjs. */
+export const SOUNDS = ['tap', 'page', 'stamp', 'strike', 'marker', 'card', 'fan', 'dice', 'die', 'shake', 'cup', 'bowl', 'coin', 'bottle', 'ratchet', 'hoof', 'tick', 'pour', 'boom', 'dud', 'cut', 'lamp', 'bell', 'right', 'wrong'] as const;
+export type Sound = (typeof SOUNDS)[number];
+export interface Cue {
+  sound: Sound;
+  /** Milliseconds after the tap. */
+  at: number;
+  gain?: number;
+}
+const cue = (sound: Sound, at = 0, gain?: number): Cue => (gain === undefined ? { sound, at } : { sound, at, gain });
+
+/**
+ * What a move sounds like. Things on the table make their own noise, and everything else is a sheet of paper being
+ * turned over. Taking a sip, skipping, answering and doing a dare are all that same sheet: the phone neither cheers
+ * nor sneers at any of them.
+ */
+export function cues(m: Move, was: Round, now: Round, still = false): Cue[] {
+  // The water round comes in over whatever ended the turn. It gets the warmest sound of the lot.
+  if (now.water && !was.water) return [cue('pour')];
+  const thing = throws(m, now);
+  if (still && thing) return thing === 'wheel' || thing === 'bottle' || thing === 'coin' ? [cue('stamp')] : heard(m, was, now).filter((c) => c.at === 0);
+  return heard(m, was, now);
+}
+
+/** The thing that is in the air after this move, if any. The answer is printed once it has landed. */
+export function throws(m: Move, now: Round): Thing | 'wheel' | 'bottle' | undefined {
+  const g = now.game;
+  switch (m.type) {
+    case 'flip': case 'draw': case 'hit': return 'phase' in g && g.phase === 'end' ? undefined : 'card';
+    case 'answer-card': return 'card';
+    case 'call-bluff': return g.id === 'pyramid' ? (g.proof ? 'card' : undefined) : 'cup';
+    case 'doubt': return 'cup';
+    case 'lift': return 'bowl';
+    case 'roll': case 'reroll': return 'dice';
+    case 'flip-coin': return 'coin';
+    case 'spin': return g.id === 'wheel-of-vice' ? 'wheel' : 'bottle';
+    default: return undefined;
+  }
+}
+
+function heard(m: Move, was: Round, now: Round): Cue[] {
+  const a = was.game;
+  const b = now.game;
+  switch (m.type) {
+    // Marking a name or a side
+    case 'call': case 'partner': case 'rule': case 'suspect': case 'narrator': case 'extra': case 'pick': case 'pass-pick': case 'back': case 'claim':
+      return [cue('tap')];
+    // The narrator points while everybody else sits with their eyes shut. A tap would give the wolves away.
+    case 'point': return a.id === 'werewolf' && a.phase === 'night' ? [] : [cue('tap')];
+    case 'payer':
+      return (b.id === 'never-have-i-ever' || b.id === 'never-after-dark') && a.id === b.id && !a.payers.length && b.payers.length ? [cue('marker')] : [cue('tap')];
+    case 'aim': return [cue('ratchet', 0, 0.5)];
+
+    // Cards
+    case 'flip': case 'draw':
+      if ('phase' in b && b.phase === 'end') return [cue('stamp')];
+      return b.id !== 'red-or-black' && 'kings' in b && b.kings === 4 && 'kings' in a && a.kings === 3 ? [cue('card'), cue('bell', LAND.card)] : [cue('card'), cue('stamp', LAND.card)];
+    case 'hit': return [cue('card')];
+    case 'answer-card':
+      return [cue('card'), cue('right' in b && b.right ? 'right' : 'wrong', LAND.card)];
+    case 'next-card': return 'phase' in b && b.phase === 'end' ? [cue('stamp')] : [cue('card')];
+    case 'reshuffle': return [cue('card'), cue('card', 90, 0.7)];
+    case 'deal-roles': return [cue('card'), cue('card', 110), cue('card', 220)];
+    case 'stand': return b.id === 'xi-dach' && b.phase === 'result' ? [cue('card'), cue('stamp', 120)] : [cue('page')];
+
+    // Dice, cups and the bowl
+    case 'roll': case 'reroll':
+      return b.id === 'ship-captain-crew' ? [cue('dice')] : [cue(b.id === 'three-man' && a.id === 'three-man' && a.phase === 'hat' ? 'die' : 'dice'), cue('stamp', LAND.dice)];
+    case 'lift': return [cue('bowl'), cue('stamp', LAND.bowl)];
+    // The cup goes down on the table with the claim, and the next one shakes it if they believe it.
+    case 'say': case 'bid': return [cue('cup')];
+    case 'trust': return [cue('shake')];
+    case 'doubt': return [cue('cup'), cue('stamp', LAND.cup)];
+    case 'call-bluff': return b.id === 'pyramid' ? [cue(b.proof ? 'card' : 'cup'), cue('stamp', LAND.card)] : [cue('cup'), cue('die', 90, 0.8), cue('stamp', LAND.cup)];
+    case 'settle': {
+      if (b.id === 'mia' || b.id === 'liars-dice') return [cue('shake')];
+      return [cue('page')];
+    }
+
+    // The wheel, the bottle and the coin
+    case 'spin': {
+      const end = cue('stamp', SPIN + 250);
+      if (b.id !== 'wheel-of-vice' || a.id !== 'wheel-of-vice') return [cue('bottle'), end];
+      const clicks = passes(a.angle, b.angle, SEGMENTS.length);
+      // Loud while it flies, softer as it drags itself over the last few nails.
+      return [...clicks.map((at, i) => cue('ratchet', at, 0.95 - 0.4 * (i / clicks.length))), end];
+    }
+    case 'flip-coin': return [cue('coin'), cue('stamp', LAND.coin)];
+
+    // The number bomb
+    case 'guess':
+      if (b.id !== 'number-bomb' || b.phase !== 'boom') return [cue('strike')];
+      return [cue(b.payers.length ? 'boom' : 'dud')];
+
+    // The race: a card, then a horse takes a step
+    case 'run': return m.on ? [cue('bell')] : [cue('page')];
+    case 'step': return b.id === 'horse-race' && b.phase === 'won' ? [cue('hoof'), cue('hoof', 110), cue('bell', 260)] : [cue('hoof'), cue('hoof', 130, 0.8)];
+
+    // Closing time: the lights go, and a lamp comes back on over whoever holds the phone.
+    case 'open': return [cue('lamp')];
+    case 'pass': return [cue('tap')];
+    case 'close': return [cue('cut'), cue('lamp', DARK)];
+
+    // Verdicts everybody has been waiting for
+    case 'accuse': case 'order': case 'reveal': case 'choose': return [cue('strike')];
+    case 'guessed': return [cue('stamp')];
+    case 'vote-out': return [cue('bell')];
+    case 'wake-next': return b.id === 'werewolf' && b.phase !== 'night' ? [cue('bell')] : [cue('page')];
+    case 'ballot': return b.id === 'secret-ballot' && b.phase === 'result' ? [cue('page'), cue('stamp', 160)] : [cue('page')];
+    case 'stop': return [cue('tap')];
+
+    default: return [cue('page')];
+  }
+}
+
+/** Felt rather than heard, for tables that keep the sound off. Short, few, and never on a private screen. */
+export const FELT: Partial<Record<Sound, number | number[]>> = { boom: [130, 50, 70], cut: 220, bell: [40, 90, 40], dud: 60, stamp: 18, strike: 24 };
