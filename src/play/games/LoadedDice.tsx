@@ -26,7 +26,7 @@ export function loadedView({ s, ctx, t, lang, send }: ViewProps<Loaded>): View {
   const deed = find(decks.dice.deeds, s.deed)!;
   const spot = find(decks.dice.spots, s.spot)![lang];
   const whom = nameOf(ctx.players, s.whom);
-  const text = deed[lang].replace('{p}', whom).replace('{s}', spot);
+  const text = deed[lang].replaceAll('{p}', whom).replaceAll('{s}', spot);
   return {
     say: `${text}. ${t.askFirst(whom)}`,
     body: (

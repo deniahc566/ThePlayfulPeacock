@@ -24,11 +24,12 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
           {dice ? (
             <>
               <Title class="title" size="hero">{t.smallBig}</Title>
-              <p class="help">{sides.map((x) => range[x]).join(' ')}</p>
+              <p class="help">{sides.map((x) => range[x]).join(' ')} {t.callHelp}</p>
             </>
           ) : (
             <h1 class="sides"><span><b>A</b>{q?.[lang]}</span><span><b>B</b>{q?.or?.[lang]}</span></h1>
           )}
+          {!dice && <p class="help">{t.splitHelp}</p>}
           <ul class="calls">
             {callers(s, ctx).map((p) => (
               <li key={p.id}>

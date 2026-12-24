@@ -13,13 +13,14 @@ const Ends = ({ id, lang }: { id: string; lang: Lang }) => {
 };
 
 export function ScaleLook({ s, ...eyes }: { s: Scale } & Eyes) {
-  const { t, lang, send } = eyes;
+  const { t, lang, send, players } = eyes;
   return (
     <Private {...eyes} turn={s.turn} actions={<><Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn><Btn kind="main" onClick={() => send({ type: 'seen' })}>{t.gotIt}</Btn></>}>
       <p class="line">{t.osYours}</p>
       <h1 class="side-big">{s.number}</h1>
       <Say as="p">{find(decks.scale, s.topicId)?.[lang] ?? ''}</Say>
       <Ends id={s.topicId} lang={lang} />
+      <p class="line">{t.osTell(nameOf(players, s.guesser))}</p>
       <button type="button" class="text" onClick={() => send({ type: 'swap' })}>{t.osSwap}</button>
     </Private>
   );

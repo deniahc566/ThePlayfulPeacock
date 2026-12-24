@@ -51,10 +51,10 @@ export function useLightsOut(closed: boolean): boolean {
   return dark;
 }
 
-/** The poster's clock face without its hand: nobody at the table can see the time. */
+/** The poster's clock face with its hand and its last quarter gone. Left in, that quarter looks like time running down. */
 const Clock = () => (
   <span class="poster motif scene" aria-hidden="true"><svg viewBox="-400 -400 800 408">
-    <path d="M0 0V-400A400 400 0 0 0-400 0Z" fill={C.red} />
+    <text x="0" y="-10" class="p-big" font-size="330" font-weight="900" text-anchor="middle" fill={C.red}>?</text>
     {Array.from({ length: 31 }, (_, i) => <rect key={i} x={i % 5 ? -4 : -9} y="-392" width={i % 5 ? 8 : 18} height={i % 5 ? 66 : 116} fill={C.night} transform={`rotate(${i * 6 - 90})`} />)}
   </svg></span>
 );
@@ -99,6 +99,7 @@ export function closingView({ s, ctx, ledger, t, lang, send }: ViewProps<Closing
         <Clock />
         <p class="line">{t.nameA}</p>
         <Say as="p">{topic}</Say>
+        {ready && <p class="line">{t.lightsOut}</p>}
         {ready && <button type="button" class="text" onClick={() => send({ type: 'topic' })}>{t.newTopic}</button>}
       </Bill>
     ),

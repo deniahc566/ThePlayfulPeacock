@@ -24,6 +24,7 @@ export function readMeView({ s, ctx, ledger, t, lang, send }: ViewProps<ReadMe>)
   const name = nameOf(ctx.players, s.turn);
   const q = find(decks.readMe, s.questionId)?.[lang] ?? '';
   if (s.phase === 'guess') {
+    const left = readers(s, ctx).filter((p) => !s.calls[p.id]).length;
     return {
       say: `${t.rmWhat(name)} ${q} A: ${pick(s.questionId, 'a')?.[lang]}. B: ${pick(s.questionId, 'b')?.[lang]}`,
       body: (
@@ -41,7 +42,7 @@ export function readMeView({ s, ctx, ledger, t, lang, send }: ViewProps<ReadMe>)
           </ul>
         </Bill>
       ),
-      actions: <><Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn><Btn kind="main" onClick={() => send({ type: 'reveal' })}>{t.rmReveal}</Btn></>,
+      actions: <><Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn><Btn kind="main" onClick={() => send({ type: 'reveal' })}>{left && left < readers(s, ctx).length ? t.rmShort(left) : t.rmReveal}</Btn></>,
     };
   }
   const side = s.answer ?? 'a';

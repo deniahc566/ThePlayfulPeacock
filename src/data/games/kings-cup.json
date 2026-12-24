@@ -65,8 +65,8 @@
     },
     {
       "on": "6",
-      "en": "Your table’s own rule. Haven’t got one? The person on your left pays",
-      "vi": "Luật riêng của bàn. Chưa có thì người bên trái bạn uống"
+      "en": "The person on your left pays, unless your table has its own rule for 6",
+      "vi": "Người bên trái bạn uống, trừ khi bàn mình có luật riêng cho lá 6"
     },
     {
       "on": "7",
@@ -110,8 +110,8 @@
       "vi": "Mỗi lần uống một ngụm, nước lọc cũng được."
     },
     {
-      "en": "There’s no official list and most tables have their own. This one works as it is, but change anything you like before you start.",
-      "vi": "Mỗi bàn chơi một kiểu. Muốn đổi lá nào thì đổi trước khi chơi."
+      "en": "There’s no official list and most tables have their own. If yours does a card differently, agree on it before you start.",
+      "vi": "Mỗi bàn chơi một kiểu. Bàn mình quen luật khác thì thống nhất trước rồi hẵng chơi."
     },
     {
       "en": "What 6 does is up to you. In older lists 5 and 6 are for men and women, but a lot of groups have dropped that.",

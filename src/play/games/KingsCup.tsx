@@ -18,7 +18,7 @@ export function kingsView({ s, ctx, ledger, t, lang, send, onExit, onRestart }: 
   const name = nameOf(ctx.players, s.turn);
   const people = present(ctx.players);
   const paying = payersOf(s, ctx);
-  const rows = ([[t.thumbNow, s.thumb], [t.ruleBy, s.rule], [t.askerNow, s.asker]] as const).filter(([, id]) => id);
+  const rows = ([[t.thumbNow, s.thumb], [t.ruleBy, s.rule], [t.questionNow, s.asker]] as const).filter(([, id]) => id);
   const short = (id?: string) => briefAt(nameOf(ctx.players, id), ctx.players.map((p) => p.name), 18);
   const inForce = (rows.length > 0 || s.pair) && (
     <dl class="standing">
@@ -65,6 +65,7 @@ export function kingsView({ s, ctx, ledger, t, lang, send, onExit, onRestart }: 
       <Bill key={`${s.turn}-${s.deck.length}`}>
         <div class={picks || rank === 8 ? 'turned low' : 'turned'}><CardFace card={s.card!} /><div><Who name={name} /><Title class="title">{t.drew(RANK[rank]!)}</Title></div></div>
         <Say as="p">{law}</Say>
+        {[5, 8, 11, 12].includes(rank) && <p class="line">{t.lasts(RANK[rank]!)}</p>}
         {rank === 8 && <Names ask={t.dTitle[8]!} people={people.filter((p) => p.id !== s.turn)} on={s.pair ? [...s.pair] : []} onTap={(player) => send({ type: 'partner', player })} />}
         {picks && pick(t.whoPays)}
         {rank === 3 && <PayList ids={paying} players={ctx.players} ledger={ledger} t={t} />}

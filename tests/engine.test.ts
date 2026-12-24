@@ -502,6 +502,10 @@ describe('three man', () => {
       expect(new Set(r.payers).size).toBe(r.payers.length);
     }
   });
+  it('counts a skip after a miss as the next person’s', () => {
+    expect(threeman.move({ ...threeman.init(s4, 1), dice: [5] }, { type: 'skip' }, s4).state).toMatchObject({ turn: 'c', dice: [], phase: 'hat' });
+    expect(threeman.move(threeman.init(s4, 1), { type: 'skip' }, s4).state.turn).toBe('b');
+  });
   it('hats the first person to roll a three', () => {
     let s = threeman.init(s4, 9);
     while (s.phase === 'hat') s = threeman.move(s, { type: 'roll' }, s4).state;
@@ -532,7 +536,8 @@ describe('three man', () => {
     expect(s.phase).toBe('hand');
     expect(threeman.move(s, { type: 'hand', player: 'c' }, s4).state.phase).toBe('hand');
     expect(threeman.move(s, { type: 'hand', player: 'a' }, s4).state).toMatchObject({ phase: 'roll', man: 'a', hits: 0, moves: 1 });
-    expect(threeman.move({ ...s, moves: 2 }, { type: 'hand', player: 'a' }, s4).state.phase).toBe('end');
+    // Nobody is asked to give the hat away when there is no turn left to wear it in.
+    expect(threeman.move(on({ turn: 'c', dice: [3, 5], hits: 1, moves: 2, payers: ['c'], why: [{ id: 'c', for: 'three' }] }), { type: 'settle' }, s4).state.phase).toBe('end');
   });
 });
 

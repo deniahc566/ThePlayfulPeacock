@@ -140,7 +140,9 @@ export function Table(props: {
   const send = useCallback(
     (m: Move) => {
       const now = Date.now();
-      if (!TOGGLES.includes(m.type) && m.type !== 'close') {
+      // A card the clock turned must not swallow the tap on Stop that comes right after it.
+      const auto = m.type === 'step' && m.auto;
+      if (!TOGGLES.includes(m.type) && m.type !== 'close' && !auto) {
         if (now < free.current) return;
         free.current = now + GUARD_MS;
       }
@@ -148,6 +150,8 @@ export function Table(props: {
         if (!r) return r;
         const next = play(r, m, ctx, now);
         if (next === r) return next;
+        // The buttons under the thumb have just become other ones.
+        if (auto && next.game.id === 'horse-race' && next.game.phase !== 'race') free.current = now + GUARD_MS;
         if (!IDLE.includes(m.type)) setPast((h) => (sealed(r, m) ? [] : [...h, r].slice(-KEEP_UNDO)));
         const still = reducedMotion();
         const thing = still || next.water ? undefined : throws(m, next);

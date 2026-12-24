@@ -2,9 +2,9 @@ import { after, before, present, seated } from './house';
 import { Rng } from './rng';
 import type { Ctx, Outcome } from './types';
 
-/** The hat moves on after this many hits, and the game ends once it has moved this many times. */
+/** The hat moves on after this many hits, and the game ends once this many people have worn it. */
 export const HAT_HITS = 3;
-export const HAT_MOVES = 3;
+export const HAT_WEARERS = 3;
 
 export type Why = 'three' | 'seven' | 'eleven' | 'double' | 'broke';
 export interface ThreeMan {
@@ -13,7 +13,7 @@ export interface ThreeMan {
   turn: string;
   /**
    * hat: one die each until somebody rolls a 3. roll: two dice. result: what the roll did. pass: a double, choose who
-   * rolls it off. double: they roll. off: how that went. hand: Three Man gives the hat away. end: three heads later.
+   * rolls it off. double: they roll. off: how that went. hand: Three Man gives the hat away. end: the third wearer is done.
    */
   phase: 'hat' | 'hatted' | 'roll' | 'result' | 'pass' | 'double' | 'off' | 'hand' | 'end';
   dice: number[];
@@ -32,7 +32,7 @@ export const init = (ctx: Ctx, seed: number): ThreeMan => ({
   id: 'three-man', seed, turn: present(ctx.players)[0]!.id, phase: 'hat', dice: [], hits: 0, moves: 0, why: [], payers: [],
 });
 
-const isThree = (d: number[]) => d.includes(3) || d[0]! + d[1]! === 3;
+export const isThree = (d: number[]) => d.includes(3) || d[0]! + d[1]! === 3;
 const isDouble = (d: number[]) => d.length === 2 && d[0] === d[1];
 
 /** What two dice do. Turns go to the left, so 7 is the next person and 11 the one before. */
@@ -53,7 +53,8 @@ const due = (s: ThreeMan) => s.hits >= HAT_HITS || (s.turn === s.man && isThree(
 function onward(s: ThreeMan, ctx: Ctx): ThreeMan {
   const clear = { why: [], payers: [], mark: undefined };
   if (s.phase === 'result' && isDouble(s.dice)) return { ...s, ...clear, phase: 'pass' };
-  if (due(s)) return { ...s, ...clear, phase: 'hand' };
+  // The last one to wear it has nobody left to give it to.
+  if (due(s)) return { ...s, ...clear, phase: s.moves + 1 >= HAT_WEARERS ? 'end' : 'hand' };
   const again = s.phase !== 'result' || s.why.length > 0;
   return { ...s, ...clear, dice: [], phase: 'roll', turn: again ? s.turn : after(ctx.players, s.turn) };
 }
@@ -86,13 +87,13 @@ export function move(s: ThreeMan, m: ThreeManMove, ctx: Ctx): Outcome<ThreeMan> 
     case 'hand': {
       if (s.phase === 'pass' && m.player !== s.turn) return { state: { ...s, phase: 'double', mark: m.player } };
       if (s.phase !== 'hand' || m.player === s.man) return { state: s };
-      const moves = s.moves + 1;
-      return { state: { ...s, man: m.player, hits: 0, moves, dice: [], phase: moves >= HAT_MOVES ? 'end' : 'roll' }, between: moves < HAT_MOVES };
+      return { state: { ...s, man: m.player, hits: 0, moves: s.moves + 1, dice: [], phase: 'roll' }, between: true };
     }
     case 'settle':
     case 'skip': {
       const paid = m.type === 'settle' ? s.payers : [];
-      if (s.phase === 'hat') return { state: { ...s, dice: [], turn: after(ctx.players, s.turn) } };
+      // After a miss the phone is already with the next person, so they are the one stepping aside.
+      if (s.phase === 'hat') return { state: { ...s, dice: [], turn: after(ctx.players, s.dice.length ? after(ctx.players, s.turn) : s.turn) } };
       if (s.phase === 'hatted') return { state: { ...s, dice: [], phase: 'roll' } };
       if (s.phase === 'roll') return { state: { ...s, turn: after(ctx.players, s.turn) }, between: true };
       // Nobody takes the double, or whoever got it would rather not: it costs nothing.

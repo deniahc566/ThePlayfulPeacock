@@ -42,7 +42,7 @@ export function CoatCheck(props: { players: Player[]; setPlayers: (p: Player[]) 
         {game && <p class="next-up"><Poster g={game} lang={lang} bare /><span>{s.next}<b>{game.name[lang]}</b></span></p>}
         {short && <p class="short" role="status">{s.need(game.minPlayers, game.name[lang])}</p>}
         {game && over && <p class="short" role="status">{s.tooMany(full, game.name[lang])}</p>}
-        <div class="coat-head"><Title size="hero">{t.coat}</Title><p class="lead">{t.coatLead} {words[lang].everyone}</p></div>
+        <div class="coat-head"><Title size="hero">{t.coat}</Title><p class="lead">{t.coatLead} {words[lang].everyone} {t.seatOrder}</p></div>
       </div>
       <div class="coat-list">
         {/* Only the button takes the seats. Enter on a phone keyboard comes long before anyone has said who is driving. */}

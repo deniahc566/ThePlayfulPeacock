@@ -81,18 +81,17 @@ export const Trail = ({ n }: { n: number }) => {
 };
 
 /** Secret Ballot: an envelope for everybody who has voted, an empty place for everybody who hasn't, and at the count the phone's own two. */
-export const Envelopes = ({ of, own = 0, in: done }: { of: number; in: number; own?: number }) => {
-  const all = of + own;
+export const Envelopes = ({ of: all, in: done, yes }: { of: number; in: number; yes?: number }) => {
   const cols = Math.ceil(all / (all > 12 ? 3 : all > 4 ? 2 : 1));
   const rows = Math.ceil(all / cols);
-  // The last one to vote has just dropped theirs. At the count the phone's two come down with it.
-  const falls = (i: number) => i === done - 1 || i >= of;
+  // The last one to vote has just dropped theirs. At the count the box is tipped out: everything comes down together, so nobody can pick out the phone's two, and then the yes votes light up.
+  const count = yes !== undefined;
   return (
     <svg class="envelopes thing tall" viewBox={`0 0 ${cols * 206 - 20} ${rows * 184 - 20}`} preserveAspectRatio="xMinYMid meet" aria-hidden="true">
       {Array.from({ length: all }, (_, i) => (
         <g key={i} transform={`translate(${(i % cols) * 206} ${Math.floor(i / cols) * 184})`}>
-          {i < done || i >= of
-            ? <g class={falls(i) ? 'falls' : undefined} style={{ '--i': i < of ? 0 : i - of + 1 }}><rect width="186" height="164" fill={i < of ? C.cream : C.amber} /><path d="M0 0L93 84L186 0" fill="none" stroke={C.plum} stroke-width="8" /></g>
+          {i < done
+            ? <g class={count || i === done - 1 ? 'falls' : undefined} style={{ '--i': count ? i % 3 : 0 }}><rect width="186" height="164" fill={C.cream} />{i < (yes ?? 0) && <rect class="lit" width="186" height="164" fill={C.amber} />}<path d="M0 0L93 84L186 0" fill="none" stroke={C.plum} stroke-width="8" /></g>
             : <rect x="4" y="4" width="178" height="156" fill="none" stroke={C.rose} stroke-width="8" />}
         </g>
       ))}

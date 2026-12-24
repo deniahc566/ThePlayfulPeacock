@@ -44,9 +44,9 @@
 /* A shortened name on phones, all of it where there is room. */
 .nm-full { display: none; }
 .chips [aria-pressed='true'], .pick [aria-pressed='true'], .votes [aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
-.pick, .orders { display: grid; } .orders { margin-top: auto; }
-.pick button, .orders button { min-height: 52px; padding: 10px 0; border: 0; border-top: 2px solid var(--ink); background: none; text-align: left; font: 700 19px/1.24 var(--big); } .orders button { min-height: 64px; font-size: 21px; }
-.pick button:last-child, .orders button:last-child { border-bottom: 2px solid var(--ink); } .pick [aria-pressed='true'] { padding-inline: 12px; } .orders button:active { background: var(--ink); color: var(--sheet); }
+.pick, .orders { display: grid; gap: 8px; } .orders { margin-top: auto; }
+.pick button, .orders button { min-height: 52px; padding: 10px 14px; border: 2px solid var(--ink); background: none; text-align: left; font: 700 19px/1.24 var(--big); } .orders button { min-height: 64px; font-size: 21px; }
+.orders button:active { background: var(--ink); color: var(--sheet); }
 
 /* One line per person, with their call beside the name */
 .calls { margin-top: auto; } .calls li { min-height: 58px; padding: 5px 0; border-top: 2px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) 78px 78px; gap: 8px; align-items: center; }
@@ -58,7 +58,7 @@
 /* No card to show, so the words take its place too. */
 .play .turned.bare { grid-template-columns: minmax(0, 1fr); }
 .face-up { width: 100%; height: auto; color: var(--night); } .face-up[data-suit='heart'], .face-up[data-suit='diamond'] { color: var(--red); } .face-up text { font: 900 124px/1 var(--big); fill: currentColor; }
-.deck { width: 100%; max-width: 300px; height: auto; margin-block: 6px; }
+.deck { width: 100%; max-width: 300px; height: auto; margin-block: 6px; } .bill:has(> .standing) .deck { max-width: 200px; }
 .standing { margin-top: auto; border-top: 2px solid var(--ink); padding-top: 10px; display: grid; gap: 4px; font-size: 16px; line-height: 1.4; } .standing div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; } .standing dt { font-weight: 600; }
 
 /* Dice */
@@ -200,7 +200,7 @@
 }
 /* A full table on a phone: the question shrinks a step to leave room for the names. */
 @media (max-width: 959px) and (max-height: 860px) {
-  .bill:has(> .calls > li:nth-child(6)) .sides { font-size: var(--sub); } .bill:has(> .calls > li:nth-child(6)) .sides span { padding: 4px 10px; grid-template-columns: 28px minmax(0, 1fr); }
+  .bill:has(> .calls > li:nth-child(6)) .sides { font-size: var(--sub); } .bill:has(> .calls > li:nth-child(6)) .sides + .help { display: none; } .bill:has(> .calls > li:nth-child(6)) .sides { gap: 4px; } .bill:has(> .calls > li:nth-child(6)) .sides span { padding: 2px 10px; grid-template-columns: 28px minmax(0, 1fr); }
 }
 /* On anything but the tallest phones: six or more people to call, or five or more to pay, still fit on one screen. */
 @media (max-width: 959px) and (max-height: 800px) {
@@ -283,7 +283,7 @@
 .camps { border-top: 4px solid var(--ink); padding-bottom: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .camps span { min-height: 116px; padding: 8px 12px 12px; display: grid; align-content: space-between; gap: 8px; }
 .camps b { font: 900 var(--result)/1 var(--big); } .camps i { display: flex; flex-wrap: wrap; gap: 5px; } .camps u { width: 14px; height: 14px; border-radius: 50%; background: currentColor; } .camps [data-few] { transform: translateY(26px) rotate(-3deg); }
 /* The boss's orders come as cards. */
-.orders.cards { gap: 8px; } .orders.cards button { padding-inline: 14px; border: 0; background: var(--bright); color: var(--night); } .orders.cards button:active { background: var(--night); color: var(--amber); }
+.orders.cards button { border: 0; background: var(--bright); color: var(--night); } .orders.cards button:active { background: var(--night); color: var(--amber); }
 .moon { transform: translateY(300px); }
 
 /* ---------- What moves ---------- */
@@ -323,7 +323,7 @@
 }
 
 /* Until the thing is down the sheet keeps its answer to itself. Then the answer is stamped, and the names come one by one. */
-.stage[data-air] :is(.play, .actions) { pointer-events: none; } .stage[data-air='card'] .who > span { opacity: 0; }
+.stage[data-air] :is(.play, .actions) { pointer-events: none; } .stage[data-air='card'] .who > span, .stage[data-air='dice'] .bill:has(> .scene) > .who { opacity: 0; }
 .stage[data-air] :is(.bill:not(.ship) > :not(.turned, .dice, .throw, .beasts, .worddice, .cups, .who, .hatted, .scene, .thing), .turned > :not(.face-up, .coin), .throw > .title, :is(.trail, .gauge) > h1, .rolled .big, .dice > .big, .ship > .line, .ship .cargo, .actions > *) { opacity: 0; }
 .stage[data-down] :is(.bill:not(.ship) > :not(.turned, .dice, .throw, .beasts, .worddice, .cups, .who, .hatted, .scene, .thing, .pays), .turned > :not(.face-up, .coin), .throw > .title, :is(.trail, .gauge) > h1, .rolled .big, .dice > .big, .ship > .line, .ship .cargo, .actions > *) { animation: stamp .18s var(--out); }
 :is(.stage[data-down] .bill, .bill:has(> .blast)) > .pays li { animation: strip .2s calc(var(--nth, 0) * 45ms) var(--out) backwards; }
@@ -360,7 +360,7 @@
 /* The side with fewer people comes off the rail. */
 .stage[data-thing='camps'] .camps [data-few] { animation: come-off var(--camps) backwards; } @keyframes come-off { from { transform: none; } 38% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 80% { transform: translateY(32px) rotate(-6deg); animation-timing-function: ease-out; } 90% { transform: translateY(20px) rotate(-1.5deg); } }
 /* An envelope drops into its place, and at the count the phone's two after it. */
-.stage[data-thing='ballot'] .falls { animation: post .3s calc(var(--i) * 70ms) backwards; } @keyframes post { from { transform: translateY(-620px) rotate(-18deg); animation-timing-function: cubic-bezier(.5, 0, .9, .7); } 74% { transform: none; animation-timing-function: ease-out; } 87% { transform: translateY(-16px) rotate(2deg); animation-timing-function: ease-in; } }
+.stage[data-air='ballot'] .lit { opacity: 0; } .stage[data-thing='ballot'] .falls { animation: post .3s calc(var(--i) * 70ms) backwards; } @keyframes post { from { transform: translateY(-620px) rotate(-18deg); animation-timing-function: cubic-bezier(.5, 0, .9, .7); } 74% { transform: none; animation-timing-function: ease-out; } 87% { transform: translateY(-16px) rotate(2deg); animation-timing-function: ease-in; } }
 /* Night into morning: the moon is down before the sun is up. */
 .stage[data-thing='sky'] .moon { animation: moonset calc(var(--sky) * .55) cubic-bezier(.5, 0, .9, .7) backwards; } @keyframes moonset { from { transform: none; } } .stage[data-thing='sky'] .sun { animation: sunrise calc(var(--sky) * .62) calc(var(--sky) * .38) cubic-bezier(.2, .7, .3, 1) backwards; } @keyframes sunrise { from { transform: translateY(330px); } }
 /* The next question is pulled up from between the three slabs, and the boss is dealt three cards. Both carry their own words, so nothing waits for them. */
