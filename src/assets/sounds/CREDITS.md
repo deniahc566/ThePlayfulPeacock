@@ -32,4 +32,4 @@
 
 Các bộ của Kenney (https://kenney.nl) lấy qua gói npm `game-sound-effects` 0.2.3. Bốn bản thu từ Freesound nằm trong `scripts/sound/recorded`.
 
-Nhạc nền không có file nào. Năm bản nhạc viết riêng cho trang, nằm trong `src/play/sound/tunes.ts`, tiếng nhạc cụ tính trong `src/play/sound/synth.ts`.
+Nhạc nền ghi riêng ở `src/assets/music/CREDITS.md`.

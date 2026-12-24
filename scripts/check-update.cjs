@@ -67,6 +67,14 @@ const stored = (p) => p.evaluate(() => caches.keys());
       await p.reload(); check('update: the next load is the new version', (await p.locator('body[data-next]').count()) === 1 && (await pageUp(p)));
       await p.context().setOffline(true); await p.reload(); check('update: which also plays offline', await pageUp(p));
     }),
+    guard('music', () => dist, async (p, s) => {
+      const tune = asset(dist, /^luck-/); const asked = []; s.pick = (u) => { asked.push(u); return dist; };
+      await p.goto(s.base + '/play/'); await pageUp(p); await settled(p); check('music: not fetched by people who never switch it on', !asked.includes(tune) && asked.some((u) => /bell-1/.test(u)));
+      const hear = () => p.evaluate((u) => fetch(u).then(async (r) => (await r.arrayBuffer()).byteLength, () => 0), tune);
+      const size = await hear(); await p.context().setOffline(true); check('music: a tune that was played once is there without a signal', size > 5e5 && (await hear()) === size, size); await p.context().setOffline(false);
+      s.pick = () => next; await p.evaluate(async () => { await (await navigator.serviceWorker.getRegistration()).update(); }); await landed(p);
+      const left = await p.waitForFunction(async () => (await (await caches.open('music')).keys()).length === 0).then(() => true, () => false); check('music: a tune that is no longer used is thrown out', left);
+    }),
     guard('first visit, scripts late', () => next, async (p, s) => {
       s.pick = (u) => (u.startsWith('/_astro/') ? dist : next); setTimeout(() => { s.pick = () => next; }, 3000);
       await p.goto(s.base + '/vi/play/'); check('rollout: a first visit whose scripts are not there yet recovers by itself', await pageUp(p));

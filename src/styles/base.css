@@ -37,7 +37,7 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 button:disabled { cursor: default; }
 ::selection { background: var(--ink); color: var(--sheet); }
 :focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .paper { background: var(--grain), var(--sheet); color: var(--ink); }
 
 /* Wood type, in four sizes. One hero to a page, one result to a playing screen. */

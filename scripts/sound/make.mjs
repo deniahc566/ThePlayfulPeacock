@@ -7,7 +7,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { bezier, BOTTLE, COIN, FAN, LAMP, SPIN } from '../../src/play/motion.ts';
-import { dice, filter, mix, noise, shape, silence, struck, tail, vibes } from '../../src/play/sound/synth.ts';
+import { dice, filter, mix, noise, shape, silence, struck, tail, vibes } from './synth.ts';
 
 const RATE = 44100;
 const [packs, ...only] = process.argv.slice(2);

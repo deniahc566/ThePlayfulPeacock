@@ -8,6 +8,8 @@ const srv = http.createServer((q, r) => {
   fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': e ? 'text/html' : T[f.split('.').pop()] || 'text/plain' }); r.end(e ? fs.readFileSync(path.join(dist, q.url.startsWith('/vi/') ? 'vi/404.html' : '404.html')) : b); });
 });
 const ok = []; const bad = [];
+// On a busy machine a page can be up before the browser is ready to move a poster into it. It then skips the movement and says so. Nobody sees that.
+const broke = (e) => { if (!/^Transition was aborted because of invalid state\. Page already revealed$/.test(e.message)) bad.push('page error: ' + e.message); };
 const check = (n, c, x = '') => (c ? ok : bad).push(n + (c ? '' : ' -> ' + x));
 // The screen redraws a moment after a tap: wait up to 2 s for the expected count, then report what is there.
 const count = async (loc, n) => { let c; for (let i = 0; i < 40; i++) { c = await loc.count(); if (c === n) return true; await new Promise((r) => setTimeout(r, 50)); } return false; };
@@ -19,7 +21,7 @@ srv.listen(0, async () => {
   b.newContext = async (o) => { const c = await fresh(o); await c.addInitScript(() => localStorage.setItem('door.v1', 'open')); return c; };
   const open = async (o = {}, url = '/play/', n = 4) => {
     const c = await b.newContext({ viewport: { width: 390, height: 844 }, ...o }); const p = await c.newPage(); p.setDefaultTimeout(4000);
-    p.on('pageerror', (e) => bad.push('page error: ' + e.message)); p.on('console', (m) => m.type() === 'error' && bad.push('console: ' + m.text()));
+    p.on('pageerror', broke); p.on('console', (m) => m.type() === 'error' && bad.push('console: ' + m.text()));
     await p.goto(base + url);
     for (let i = 0; i < n; i++) await p.locator('.tickets input[type=text]').nth(i).fill('ABCD'[i] + 'nna');
     await p.locator('.tickets li').nth(1).locator('.roles input').nth(2).check(); // B drives
@@ -39,7 +41,11 @@ srv.listen(0, async () => {
   // Private sheets ignore taps for half a second, so that a double tap can't show or answer the next one.
   const slow = async (p) => { await p.waitForTimeout(540); await landed(p); await p.locator('.actions .btn.main').click(); };
   // A new sheet settles over its first moments. Measure it once it lies still.
-  const still = (p) => p.evaluate(() => Promise.race([Promise.allSettled(document.getAnimations().map((a) => a.finished)), new Promise((r) => setTimeout(r, 1000))]).then(() => {}));
+  const still = (p) => p.evaluate(async () => {
+    // Two frames first: a sheet that has only just appeared has not begun to move yet.
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await Promise.race([Promise.allSettled(document.getAnimations().map((a) => a.finished)), new Promise((r) => setTimeout(r, 1000))]);
+  });
   const skip = async (p) => { await p.waitForTimeout(335); await landed(p); await p.locator('.actions .btn.plain').last().click(); };
   // The page prints in capitals, so read what was written rather than how it looks.
   const text = (p, s) => p.locator(s).first().evaluate((x) => x.textContent.replace(/\s+/g, ' ').trim());
@@ -47,15 +53,18 @@ srv.listen(0, async () => {
   const [part, parts] = (process.argv[2] || '1/1').split('/').map(Number); let turn = 0;
   const guard = (n, f) => (turn++ % parts === part - 1 ? f() : Promise.resolve()).catch((e) => bad.push(n + ' threw: ' + e.message.split('\n')[0]));
 
+  // Checks that watch something while it moves wait until the crowd is gone, then go one at a time. A busy machine drops the very frames they look at.
+  const calm = []; const alone = (n, f) => guard(n, async () => { calm.push([n, f]); });
+
   const now = new Date(); const born = (years, days = 0) => { const d = new Date(now.getFullYear() - years, now.getMonth(), now.getDate() + days); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(String); };
-  const street = async (o = {}, url = '/') => { const c = await fresh({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Ho_Chi_Minh', ...o }); const p = await c.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', (e) => bad.push('page error: ' + e.message)); await p.goto(base + url); if (o.javaScriptEnabled !== false) await p.locator('#door .btn:enabled, #door[data-state=refused]').first().waitFor(); return p; };
+  const street = async (o = {}, url = '/') => { const c = await fresh({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Ho_Chi_Minh', ...o }); const p = await c.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', broke); await p.goto(base + url); if (o.javaScriptEnabled !== false) await p.locator('#door .btn:enabled, #door[data-state=refused]').first().waitFor(); return p; };
   const say = async (p, [d, m, y], country) => { await p.locator('[name=d]').fill(d); await p.locator('[name=m]').selectOption(m); await p.locator('[name=y]').fill(y); if (country) await p.locator('[name=country]').selectOption(country); await p.locator('#door .btn').click(); };
   const inside = (p) => p.locator('#door').waitFor({ state: 'detached' }).then(async () => (await p.locator('#inside[inert]').count()) === 0, () => false);
   const refused = (p) => p.locator('#door[data-state=refused]').waitFor().then(() => true, () => false);
 
   await Promise.all([
     guard('sound', async () => {
-      const p = await open(); await p.context().addInitScript(() => { window.heard = []; window.felt = []; const go = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (at = 0) { window.heard.push([this.buffer.duration, at - this.context.currentTime, this.context.state, this.buffer.sampleRate === 22050]); return go.call(this, at); }; navigator.vibrate = (x) => { window.felt.push(x); return true; }; });
+      const p = await open(); await p.context().addInitScript(() => { window.heard = []; window.felt = []; const go = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (at = 0) { window.heard.push([this.buffer.duration, at - this.context.currentTime, this.context.state, this.buffer.duration > 60]); return go.call(this, at); }; navigator.vibrate = (x) => { window.felt.push(x); return true; }; });
       const heard = (band = false) => p.evaluate((band) => window.heard.filter((x) => x[3] === band), band); const till = (n, band = false) => p.waitForFunction(([n, band]) => window.heard.filter((x) => x[3] === band).length >= n, [n, band]).then(() => true, () => false);
       await games(p, 'wheel'); await agree(p); const ear = p.locator('.top .ear');
       check('sound: off until asked for, and silent until then', (await ear.getAttribute('aria-pressed')) === 'false' && (await p.evaluate(() => window.heard.length)) === 0 && (await p.evaluate(() => performance.getEntriesByType('resource').filter((x) => /mp3/.test(x.name)).length)) === 0);
@@ -63,23 +72,23 @@ srv.listen(0, async () => {
       const n = (await heard()).length; await main(p); check('sound: the wheel clicks until it stops', (await till(n + 20)) && (await heard()).slice(n).at(-1)[1] > 3 && (await heard()).slice(n).at(-1)[1] < 3.6, JSON.stringify((await heard()).slice(-2)));
       await p.reload(); await p.locator('.stage').waitFor(); await p.waitForTimeout(500); await main(p); check('sound: still on after a reload, from the first tap', await till(1)); await p.locator('.top .ear').click(); const quiet = (await heard()).length; await p.waitForTimeout(300); await p.waitForFunction(() => document.querySelector('.actions .btn:enabled'), null, { timeout: 6000 }); await p.locator('.actions .btn').first().click(); await p.waitForTimeout(300); check('sound: off means off', (await heard()).length === quiet, `${quiet} ${(await heard()).length}`); await p.context().close();
     }),
-    guard('music', async () => {
-      const p = await open(); await p.context().addInitScript(() => { window.notes = []; const go = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (at = 0) { if (this.buffer.sampleRate === 22050) window.notes.push(performance.now()); return go.call(this, at); }; });
+    alone('music', async () => {
+      const p = await open(); await p.context().addInitScript(() => { window.tunes = []; window.stops = []; const { start, stop } = AudioBufferSourceNode.prototype; const long = (x) => x.buffer.duration > 60; AudioBufferSourceNode.prototype.start = function (at = 0) { if (!long(this)) return start.call(this, at); window.tunes.push(this.buffer.duration); return start.call(this, 0, this.buffer.duration - 1); }; AudioBufferSourceNode.prototype.stop = function (at) { if (long(this)) window.stops.push(at - this.context.currentTime); return stop.call(this, at); }; });
       await games(p, 'ct'); await p.locator('.opening').waitFor({ state: 'detached' }); await p.locator('.top .chip').last().click(); const sw = (name) => p.locator('.sheet .settings label', { hasText: name }).locator('input');
       check('music: three switches at most, all off', (await p.locator('.sheet .settings input:checked').count()) === 0 && (await sw('Background music').count()) === 1 && (await sw('Sound effects').count()) === 1);
-      await sw('Background music').check(); const plays = await p.waitForFunction(() => window.notes.length > 12).then(() => true, () => false); check('music: the band plays, and the effects stay off', plays && !(await sw('Sound effects').isChecked()));
-      await sw('Background music').uncheck(); await p.waitForTimeout(400); const n = await p.evaluate(() => window.notes.length); await p.waitForTimeout(700); check('music: and stops when told to', (await p.evaluate(() => window.notes.length)) === n); await p.context().close();
+      await sw('Background music').check(); const plays = (n) => p.waitForFunction((n) => window.tunes.length >= n, n).then(() => true, () => false); check('music: a tune plays, and the effects stay off', (await plays(1)) && !(await sw('Sound effects').isChecked())); check('music: when it ends the other one follows', (await plays(2)) && (await p.evaluate(() => window.tunes[0] !== window.tunes[1])));
+      await sw('Background music').uncheck(); const n = await p.evaluate(() => window.tunes.length); await p.waitForTimeout(3000); check('music: and stops when told to', (await p.evaluate(() => window.tunes.length)) === n); const got = await p.evaluate(() => performance.getEntriesByType('resource').filter((x) => /mp3/.test(x.name)).map((x) => /_astro\/([\w-]+)/.exec(x.name)[1])); check('music: only tunes for this kind of game are fetched', got.length > 0 && got.every((x) => /^quick-/.test(x)), got.join()); await p.context().close();
     }),
-    guard('motion', async () => {
+    alone('motion', async () => {
       const p = await open(); await games(p, 'rb'); await p.locator('.opening').waitFor(); await p.locator('.opening').click(); check('motion: a tap ends the opening', await count(p.locator('.opening'), 0));
       const paper = () => p.locator('.stage').getAttribute('data-paper'); const red = await paper(); await p.locator('.actions .btn.main').click(); await p.locator('.stage[data-air=card]').waitFor();
       check('motion: nothing gives the card away while it turns', (await paper()) === red && (await p.locator('.turned .title').evaluate((x) => getComputedStyle(x).opacity)) === '0' && (await text(p, '.stage [role=status], [role=status]')) === ''); await p.locator('.stage[data-down=card]').waitFor(); check('motion: then it is said aloud and in print', (await count(p.locator('.turned .title'), 1)) && /\w/.test(await text(p, '[role=status]')) && ['red', 'night'].includes(await paper()), await paper());
       await p.goto(base + '/play/?resume=1'); await p.locator('.stage .turned').waitFor(); check('motion: coming back does not throw it again', (await p.locator('.stage[data-air], .opening').count()) === 0); await p.context().close();
       const q = await open({ reducedMotion: 'reduce' }); await games(q, 'hd'); check('motion: none of it for people who ask for less', (await q.locator('.opening').count()) === 0); await q.waitForTimeout(335); await q.locator('.actions .btn.main').click(); check('motion: and no waiting either', (await count(q.locator('.face-up'), 1)) && (await q.locator('.stage[data-air]').count()) === 0); await q.context().close();
     }),
-    guard('motion between pages', async () => {
+    alone('motion between pages', async () => {
       const go = async (o) => {
-        const c = await b.newContext({ viewport: { width: 390, height: 844 }, ...o }); const p = await c.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', (e) => bad.push('page error: ' + e.message));
+        const c = await b.newContext({ viewport: { width: 390, height: 844 }, ...o }); const p = await c.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', broke);
         await p.addInitScript(() => addEventListener('pagereveal', (e) => { window.moved = ''; e.viewTransition?.ready.then(() => { window.moved = document.getAnimations().map((a) => a.effect.pseudoElement).join(); }, () => {}); }));
         await p.goto(base + '/games/'); await p.locator('.shelf .row').first().click(); await p.waitForURL('**/games/*/'); await p.waitForTimeout(700); return p;
       };
@@ -320,7 +329,7 @@ srv.listen(0, async () => {
       check('ride the bus: the phone marks higher and in between correctly', wrong === 0 && asked >= 17, `${wrong} of ${asked}`); check('ride the bus: goes through the pyramid to the last stop', n < 220, `${n} ${laid}`);
     }),
     guard('werewolf', async () => {
-      const c = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await c.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', (e) => bad.push('page error: ' + e.message)); await p.goto(base + '/play/?game=werewolf&n=9'); check('werewolf: nine chairs', await count(p.locator('.tickets li'), 9)); for (let i = 0; i < 9; i++) await p.locator('.tickets input[type=text]').nth(i).fill('ABCDEFGHI'[i] + 'nna');
+      const c = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await c.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', broke); await p.goto(base + '/play/?game=werewolf&n=9'); check('werewolf: nine chairs', await count(p.locator('.tickets li'), 9)); for (let i = 0; i < 9; i++) await p.locator('.tickets input[type=text]').nth(i).fill('ABCDEFGHI'[i] + 'nna');
       await p.locator('.dock .btn').click(); await p.locator('.stage').waitFor(); check('werewolf: nobody is dealt in before there is a narrator', await p.locator('.actions .btn.main').isDisabled()); await p.waitForTimeout(540); await p.locator('.chips button').first().click(); check('werewolf: says what is in the pack', /1 wolf, seer, 6 villagers/.test(await text(p, '.play'))); await main(p);
       const role = {}; for (let i = 0; i < 8; i++) { await slow(p); role[await text(p, '.who b')] = await text(p, '.title'); await slow(p); } const wolf = Object.keys(role).find((x) => role[x] === 'Wolf'); const folk = Object.keys(role).filter((x) => role[x] === 'Villager'); check('werewolf: one wolf, one seer, six villagers, and none for the narrator', folk.length === 6 && !!wolf && !role.Anna && Object.values(role).includes('Seer'));
       check('werewolf: the night stays covered until every eye is shut', !(await text(p, '.play')).includes(wolf) && /eyes shut/i.test(await text(p, '.play'))); await slow(p); check('werewolf: the narrator sees who to wake', (await text(p, '.play .line')) === wolf); await p.waitForTimeout(540); await p.getByRole('button', { name: folk[0] }).click(); await slow(p); await p.waitForTimeout(540); await p.getByRole('button', { name: wolf }).click(); check('werewolf: the seer’s answer shows on the name', /a wolf/.test(await p.locator('.chips [aria-pressed=true]').textContent())); await slow(p);
@@ -446,6 +455,7 @@ srv.listen(0, async () => {
     guard('one night', async () => {
       const p = await open(); await p.locator('.tickets input[type=text]').first().focus(); await p.keyboard.press('Enter'); check('coat check: Enter goes to the next name, not into the game', (await count(p.locator('.tickets li'), 4)) && (await p.evaluate(() => document.activeElement.value)) === 'Bnna');
       await p.locator('.dock .btn').click(); await p.waitForURL('**/games/'); await p.goto(base + '/play/?game=most-likely-to'); await p.locator('.stage').waitFor();
+      check('play: the screen has nothing below it to scroll to', await p.evaluate(() => document.documentElement.scrollHeight <= innerHeight));
       await still(p); const top0 = (await p.locator('.chips button').first().boundingBox()).y; for (let i = 0; i < 4; i++) await p.locator('.chips button').nth(i).click(); check('names: stay put while they are tapped', (await p.locator('.chips button').first().boundingBox()).y === top0); for (let i = 1; i < 4; i++) await p.locator('.chips button').nth(i).click();
       for (let i = 0; i < 6; i++) { if (i) await p.locator('.chips button').first().click(); await main(p); if (/Water round/.test(await text(p, '.play'))) await main(p); }
       await p.goto(base + '/play/?game=never-have-i-ever'); await p.locator('.chips button').first().click(); check('ledger: after six sips the next game pours water too', /water/.test(await text(p, '.chips button')), await text(p, '.chips button'));
@@ -472,6 +482,7 @@ srv.listen(0, async () => {
       const small = await p.evaluate(() => [...document.querySelectorAll('button')].filter((x) => x.offsetParent && x.getBoundingClientRect().height < 48).map((x) => x.textContent)); check('targets: every button is 48px or taller', !small.length, small.join());
     }),
   ]);
+  for (const [n, f] of calm) await f().catch((e) => bad.push(n + ' threw: ' + e.message.split('\n')[0]));
   console.log(`${ok.length} passed\n` + ok.map((x) => '  ok ' + x).join('\n') + (bad.length ? `\n${bad.length} FAILED\n` + bad.join('\n') : '\nno failures'));
   await b.close(); srv.close();
 });

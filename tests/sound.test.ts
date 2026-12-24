@@ -1,11 +1,11 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { games, type Mood } from '../src/data';
+import { games } from '../src/data';
 import { play, start, waterServed, type Move, type Round } from '../src/engine/session';
 import type { Ctx, GameId } from '../src/engine/types';
 import { COIN, LAMP, LAND, SPIN, WHEEL, bezier, passes } from '../src/play/motion';
 import { FELT, SOUNDS, cues, throws } from '../src/play/sound/cues';
-import { FASTEST, TUNES, bar, barSeconds, chord, sitDown } from '../src/play/sound/tunes';
+import { TUNES } from '../src/play/sound/band';
 import { MOVES, dress, four, legal } from './night';
 
 const ids = Object.keys(MOVES) as GameId[];
@@ -113,40 +113,24 @@ describe('the wheel', () => {
   });
 });
 
-describe('the band', () => {
-  const moods = Object.keys(TUNES) as Mood[];
-  it('has a tune for every kind of game', () => {
-    for (const g of games) expect(moods).toContain(g.mood);
+describe('the music', () => {
+  const folder = new URL('../src/assets/music/', import.meta.url);
+  const files = readdirSync(folder).filter((f) => f.endsWith('.mp3'));
+  it('has two tunes for every kind of game, and none for a kind that does not exist', () => {
+    const moods = [...new Set(games.map((g) => g.mood))].sort();
+    expect(Object.keys(TUNES).sort()).toEqual(moods);
+    for (const m of moods) expect(TUNES[m].length).toBe(2);
   });
-  it.each(moods)('%s: stays slow, keeps its beat and plays in reach of a phone speaker', (mood) => {
-    const tune = TUNES[mood];
-    expect(tune.bpm).toBeLessThanOrEqual(FASTEST);
-    for (const names of tune.chords) for (const n of names.split(' ')) expect(chord(n).keys.length).toBeGreaterThan(2);
-    for (let seed = 1; seed <= 8; seed++) {
-      const p = sitDown(mood, seed);
-      let spoke = 0;
-      for (let i = 0; i < 120; i++) {
-        const notes = bar(p);
-        for (const n of notes) {
-          expect(n.at).toBeGreaterThanOrEqual(0);
-          expect(n.at).toBeLessThan(tune.beats);
-          expect(n.gain).toBeGreaterThan(0);
-          expect(n.gain).toBeLessThanOrEqual(1.1);
-          if (n.part === 'bass') { expect(n.midi!).toBeGreaterThanOrEqual(33); expect(n.midi!).toBeLessThanOrEqual(52); }
-          if (n.part === 'keys') { expect(n.midi!).toBeGreaterThanOrEqual(45); expect(n.midi!).toBeLessThanOrEqual(76); }
-          if (n.part === 'vibes') { expect(Math.abs(n.midi! - tune.centre)).toBeLessThanOrEqual(10); expect(Number.isInteger(n.midi)).toBe(true); }
-        }
-        if (notes.some((n) => n.part === 'vibes')) spoke++;
-      }
-      // It says something, and it leaves room for people to talk.
-      expect(spoke).toBeGreaterThan(12);
-      expect(spoke).toBeLessThan(80);
+  it('says for every recording who made it, where it is from and that it is free to use', () => {
+    const credits = readFileSync(new URL('CREDITS.md', folder), 'utf8');
+    for (const f of files) {
+      const row = credits.split('\n').find((l) => l.startsWith(`| \`${f.slice(0, -4)}\``));
+      expect(row, f).toMatch(/Kevin MacLeod|Bryan Teoh|Maarten Schellekens/);
+      expect(row, f).toMatch(/https:\/\//);
     }
-    expect(barSeconds(tune)).toBeGreaterThan(1.5);
+    expect(credits).toMatch(/CC0/);
   });
-  it('never plays the same evening twice', () => {
-    const evening = (seed: number) => { const p = sitDown('talk', seed); return JSON.stringify(Array.from({ length: 24 }, () => bar(p))); };
-    expect(evening(1)).toBe(evening(1));
-    expect(evening(1)).not.toBe(evening(2));
+  it('is light enough to fetch at a table', () => {
+    for (const f of files) expect(statSync(new URL(f, folder)).size, f).toBeLessThan(3e6);
   });
 });

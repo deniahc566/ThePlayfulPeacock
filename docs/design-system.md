@@ -137,7 +137,8 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 - "Uống rồi" và "Bỏ qua" kêu giống hệt nhau. Có test giữ luật này.
 - Màn chỉ một người xem không được kêu khác đi theo bài hay vai họ cầm, và không rung. Ban đêm ở Ma Sói, quản trò chỉ ai cũng không có tiếng.
 - Trò nào kêu gì nằm ở `src/play/sound/cues.ts`. Độ to từng tiếng nằm ở `scripts/sound/make.mjs`, cân theo dải mà loa điện thoại phát được.
-- Nhạc nền chậm, nhỏ hơn tiếng động, lùi xuống khi trên bàn có chuyện và im bặt lúc đóng cửa.
+- Nhạc nền là bản thu có sẵn, giấy phép CC0, kiểu nhạc quán nhỏ: jazz, bossa, funk. Không lời, không tự sáng tác, không nhạc điện tử dồn dập.
+- Nhạc nhỏ hơn tiếng động, lùi xuống khi trên bàn có chuyện và im bặt lúc đóng cửa. Danh sách và nguồn ở `src/assets/music/CREDITS.md`, cách cân độ to ở `scripts/sound/music.mjs`.
 
 ## 8. Vẽ một áp phích mới
 

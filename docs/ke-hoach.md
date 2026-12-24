@@ -68,7 +68,7 @@ Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Ph
 | Đừng ghép tôi với ai | Mỗi người chọn riêng, máy không ghép hai người đó và không nói ra | `src/engine/house.ts` |
 | Số ngụm | Tính chung cả đêm, đổi trò không tính lại từ đầu, xóa sau 8 tiếng. Chỉ nằm trên máy | `src/play/store.ts` |
 | Tiếng động, nhạc nền, rung | Ba công tắc riêng, đều tắt sẵn. Nút loa trên màn chơi tắt hoặc bật lại tiếng và nhạc trong một lần chạm. iPhone để im lặng thì trang cũng im | `src/play/sound/engine.ts` |
-| Nhạc nền theo kiểu chơi | Năm bản, mỗi kiểu chơi một bản, máy tự chơi nên không lặp y nguyên. Nhịp giữ dưới 84 và không nhanh dần theo ván, để nhạc không giục người uống | `src/play/sound/tunes.ts` |
+| Nhạc nền | Mười bản thu CC0 có sẵn, mỗi kiểu chơi hai bài thay phiên nhau. Chủ dự án không muốn nhạc tự sáng tác (24/12/2026). Mỗi bài chừng 2 MB, chỉ tải khi bật nhạc, nghe rồi thì lần sau không cần mạng | `src/assets/music`, `src/play/sound/band.ts` |
 | Màn chỉ một người xem | Nửa giây đầu không nhận bấm, để bấm đúp không lật bài người sau | `src/play/parts.tsx` |
 
 Con số 6 ngụm, 20 phút và 3 ngụm là lựa chọn thiết kế, không lấy từ khuyến cáo y tế.
@@ -98,7 +98,7 @@ Bốn việc trước khi tan cuộc, rồi chọn cho từng người về bằ
 
 - 19 trò đầu đã chơi thử bằng trợ lý AI đóng vai người chơi, không phải người thật. Các trò bài và xí ngầu thêm sau mới chỉ có kiểm thử tự động.
 - Chưa thử trên điện thoại thật, chưa thử trong phòng tối với 4 đến 6 người.
-- Tiếng động, nhạc nền và rung mới chỉ được đo bằng máy (độ to, dải tần, nhịp), chưa ai nghe trên điện thoại thật.
+- Tiếng động và rung chủ dự án đã nghe và duyệt ở trang nghe thử, chưa thử lúc chơi trên điện thoại thật. Nhạc nền mới được chọn và cân độ to bằng máy.
 - Chưa thử trên Safari, mới chạy bằng Chromium.
 - Chưa tra cứu nhãn hiệu cho tên The Playful Peacock. Mới tìm nhanh trên mạng và chưa thấy ai dùng đúng tên này.
 - Bảng tuổi tối thiểu và quy định về nội dung rượu bia ở từng nước cần người có chuyên môn pháp lý xem.

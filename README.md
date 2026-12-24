@@ -26,13 +26,13 @@ npm run test:site  # plays the built site in a browser (needs Playwright)
 | `src/engine` | The rules as plain functions, with no interface in them |
 | `src/posters` | The 39 posters. Each one draws its game's rule |
 | `src/play` | The playing screen. `motion.ts` says when things land |
-| `src/play/sound` | Which move sounds like what, the sound engine and the band that plays the background music |
+| `src/play/sound` | Which move sounds like what, the sound engine and the player for the background music |
 | `src/site`, `src/pages` | Home, catalogue, rule pages, last call, about, privacy |
 | `src/door` | The age check |
 | `src/agent` | Files and browser tools for AI assistants |
 | `src/i18n` | All other wording, in both languages |
 | `src/styles` | Colours, type and controls. See `docs/design-system.md` (in Vietnamese) |
-| `scripts/sound` | Builds the sound effects in `src/assets/sounds` |
+| `scripts/sound` | Builds the sound effects in `src/assets/sounds`, and trims and levels the music in `src/assets/music` |
 | `scripts/art` | Draws the logo and icons, photographs the share pictures, renders the wall on the home page |
 
 To add a game, add its JSON file, choose its paper in `src/posters/ink.ts` and draw its poster in `src/posters/art.tsx`. Run `npm test` and `npm run build`, then `node scripts/art/share.cjs` for its share pictures. The page, site map and assistant files follow from the data.
@@ -57,4 +57,4 @@ The site lives at https://theplayfulpeacock.app, set as a custom domain on the W
 
 ## Licences of what's inside
 
-Fonts: SIL Open Font License, with the licences beside the files. Posters, logo and the night wall were made for this site. Sounds: public domain (CC0) or made for this site, listed in `src/assets/sounds/CREDITS.md`. The background music was written for this site and has no recordings.
+Fonts: SIL Open Font License, with the licences beside the files. Posters, logo and the night wall were made for this site. Sounds: public domain (CC0) or made for this site, listed in `src/assets/sounds/CREDITS.md`. Background music: public domain (CC0), listed with its sources in `src/assets/music/CREDITS.md`.
