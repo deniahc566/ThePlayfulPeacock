@@ -25,7 +25,7 @@
   "spice": 3,
   "drinkLevel": 1,
   "alcoholFree": true,
-  "play": "rules-only",
+  "play": "one-phone",
   "steps": [
     {
       "en": "Everyone shakes five dice under a cup and peeks.",

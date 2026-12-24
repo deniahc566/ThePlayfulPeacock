@@ -13,7 +13,9 @@ import * as bottle from '../src/engine/bottle';
 import * as horse from '../src/engine/horse';
 import * as informant from '../src/engine/informant';
 import * as kings from '../src/engine/kings';
+import * as liar from '../src/engine/liar';
 import * as loaded from '../src/engine/loaded';
+import * as mia from '../src/engine/mia';
 import { Rng } from '../src/engine/rng';
 import { fill } from '../src/play/games/TheBoss';
 import { brief, briefAt, tidy } from '../src/play/names';
@@ -535,6 +537,70 @@ describe('kings cup', () => {
   });
 });
 
+describe('mia', () => {
+  const s3 = table(p('a'), p('b'), p('c'));
+  const on = (x: Partial<mia.Mia>): mia.Mia => ({ ...mia.init(s3, 1), ...x });
+  it('ranks the scores: singles, then doubles, then Mia', () => {
+    expect(mia.SCORES).toHaveLength(21);
+    expect(mia.higher(65)).toEqual([11, 22, 33, 44, 55, 66, 21]);
+    expect(mia.higher(66)).toEqual([21]);
+    expect(mia.higher(21)).toEqual([]);
+    for (let seed = 1; seed < 200; seed++) expect(mia.SCORES).toContain(mia.init(s3, seed).score);
+  });
+  it('only takes a claim that beats the last one', () => {
+    const s = on({ said: 53, by: 'c' });
+    expect(mia.move(s, { type: 'say', value: 53 }, s3).state).toBe(s);
+    expect(mia.move(s, { type: 'say', value: 61 }, s3).state).toMatchObject({ phase: 'face', said: 61, by: 'a', turn: 'b' });
+  });
+  it('charges whoever was wrong, and lets them shake first', () => {
+    const face = (score: number, said: number) => mia.move(on({ phase: 'face', score, said, by: 'a', turn: 'b' }), { type: 'doubt' }, s3).state;
+    expect(face(41, 63).payers).toEqual(['a']);
+    expect(face(63, 63).payers).toEqual(['b']);
+    expect(face(21, 66).payers).toEqual(['b']);
+    expect(mia.move(face(41, 63), { type: 'settle' }, s3)).toMatchObject({ paid: ['a'], state: { phase: 'claim', turn: 'a', payers: [] } });
+    expect(mia.move(face(41, 63), { type: 'settle' }, s3).state.said).toBeUndefined();
+  });
+  it('gives nothing to beat after Mia: fold or look', () => {
+    const s = on({ phase: 'face', said: 21, score: 43, by: 'a', turn: 'b' });
+    expect(mia.move(s, { type: 'trust' }, s3).state).toBe(s);
+    expect(mia.move(s, { type: 'fold' }, s3).state).toMatchObject({ phase: 'open', folded: true, payers: ['b'] });
+    expect(mia.move(s, { type: 'doubt' }, s3).state.payers).toEqual(['a']);
+  });
+  it('starts over once everyone has passed on a claim', () => {
+    let s = on({ phase: 'face', said: 63, by: 'a', turn: 'b' });
+    s = mia.move(s, { type: 'skip' }, s3).state;
+    expect(s).toMatchObject({ phase: 'face', turn: 'c', said: 63 });
+    expect(mia.move(s, { type: 'skip' }, s3)).toMatchObject({ state: { phase: 'claim', turn: 'a' }, between: true });
+  });
+});
+
+describe('liar’s dice', () => {
+  const s3 = table(p('a'), p('b'), p('c'));
+  const on = (x: Partial<liar.Liar>): liar.Liar => ({ ...liar.init(s3, 1), turn: 'b', by: 'a', hands: { a: [1, 2, 4, 4, 6], b: [2, 3, 3, 5, 5], c: [1, 1, 4, 5, 6] }, ...x });
+  it('counts ones as anything', () => {
+    expect(liar.tally(on({}), 4)).toBe(6);
+    expect(liar.tally(on({}), 1)).toBe(3);
+  });
+  it('only takes a higher bid, and never more dice than there are', () => {
+    const s = on({ bid: { n: 5, face: 4 } });
+    const ok = (n: number, face: number) => liar.raises(s, { n, face });
+    expect([ok(5, 4), ok(5, 3), ok(4, 6), ok(5, 5), ok(6, 1), ok(15, 2), ok(16, 2), ok(6, 7)]).toEqual([false, false, false, true, true, true, false, false]);
+  });
+  it('charges the caller when there are enough, the bidder when there are not', () => {
+    const call = (n: number) => liar.move(on({ bid: { n, face: 4 } }), { type: 'call-bluff' }, s3).state;
+    expect(call(6).payers).toEqual(['b']);
+    expect(call(7).payers).toEqual(['a']);
+    expect(liar.move(call(7), { type: 'settle' }, s3)).toMatchObject({ paid: ['a'], state: { phase: 'bid', turn: 'a' } });
+  });
+  it('keeps going round the people who hold dice, and starts over when the bidder leaves', () => {
+    const more = table(p('a'), p('b'), p('new'), p('c'));
+    expect(liar.move(on({ bid: { n: 2, face: 4 } }), { type: 'bid', n: 3, face: 4 }, more).state.turn).toBe('c');
+    const gone = liar.reseat(on({ bid: { n: 2, face: 4 } }), table(p('a', 'drinks', true), p('b'), p('c')));
+    expect(gone.bid).toBeUndefined();
+    expect(Object.keys(gone.hands)).toEqual(['b', 'c']);
+  });
+});
+
 describe('undo and secrets', () => {
   it('cannot cross a secret somebody has seen, but can cross an ordinary skip', () => {
     const at = (id: GameId) => start(id, four, 1, 0);
@@ -542,6 +608,8 @@ describe('undo and secrets', () => {
     expect(sealed(at('the-informant'), { type: 'skip' })).toBe(true);
     expect(sealed(at('secret-ballot'), { type: 'skip' })).toBe(true);
     expect(sealed(at('the-boss'), { type: 'order', id: 'bo01' })).toBe(true);
+    expect(sealed(at('mia'), { type: 'skip' })).toBe(true);
+    expect(sealed(at('liars-dice'), { type: 'bid', n: 1, face: 2 })).toBe(true);
     expect(sealed(at('horse-race'), { type: 'step' })).toBe(true);
     expect(sealed(at('truth-or-drink'), { type: 'skip' })).toBe(false);
     expect(sealed(at('red-or-black'), { type: 'settle' })).toBe(false);
@@ -599,6 +667,8 @@ describe('a long random night', () => {
     'loaded-dice': ['roll', 'reroll', 'done', 'skip'],
     'horse-race': ['back', 'back', 'pass-pick', 'run', 'step', 'step', 'step', 'payer', 'settle', 'skip'],
     'three-man': ['roll', 'roll', 'roll', 'hand', 'settle', 'settle', 'skip'],
+    mia: ['say', 'say', 'trust', 'doubt', 'fold', 'settle', 'skip'],
+    'liars-dice': ['bid', 'bid', 'bid', 'call-bluff', 'settle', 'skip'],
     'kings-cup': ['draw', 'foul', 'payer', 'partner', 'settle', 'skip'],
   };
   /** Fill in whatever a move needs, from the state it is played on. */
@@ -606,8 +676,9 @@ describe('a long random night', () => {
     const here = ctx.players.filter((q) => !q.away);
     const player = here[rnd(here.length)]!.id;
     const g = r.game;
-    const n = g.id === 'number-bomb' ? g.low + rnd(g.high - g.low + 1) : 0;
-    return { type: t, player, side: rnd(2) ? 'a' : 'b', symbol: SYMBOLS[rnd(6)], suit: SUITS[rnd(4)], on: rnd(2) === 0, n, right: rnd(2) === 0, kind: rnd(2) ? 'truths' : 'dares', yes: [true, false, null][rnd(3)], bet: rnd(6), id: g.id === 'the-boss' ? g.offers[rnd(3)] : '' } as unknown as Move;
+    const n = g.id === 'number-bomb' ? g.low + rnd(g.high - g.low + 1) : g.id === 'liars-dice' ? (g.bid?.n ?? 0) + rnd(3) : 0;
+    const value = g.id === 'mia' ? mia.higher(g.said)[rnd(3)] : 0;
+    return { type: t, player, side: rnd(2) ? 'a' : 'b', symbol: SYMBOLS[rnd(6)], suit: SUITS[rnd(4)], on: rnd(2) === 0, n, value, face: rnd(6) + 1, right: rnd(2) === 0, kind: rnd(2) ? 'truths' : 'dares', yes: [true, false, null][rnd(3)], bet: rnd(6), id: g.id === 'the-boss' ? g.offers[rnd(3)] : '' } as unknown as Move;
   };
   const legal = (r: Round, t: string) => {
     const g = r.game;

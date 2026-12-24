@@ -25,7 +25,7 @@ srv.listen(0, async () => {
     await p.locator('.tickets li').nth(1).locator('.roles input').nth(2).check(); // B drives
     return p;
   };
-  const SLUG = { rb: 'red-or-black', hd: 'house-dealer', ship: 'ship-captain-crew', ct: 'closing-time', td: 'truth-or-drink', wheel: 'wheel-of-vice', big: 'big-or-small', bau: 'bau-cua', bomb: 'number-bomb', inf: 'the-informant', rather: 'would-you-rather', boss: 'the-boss', ballot: 'secret-ballot', bottle: 'spin-the-bottle', dice: 'loaded-dice', para: 'paranoia', horse: 'horse-race', three: 'three-man', kings: 'kings-cup' };
+  const SLUG = { rb: 'red-or-black', hd: 'house-dealer', ship: 'ship-captain-crew', ct: 'closing-time', td: 'truth-or-drink', wheel: 'wheel-of-vice', big: 'big-or-small', bau: 'bau-cua', bomb: 'number-bomb', inf: 'the-informant', rather: 'would-you-rather', boss: 'the-boss', ballot: 'secret-ballot', bottle: 'spin-the-bottle', dice: 'loaded-dice', para: 'paranoia', horse: 'horse-race', three: 'three-man', kings: 'kings-cup', mia: 'mia', liar: 'liars-dice' };
   /** Take seats, land on the catalogue, then open a game: seats already hold, so it starts at once. */
   const games = async (p, id) => {
     const vi = new URL(p.url()).pathname.startsWith('/vi'); await p.locator('.dock .btn').click(); await p.waitForURL('**/games/');
@@ -193,6 +193,7 @@ srv.listen(0, async () => {
         'would you rather, longest question': { id: 'would-you-rather', phase: 'call', used: [], promptId: 'wr05', calls: {}, payers: [] }, 'would you rather, three pay': { id: 'would-you-rather', phase: 'result', used: [], promptId: 'wr05', calls: {}, outcome: 'a', payers: ids.slice(0, 3) },
         'horse race, everyone has a horse': { id: 'horse-race', phase: 'race', bets: Object.fromEntries(ids.map((x, i) => [x, ['spade', 'heart', 'diamond', 'club'][i % 4]])), track: [], deck: [card], card, at: { spade: 7, heart: 3, diamond: 0, club: 5 }, running: false, givers: [], payers: [] },
         'three man, two pay': { id: 'three-man', phase: 'result', man: 'p3', dice: [3, 4], hits: 1, moves: 0, why: [{ id: 'p3', for: 'three' }, { id: 'p1', for: 'seven' }], payers: ['p3', 'p1'] },
+        'liar’s dice, eight cups up': { id: 'liars-dice', phase: 'open', hands: all(ids, [1, 2, 4, 4, 6]), bid: { n: 9, face: 4 }, by: 'p1', payers: ['p1'] }, 'mia, somebody has to answer': { id: 'mia', phase: 'face', score: 43, said: 54, by: 'p1', payers: [] },
         'kings cup, longest card with names': { id: 'kings-cup', phase: 'card', card: { suit: 'club', rank: 8 }, deck: [card], kings: 2, payers: [] }, 'kings cup, every rule in force': { id: 'kings-cup', phase: 'back', deck: [card], kings: 2, thumb: 'p0', rule: 'p1', asker: 'p2', pair: ['p0', 'p3'], payers: [] },
       };
       for (const [n, game] of Object.entries(rounds)) {
@@ -224,6 +225,24 @@ srv.listen(0, async () => {
       const p = await open({ viewport: { width: 360, height: 740 } }, '/vi/play/'); await games(p, 'kings'); let n = 0, kings = 0, mute = 0;
       while (n++ < 60 && !/Đủ bốn lá Già/.test(await text(p, '.play'))) { if (/Vòng nước/i.test(await text(p, '.play'))) await main(p); await main(p); if (/rút lá K$/.test(await text(p, '.title'))) kings++; if ((await text(p, '.prompt')).length < 6) mute++; await main(p); }
       check('kings cup: every card says what to do, and the fourth King ends it', kings === 4 && !mute, `${n} ${kings} ${mute}`); await main(p); check('kings cup: a new deck starts', await count(p.locator('.circle'), 1));
+    }),
+    guard('mia', async () => {
+      const p = await open(); await games(p, 'mia'); let wrong = 0, leaks = 0;
+      const value = async () => (await p.locator('.under .die').evaluateAll((d) => d.map((x) => x.getAttribute('aria-label')).join('')));
+      for (let r = 0; r < 4; r++) {
+        if (/Water round/.test(await text(p, '.play'))) await main(p);
+        if (await p.locator('.die').count()) leaks++; await slow(p); await p.waitForTimeout(540); await p.locator('.ladder button').nth(r).click(); await slow(p);
+        if (await p.locator('.die').count()) leaks++; await p.waitForTimeout(540); await p.getByRole('button', { name: 'Believe it' }).click(); await slow(p); const real = await value(); const first = r % 2 ? 0 : (await p.locator('.ladder button').count()) - 1;
+        const said = await p.locator('.ladder button').nth(first).textContent(); const by = await text(p, '.who b'); await p.waitForTimeout(540); await p.locator('.ladder button').nth(first).click(); await slow(p); const doubter = await text(p, '.who b'); if ((await text(p, '.stage')).includes(real) && real !== said) leaks++;
+        await p.waitForTimeout(540); await p.getByRole('button', { name: 'Lift the cup' }).click(); const ladder = '31 32 41 42 43 51 52 53 54 61 62 63 64 65 11 22 33 44 55 66 21'.split(' '); const want = ladder.indexOf(real) >= ladder.indexOf(said) ? doubter : by; if ((await p.locator('.pays strong').allTextContents()).join() !== want || !(await text(p, '.title')).includes(real)) wrong++; await slow(p);
+      }
+      check('mia: whoever was wrong pays, four times over', wrong === 0, wrong); check('mia: the dice show to their owner only, until the cup is up', leaks === 0, leaks); check('mia: undo cannot bring dice back', await p.locator('.top .chip').nth(1).isDisabled());
+    }),
+    guard('liar’s dice', async () => {
+      const p = await open(); await games(p, 'liar'); const own = [];
+      for (let i = 0; i < 4; i++) { if (await p.locator('.die').count()) own.push('leak'); await slow(p); own.push(...(await p.locator('.five .die').evaluateAll((d) => d.map((x) => Number(x.getAttribute('aria-label')))))); if (!i) check('liar’s dice: nothing to call on the first bid', (await p.locator('.actions .btn').count()) === 2 && (await p.locator('.actions .btn.main').isDisabled())); await p.waitForTimeout(540); await p.locator('.faces button').nth(i + 1).click(); await slow(p); }
+      await slow(p); await p.waitForTimeout(540); await p.getByRole('button', { name: 'Call it' }).click(); const said = (await text(p, '.play .line')).match(/said (\d+) (\w+)/); const face = { two: 2, three: 3, four: 4, five: 5, six: 6 }[said[2].replace(/(e?s)$/, (m) => (said[2] === 'fives' || said[2] === 'threes' ? 'e' : ''))]; const n = own.filter((v) => v === face || v === 1).length;
+      check('liar’s dice: the count on the table is right, ones included', own.length === 20 && (await text(p, '.title')).includes(` ${n} `), `${own.join()} ${said[0]} ${await text(p, '.title')}`); check('liar’s dice: enough dice and the caller pays', new RegExp(n >= Number(said[1]) ? 'Enough' : 'Not enough').test(await text(p, '.play .line')) && (await count(p.locator('.pays li'), 1)));
     }),
     guard('number bomb', async () => {
       const p = await open(); await games(p, 'bomb'); let n = 0; while (n++ < 40 && !(await p.locator('.pays').count())) await main(p);
@@ -268,7 +287,7 @@ srv.listen(0, async () => {
       const page = read('games/kings-cup/index.html'); check('assistants: rule pages point to their Markdown copy, and the footer to llms.txt', page.includes('type="text/markdown" href="/games/kings-cup.md"') && page.includes('<a href="/llms.txt">')); check('assistants: SKILL.md starts with a name and a description', /^---\nname: [a-z-]+\ndescription: .{40,}\n---\n/.test(read('SKILL.md')));
       const html = page.replace(/<script.*?<\/script>/gs, ''); check('assistants: the answer is in the page without any script', /Kings Cup is a drinking game for 3 to 12 people that takes about 30 minutes\. The whole table shares one phone, or you can use a deck of cards\./.test(html));
       const c = await b.newContext(); await c.addInitScript(() => { window.told = []; window.toolManager = { registerTool: async (t) => { window.told.push(t); }, waitForToolsUntil: () => {} }; }); const p = await c.newPage(); p.setDefaultTimeout(4000); await p.goto(base + '/vi/'); await p.waitForFunction(() => window.told.length === 3);
-      const found = await p.evaluate(() => window.told[0].execute({ players: 2, have: ['phone'] })); check('assistants: a browser tool finds games for two, in the page’s language, none of them bold', found.count === 5 && found.games.every((g) => g.players.min <= 2 && g.boldness <= 3 && /\/vi\//.test(g.url)), JSON.stringify(found.games.map((g) => g.slug)));
+      const found = await p.evaluate(() => window.told[0].execute({ players: 2, have: ['phone'] })); check('assistants: a browser tool finds games for two, in the page’s language, none of them bold', found.count === 6 && found.games.every((g) => g.players.min <= 2 && g.boldness <= 3 && /\/vi\//.test(g.url)), JSON.stringify(found.games.map((g) => g.slug)));
       check('assistants: a wrong name gets a useful error', /find_games/.test(await p.evaluate(() => window.told[1].execute({ slug: 'nope' }).catch((e) => e.message)))); await p.evaluate(() => void window.told[2].execute({ slug: 'bau-cua', players: 3 })); check('assistants: and a tool can open a game', await at(p, '/vi/play/?game=bau-cua&n=3'));
     }),
     guard('last call', async () => {
@@ -287,7 +306,7 @@ srv.listen(0, async () => {
       check('home: the first screen has a button to the spicier games, as big as the one that deals', (await back.getAttribute('href')) === '/games/?room=back-room' && a.y + a.height <= 844 && a.height === z.height && a.width === z.width && (await back.textContent()) === 'Spicier games', JSON.stringify([a, z]));
       const minus = p.locator('.deal .counter button').first(); for (let i = 0; i < 3; i++) await minus.click(); check('home: counts down to two and stops', (await text(p, '.deal output')) === '2' && (await minus.isDisabled()));
       const seen = new Set(); let last = '', twice = 0; for (let i = 0; i < 25; i++) { await p.locator('.deal-actions button').first().click(); const g = await text(p, '.deal .title'); if (g === last) twice++; last = g; seen.add(await p.locator('.deal-actions a').getAttribute('href')); }
-      const okTwo = ['number-bomb', 'red-or-black', 'big-or-small', 'bau-cua', 'ship-captain-crew']; check('home: two people only get games for two, never from the Back Room', [...seen].every((h) => okTwo.some((g) => h === `/play/?game=${g}&n=2`)), [...seen].join()); check('home: never the same game twice running', twice === 0, twice);
+      const okTwo = ['number-bomb', 'red-or-black', 'big-or-small', 'bau-cua', 'ship-captain-crew', 'liars-dice']; check('home: two people only get games for two, never from the Back Room', [...seen].every((h) => okTwo.some((g) => h === `/play/?game=${g}&n=2`)), [...seen].join()); check('home: never the same game twice running', twice === 0, twice);
       await p.locator('.deal-actions a').click(); await p.locator('.tickets').waitFor(); check('home: the coat check has two chairs and names the game', (await count(p.locator('.tickets li'), 2)) && (await text(p, '.next-up')).includes(last));
     }),
     guard('catalogue', async () => {

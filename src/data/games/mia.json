@@ -25,7 +25,7 @@
   "spice": 3,
   "drinkLevel": 1,
   "alcoholFree": true,
-  "play": "rules-only",
+  "play": "one-phone",
   "steps": [
     {
       "en": "Roll two dice under the cup and peek.",
