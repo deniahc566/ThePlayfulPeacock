@@ -60,7 +60,7 @@ const vi: typeof en = {
   sign: 'Con công neon đeo nơ đỏ, xòe sáu lá bài làm đuôi, sáng trên bức tường dán kín áp phích các trò chơi.',
   title: 'Trò chơi bàn nhậu miễn phí trên điện thoại',
   h1: 'Trò chơi bàn\u00a0nhậu, mấy\u00a0người cũng chơi được',
-  sub: (n) => `${n} trò chơi bằng điện thoại, bộ bài hay tay không. Miễn phí, khỏi đăng ký, không ép uống.`,
+  sub: () => 'Miễn phí, khỏi đăng ký, không ép uống.',
   howMany: 'Tối nay có mấy người?', fewer: 'Bớt một người', moreP: 'Thêm một người', deal: 'Chọn giúp một trò', another: 'Trò khác', playThis: 'Chơi trò này',
   resume: 'Bạn còn một ván đang dở', resumeGo: (g) => `Chơi tiếp ${g}`,
   all: (n) => `Cả ${n} trò`,

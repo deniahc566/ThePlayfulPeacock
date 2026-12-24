@@ -7,6 +7,8 @@ import { Title } from '../posters/type';
 import { Frame, Hung } from './bits';
 import { KITS, NONE, TIMES, parse, parts, search, serialize, wantsSoft, type Filters } from './filter';
 import { nav, url } from './nav';
+import { BY_MOOD, MOODS, moodText, type Mood } from '../data/mood';
+import { Row } from './Row';
 
 const flip = <T,>(list: T[], x: T): T[] => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
 
@@ -57,6 +59,9 @@ export default function Catalogue({ lang }: { lang: Lang }) {
   const t = ui[lang];
   const [f, setF] = useState<Filters>(NONE);
   const [open, setOpen] = useState(false);
+  const m = moodText[lang];
+  const [mood, setMood] = useState<Mood>();
+  useEffect(() => { const q = new URLSearchParams(nav.query()).get('mood') as Mood; if (MOODS.includes(q)) setMood(q); }, []);
   const dialog = useRef<HTMLDialogElement>(null);
 
   // The page arrives complete; the address narrows it once the script is up.
@@ -74,7 +79,9 @@ export default function Catalogue({ lang }: { lang: Lang }) {
     if (!open && d.open) d.close();
   }, [open]);
 
-  const list = useMemo(() => search(everything, f, lang), [f, lang]);
+  const found = useMemo(() => search(everything, f, lang), [f, lang]);
+  const list = mood ? BY_MOOD[mood].flatMap((x) => found.filter((g) => g.slug === x)) : found;
+  const shelves = !mood && !f.q.trim();
   const active = parts(f);
   const name = (k: keyof Filters): string =>
     ({
@@ -89,7 +96,7 @@ export default function Catalogue({ lang }: { lang: Lang }) {
             <label class="search"><span class="sr">{s.search}</span>
               <input type="search" value={f.q} placeholder={s.searchPh} autocomplete="off" enterkeyhint="search" onInput={(e) => set({ ...f, q: e.currentTarget.value })} />
             </label>
-            <div class="quick" role="group" aria-label={s.fKit}>{KITS.map((k) => <button key={k} type="button" aria-pressed={f.kit.includes(k)} onClick={() => set({ ...f, kit: flip(f.kit, k) })}>{s.kitShort[k]}</button>)}</div>
+            <div class="quick" role="group" aria-label={m.ask}>{MOODS.map((k) => <button key={k} type="button" aria-pressed={mood === k} onClick={() => setMood(mood === k ? undefined : k)}>{m[k][0]}</button>)}</div>
             <button type="button" class="filter-btn" onClick={() => setOpen(true)}>{s.filters}{active.filter((a) => a.key !== 'q').length > 0 && <b>{active.filter((a) => a.key !== 'q').length}</b>}</button>
           </div>
           <div class="active">
@@ -97,7 +104,16 @@ export default function Catalogue({ lang }: { lang: Lang }) {
             {active.map((a) => <button key={a.key} type="button" aria-label={s.drop(name(a.key))} onClick={() => set(a.without)}>{name(a.key)}<span aria-hidden="true"> ×</span></button>)}
             {active.length > 1 && <button type="button" class="all" onClick={() => set(NONE)}>{s.clear}</button>}
           </div>
-          {list.length ? (
+          {shelves && list.length > 6 ? MOODS.map((k) => {
+            const all = BY_MOOD[k].flatMap((x) => found.filter((g) => g.slug === x));
+            return all.length > 0 && (
+              <section key={k} class="shelf">
+                <header><Title as="h2">{m[k][0]!}</Title><p>{m[k][1]}</p></header>
+                <ul>{all.slice(0, 3).map((g) => <li key={g.slug}><Row g={g} lang={lang} /></li>)}</ul>
+                {all.length > 3 && <button type="button" class="btn plain" onClick={() => { setMood(k); scrollTo(0, 0); }}>{m.all(all.length)}</button>}
+              </section>
+            );
+          }) : list.length ? (
             <ul class="games wall-grid">{list.map((g) => <li key={g.slug}><Hung g={g} lang={lang} line /></li>)}</ul>
           ) : (
             <div class="empty">

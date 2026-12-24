@@ -3,64 +3,55 @@ import wallEn from '../assets/art/wall-en.webp?url';
 import wallVi from '../assets/art/wall-vi.webp?url';
 import wallTallEn from '../assets/art/wall-tall-en.webp?url';
 import wallTallVi from '../assets/art/wall-tall-vi.webp?url';
-import { everything, gameById, games, type GameInfo, type Kit, type Room } from '../data';
+import { everything, gameById, games, type GameInfo, type Kit } from '../data';
 import type { GameId, Lang } from '../engine/types';
 import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
 import { loadPlayers, loadRound } from '../play/store';
-import { Poster } from '../posters/Poster';
 import { Crop } from '../posters/Crop';
 import { Title } from '../posters/type';
-import { Frame, Hung } from './bits';
-import { nav, playUrl, url } from './nav';
+import { Frame } from './bits';
+import { nav, url } from './nav';
+import { BY_MOOD, MOODS, moodText, type Mood } from '../data/mood';
+import { Row } from './Row';
 
 /** Levels 1-3 that fit the table. The Back Room is never dealt by chance. */
 export const dealable = (n: number, not?: string): GameInfo[] => games.filter((g) => g.spice <= 3 && n >= g.minPlayers && n <= g.maxPlayers && g.slug !== not);
 
-/** Say how many you are, get a poster pulled off the wall. */
+/** How many you are and what you feel like: three games, never the whole wall. */
 function Deal({ lang }: { lang: Lang }) {
   const s = site[lang];
+  const m = moodText[lang];
   const [n, setN] = useState(5);
-  const [g, setG] = useState<GameInfo>();
+  const [mood, setMood] = useState<Mood>();
+  const [at, setAt] = useState(0);
   useEffect(() => {
     const here = loadPlayers()?.filter((p) => !p.away).length;
     if (here) setN(Math.min(here, 12));
   }, []);
-  const deal = () => {
-    const from = dealable(n, g?.slug);
-    setG(from[Math.floor(Math.random() * from.length)]);
-  };
-  const count = (to: number) => {
-    setN(to);
-    setG(undefined);
-  };
+  const fits = mood ? BY_MOOD[mood].map((x) => everything.find((g) => g.slug === x)!).filter((g) => n >= g.minPlayers && n <= g.maxPlayers) : [];
+  const three = fits.length <= 3 ? fits : [0, 1, 2].map((i) => fits[(at + i) % fits.length]!);
   return (
     <div class="deal" data-paper="cream">
       <div class="counter">
         <p>{s.howMany}</p>
-        <button type="button" aria-label={s.fewer} disabled={n <= 2} onClick={() => count(n - 1)}>−</button>
+        <button type="button" aria-label={s.fewer} disabled={n <= 2} onClick={() => { setN(n - 1); setAt(0); }}>−</button>
         <output>{n}</output>
-        <button type="button" aria-label={s.moreP} disabled={n >= 12} onClick={() => count(n + 1)}>+</button>
+        <button type="button" aria-label={s.moreP} disabled={n >= 12} onClick={() => { setN(n + 1); setAt(0); }}>+</button>
       </div>
-      <div class="dealt-game" aria-live="polite">
-        {g && (
-          <div class="paper stamped" key={g.slug}>
-            <Poster g={g} lang={lang} />
-            <div><h2 class="title">{g.name[lang]}</h2><p>{g.hook[lang]}</p></div>
+      {!mood && <p class="mood-ask">{m.ask}</p>}
+      <div class="moods" data-picked={mood}>
+        {MOODS.map((k) => <button key={k} type="button" data-mood={k} aria-pressed={mood === k} onClick={() => { setMood(k); setAt(0); }}>{m[k][0]}</button>)}
+      </div>
+      {mood && (
+        <div class="three" aria-live="polite">
+          <ul>{three.map((g) => <li key={g.slug} class="stamped"><Row g={g} lang={lang} /></li>)}</ul>
+          <div class="deal-actions">
+            {fits.length > 3 && <button type="button" class="btn plain" onClick={() => setAt((at + 3) % fits.length)}>{m.other}</button>}
+            <a class="btn plain" href={`${url(lang, 'games')}?n=${n}&mood=${mood}`}>{m.all(fits.length)}</a>
           </div>
-        )}
-      </div>
-      <div class="deal-actions">
-        {g ? (
-          <>
-            <button type="button" class="btn plain" onClick={deal}>{s.another}</button>
-            <a class="btn main" href={playUrl(lang, g.slug, n)}>{s.playThis}</a>
-          </>
-        ) : (
-          <button type="button" class="btn main" onClick={deal}>{s.deal}</button>
-        )}
-      </div>
-      <a class="btn main to-back" href={`${url(lang, 'games')}?room=back-room`}>{s.backIn}</a>
+        </div>
+      )}
     </div>
   );
 }
@@ -79,13 +70,6 @@ export default function Home({ lang }: { lang: Lang }) {
     if (r) setLeft(gameById(r.game.id as GameId));
   }, []);
 
-  const inRoom = (r: Room) => games.filter((g) => g.room === r);
-  const Head = ({ r }: { r: Room }) => (
-    <header>
-      <Title as="h2">{s.rooms[r].name}</Title>
-      <p>{s.rooms[r].line}</p>
-    </header>
-  );
   const forTwo = everything.filter((g) => g.minPlayers <= 2);
   const table: Exclude<Kit, 'phone'>[] = ['cards', 'dice', 'cups', 'hands'];
   const [wide, tall] = lang === 'vi' ? [wallVi, wallTallVi] : [wallEn, wallTallEn];
@@ -114,19 +98,6 @@ export default function Home({ lang }: { lang: Lang }) {
       <section class="how" aria-labelledby="how">
         <h2 id="how" class="sr">{s.howH}</h2>
         <ol>{s.how.map(([what, more], i) => <li key={what} class="paper" data-paper={HOW[i]}><Title as="h3" size="sub">{what!}</Title><p>{more}</p></li>)}</ol>
-      </section>
-
-      {(['bar', 'card-room'] as const).map((r) => (
-        <section key={r} class="room-row" data-room={r}>
-          <Head r={r} />
-          <ul class="wall-grid">{inRoom(r).map((g, i, all) => <li key={g.slug}><Hung g={g} lang={lang} as="h3" hook={i === 0 && all.length % 2 === 1} /></li>)}</ul>
-        </section>
-      ))}
-
-      <section class="back paper" data-paper="plum">
-        <Head r="back-room" />
-        <ul class="peek" aria-hidden="true">{inRoom('back-room').map((g) => <li key={g.slug}><Crop slug={g.slug} lang={lang} box="0 0 900 1200" /></li>)}</ul>
-        <p><a class="btn main" href={`${url(lang, 'games')}?room=back-room`}>{s.backGo(inRoom('back-room').length)}</a></p>
       </section>
 
       <section class="on-table">
