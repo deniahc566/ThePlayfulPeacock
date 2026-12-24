@@ -1,0 +1,62 @@
+import { SYMBOLS } from '../src/engine/baucua';
+import * as bus from '../src/engine/bus';
+import { SUITS } from '../src/engine/decks';
+import * as mia from '../src/engine/mia';
+import type { Move, Round } from '../src/engine/session';
+import type { Ctx, GameId, Player } from '../src/engine/types';
+
+/** A table of four and random moves for every game: what a long night looks like to the tests. */
+export const p = (id: string, role: Player['role'] = 'drinks', away = false): Player => ({ id, name: id, role, away });
+export const table = (...players: Player[]): Ctx => ({ players, limits: [] });
+export const four = table(p('a'), p('b', 'driver'), p('c', 'dry'), p('d'));
+
+export const MOVES: Record<GameId, Move['type'][]> = {
+  'red-or-black': ['flip', 'settle', 'skip'],
+  'house-dealer': ['draw', 'foul', 'payer', 'settle', 'skip'],
+  'ship-captain-crew': ['roll', 'stop', 'next', 'skip', 'settle'],
+  'closing-time': ['open', 'pass', 'pass', 'skip', 'close', 'settle'],
+  'truth-or-drink': ['answer', 'sip', 'skip'],
+  'wheel-of-vice': ['spin', 'done', 'skip'],
+  'never-have-i-ever': ['payer', 'settle', 'skip'],
+  'most-likely-to': ['payer', 'payer', 'settle', 'skip'],
+  'would-you-rather': ['call', 'call', 'call', 'reveal', 'settle', 'skip'],
+  'big-or-small': ['call', 'call', 'call', 'roll', 'settle', 'skip'],
+  'bau-cua': ['pick', 'pick', 'pass-pick', 'lift', 'settle', 'skip'],
+  'number-bomb': ['guess', 'guess', 'guess', 'aim', 'settle', 'skip'],
+  'the-informant': ['seen', 'seen', 'seen', 'accuse', 'guessed', 'settle', 'skip'],
+  paranoia: ['name', 'flip-coin', 'done', 'skip'],
+  'never-after-dark': ['payer', 'settle', 'skip'],
+  'spin-the-bottle': ['spin', 'choose', 'done', 'skip'],
+  'secret-ballot': ['ballot', 'ballot', 'ballot', 'settle', 'skip'],
+  'the-boss': ['order', 'reshuffle', 'done', 'skip'],
+  'loaded-dice': ['roll', 'reroll', 'done', 'skip'],
+  'horse-race': ['back', 'back', 'pass-pick', 'run', 'step', 'step', 'step', 'payer', 'settle', 'skip'],
+  'three-man': ['roll', 'roll', 'roll', 'hand', 'settle', 'settle', 'skip'],
+  'xi-dach': ['hit', 'hit', 'stand', 'stand', 'stand', 'settle', 'skip'],
+  pyramid: ['seen', 'claim', 'hand', 'take', 'call-bluff', 'next-card', 'settle', 'skip'],
+  'ride-the-bus': ['answer-card', 'answer-card', 'answer-card', 'next-card', 'board', 'payer', 'settle', 'skip'],
+  werewolf: ['narrator', 'extra', 'deal-roles', 'seen', 'point', 'point', 'wake-next', 'vote-out', 'settle', 'skip'],
+  mia: ['say', 'say', 'trust', 'doubt', 'fold', 'settle', 'skip'],
+  'liars-dice': ['bid', 'bid', 'bid', 'call-bluff', 'settle', 'skip'],
+  'kings-cup': ['draw', 'foul', 'payer', 'partner', 'settle', 'skip'],
+};
+/** Fill in whatever a move needs, from the state it is played on. */
+export const dress = (r: Round, t: string, ctx: Ctx, rnd: (n: number) => number): Move => {
+  const here = ctx.players.filter((q) => !q.away);
+  const player = here[rnd(here.length)]!.id;
+  const g = r.game;
+  const n = g.id === 'number-bomb' ? g.low + rnd(g.high - g.low + 1) : g.id === 'liars-dice' ? (g.bid?.n ?? 0) + rnd(3) : 0;
+  const value = g.id === 'mia' ? mia.higher(g.said)[rnd(3)] : 0;
+  return { type: t, player, side: rnd(2) ? 'a' : 'b', symbol: SYMBOLS[rnd(6)], suit: SUITS[rnd(4)], on: rnd(2) === 0, n, value, face: rnd(6) + 1, pick: g.id === 'ride-the-bus' ? bus.ANSWERS[g.q]![rnd(2)] : '', role: rnd(2) ? 'seer' : 'guard', right: rnd(2) === 0, kind: rnd(2) ? 'truths' : 'dares', yes: [true, false, null][rnd(3)], bet: rnd(6), id: g.id === 'the-boss' ? g.offers[rnd(3)] : '' } as unknown as Move;
+};
+export const legal = (r: Round, t: string) => {
+  const g = r.game;
+  if (g.id === 'red-or-black') return t === 'flip' ? g.phase === 'call' : t === 'skip' || g.phase === 'result';
+  if (g.id === 'house-dealer') return t === 'draw' ? g.phase === 'back' : t !== 'settle' || g.phase !== 'back';
+  if (g.id === 'horse-race') return t !== 'settle' || g.phase === 'won' || g.phase === 'give';
+  if (g.id === 'ship-captain-crew') return t === 'settle' ? g.phase === 'result' : t === 'skip' ? g.phase !== 'done' : true;
+  if (g.id === 'closing-time') return t === 'settle' ? g.phase === 'closed' : true;
+  if (g.id === 'wheel-of-vice') return t === 'spin' ? g.phase === 'idle' : t === 'skip' || g.phase === 'landed';
+  if (g.id === 'would-you-rather' || g.id === 'big-or-small' || g.id === 'bau-cua' || g.id === 'the-informant' || g.id === 'secret-ballot') return t !== 'settle' || g.phase === 'result';
+  return true;
+};

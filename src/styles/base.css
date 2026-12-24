@@ -76,7 +76,8 @@ button:disabled { cursor: default; }
 /* Sheets that come up from the edge */
 .sheet { width: 100%; max-width: 560px; max-height: 88dvh; margin: auto auto 0; padding: 0; border: 0; background: var(--grain), var(--sheet); color: var(--ink); overscroll-behavior: contain; }
 .sheet::backdrop { background: rgb(13 9 15 / .78); }
-.sheet[open] { animation: stamp .2s var(--out); }
+/* A drawer comes out of the edge it hangs on. On wide screens it lies in the middle and lands like any other sheet. */
+.sheet[open] { animation: drawer .26s var(--out); } @keyframes drawer { from { transform: translateY(100%); } }
 .sheet-in { padding: 0 var(--gut) 20px; display: grid; gap: 26px; }
 .sheet header { position: sticky; top: 0; z-index: 2; margin: 0 calc(var(--gut) * -1); padding: 6px 6px 6px var(--gut); display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--sheet); border-bottom: var(--rule) solid var(--ink); }
 .sheet h2 { font: 900 24px/1.16 var(--big); text-transform: uppercase; }
@@ -94,5 +95,5 @@ button:disabled { cursor: default; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
 @media (min-width: 960px) {
   :root { --hero: 60px; --title: 40px; --sub: 25px; --label: 20px; --text: 18px; --small: 16px; --result: 116px; --say-l: 52px; --say-m: 44px; --say-s: 36px; --gut: 40px; }
-  .sheet { --gut: 28px; margin: auto; }
+  .sheet { --gut: 28px; margin: auto; } .sheet[open] { animation-name: stamp; animation-duration: .18s; }
 }

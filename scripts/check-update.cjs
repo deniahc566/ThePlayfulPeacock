@@ -62,7 +62,7 @@ const stored = (p) => p.evaluate(() => caches.keys());
       s.pick = () => next;
       await p.evaluate(async () => { await (await navigator.serviceWorker.getRegistration()).update(); });
       await landed(p);
-      const got = await p.evaluate((u) => Promise.all(u.map((x) => fetch(x).then((r) => r.status))), [asset(dist, /^App\..*js$/), asset(dist, /^bell\./), asset(dist, /^play.*css$/)]);
+      const got = await p.evaluate((u) => Promise.all(u.map((x) => fetch(x).then((r) => r.status))), [asset(dist, /^App\..*js$/), asset(dist, /^bell-1\./), asset(dist, /^play.*css$/)]);
       check('update: a page already open still gets the files it was built with', got.join() === '200,200,200', got.join());
       await p.reload(); check('update: the next load is the new version', (await p.locator('body[data-next]').count()) === 1 && (await pageUp(p)));
       await p.context().setOffline(true); await p.reload(); check('update: which also plays offline', await pageUp(p));

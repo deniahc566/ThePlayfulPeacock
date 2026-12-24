@@ -118,5 +118,12 @@ export async function setTune(mood: Mood | undefined) {
   playing = { mood, out, timer: setInterval(step, 90) };
   step();
 }
-/** What should be playing, for after the phone has been away. */
-export const encore = () => { const m = wanted; if (playing && playing.out.context !== running()) { clearInterval(playing.timer); playing = undefined; } void setTune(m); };
+/** Every tap, and every time the phone comes back: ask for the sound again, and for the band if it was thrown out with it. */
+export async function encore() {
+  await wake();
+  if (playing && running() && playing.out.context !== running()) {
+    clearInterval(playing.timer);
+    playing = undefined;
+  }
+  void setTune(wanted);
+}

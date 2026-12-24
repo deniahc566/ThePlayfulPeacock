@@ -33,12 +33,14 @@ srv.listen(0, async () => {
   };
   const agree = async (p, n = 4) => { for (let i = 0; i < n; i++) { await slow(p); await slow(p); } await slow(p); };
   const at = async (p, path) => { try { await p.waitForURL('**' + path); return true; } catch { return false; } };
-  const main = async (p) => { await p.waitForTimeout(335); await p.locator('.actions .btn.main').click(); };
+  // Whatever was thrown has to come down before the next move counts.
+  const landed = async (p) => { if (await p.locator('.stage[data-air]').count()) { await p.locator('.stage[data-air]').waitFor({ state: 'detached' }).catch(() => {}); await p.waitForTimeout(70); } await p.locator('.opening').waitFor({ state: 'detached' }); };
+  const main = async (p) => { await p.waitForTimeout(335); await landed(p); await p.locator('.actions .btn.main').click(); };
   // Private sheets ignore taps for half a second, so that a double tap can't show or answer the next one.
-  const slow = async (p) => { await p.waitForTimeout(540); await p.locator('.actions .btn.main').click(); };
+  const slow = async (p) => { await p.waitForTimeout(540); await landed(p); await p.locator('.actions .btn.main').click(); };
   // A new sheet settles over its first moments. Measure it once it lies still.
   const still = (p) => p.evaluate(() => Promise.race([Promise.allSettled(document.getAnimations().map((a) => a.finished)), new Promise((r) => setTimeout(r, 1000))]).then(() => {}));
-  const skip = async (p) => { await p.waitForTimeout(335); await p.locator('.actions .btn.plain').last().click(); };
+  const skip = async (p) => { await p.waitForTimeout(335); await landed(p); await p.locator('.actions .btn.plain').last().click(); };
   // The page prints in capitals, so read what was written rather than how it looks.
   const text = (p, s) => p.locator(s).first().evaluate((x) => x.textContent.replace(/\s+/g, ' ').trim());
   // "node scripts/check-behaviour.cjs 2/3" runs every third group, so parts can run side by side.
@@ -52,6 +54,40 @@ srv.listen(0, async () => {
   const refused = (p) => p.locator('#door[data-state=refused]').waitFor().then(() => true, () => false);
 
   await Promise.all([
+    guard('sound', async () => {
+      const p = await open(); await p.context().addInitScript(() => { window.heard = []; window.felt = []; const go = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (at = 0) { window.heard.push([this.buffer.duration, at - this.context.currentTime, this.context.state, this.buffer.sampleRate === 22050]); return go.call(this, at); }; navigator.vibrate = (x) => { window.felt.push(x); return true; }; });
+      const heard = (band = false) => p.evaluate((band) => window.heard.filter((x) => x[3] === band), band); const till = (n, band = false) => p.waitForFunction(([n, band]) => window.heard.filter((x) => x[3] === band).length >= n, [n, band]).then(() => true, () => false);
+      await games(p, 'wheel'); await agree(p); const ear = p.locator('.top .ear');
+      check('sound: off until asked for, and silent until then', (await ear.getAttribute('aria-pressed')) === 'false' && (await p.evaluate(() => window.heard.length)) === 0 && (await p.evaluate(() => performance.getEntriesByType('resource').filter((x) => /mp3/.test(x.name)).length)) === 0);
+      await ear.click(); check('sound: says so when it comes on', (await till(1)) && (await ear.getAttribute('aria-pressed')) === 'true' && (await heard())[0][2] === 'running'); check('sound: the band has its own switch', (await heard(true)).length === 0 && (await p.evaluate(() => JSON.parse(localStorage.getItem('settings.v1')))).music === false);
+      const n = (await heard()).length; await main(p); check('sound: the wheel clicks until it stops', (await till(n + 20)) && (await heard()).slice(n).at(-1)[1] > 3 && (await heard()).slice(n).at(-1)[1] < 3.6, JSON.stringify((await heard()).slice(-2)));
+      await p.reload(); await p.locator('.stage').waitFor(); await p.waitForTimeout(500); await main(p); check('sound: still on after a reload, from the first tap', await till(1)); await p.locator('.top .ear').click(); const quiet = (await heard()).length; await p.waitForTimeout(300); await p.waitForFunction(() => document.querySelector('.actions .btn:enabled'), null, { timeout: 6000 }); await p.locator('.actions .btn').first().click(); await p.waitForTimeout(300); check('sound: off means off', (await heard()).length === quiet, `${quiet} ${(await heard()).length}`); await p.context().close();
+    }),
+    guard('music', async () => {
+      const p = await open(); await p.context().addInitScript(() => { window.notes = []; const go = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (at = 0) { if (this.buffer.sampleRate === 22050) window.notes.push(performance.now()); return go.call(this, at); }; });
+      await games(p, 'ct'); await p.locator('.opening').waitFor({ state: 'detached' }); await p.locator('.top .chip').last().click(); const sw = (name) => p.locator('.sheet .settings label', { hasText: name }).locator('input');
+      check('music: three switches at most, all off', (await p.locator('.sheet .settings input:checked').count()) === 0 && (await sw('Background music').count()) === 1 && (await sw('Sound effects').count()) === 1);
+      await sw('Background music').check(); const plays = await p.waitForFunction(() => window.notes.length > 12).then(() => true, () => false); check('music: the band plays, and the effects stay off', plays && !(await sw('Sound effects').isChecked()));
+      await sw('Background music').uncheck(); await p.waitForTimeout(400); const n = await p.evaluate(() => window.notes.length); await p.waitForTimeout(700); check('music: and stops when told to', (await p.evaluate(() => window.notes.length)) === n); await p.context().close();
+    }),
+    guard('motion', async () => {
+      const p = await open(); await games(p, 'rb'); await p.locator('.opening').waitFor(); await p.locator('.opening').click(); check('motion: a tap ends the opening', await count(p.locator('.opening'), 0));
+      const paper = () => p.locator('.stage').getAttribute('data-paper'); const red = await paper(); await p.locator('.actions .btn.main').click(); await p.locator('.stage[data-air=card]').waitFor();
+      check('motion: nothing gives the card away while it turns', (await paper()) === red && (await p.locator('.turned .title').evaluate((x) => getComputedStyle(x).opacity)) === '0' && (await text(p, '.stage [role=status], [role=status]')) === ''); await p.locator('.stage[data-down=card]').waitFor(); check('motion: then it is said aloud and in print', (await count(p.locator('.turned .title'), 1)) && /\w/.test(await text(p, '[role=status]')) && ['red', 'night'].includes(await paper()), await paper());
+      await p.goto(base + '/play/?resume=1'); await p.locator('.stage .turned').waitFor(); check('motion: coming back does not throw it again', (await p.locator('.stage[data-air], .opening').count()) === 0); await p.context().close();
+      const q = await open({ reducedMotion: 'reduce' }); await games(q, 'hd'); check('motion: none of it for people who ask for less', (await q.locator('.opening').count()) === 0); await q.waitForTimeout(335); await q.locator('.actions .btn.main').click(); check('motion: and no waiting either', (await count(q.locator('.face-up'), 1)) && (await q.locator('.stage[data-air]').count()) === 0); await q.context().close();
+    }),
+    guard('motion between pages', async () => {
+      const go = async (o) => {
+        const c = await b.newContext({ viewport: { width: 390, height: 844 }, ...o }); const p = await c.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', (e) => bad.push('page error: ' + e.message));
+        await p.addInitScript(() => addEventListener('pagereveal', (e) => { window.moved = ''; e.viewTransition?.ready.then(() => { window.moved = document.getAnimations().map((a) => a.effect.pseudoElement).join(); }, () => {}); }));
+        await p.goto(base + '/games/'); await p.locator('.shelf .row').first().click(); await p.waitForURL('**/games/*/'); await p.waitForTimeout(700); return p;
+      };
+      const both = (p) => p.evaluate(() => /old\(poster\)/.test(window.moved) && /new\(poster\)/.test(window.moved));
+      const p = await go(); check('motion: a tapped poster is carried to its rules', await both(p)); await p.goBack(); await p.waitForTimeout(700); check('motion: and back to the list', await both(p)); await p.context().close();
+      const q = await go({ reducedMotion: 'reduce' }); check('motion: not for people who ask for less', (await q.evaluate(() => window.moved)) === ''); await q.context().close();
+      const r = await b.newContext({ viewport: { width: 390, height: 844 } }).then((c) => c.newPage()); await r.goto(base + '/'); const lit = () => r.evaluate(() => document.documentElement.classList.contains('lit')); check('motion: the sign is switched on for somebody who comes in', await lit()); await r.goto(base + '/games/'); await r.locator('a[href="/"]').first().click(); await r.waitForURL(base + '/'); check('motion: and is still on when they come back to it', !(await lit())); await r.context().close();
+    }),
     guard('door: every way in', async () => {
       const html = fs.readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html')); const open = html.filter((f) => { const h = fs.readFileSync(path.join(dist, f), 'utf8'); return !/id="door"/.test(h) || !/<div id="inside" inert>/.test(h); }).sort();
       check('door: closed on all 88 pages about games, open only for privacy and not found', html.length === 92 && open.join() === '404.html,privacy/index.html,vi/404.html,vi/privacy/index.html', html.length + ' ' + open.join());
@@ -354,7 +390,7 @@ srv.listen(0, async () => {
       const bold = /Truth or Drink|Spin the Bottle|After Dark|Paranoia|Secret Ballot|Wheel of Vice|The Boss|Loaded Dice/;
       await way('easy').click(); check('home: an easy night opens in place, with a game ready to play', (await count(p.locator('.dealt .big'), 3)) && (await shown())[0] === 'Number Bomb' && (await p.locator('.dealt .btn.main').isVisible())); check('home: the reader is taken along', (await p.evaluate(() => document.activeElement.id)) === 'way-in');
       const easy = await walk(); check('home: every easy game comes by once before any repeats', easy.length === 20 && new Set(easy).size === 20, easy.length + ' ' + easy.join()); check('home: none of them from the Back Room', !easy.some((g) => bold.test(g)), easy.join());
-      await p.goBack(); check('home: the phone’s own back button returns to the choice', (await count(p.locator('.way'), 2)) && new URL(p.url()).pathname === '/' && (await p.evaluate(() => document.activeElement.dataset.way)) === 'easy');
+      await p.goBack(); check('home: the phone’s own back button returns to the choice', (await count(p.locator('.way'), 2)) && new URL(p.url()).pathname === '/' && (await p.waitForFunction(() => document.activeElement.dataset.way === 'easy').then(() => true, () => false)));
       await way('brave').click(); await count(p.locator('.dealt .big'), 3); const brave = await walk(); check('home: feeling brave shows the Back Room and nothing else', brave.length === 8 && brave[0] === 'Truth or Drink' && brave.every((g) => bold.test(g)), brave.join());
       await p.getByRole('button', { name: 'Back', exact: true }).first().click(); check('home: and so does the one on the page', await count(p.locator('.way'), 2));
       await p.goto(base + '/vi/#brave'); check('home: a link straight to the brave way works, and its back button too', (await count(p.locator('.dealt .big'), 3)) && /Dám chơi lớn/.test(await text(p, '#way-in'))); await p.getByRole('button', { name: 'Quay lại' }).first().click(); check('home: back from a direct link stays on the page', (await count(p.locator('.way'), 2)) && new URL(p.url()).pathname === '/vi/');

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import './fonts.css';
 import '../styles/base.css';
 import './play.css';
@@ -11,7 +11,8 @@ import { present } from '../engine/house';
 import { tidy } from './names';
 import { CoatCheck } from './Setup';
 import { encore, setTune } from './sound/band';
-import { doze, play, setSwitches, wake } from './sound/engine';
+import { stock } from './sound/bank';
+import { doze, play, setSwitches } from './sound/engine';
 import { loadPlayers, loadRound, loadSettings, saveDoor, savePlayers, saveRound, saveSettings, seatedTonight, takeSeats, type Settings } from './store';
 import { Table } from './Table';
 import { blank } from './TableSheet';
@@ -27,7 +28,7 @@ function ask() {
 
 export default function App({ lang }: { lang: Lang }) {
   const [want] = useState(ask);
-  const [settings, setSettings] = useState<Settings>(() => ({ sound: false, music: false, buzz: false, slow: false, ...loadSettings(), lang }));
+  const [settings, keepSettings] = useState<Settings>(() => ({ sound: false, music: false, buzz: false, slow: false, ...loadSettings(), lang }));
   const [players, setPlayers] = useState<Player[]>(() => {
     const known = loadPlayers();
     // On a new night everybody on the list is asked again; tonight, whoever left stays away.
@@ -51,17 +52,21 @@ export default function App({ lang }: { lang: Lang }) {
   }, [settings]);
   // The band plays for the kind of game on the table. Before one is chosen it plays what suits people talking.
   const mood = want.id ? gameById(want.id).mood : 'talk';
-  const asked = useRef(false);
-  useEffect(() => {
-    setSwitches(settings);
-    void setTune(settings.music ? mood : undefined);
-    // Switched on just now, not remembered from last night: a card says that it works and how loud the phone is.
-    if (settings.sound && asked.current) play('card', 1, 60);
-    asked.current = true;
-  }, [settings.sound, settings.music, settings.buzz]);
+  const listen = (s: Settings) => {
+    setSwitches(s);
+    void setTune(s.music ? mood : undefined);
+  };
+  useEffect(() => listen(settings), []);
+  const setSettings = (s: Settings) => {
+    // Inside the tap itself, or an iPhone says no. A card says that it works and how loud the phone is.
+    listen(s);
+    if (s.sound && !settings.sound) void stock().then(() => play('card'));
+    if (s.buzz && !settings.buzz) navigator.vibrate?.(30);
+    keepSettings(s);
+  };
   // Browsers allow sound from the first real tap on, and phones take it away when they are put down or somebody calls.
   useEffect(() => {
-    const tap = () => { void wake(); encore(); };
+    const tap = () => void encore();
     const away = () => (document.visibilityState === 'hidden' ? doze() : tap());
     addEventListener('click', tap, true);
     addEventListener('keydown', tap, true);

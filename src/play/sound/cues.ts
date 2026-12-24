@@ -77,10 +77,9 @@ function heard(m: Move, was: Round, now: Round): Cue[] {
     case 'trust': return [cue('shake')];
     case 'doubt': return [cue('cup'), cue('stamp', LAND.cup)];
     case 'call-bluff': return b.id === 'pyramid' ? [cue(b.proof ? 'card' : 'cup'), cue('stamp', LAND.card)] : [cue('cup'), cue('die', 90, 0.8), cue('stamp', LAND.cup)];
-    case 'settle': {
-      if (b.id === 'mia' || b.id === 'liars-dice') return [cue('shake')];
-      return [cue('page')];
-    }
+    // Drunk or passed, it sounds the same: here the dice go back under the cup, everywhere else a sheet is turned.
+    case 'settle': case 'skip':
+      return [cue((a.id === 'mia' && a.phase === 'open') || (a.id === 'liars-dice' && a.phase === 'open') ? 'shake' : 'page')];
 
     // The wheel, the bottle and the coin
     case 'spin': {
