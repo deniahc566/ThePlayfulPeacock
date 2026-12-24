@@ -21,7 +21,7 @@
   "spice": 3,
   "drinkLevel": 3,
   "alcoholFree": true,
-  "play": "rules-only",
+  "play": "one-phone",
   "steps": [
     {
       "en": "Guess four cards: colour, higher or lower, in between or outside, then the suit.",

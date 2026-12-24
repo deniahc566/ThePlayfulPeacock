@@ -32,6 +32,8 @@ export type GameId =
   | 'liars-dice'
   | 'xi-dach'
   | 'pyramid'
+  | 'ride-the-bus'
+  | 'werewolf'
   | 'closing-time'
   | 'truth-or-drink'
   | 'wheel-of-vice'

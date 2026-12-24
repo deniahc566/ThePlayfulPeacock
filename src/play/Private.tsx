@@ -18,7 +18,7 @@ export interface Eyes {
 }
 
 /** The phone goes round. Each sheet stays blank until its owner says it's them, and turns blank again if the screen goes off. */
-export function Private(props: Eyes & { turn: string; /** Said in place of "pass the phone", for somebody who already holds it. */ title?: string; /** What the button that opens it says. */ show?: string; /** Something everyone may know, kept in sight while the sheet is shut. */ note?: string | 0; actions: ComponentChildren; children: ComponentChildren }) {
+export function Private(props: Eyes & { turn: string; /** Said in place of "pass the phone", for somebody who already holds it. */ title?: string; /** What the button that opens it says. */ show?: string; /** In place of "only you should see the next screen". */ body?: string; /** Something everyone may know, kept in sight while the sheet is shut. */ note?: string | 0; actions: ComponentChildren; children: ComponentChildren }) {
   const { t, players, turn } = props;
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -34,7 +34,7 @@ export function Private(props: Eyes & { turn: string; /** Said in place of "pass
       {open ? (
         <Bill key="open">{props.children}</Bill>
       ) : (
-        <Bill key="shut"><Title class="title" size="hero">{props.title ?? t.cPass(nameOf(players, turn))}</Title>{props.note && <p class="said">{props.note}</p>}<p class="line">{t.cPrivate}</p></Bill>
+        <Bill key="shut"><Title class="title" size="hero">{props.title ?? t.cPass(nameOf(players, turn))}</Title>{props.note && <p class="said">{props.note}</p>}<p class="line">{props.body ?? t.cPrivate}</p></Bill>
       )}
     </Stage>
   );

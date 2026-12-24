@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { decks } from '../src/data/decks';
+import * as bus from '../src/engine/bus';
 import * as closing from '../src/engine/closing';
 import * as dealer from '../src/engine/dealer';
 import { SUITS, allowed } from '../src/engine/decks';
@@ -26,6 +27,7 @@ import * as ship from '../src/engine/ship';
 import * as split from '../src/engine/split';
 import * as threeman from '../src/engine/threeman';
 import type { Card, Ctx, GameId, LimitTag, Player } from '../src/engine/types';
+import * as werewolf from '../src/engine/werewolf';
 import * as wheel from '../src/engine/wheel';
 import * as xidach from '../src/engine/xidach';
 
@@ -694,6 +696,142 @@ describe('pyramid', () => {
   });
 });
 
+describe('ride the bus', () => {
+  const s3 = table(p('a'), p('b'), p('c'));
+  const c = (rank: number, suit: Card['suit'] = 'spade'): Card => ({ rank, suit });
+  it('has aces high, the same number wrong, and the edges outside', () => {
+    expect([bus.isRight('red', c(5, 'heart'), []), bus.isRight('red', c(5), [])]).toEqual([true, false]);
+    expect([bus.isRight('high', c(1), [c(13)]), bus.isRight('high', c(9), [c(9)]), bus.isRight('low', c(9), [c(9)])]).toEqual([true, false, false]);
+    expect([bus.isRight('in', c(7), [c(9), c(4)]), bus.isRight('in', c(4), [c(9), c(4)]), bus.isRight('out', c(4), [c(9), c(4)]), bus.isRight('out', c(7), [c(9), c(4)])]).toEqual([true, false, true, false]);
+    expect(bus.isRight('club', c(4, 'club'), [])).toBe(true);
+  });
+  /** Everyone answers, nobody pays, and the pyramid is turned to the top. */
+  const toTheStop = (seed: number) => {
+    let s = bus.init(s3, seed);
+    while (s.phase === 'guess' || s.phase === 'shown') s = bus.move(s, s.phase === 'guess' ? { type: 'answer-card', pick: bus.ANSWERS[s.q]![0]! } : { type: 'settle' }, s3).state;
+    expect(Object.values(s.hands).map((h) => h.length)).toEqual([4, 4, 4]);
+    const held = Object.values(s.hands).flat().length;
+    let laid = 0;
+    while (s.phase === 'tower' || s.phase === 'lay') {
+      if (s.phase === 'lay') laid++;
+      s = bus.move(s, s.phase === 'tower' ? { type: 'next-card' } : { type: 'settle' }, s3).state;
+    }
+    expect(Object.values(s.hands).flat().length).toBe(held - laid);
+    return s;
+  };
+  it('puts whoever holds the most on the bus, the lowest draw if they are level', () => {
+    for (let seed = 1; seed < 120; seed++) {
+      const s = toTheStop(seed);
+      expect(s.phase).toBe('stop');
+      const most = Math.max(...Object.values(s.hands).map((h) => h.length));
+      expect(s.hands[s.turn]).toHaveLength(most);
+      if (s.tie) expect(Object.values(s.tie).every((x) => (x.rank === 1 ? 14 : x.rank) >= (s.tie![s.turn]!.rank === 1 ? 14 : s.tie![s.turn]!.rank))).toBe(true);
+    }
+  });
+  it('stops after three misses, sends a miss back to the first question, and ends on four in a row', () => {
+    let made = 0;
+    for (let seed = 1; seed < 200; seed++) {
+      let s = bus.move(toTheStop(seed), { type: 'board' }, s3).state;
+      let paid = 0;
+      for (let i = 0; s.phase !== 'end'; i++) {
+        expect(i).toBeLessThan(30);
+        if (s.phase === 'ride') {
+          expect(s.run).toHaveLength(s.q);
+          s = bus.move(s, { type: 'answer-card', pick: bus.ANSWERS[s.q]![i % 2]! }, s3).state;
+        } else {
+          const o = bus.move(s, { type: 'settle' }, s3);
+          paid += o.paid!.length;
+          s = o.state;
+        }
+      }
+      expect(paid).toBe(s.misses);
+      if (s.misses < bus.MISSES) made++;
+      else expect(s.misses).toBe(bus.MISSES);
+    }
+    expect(made).toBeGreaterThan(5);
+  });
+  it('lets a right answer give a sip away, but not to yourself', () => {
+    const s: bus.Bus = { ...bus.init(s3, 1), phase: 'shown', right: true };
+    expect(bus.move(s, { type: 'payer', player: 'a' }, s3).state.payers).toEqual([]);
+    expect(bus.move(bus.move(s, { type: 'payer', player: 'c' }, s3).state, { type: 'settle' }, s3).paid).toEqual(['c']);
+  });
+});
+
+describe('werewolf', () => {
+  const town = (n: number) => table(...Array.from({ length: n }, (_, i) => p(`p${i}`)));
+  const dealt = (n: number, seed = 1) => {
+    const ctx = town(n);
+    let s = werewolf.move(werewolf.init(ctx, seed), { type: 'narrator', player: 'p0' }, ctx).state;
+    s = werewolf.move(s, { type: 'deal-roles' }, ctx).state;
+    const seen: string[] = [];
+    while (s.phase === 'deal') {
+      seen.push(s.turn);
+      s = werewolf.move(s, { type: 'seen' }, ctx).state;
+    }
+    return { ctx, s, seen };
+  };
+  const count = (s: werewolf.Werewolf, r: werewolf.WolfRole) => Object.values(s.roles).filter((x) => x === r).length;
+  it('deals the pack the rules promise, and none to the narrator', () => {
+    for (const [n, wolves, seer, guard] of [[7, 1, 0, 0], [8, 1, 0, 0], [9, 1, 1, 0], [10, 2, 1, 0], [11, 2, 1, 1], [15, 2, 1, 1], [16, 3, 1, 1], [18, 3, 1, 1]] as const) {
+      const { s, seen } = dealt(n);
+      expect([count(s, 'wolf'), count(s, 'seer'), count(s, 'guard')]).toEqual([wolves, seer, guard]);
+      expect(Object.keys(s.roles)).toHaveLength(n - 1);
+      expect(seen).toHaveLength(n - 1);
+      expect(new Set(seen).size).toBe(n - 1);
+      expect(seen).not.toContain('p0');
+      expect(s).toMatchObject({ phase: 'night', turn: 'p0', night: 1 });
+    }
+  });
+  const night = (s: werewolf.Werewolf, ctx: Ctx, picks: Partial<Record<werewolf.WolfRole, string>>) => {
+    for (const role of werewolf.awake(s)) {
+      if (picks[role]) s = werewolf.move(s, { type: 'point', player: picks[role]! }, ctx).state;
+      s = werewolf.move(s, { type: 'wake-next' }, ctx).state;
+    }
+    return s;
+  };
+  it('takes whoever the wolves point at, unless the guard was there first', () => {
+    const { ctx, s } = dealt(11);
+    const v = werewolf.having(s, 'villager')[0]!;
+    expect(night(s, ctx, { wolf: v })).toMatchObject({ phase: 'dawn', lost: v, payers: [v], gone: [v] });
+    const safe = night(s, ctx, { wolf: v, guard: v });
+    expect(safe).toMatchObject({ phase: 'dawn', payers: [], gone: [] });
+    expect(safe.lost).toBeUndefined();
+  });
+  it('gives the seer one look, and never lets wolves point at a wolf', () => {
+    const { ctx, s } = dealt(11);
+    const [w1, w2] = werewolf.having(s, 'wolf');
+    let n = werewolf.move(s, { type: 'wake-next' }, ctx).state;
+    expect(werewolf.move(n, { type: 'point', player: w2! }, ctx).state).toBe(n);
+    n = werewolf.move(n, { type: 'wake-next' }, ctx).state;
+    n = werewolf.move(n, { type: 'point', player: w1! }, ctx).state;
+    expect(werewolf.move(n, { type: 'point', player: w2! }, ctx).state.picks.seer).toBe(w1);
+  });
+  it('ends when the last wolf is out, or when wolves equal the rest', () => {
+    const { ctx, s } = dealt(7);
+    const wolf = werewolf.having(s, 'wolf')[0]!;
+    let day = werewolf.move(night(s, ctx, {}), { type: 'settle' }, ctx).state;
+    expect(day.phase).toBe('day');
+    const caught = werewolf.move(werewolf.move(day, { type: 'point', player: wolf }, ctx).state, { type: 'vote-out' }, ctx).state;
+    expect(caught.payers).toEqual([wolf]);
+    expect(werewolf.move(caught, { type: 'settle' }, ctx)).toMatchObject({ paid: [wolf], state: { phase: 'end', winner: 'village' } });
+    let x = s;
+    for (let i = 0; i < 12 && x.phase !== 'end'; i++) {
+      const v = werewolf.having(x, 'villager')[0]!;
+      if (x.phase === 'night') x = night(x, ctx, { wolf: v });
+      else x = werewolf.move(x, { type: x.phase === 'day' ? 'skip' : 'settle' }, ctx).state;
+    }
+    expect(x).toMatchObject({ phase: 'end', winner: 'wolves' });
+    expect(werewolf.alive(x)).toHaveLength(2);
+  });
+  it('carries on when a player goes home, and starts over when the narrator does', () => {
+    const { ctx, s } = dealt(11);
+    const v = werewolf.having(s, 'villager')[0]!;
+    const without = (id: string) => ({ ...ctx, players: ctx.players.map((q) => (q.id === id ? { ...q, away: true } : q)) });
+    expect(werewolf.reseat(s, without(v))).toMatchObject({ phase: 'night', gone: [v], payers: [] });
+    expect(werewolf.reseat(s, without('p0'))).toMatchObject({ phase: 'host', roles: {} });
+  });
+});
+
 describe('undo and secrets', () => {
   it('cannot cross a secret somebody has seen, but can cross an ordinary skip', () => {
     const at = (id: GameId) => start(id, four, 1, 0);
@@ -705,6 +843,7 @@ describe('undo and secrets', () => {
     expect(sealed(at('liars-dice'), { type: 'bid', n: 1, face: 2 })).toBe(true);
     expect(sealed(at('xi-dach'), { type: 'skip' })).toBe(true);
     expect(sealed(at('pyramid'), { type: 'seen' })).toBe(true);
+    expect(sealed(at('werewolf'), { type: 'wake-next' })).toBe(true);
     expect(sealed(at('horse-race'), { type: 'step' })).toBe(true);
     expect(sealed(at('truth-or-drink'), { type: 'skip' })).toBe(false);
     expect(sealed(at('red-or-black'), { type: 'settle' })).toBe(false);
@@ -764,6 +903,8 @@ describe('a long random night', () => {
     'three-man': ['roll', 'roll', 'roll', 'hand', 'settle', 'settle', 'skip'],
     'xi-dach': ['hit', 'hit', 'stand', 'stand', 'stand', 'settle', 'skip'],
     pyramid: ['seen', 'claim', 'hand', 'take', 'call-bluff', 'next-card', 'settle', 'skip'],
+    'ride-the-bus': ['answer-card', 'answer-card', 'answer-card', 'next-card', 'board', 'payer', 'settle', 'skip'],
+    werewolf: ['narrator', 'extra', 'deal-roles', 'seen', 'point', 'point', 'wake-next', 'vote-out', 'settle', 'skip'],
     mia: ['say', 'say', 'trust', 'doubt', 'fold', 'settle', 'skip'],
     'liars-dice': ['bid', 'bid', 'bid', 'call-bluff', 'settle', 'skip'],
     'kings-cup': ['draw', 'foul', 'payer', 'partner', 'settle', 'skip'],
@@ -775,7 +916,7 @@ describe('a long random night', () => {
     const g = r.game;
     const n = g.id === 'number-bomb' ? g.low + rnd(g.high - g.low + 1) : g.id === 'liars-dice' ? (g.bid?.n ?? 0) + rnd(3) : 0;
     const value = g.id === 'mia' ? mia.higher(g.said)[rnd(3)] : 0;
-    return { type: t, player, side: rnd(2) ? 'a' : 'b', symbol: SYMBOLS[rnd(6)], suit: SUITS[rnd(4)], on: rnd(2) === 0, n, value, face: rnd(6) + 1, right: rnd(2) === 0, kind: rnd(2) ? 'truths' : 'dares', yes: [true, false, null][rnd(3)], bet: rnd(6), id: g.id === 'the-boss' ? g.offers[rnd(3)] : '' } as unknown as Move;
+    return { type: t, player, side: rnd(2) ? 'a' : 'b', symbol: SYMBOLS[rnd(6)], suit: SUITS[rnd(4)], on: rnd(2) === 0, n, value, face: rnd(6) + 1, pick: g.id === 'ride-the-bus' ? bus.ANSWERS[g.q]![rnd(2)] : '', role: rnd(2) ? 'seer' : 'guard', right: rnd(2) === 0, kind: rnd(2) ? 'truths' : 'dares', yes: [true, false, null][rnd(3)], bet: rnd(6), id: g.id === 'the-boss' ? g.offers[rnd(3)] : '' } as unknown as Move;
   };
   const legal = (r: Round, t: string) => {
     const g = r.game;

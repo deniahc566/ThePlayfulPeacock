@@ -21,7 +21,7 @@
   "spice": 3,
   "drinkLevel": 1,
   "alcoholFree": true,
-  "play": "rules-only",
+  "play": "one-phone",
   "steps": [
     {
       "en": "One person runs the game and has no role. Deal secret roles to the rest: one to three wolves, everyone else a villager.",
