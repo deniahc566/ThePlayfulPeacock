@@ -20,6 +20,9 @@ export const Face = ({ x, y, s, v, bg, ink }: { x: number; y: number; s: number;
 );
 const Suit = ({ k, x, y, s, fill }: { k: 'h' | 's' | 'd' | 'c'; x: number; y: number; s: number; fill: string }) => <path transform={`translate(${x} ${y}) scale(${s / 24}) translate(-12 -12)`} d={SYMBOL.suit[k]} fill={fill} />;
 
+/** The hat passes from head to head during Three Man, so it also appears without the 3. */
+export const Hat = () => <g transform="translate(470 250) rotate(-9)"><path d="M-330 40C-200 110 200 110 330 40C250 20 214 10 206-10C200-120 190-200 110-200C60-200 40-170 0-170C-40-170-60-200-110-200C-190-200-200-120-206-10C-214 10-250 20-330 40Z" fill={C.red} /><path d="M-206-14C-80 34 80 34 206-14L200-66C80-22-80-22-200-66Z" fill={C.night} /></g>;
+
 export const ART: Record<string, Art> = {
   // Thirteen ranks, one ring, nothing in the middle.
   'kings-cup': (l) => (
@@ -283,7 +286,7 @@ export const ART: Record<string, Art> = {
   'three-man': (l) => (
     <>
       <Word x={450} y={1000} s={940} a="middle" fill={C.night}>3</Word>
-      <g transform="translate(470 250) rotate(-9)"><path d="M-330 40C-200 110 200 110 330 40C250 20 214 10 206-10C200-120 190-200 110-200C60-200 40-170 0-170C-40-170-60-200-110-200C-190-200-200-120-206-10C-214 10-250 20-330 40Z" fill={C.red} /><path d="M-206-14C-80 34 80 34 206-14L200-66C80-22-80-22-200-66Z" fill={C.night} /></g>
+      <Hat />
       <Line x={48} y={1090} w={804} max={96} fill={C.red}>{l('THREES ARE THEIR PROBLEM', 'CỨ RA BA LÀ PHẦN HỌ')}</Line>
     </>
   ),
