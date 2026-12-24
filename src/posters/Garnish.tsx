@@ -1,14 +1,14 @@
 import './poster.css';
 import { INK as C } from './ink';
 
-/** What sits on the rim of the glass: a slice of lime for an easy night, two cherries for a brave one. */
+/** What goes on the glass: a slice of lime for an easy night, two cherries for a brave one. */
 const wedge = (i: number) => {
   // Eight pieces of flesh, each a little short of its share, so the pith shows between them.
   const p = (r: number, deg: number) => `${(r * Math.cos((deg * Math.PI) / 180)).toFixed(1)} ${(r * Math.sin((deg * Math.PI) / 180)).toFixed(1)}`;
   const mid = i * 45 + 14;
   return `M${p(26, mid)}L${p(160, mid - 17.5)}Q${p(186, mid)} ${p(160, mid + 17.5)}Z`;
 };
-const Lime = () => (
+export const Lime = () => (
   <g transform="translate(220 220)">
     <circle r="210" fill={C.teal} /><circle r="186" fill={C.bright} />
     {Array.from({ length: 8 }, (_, i) => <path key={i} d={wedge(i)} fill={C.teal} stroke={C.teal} stroke-width="10" stroke-linejoin="round" />)}
@@ -24,7 +24,7 @@ const Cherry = ({ at }: { at: string }) => (
     <path d="M-74 14C-82 -20 -68 -50 -44 -60C-32 -64 -28 -52 -38 -45C-54 -34 -60 -14 -56 8C-54 22 -70 26 -74 14Z" fill={C.rose} />
   </g>
 );
-const Cherries = () => (
+export const Cherries = () => (
   <>
     <Cherry at="translate(306 286) rotate(-8) scale(.94)" /><path d="M244 44C282 92 316 150 304 238" fill="none" stroke={C.sage} stroke-width="13" />
     <path d="M244 48C284 -6 366 -8 432 46C380 100 298 104 244 48Z" fill={C.sage} /><path d="M262 48C312 40 356 40 408 46" fill="none" stroke={C.plum} stroke-width="6" />
@@ -33,6 +33,7 @@ const Cherries = () => (
   </>
 );
 
-export const Garnish = ({ brave, class: cls = '' }: { brave?: boolean; class?: string }) => (
-  <span class={`poster garnish ${cls}`} data-paper={brave ? 'plum' : 'amber'} aria-hidden="true"><svg viewBox="0 0 440 440">{brave ? <Cherries /> : <Lime />}</svg></span>
+/** The drawing beside each way in on the home page. */
+export const Garnish = ({ of }: { of: 'easy' | 'brave' }) => (
+  <span class="poster garnish" data-paper={of === 'brave' ? 'plum' : 'amber'} aria-hidden="true"><svg viewBox="0 0 440 440">{of === 'brave' ? <Cherries /> : <Lime />}</svg></span>
 );

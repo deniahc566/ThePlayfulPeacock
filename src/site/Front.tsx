@@ -1,81 +1,115 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import wallEn from '../assets/art/wall-en.webp?url';
 import wallVi from '../assets/art/wall-vi.webp?url';
 import wallTallEn from '../assets/art/wall-tall-en.webp?url';
 import wallTallVi from '../assets/art/wall-tall-vi.webp?url';
-import { everything, onPhone, type GameInfo } from '../data';
-import { BY_MOOD, FIRST } from '../data/mood';
+import { everything, type GameInfo } from '../data';
+import { BY_MOOD, behind, moodText, type Way } from '../data/mood';
 import type { Lang } from '../engine/types';
 import { site } from '../i18n/site';
-import { Poster } from '../posters/Poster';
+import { ui } from '../i18n/ui';
+import { loadPlayers } from '../play/store';
 import { Garnish } from '../posters/Garnish';
+import { Poster } from '../posters/Poster';
 import { Title } from '../posters/type';
+import { people } from './bits';
 import { playUrl, url } from './nav';
 import './front.css';
 
-const words = {
-  vi: {
-    h1: 'Trò chơi bàn\u00a0nhậu, mấy\u00a0người cũng chơi được', warm: 'Tối nay nhẹ\u00a0thôi', warmLine: (n: number) => `${n}\u00a0trò, ai chơi cũng được.`, warmGo: 'Vào chơi',
-    brave: 'Dám chơi lớn', braveLine: (n: number) => `${n}\u00a0trò cho hội đã thân.`, braveGo: 'Vào chơi', back: 'Quay lại', all: (n: number) => `Xem cả ${n} trò`, other: 'Trò khác', play: 'Chơi trò này', people: 'người', min: 'phút',
-  },
-  en: {
-    h1: 'Drinking games for whoever’s at the table', warm: 'Take it easy tonight', warmLine: (n: number) => `${n}\u00a0games anyone can play.`, warmGo: 'Let’s play',
-    brave: 'Feeling brave', braveLine: (n: number) => `${n}\u00a0games for close friends.`, braveGo: 'Let’s play', back: 'Back', all: (n: number) => `See all ${n} games`, other: 'Others', play: 'Play this', people: 'players', min: 'min',
-  },
-};
-type Way = 'warm' | 'brave';
+const PAPER = { easy: 'amber', brave: 'plum' } as const;
+/** Each way in has its own address, so the phone's back button returns to the choice instead of leaving the site. */
+const asked = (): Way | undefined => (['easy', 'brave'] as const).find((w) => location.hash === `#${w}`);
 
-const people = (g: GameInfo) => (g.minPlayers === g.maxPlayers ? `${g.minPlayers}` : `${g.minPlayers}–${g.maxPlayers}`);
-
-/** What is behind a door: one game in front, two beside it. */
-function Inside({ way, lang, onBack }: { way: Way; lang: Lang; onBack: () => void }) {
-  const w = words[lang];
-  const list = (way === 'brave' ? BY_MOOD.brave : [...new Set([...FIRST, ...everything.filter((g) => g.spice <= 3 && onPhone(g)).map((g) => g.slug)])]).map((x) => everything.find((g) => g.slug === x)!);
-  const [from, setFrom] = useState(0);
+/** What is behind a way in: one game ready to play, two beside it. */
+function Inside({ way, lang, line, onBack }: { way: Way; lang: Lang; line?: string; onBack: () => void }) {
+  const s = site[lang];
+  const t = ui[lang];
+  const [list, setList] = useState(() => behind(way));
+  const [at, setAt] = useState(0);
+  useEffect(() => {
+    // Names already typed in tonight: only offer games that seat them all.
+    const fits = behind(way, loadPlayers()?.filter((p) => !p.away).length);
+    if (fits.length) setList(fits);
+  }, [way]);
+  // In threes to the end of the list, so nothing comes round again before everything has been seen.
+  const from = at < list.length ? at : 0;
   const [lead, ...rest] = list.slice(from, from + 3);
-  const facts = (g: GameInfo) => `${people(g)} ${w.people}, ${g.minutes} ${w.min}`;
+  const facts = (g: GameInfo) => `${people(g)} ${t.players}, ${g.minutes} ${t.min}`;
   return (
-    <section class="inside paper stamped" data-paper={way === 'brave' ? 'plum' : 'amber'} data-way={way}>
+    <div class="inside paper stamped" data-paper={PAPER[way]} data-way={way}>
       <div class="inside-head">
-        <button type="button" class="chip" onClick={onBack}>{w.back}</button>
-        <Garnish brave={way === 'brave'} />
-        <Title as="h2" size="hero">{way === 'brave' ? w.brave : w.warm}</Title>
-        {way === 'brave' && <p>{w.braveLine(list.length)}</p>}
+        <button type="button" class="chip" onClick={onBack}>{s.back}</button>
+        <Garnish of={way} />
+        <Title as="h2" size="hero" id="way-in">{way === 'brave' ? moodText[lang].brave[0]! : s.easy}</Title>
+        {line && <p>{line}</p>}
       </div>
       <div class="dealt stamped" key={lead!.slug}>
         <div class="first">
           <Poster g={lead!} lang={lang} />
           <div><b class="big">{lead!.name[lang]}</b><p>{lead!.hook[lang]}</p><small>{facts(lead!)}</small></div>
-          <a class="btn main" href={playUrl(lang, lead!.slug)}>{w.play}</a>
+          <a class="btn main" href={playUrl(lang, lead!.slug)}>{s.playThis}</a>
         </div>
-        <ul>{rest.map((g) => <li key={g.slug}><a href={url(lang, 'games', g.slug)}><Poster g={g} lang={lang} /><span><b class="big">{g.name[lang]}</b><small>{facts(g)}</small></span></a></li>)}</ul>
+        {rest.length > 0 && <ul>{rest.map((g) => <li key={g.slug}><a href={url(lang, 'games', g.slug)}><Poster g={g} lang={lang} /><span><b class="big">{g.name[lang]}</b><small>{facts(g)}</small></span></a></li>)}</ul>}
       </div>
       <div class="turn">
-        <button type="button" class="btn plain" onClick={() => setFrom(from + 3 < list.length ? from + 3 : 0)}>{w.other}</button>
-        <button type="button" class="btn plain leave" onClick={onBack}>{w.back}</button>
+        {list.length > 3 && <button type="button" class="btn plain" onClick={() => setAt(from + 3 < list.length ? from + 3 : 0)}>{s.others}</button>}
+        <button type="button" class="btn plain leave" onClick={onBack}>{s.back}</button>
       </div>
-    </section>
+    </div>
   );
 }
 
-export function Front({ lang, look }: { lang: Lang; look: 'a' | 'b' }) {
-  const w = words[lang];
-  const [way, go] = useState<Way>();
+/** The first screen: the sign, one sentence and two ways in. */
+export function Front({ lang }: { lang: Lang }) {
+  const s = site[lang];
+  const [way, setWay] = useState<Way>();
+  const box = useRef<HTMLElement>(null);
+  const was = useRef<Way | undefined>(undefined);
+  const came = useRef(false);
+  useEffect(() => {
+    // Links to other parts of the page, like the house rules, leave the choice as it is.
+    const read = () => { if (!location.hash || asked()) setWay(asked()); };
+    read();
+    addEventListener('hashchange', read);
+    return () => removeEventListener('hashchange', read);
+  }, []);
+  // The choice and what is behind it take each other's place, so the reader is moved along with them.
+  useEffect(() => {
+    const before = was.current;
+    was.current = way;
+    if (before === way || (!before && !came.current)) return;
+    const to = box.current?.querySelector<HTMLElement>(way ? '#way-in' : `.way[data-way='${before}']`);
+    if (way) to?.setAttribute('tabindex', '-1');
+    to?.focus({ preventScroll: true });
+    if (box.current && box.current.getBoundingClientRect().top < 0) box.current.scrollIntoView();
+  }, [way]);
+  const back = () => {
+    if (came.current && asked()) return history.back();
+    history.replaceState(null, '', location.pathname + location.search);
+    setWay(undefined);
+  };
   const [wide, tall] = lang === 'vi' ? [wallVi, wallTallVi] : [wallEn, wallTallEn];
   const brave = BY_MOOD.brave.length;
-  const door = (k: Way) => (
-    <button type="button" class="way paper" data-paper={k === 'brave' ? 'plum' : 'amber'} data-way={k} onClick={() => go(k)}>
-      <Garnish brave={k === 'brave'} />
-      <span class="say"><b>{w[k]}</b><span>{k === 'brave' ? w.braveLine(brave) : w.warmLine(everything.length - brave)}</span></span>
-      <span class="btn main">{k === 'brave' ? w.braveGo : w.warmGo}</span>
-    </button>
-  );
+  const line = { easy: s.easyLine(everything.length - brave), brave: s.braveLine(brave) };
   return (
-    <section class="front" data-look={look} data-in={way}>
-      <picture class="sign"><source media="(min-width: 960px)" srcset={wide} width="1920" height="1200" /><img src={tall} width="1168" height="888" alt={site[lang].sign} /></picture>
-      <div class="front-words"><Title size="hero">{w.h1}</Title></div>
-      {way ? <Inside way={way} lang={lang} onBack={() => go(undefined)} /> : <div class="doors">{look === 'b' ? <>{door('warm')}{door('brave')}</> : <>{door('brave')}{door('warm')}</>}</div>}
-      <p class="rest"><a href={url(lang, 'games')}>{w.all(everything.length)}</a></p>
+    <section class="front" data-in={way} ref={box}>
+      <picture class="sign">
+        <source media="(min-width: 620px)" srcset={wide} width="1920" height="1200" />
+        <img src={tall} width="1168" height="888" alt={s.sign} fetchpriority="high" />
+      </picture>
+      <div class="front-words"><Title size="hero">{s.h1}</Title></div>
+      {way ? <Inside key={way} way={way} lang={lang} line={way === 'brave' ? line.brave : undefined} onBack={back} /> : (
+        <div class="ways-in">
+          {(['easy', 'brave'] as const).map((k) => (
+            <a key={k} class="way paper" href={`#${k}`} data-paper={PAPER[k]} data-way={k} onClick={() => { came.current = true; }}>
+              <Garnish of={k} />
+              <span class="say"><b>{k === 'brave' ? moodText[lang].brave[0] : s.easy}</b><span>{line[k]}</span></span>
+              <span class="btn main">{s.letsPlay}</span>
+            </a>
+          ))}
+        </div>
+      )}
+      <p class="all-of-them"><a href={url(lang, 'games')}>{s.seeAll(everything.length)}</a></p>
     </section>
   );
 }

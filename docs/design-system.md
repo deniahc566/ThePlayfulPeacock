@@ -88,8 +88,9 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 - Nút trên các trang cao 56px. Nút khi chơi cao 60px, trên máy thấp 58px. Nút nằm trong lề trang, cách nhau 8px.
 - Nút chính đổ màu, nút còn lại chỉ có viền. "Bỏ qua" luôn to bằng nút chính. Có ba lối ra thì ba nút nằm cạnh nhau, rộng bằng nhau.
 - Hàng nút dưới cùng của màn chơi không quá một phần mười chiều cao màn hình.
-- Khối chọn trò ở đầu trang chủ bày sẵn ba trò, một trò nổi hơn và có nút chơi. Số người, "Trên bàn có gì?" và kiểu chơi chỉ để đổi ba trò đó. Lối vào Phòng trong là kiểu "Dám chơi lớn".
-- Nút chơi của trò đầu tiên phải nằm trong màn đầu trên máy 360 x 740.
+- Màn đầu trang chủ chỉ có bảng hiệu, một câu và hai lối vào bằng nhau: "Tối nay nhẹ thôi" (Take it easy tonight) nền vàng bên trái, "Dám chơi lớn" (Feeling brave) nền tím bên phải. Bộ lọc, số người và các kiểu chơi khác nằm ở danh mục, không đưa lên đây.
+- Bấm một lối thì ba trò hiện ngay tại chỗ, một trò nổi hơn và có nút chơi. Nút quay lại của điện thoại đưa về hai lối vào.
+- Cả hai nút "Vào chơi" phải nằm trong màn đầu trên máy 360 x 640.
 - Ô chọn: viền 2px, chọn rồi thì đổ đầy mực. Không chỉ dựa vào màu, luôn có `aria-pressed` hoặc nút radio thật.
 - Vùng bấm nhỏ nhất 48px.
 
@@ -103,18 +104,19 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 - Trang luật trên điện thoại: áp phích thu nhỏ cạnh tên trò, để số người, nút chơi và các bước nằm ngay màn đầu.
 - Trang luật: các bước chơi in ngược màu giấy, tràn hết bề ngang, vì đó là phần cả bàn cần đọc trước. Luật chi tiết ở dưới là danh sách kẻ nét như cũ.
 - Màn chơi trên điện thoại không có chỗ treo áp phích, nên một mảnh của áp phích lấp khoảng trống mà chữ chừa lại (`Scene.tsx`, `.motif`). Mảnh này nhường chỗ cho chữ và nút, máy thấp hoặc bàn đông thì tự thu lại. Trên máy tính thì ẩn, vì áp phích đã treo bên trái.
-- Ô cửa có đôi mắt người nhìn ra (`Slot.tsx`) chỉ dùng ở chỗ hỏi ai được vào: cửa xác nhận tuổi và lúc hỏi riêng từng người trước Phòng trong. Mắt nháy khi cả bàn đều vào, ô cửa đóng khi có người không chịu.
+- Đồ trang trí ly (`Garnish.tsx`): lát chanh là tối nay nhẹ thôi, cặp cherry là dám chơi lớn. Mỗi hình chỉ đi với một nghĩa đó. Không dùng mắt, môi hay ớt cho hai lối này, chủ dự án đã bỏ.
+- Ô cửa (`Slot.tsx`) chỉ dùng ở chỗ hỏi ai được vào: cửa xác nhận tuổi thấy cả chanh lẫn cherry, trước Phòng trong chỉ thấy cherry. Ô cửa đóng khi có người không vào được.
 - Gạch đỏ trên chữ "chưa" ở Tôi chưa từng chỉ hiện khi đã có người nhận là từng.
 - "Uống nước lọc cũng được" chỉ hiện khi có người phải trả.
 - Máy tính: nội dung nằm trong 1200px, cột chữ không quá 640px. Áp phích treo bên trái, việc cần làm bên phải, cùng một loại giấy.
 - Danh mục chia theo năm kiểu chơi, mỗi kiểu hiện ba trò trước. Mở một kiểu hoặc tìm theo tên thì áp phích xếp lưới đều. Dưới mỗi tờ luôn có tên, câu tóm tắt, số người, thời gian. Hình gợi luật, chữ nói chắc.
 - Con công trên bảng hiệu là logo phóng to: thân tôn sơn, đeo nơ đỏ, sáu lá bài làm đuôi, viền ống neon. Ánh sáng nào trong cảnh cũng phải có đèn thật chiếu ra, không có vệt sáng lơ lửng.
-- Bảng hiệu neon chỉ là cảnh. Trên máy tính, chữ của trang nằm ở phần tường tối bên trái, không đè lên đèn. Trên điện thoại, chữ neon hiện trọn vẹn và luôn có một hàng áp phích ngay dưới bảng hiệu.
+- Bảng hiệu neon chỉ là cảnh. Trên máy tính, chữ của trang nằm ở phần tường tối bên trái, không đè lên đèn. Trên điện thoại, chữ neon hiện trọn vẹn, câu tiêu đề và hai lối vào nằm ngay dưới.
 
 ## 6. Chuyển động
 
 - Tờ mới đóng xuống như con dấu: 0,18 giây, từ 103,5% về 100%. Không trượt, không mờ dần từ dưới lên.
-- Ô cửa: tấm chắn kéo ra, đôi mắt chớp hai cái rồi đứng yên. Đủ tuổi thì tấm chắn đóng sập và cả cánh cửa mở vào trong, hết 1,15 giây.
+- Ô cửa: tấm chắn kéo ra rồi đứng yên. Đủ tuổi thì tấm chắn đóng sập và cả cánh cửa mở vào trong, hết 1,15 giây.
 - Xí ngầu, bánh xe, chai xoay có chuyển động riêng vì đó là trò chơi.
 - Máy bật chế độ giảm chuyển động thì bỏ hết, kết quả hiện ngay.
 

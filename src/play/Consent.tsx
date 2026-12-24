@@ -45,7 +45,7 @@ function Sheet(props: Common & { me: Player; people: Player[]; title: string; no
       }
     >
       <Bill key={`${me.id}-ask`}>
-        <Slot class="gate small" />
+        <Slot look="brave" class="gate small" />
         <Title class="title">{props.title}</Title>
         {props.note && <p class="line">{props.note}</p>}
         <p class="ask">{t.cLimits}</p>
@@ -94,7 +94,7 @@ export function Consent(props: Common & {
     if (no || !works(wishes.apart)) return <Shut {...all} onShut={onShut} />;
     return (
       <Stage slug={props.slug} paper="plum" lang={props.lang} top={props.top} hold="ready" actions={<Btn kind="main" onClick={() => onOpen(wishes)}>{t.cEnter}</Btn>}>
-        <Bill key="ready"><Slot look="wink" class="gate" /><Title class="title" size="hero">{t.cReady}</Title><p class="line">{t.cReadyBody}</p></Bill>
+        <Bill key="ready"><Slot look="brave" class="gate" /><Title class="title" size="hero">{t.cReady}</Title><p class="line">{t.cReadyBody}</p></Bill>
       </Stage>
     );
   }
@@ -102,7 +102,7 @@ export function Consent(props: Common & {
     return (
       <Stage slug={props.slug} paper="plum" lang={props.lang} top={props.top} hold={who.id} actions={<Btn kind="main" onClick={() => setMine(true)}>{t.cIam(who.name)}</Btn>}>
         <Bill key={who.id}>
-          <Slot class="gate" />
+          <Slot look="brave" class="gate" />
           <p class="big">{t.cTitle}</p>
           <Title class="title" size="hero">{t.cPass(who.name)}</Title>
           <p class="line">{t.cWild}</p>

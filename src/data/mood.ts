@@ -1,4 +1,4 @@
-import { everything, type Mood } from './index';
+import { everything, games, type GameInfo, type Mood } from './index';
 
 /** Kinds of game, in the order they are offered. Which kind a game is stands in its own file. */
 export const MOODS: Mood[] = ['talk', 'luck', 'bluff', 'quick', 'brave'];
@@ -14,18 +14,22 @@ const place = (slug: string) => (EASY.includes(slug) ? EASY.indexOf(slug) : EASY
 export const BY_MOOD = Object.fromEntries(
   MOODS.map((m) => [m, everything.filter((g) => g.mood === m).map((g) => g.slug).sort((a, b) => place(a) - place(b))]),
 ) as Record<Mood, string[]>;
-/** Shown before anybody has said what they like: five different kinds, no preparation, three to twelve people. */
+/** An easy night starts with these: five different kinds, no preparation, three to twelve people. */
 export const FIRST = ['number-bomb', 'bau-cua', 'most-likely-to', 'the-informant', 'closing-time'];
+/** The two ways in on the home page. An easy night is levels 1-3; the brave way leads to the Back Room, which still asks everybody before a game starts. */
+export type Way = 'easy' | 'brave';
+const phone = (slugs: string[]): GameInfo[] => slugs.flatMap((x) => games.find((g) => g.slug === x) ?? []);
+const BEHIND: Record<Way, GameInfo[]> = { easy: phone([...new Set([...FIRST, ...games.filter((g) => g.spice <= 3).map((g) => g.slug)])]), brave: phone(BY_MOOD.brave) };
+/** What that way in deals, in order: only games that seat `n` people, once somebody has said how many they are. */
+export const behind = (way: Way, n?: number): GameInfo[] => BEHIND[way].filter((g) => !n || (n >= g.minPlayers && n <= g.maxPlayers));
 export const moodText = {
   vi: {
-    ask: 'Đang muốn chơi kiểu nào?', any: 'Gợi ý', other: 'Trò khác', all: (n: number) => `Xem cả ${n} trò`, rulesOnly: 'chỉ có luật', onPhone: 'chơi trên máy',
-    round: (n: number) => `Khoảng ${n} phút, `, bring: (x: string) => `cần ${x}.`, ready: 'khỏi chuẩn bị.', seeRules: 'Xem luật',
+    ask: 'Đang muốn chơi kiểu nào?', all: (n: number) => `Xem cả ${n} trò`, rulesOnly: 'chỉ có luật', onPhone: 'chơi trên máy',
     talk: ['Khui chuyện'], luck: ['Hên xui'],
     bluff: ['Nói xạo'], quick: ['Lẹ tay lẹ miệng'], brave: ['Dám chơi lớn', 'Cho hội đã thân.'],
   },
   en: {
-    ask: 'What are you in the mood for?', any: 'Start here', other: 'Others', all: (n: number) => `See all ${n}`, rulesOnly: 'rules only', onPhone: 'plays on the phone',
-    round: (n: number) => `About ${n} minutes, `, bring: (x: string) => `bring ${x}.`, ready: 'no prep.', seeRules: 'Read the rules',
+    ask: 'What are you in the mood for?', all: (n: number) => `See all ${n}`, rulesOnly: 'rules only', onPhone: 'plays on the phone',
     talk: ['Spill secrets'], luck: ['Pure luck'],
     bluff: ['Bluffing'], quick: ['Quick hands'], brave: ['Feeling brave', 'For close friends.'],
   },
