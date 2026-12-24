@@ -97,7 +97,7 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 - Trang luật trên điện thoại: áp phích thu nhỏ cạnh tên trò, để số người, nút chơi và các bước nằm ngay màn đầu.
 - Máy tính: nội dung nằm trong 1200px, cột chữ không quá 640px. Áp phích treo bên trái, việc cần làm bên phải, cùng một loại giấy.
 - Danh mục: áp phích xếp lưới đều. Dưới mỗi tờ luôn có tên, câu tóm tắt, số người, thời gian. Hình gợi luật, chữ nói chắc.
-- Bảng hiệu neon chỉ là cảnh. Trên máy tính, chữ của trang nằm ở phần tường tối bên trái, không đè lên đèn.
+- Bảng hiệu neon chỉ là cảnh. Trên máy tính, chữ của trang nằm ở phần tường tối bên trái, không đè lên đèn. Trên điện thoại, chữ neon hiện trọn vẹn và luôn có một hàng áp phích ngay dưới bảng hiệu.
 
 ## 6. Chuyển động
 
@@ -114,4 +114,4 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 4. Vẽ trong `ART` ở `art.tsx`, chọn giấy ở `ink.ts`. Chữ trên hình đi qua `l('English', 'Tiếng Việt')` để có cả hai bản.
 5. Chạy `npm run build` rồi `node scripts/art/share.cjs` để có ảnh chia sẻ.
 
-Cảnh đêm ở trang chủ dựng bằng Blender, cách làm lại ghi ở đầu `scripts/art/wall/wall.py`.
+Cảnh đêm ở trang chủ dựng bằng Blender, cách làm lại ghi ở đầu `scripts/art/wall/wall.py`. Ảnh cho điện thoại cắt ghép từ ảnh rộng bằng `scripts/art/wall/tall.py`.

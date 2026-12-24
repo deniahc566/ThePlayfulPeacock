@@ -23,7 +23,8 @@
 /* ---------- Home ---------- */
 .home .bar { position: absolute; inset: 0 0 auto; }
 .hero { position: relative; background: #0d090f; }
-.wall { display: block; } .wall img { display: block; width: 100%; height: min(37svh, 80vw); object-fit: cover; object-position: 50% 0; }
+/* The sign must never be cut: the phone picture may lose its sides, and its height never drops below what the lettering needs. */
+.wall { display: block; } .wall img { display: block; width: 100%; height: max(290px, 51vw, min(47svh, 97vw)); object-fit: cover; object-position: 50% 0; }
 .hero-words { padding: 18px var(--gut) 16px; } .hero-words p { margin-top: 8px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
 .home .hero .t-hero { font-size: 31px; }
 .deal { padding: 0 var(--gut) 20px; background: var(--grain), var(--cream); color: var(--night); display: grid; gap: 10px; }
@@ -83,9 +84,8 @@
 .last-call .last .call { display: none; }
 
 @media (max-width: 379px) { .bar { gap: 4px; } .bar nav a { padding: 0 7px; } .bar nav a:last-child { margin-right: -7px; } .rulebook header { grid-template-columns: 108px minmax(0, 1fr); } .home .hero .t-hero { font-size: 28px; } }
-@media (max-height: 720px) and (max-width: 700px) { .wall { background: #0d090f; } .wall img { width: 80%; height: 64vw; margin: 0 auto; -webkit-mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent); } }
 @media (max-width: 619px) { .room-row li:first-child:nth-last-child(odd) { grid-column: 1 / -1; } .room-row li:first-child:nth-last-child(odd) .on-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; } }
-@media (min-width: 620px) { .wall-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 16px; } .rulebook header { grid-template-columns: 180px minmax(0, 1fr); } }
+@media (min-width: 620px) { .wall img { height: max(36vw, min(37svh, 80vw)); } .wall-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 16px; } .rulebook header { grid-template-columns: 180px minmax(0, 1fr); } }
 @media (min-width: 720px) { .wide { display: inline-flex !important; } .bar nav a { padding: 0 13px; } }
 @media (min-width: 960px) {
   /* The sign takes the right, the words take the left, and the posters run along the bottom. */
