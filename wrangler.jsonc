@@ -6,6 +6,8 @@
   "workers_dev": true,
   // Every wrangler command builds the site first, so a deploy also works where no build command is set.
   "build": { "command": "npm run build" },
+  // Pull request previews refuse to run without this block. It is empty because there is nothing to set apart.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
