@@ -227,16 +227,16 @@ srv.listen(0, async () => {
       check('kings cup: every card says what to do, and the fourth King ends it', kings === 4 && !mute, `${n} ${kings} ${mute}`); await main(p); check('kings cup: a new deck starts', await count(p.locator('.circle'), 1));
     }),
     guard('mia', async () => {
-      const p = await open(); await games(p, 'mia'); let wrong = 0, leaks = 0;
+      const p = await open(); await games(p, 'mia'); let wrong = 0, leaks = 0, back = 0;
       const value = async () => (await p.locator('.under .die').evaluateAll((d) => d.map((x) => x.getAttribute('aria-label')).join('')));
       for (let r = 0; r < 4; r++) {
         if (/Water round/.test(await text(p, '.play'))) await main(p);
-        if (await p.locator('.die').count()) leaks++; await slow(p); await p.waitForTimeout(540); await p.locator('.ladder button').nth(r).click(); await slow(p);
-        if (await p.locator('.die').count()) leaks++; await p.waitForTimeout(540); await p.getByRole('button', { name: 'Believe it' }).click(); await slow(p); const real = await value(); const first = r % 2 ? 0 : (await p.locator('.ladder button').count()) - 1;
-        const said = await p.locator('.ladder button').nth(first).textContent(); const by = await text(p, '.who b'); await p.waitForTimeout(540); await p.locator('.ladder button').nth(first).click(); await slow(p); const doubter = await text(p, '.who b'); if ((await text(p, '.stage')).includes(real) && real !== said) leaks++;
-        await p.waitForTimeout(540); await p.getByRole('button', { name: 'Lift the cup' }).click(); const ladder = '31 32 41 42 43 51 52 53 54 61 62 63 64 65 11 22 33 44 55 66 21'.split(' '); const want = ladder.indexOf(real) >= ladder.indexOf(said) ? doubter : by; if ((await p.locator('.pays strong').allTextContents()).join() !== want || !(await text(p, '.title')).includes(real)) wrong++; await slow(p);
+        if (!(await count(p.locator('.die'), 0))) leaks++; await slow(p); await p.waitForTimeout(540); await p.locator('.ladder button').nth(r).click(); await slow(p);
+        if (!(await count(p.locator('.die'), 0))) leaks++; await p.waitForTimeout(540); await p.getByRole('button', { name: 'Believe it' }).click(); await slow(p); const real = await value(); const first = r % 2 ? 0 : (await p.locator('.ladder button').count()) - 1;
+        const said = await p.locator('.ladder button').nth(first).textContent(); const by = await text(p, '.who b'); await p.waitForTimeout(540); await p.locator('.ladder button').nth(first).click(); await slow(p); const doubter = await text(p, '.who b'); if ((await text(p, '.play')).includes(real) && real !== said) leaks++;
+        await p.waitForTimeout(540); await p.getByRole('button', { name: 'Lift the cup' }).click(); const ladder = '31 32 41 42 43 51 52 53 54 61 62 63 64 65 11 22 33 44 55 66 21'.split(' '); const want = ladder.indexOf(real) >= ladder.indexOf(said) ? doubter : by; if ((await p.locator('.pays strong').allTextContents()).join() !== want || !(await text(p, '.title')).includes(real)) wrong++; if (await p.locator('.top .chip').nth(1).isEnabled()) back++; await slow(p);
       }
-      check('mia: whoever was wrong pays, four times over', wrong === 0, wrong); check('mia: the dice show to their owner only, until the cup is up', leaks === 0, leaks); check('mia: undo cannot bring dice back', await p.locator('.top .chip').nth(1).isDisabled());
+      check('mia: whoever was wrong pays, four times over', wrong === 0, wrong); check('mia: the dice show to their owner only, until the cup is up', leaks === 0, leaks); check('mia: undo cannot take back a look under the cup', back === 0, back);
     }),
     guard('liar’s dice', async () => {
       const p = await open(); await games(p, 'liar'); const own = [];
