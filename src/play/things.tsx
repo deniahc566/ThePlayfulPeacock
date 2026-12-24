@@ -1,0 +1,122 @@
+import { INK as C } from '../posters/ink';
+import { Word } from '../posters/type';
+import { FINGERS, barAt } from './motion';
+
+/*
+ * Things that lie on the sheet and move. Each is drawn at rest, so with less motion nothing is missing.
+ * What makes them move, and when, is under "What moves" in play.css.
+ */
+
+/** Read Me: the answer lies face down until the table has guessed. */
+export const Slip = ({ side, letter, children }: { side: 'a' | 'b'; letter: string; children: string }) => (
+  <h1 class="slip thing" data-side={side}><b>{letter}</b> <span>{children}</span><i aria-hidden="true">?</i></h1>
+);
+
+/** Straight Face: the mouth from the poster. It holds until somebody is caught laughing. */
+export const Mouth = ({ laughs }: { laughs: boolean }) => (
+  <svg class="mouth thing" viewBox="0 0 440 72" data-laughs={laughs ? '' : undefined} aria-hidden="true"><path d="M0 10Q220 110 440 10" /></svg>
+);
+
+/** A word made to fit a space, the way the posters do it. */
+const fit = (t: string, w: number, max: number) => Math.min(max, w / Math.max(1, [...t].length * 0.5));
+
+/** Secret Mission: the hook comes up with whoever fell for it, or with whoever was found out. */
+export const Hooked = ({ who }: { who: string }) => {
+  const size = fit(who, 440, 190);
+  return (
+    <svg class="hooked thing tall" viewBox="60 0 800 780" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+      <g class="cord">
+        <path d="M560-900V560A190 190 0 0 1 180 560V500" fill="none" stroke={C.night} stroke-width="54" /><path d="M96 560L180 372L252 536Z" fill={C.night} />
+        <circle cx="560" cy="66" r="52" fill="none" stroke={C.night} stroke-width="26" />
+        <g class="tag"><g transform="rotate(-8 590 440)"><rect x="330" y="300" width="520" height="250" fill={C.red} /><Word x={590} y={425 + size * 0.36} s={size} a="middle" fill={C.bright}>{who}</Word></g></g>
+      </g>
+    </svg>
+  );
+};
+
+/** On a Scale: the bars of the poster, up to the real number. The arrow stands over the guess. */
+export const Bars = ({ of, n, guess }: { of: number; n: number; guess: number }) => {
+  const x = (i: number) => i * 81;
+  const top = (i: number) => 570 - i * 62;
+  return (
+    <svg class="bars thing tall" viewBox="0 -70 802 712" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+      {/* All ten are there from the start, or the empty ones would give the number away. */}
+      {Array.from({ length: of }, (_, i) => <rect key={i} x={x(i) + 3} y={top(i) + 3} width="66" height={64 + i * 62} fill="none" stroke={C.night} stroke-width="6" />)}
+      {Array.from({ length: n }, (_, i) => <rect key={i} class="bar" style={{ '--at': `${barAt(i, n)}ms` }} x={x(i)} y={top(i)} width="72" height={70 + i * 62} fill={i === n - 1 ? C.red : C.night} />)}
+      <path d={`M${x(guess - 1) - 2} ${top(guess - 1) - 66}h76l-38 52Z`} fill={C.night} />
+    </svg>
+  );
+};
+
+/** Two Letters: two cards on the table. Face down they both say the same. */
+export const Pair = ({ up }: { up?: [string, string] }) => {
+  const cards = (up ?? ['?', '?']).map((x, i) => <>{i ? ' ' : ''}<span><b>{x}</b>{up && <i aria-hidden="true">?</i>}</span></>);
+  return up ? <h1 class="side-big pair thing">{cards}</h1> : <p class="side-big pair" aria-hidden="true">{cards}</p>;
+};
+
+/** Finger of Fate: one finger points to the next, up to the number that came out. */
+export const Trail = ({ n }: { n: number }) => {
+  const at = Array.from({ length: FINGERS.count + 1 }, (_, i): [number, number] => [54 + i * 128, i % 2 ? 54 : 186]);
+  return (
+    <div class="trail thing">
+      <svg viewBox="0 0 552 240" aria-hidden="true">
+        {at.slice(0, FINGERS.count).map(([x, y], i) => {
+          const [tx, ty] = at[i + 1]!;
+          const last = i === FINGERS.count - 1;
+          const d = Math.hypot(tx - x, ty - y) - (last ? 70 : 60);
+          return (
+            <g key={i} class="finger" style={{ '--i': i }}>
+              <circle cx={x} cy={y} r="42" fill={C.rose} /><Word x={x} y={y + 22} s={62} a="middle" fill={C.plum}>{i + 1}</Word>
+              <g transform={`translate(${x} ${y}) rotate(${(Math.atan2(ty - y, tx - x) * 180) / Math.PI})`} fill={C.rose}><g class="reach">{last ? <path d={`M52-7h18v14h-18ZM80-7h18v14h-18Z`} /> : <rect x="50" y="-7" width={d - 74} height="14" />}<path d={`M${d - 30}-22L${d} 0L${d - 30} 22Z`} /></g></g>
+            </g>
+          );
+        })}
+      </svg>
+      <h1 class="side-big">{n}</h1>
+    </div>
+  );
+};
+
+/** Secret Ballot: an envelope for everybody who has voted, an empty place for everybody who hasn't, and at the count the phone's own two. */
+export const Envelopes = ({ of, own = 0, in: done }: { of: number; in: number; own?: number }) => {
+  const all = of + own;
+  const cols = Math.ceil(all / (all > 12 ? 3 : all > 4 ? 2 : 1));
+  const rows = Math.ceil(all / cols);
+  // The last one to vote has just dropped theirs. At the count the phone's two come down with it.
+  const falls = (i: number) => i === done - 1 || i >= of;
+  return (
+    <svg class="envelopes thing tall" viewBox={`0 0 ${cols * 206 - 20} ${rows * 184 - 20}`} preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+      {Array.from({ length: all }, (_, i) => (
+        <g key={i} transform={`translate(${(i % cols) * 206} ${Math.floor(i / cols) * 184})`}>
+          {i < done || i >= of
+            ? <g class={falls(i) ? 'falls' : undefined} style={{ '--i': i < of ? 0 : i - of + 1 }}><rect width="186" height="164" fill={i < of ? C.cream : C.amber} /><path d="M0 0L93 84L186 0" fill="none" stroke={C.plum} stroke-width="8" /></g>
+            : <rect x="4" y="4" width="178" height="156" fill="none" stroke={C.rose} stroke-width="8" />}
+        </g>
+      ))}
+    </svg>
+  );
+};
+
+/** The Informant: the ??? from the poster is stuck over a name, and comes off. */
+export const Badge = ({ name }: { name: string }) => (
+  <p class="badge thing" data-long={[...name].length > 8 ? '' : undefined} aria-hidden="true"><b>{name}</b><i>???</i></p>
+);
+
+/** Would You Rather: both sides hang from the same rail, then the one with fewer people comes off it. One dot is one person. */
+export const Camps = ({ sides, few }: { sides: { side: 'a' | 'b'; letter: string; n: number }[]; few?: 'a' | 'b' }) => (
+  <div class="camps thing" aria-hidden="true">
+    {sides.map(({ side, letter, n }) => <span key={side} data-side={side} data-few={side === few ? '' : undefined}><b>{letter}</b><i>{Array.from({ length: n }, (_, i) => <u key={i} />)}</i></span>)}
+  </div>
+);
+
+/** Werewolf: the moon goes down and the sun comes up over the village. */
+export const Sky = () => (
+  <svg class="sky thing tall" viewBox="0 0 800 330" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+    <clipPath id="above"><rect width="800" height="300" /></clipPath>
+    <g clip-path="url(#above)">
+      <g class="moon"><path d="M190 40A110 110 0 1 0 282 208A92 92 0 0 1 190 40Z" fill={C.sage} /></g>
+      <g class="sun"><circle cx="540" cy="250" r="96" fill={C.amber} /><path d="M540 122V56M449 159L402 112M631 159L678 112M412 250H346M668 250H734" stroke={C.amber} stroke-width="24" /></g>
+    </g>
+    <path d="M0 312H800" stroke={C.cream} stroke-width="24" />
+  </svg>
+);

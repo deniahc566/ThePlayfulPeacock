@@ -3,6 +3,8 @@ import type { Prompt } from '../../engine/types';
 import { present } from '../../engine/house';
 import type { Informant } from '../../engine/informant';
 import { Private, type Eyes } from '../Private';
+import { briefAt } from '../names';
+import { Badge } from '../things';
 import { Scene } from '../../posters/Scene';
 import { Title } from '../../posters/type';
 import { Bill, Btn, Names, PayList, Say, Who, nameOf } from '../parts';
@@ -28,6 +30,7 @@ export function InformantDeal({ s, ...eyes }: { s: Informant } & Eyes) {
 export function informantView({ s, ctx, ledger, t, lang, send }: ViewProps<Informant>): View {
   const word = bare(find(decks.words, s.wordId), lang);
   const who = nameOf(ctx.players, s.informant);
+  const badge = <Badge name={briefAt(who, ctx.players.map((p) => p.name), 10)} />;
   if (s.phase === 'talk') {
     return {
       say: t.clues,
@@ -51,7 +54,7 @@ export function informantView({ s, ctx, ledger, t, lang, send }: ViewProps<Infor
   if (s.phase === 'caught') {
     return {
       say: `${t.caught} ${t.caughtBody(who)}`,
-      body: <Bill key="caught"><Title class="title">{t.caught}</Title><Say as="p">{t.caughtBody(who)}</Say></Bill>,
+      body: <Bill key="caught">{badge}<Title class="title">{t.caught}</Title><Say as="p">{t.caughtBody(who)}</Say></Bill>,
       actions: (
         <>
           <Btn onClick={() => send({ type: 'guessed', right: true })}>{t.rightGuess}</Btn>
@@ -65,6 +68,7 @@ export function informantView({ s, ctx, ledger, t, lang, send }: ViewProps<Infor
     say: `${title} ${t.itWas(word)}`,
     body: (
       <Bill key="over">
+        {s.ending === 'escaped' && badge}
         <Title class="title">{title}</Title>
         {s.ending !== 'caught' && <p class="line">{t.itWas(word)}</p>}
         {s.payers.length > 0 && <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />}

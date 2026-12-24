@@ -2,6 +2,7 @@ import { decks, find } from '../../data/decks';
 import { TEN, type Scale } from '../../engine/scale';
 import type { Lang } from '../../engine/types';
 import { Private, type Eyes } from '../Private';
+import { Bars } from '../things';
 import { Bill, Btn, PayList, Say, Settle, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -53,6 +54,7 @@ export function scaleView({ s, ctx, ledger, t, lang, send }: ViewProps<Scale>): 
     body: (
       <Bill key="was">
         <p class="line">{q}</p>
+        <Bars of={TEN} n={s.number} guess={s.aim} />
         <h1 class="side-big">{s.number}</h1>
         <p class="line">{t.osOff(b, s.aim, off)}</p>
         {s.payers.length > 0 && <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />}

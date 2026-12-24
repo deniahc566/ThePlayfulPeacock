@@ -1,6 +1,7 @@
 import { decks } from '../../data/decks';
 import { callers, type Split } from '../../engine/split';
 import { Title } from '../../posters/type';
+import { Camps } from '../things';
 import { Bill, Btn, Name, PayList, Who, nameOf } from '../parts';
 import { Die } from './ShipCrew';
 import type { View, ViewProps } from './view';
@@ -67,7 +68,7 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
           </div>
         ) : (
           <>
-            {(s.outcome === 'a' || s.outcome === 'b') && <p class="side-big" aria-hidden="true">{s.outcome === 'a' ? t.a : t.b}</p>}
+            {said.length > 0 && <Camps sides={sides.map((side) => ({ side, letter: t[side], n: said.filter((x) => x === side).length }))} few={s.outcome === 'a' || s.outcome === 'b' ? s.outcome : undefined} />}
             <Title class="title">{title}</Title>
           </>
         )}

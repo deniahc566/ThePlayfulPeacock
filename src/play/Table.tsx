@@ -39,7 +39,7 @@ import { XiDachHand, xiDachView } from './games/XiDach';
 import type { View, ViewProps } from './games/view';
 import { Title } from '../posters/type';
 import { paperOf, type Paper } from '../posters/ink';
-import { DARK, LAND, type Thing } from './motion';
+import { DARK, LAND, OPEN, type Thing } from './motion';
 import { Opening } from './Opening';
 import { Bill, Btn, Glass, HoldToExit, Say, SoundChip, Stage, reducedMotion } from './parts';
 import { cues, throws } from './sound/cues';
@@ -153,7 +153,7 @@ export function Table(props: {
         const still = reducedMotion();
         const thing = still || next.water ? undefined : throws(m, next);
         const flies = thing && thing in LAND ? (thing as Thing) : undefined;
-        if (flies) free.current = now + LAND[flies] + 60;
+        if (flies && !OPEN.includes(flies)) free.current = now + Math.max(GUARD_MS, LAND[flies] + 60);
         setDrop(flies && { thing: flies, down: false });
         if (m.type === 'close') blackout(DARK);
         perform(cues(m, r, next, still), hidden(r.game));
@@ -286,7 +286,7 @@ export function Table(props: {
     );
   }
 
-  const eyes = { players, t, lang: settings.lang, top, slug: info.slug, send, ctx };
+  const eyes = { players, t, lang: settings.lang, top, slug: info.slug, send, ctx, drop };
   const secret =
     game.id === 'the-informant' && game.phase === 'deal' ? <InformantDeal key={game.turn + game.wordId} s={game} {...eyes} />
     : game.id === 'paranoia' && game.phase === 'read' ? <ParanoiaRead key={game.turn + game.questionId} s={game} {...eyes} />

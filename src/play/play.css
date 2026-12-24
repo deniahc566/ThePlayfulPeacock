@@ -239,7 +239,7 @@
 /* Said when somebody is about to pay, not on every screen. The line keeps its place, so nothing moves. */
 .fine[data-off] { visibility: hidden; }
 /* NEVER is struck out by the first person to own up, on the poster too. */
-.stage:has(.chips):not(:has(.chips [aria-pressed='true'])) .hung .strike { visibility: hidden; }
+.stage:has(.chips):not(:has(.chips [aria-pressed='true'])) .hung .strike { visibility: hidden; } .stage:has(.chips [aria-pressed='true']) .hung .strike { animation: stroke .26s var(--out); }
 
 /* A piece of the poster takes the room the words leave, and none of theirs. */
 .bill .scene { flex: 1 1 0; min-height: 0; max-height: 300px; } .bill .scene svg { height: 100%; }
@@ -257,6 +257,29 @@
 @media (min-width: 960px) and (min-height: 600px) { .gate { margin-inline: 0; max-width: 42svh; } .gate.small { display: none; } .ticket { flex-grow: 0; min-height: 260px; margin-block: auto; padding: 32px; } }
 /* The three slabs keep their own colours under a mouse, so two never look alike. */
 @media (hover: hover) and (pointer: fine) { .exits .btn:hover:not(:disabled) { outline: var(--rule) solid var(--ink); outline-offset: 2px; } .exits .btn:nth-child(2):hover:not(:disabled) { background: var(--night); border-color: var(--night); color: var(--bright); } .exits .btn:first-child:hover:not(:disabled) { background: var(--bright); border-color: var(--bright); color: var(--night); } .exits .btn:last-child:hover:not(:disabled) { background: var(--amber); border-color: var(--amber); color: var(--night); } }
+
+/* ---------- Things with a game of their own ---------- */
+/* Drawn in things.tsx, at rest here, and set moving at the end of this file. */
+.thing.tall { flex: 1 1 0; min-height: 76px; max-height: 300px; width: 100%; overflow: visible; } .bill:has(> .thing.tall) > .who { margin-bottom: 0 !important; }
+/* Read Me: A is plum and B is red, as they were on the sheet before. */
+.slip { position: relative; min-height: 116px; padding: 12px 18px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 18px; font: 800 var(--say-m)/1.2 var(--big); text-wrap: balance; } .slip b { font: 900 var(--result)/1 var(--big); }
+.slip i { position: absolute; inset: 0; display: grid; place-items: center; background: var(--night); color: var(--bright); font: 900 var(--result)/1 var(--big); opacity: 0; }
+:is(.slip, .camps span)[data-side='a'] { background: var(--plum); color: var(--rose); } :is(.slip, .camps span)[data-side='b'] { background: var(--red); color: var(--bright); }
+.mouth { width: 132px; height: 22px; margin-block: 2px 4px; overflow: visible; } .mouth path { fill: none; stroke: var(--ink); stroke-width: 9px; vector-effect: non-scaling-stroke; transform: scaleY(.03); transform-origin: 0 10px; } .mouth[data-laughs] path { stroke: var(--red); transform: none; }
+/* Two Letters */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .pair span { position: relative; height: clamp(104px, 25dvh, 220px); display: grid; place-items: center; background: var(--bright); color: var(--night); } .pair span + span { background: var(--night); color: var(--bright); } .pair b { font-weight: inherit; }
+.pair i { position: absolute; inset: 0; display: grid; place-items: center; background: inherit; font-style: normal; opacity: 0; }
+/* Finger of Fate */
+.trail { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px; } .trail svg { display: block; width: 100%; max-width: 420px; height: auto; margin-left: auto; }
+/* The Informant */
+.badge { position: relative; align-self: start; max-width: 100%; padding: 8px 18px; background: var(--red); color: var(--bright); font: 900 var(--result)/1.16 var(--big); text-transform: uppercase; white-space: nowrap; } .badge[data-long] { font-size: var(--hero); } .badge b { font-weight: inherit; }
+.badge i { position: absolute; inset: -5px -7px; display: grid; place-items: center; background: var(--cream); color: var(--night); font-style: normal; transform-origin: 0 0; opacity: 0; }
+/* Would You Rather */
+.camps { border-top: 4px solid var(--ink); padding-bottom: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .camps span { min-height: 116px; padding: 8px 12px 12px; display: grid; align-content: space-between; gap: 8px; }
+.camps b { font: 900 var(--result)/1 var(--big); } .camps i { display: flex; flex-wrap: wrap; gap: 5px; } .camps u { width: 14px; height: 14px; border-radius: 50%; background: currentColor; } .camps [data-few] { transform: translateY(26px) rotate(-3deg); }
+/* The boss's orders come as cards. */
+.orders.cards { gap: 8px; } .orders.cards button { padding-inline: 14px; border: 0; background: var(--bright); color: var(--night); } .orders.cards button:active { background: var(--night); color: var(--amber); }
+.moon { transform: translateY(300px); }
 
 /* ---------- What moves ---------- */
 /* Things move, paper doesn't: a card, dice, a coin, a bowl, a bottle. How long each is in the air stands in motion.ts, where its sound reads it too. */
@@ -296,8 +319,8 @@
 
 /* Until the thing is down the sheet keeps its answer to itself. Then the answer is stamped, and the names come one by one. */
 .stage[data-air] :is(.play, .actions) { pointer-events: none; } .stage[data-air='card'] .who > span { opacity: 0; }
-.stage[data-air] :is(.bill:not(.ship) > :not(.turned, .dice, .throw, .beasts, .worddice, .cups, .who, .hatted, .scene), .turned > :not(.face-up, .coin), .throw > .title, .rolled .big, .dice > .big, .ship > .line, .ship .cargo, .actions > *) { opacity: 0; }
-.stage[data-down] :is(.bill:not(.ship) > :not(.turned, .dice, .throw, .beasts, .worddice, .cups, .who, .hatted, .scene, .pays), .turned > :not(.face-up, .coin), .throw > .title, .rolled .big, .dice > .big, .ship > .line, .ship .cargo, .actions > *) { animation: stamp .18s var(--out); }
+.stage[data-air] :is(.bill:not(.ship) > :not(.turned, .dice, .throw, .beasts, .worddice, .cups, .who, .hatted, .scene, .thing), .turned > :not(.face-up, .coin), .throw > .title, .trail > h1, .rolled .big, .dice > .big, .ship > .line, .ship .cargo, .actions > *) { opacity: 0; }
+.stage[data-down] :is(.bill:not(.ship) > :not(.turned, .dice, .throw, .beasts, .worddice, .cups, .who, .hatted, .scene, .thing, .pays), .turned > :not(.face-up, .coin), .throw > .title, .trail > h1, .rolled .big, .dice > .big, .ship > .line, .ship .cargo, .actions > *) { animation: stamp .18s var(--out); }
 :is(.stage[data-down] .bill, .bill:has(> .blast)) > .pays li { animation: strip .2s calc(var(--nth, 0) * 45ms) var(--out) backwards; }
 .pays li:nth-child(2) { --nth: 1; } .pays li:nth-child(3) { --nth: 2; } .pays li:nth-child(4) { --nth: 3; } .pays li:nth-child(n + 5) { --nth: 4; }
 @keyframes strip { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
@@ -308,6 +331,35 @@
 .blast { transform-origin: 0 60%; animation: slam .2s cubic-bezier(.5, 0, .9, .5) backwards; } @keyframes slam { from { opacity: 0; transform: scale(1.9); } 40% { opacity: 1; } }
 .stage:has(.blast:not([data-dud])) .desk { animation: jolt .36s .18s linear; } @keyframes jolt { 18% { transform: translate(-7px, 4px); } 38% { transform: translate(6px, -3px); } 60% { transform: translate(-3px, 2px); } 80% { transform: translate(2px, -1px); } }
 .blast[data-dud] { animation: drop .3s cubic-bezier(.5, 0, .9, .5) backwards; } @keyframes drop { from { opacity: 0; transform: translateY(-46px) rotate(-7deg); } 78% { opacity: 1; transform: rotate(2deg); } }
+
+/* The answer slip and the two letters lie face down for a beat, then turn. The back is only there while they do. */
+.stage[data-thing='slip'] .slip { animation: turn-up var(--slip) backwards; } .stage[data-thing='slip'] .slip i { animation: back-off var(--slip) step-end; }
+@keyframes turn-up { from, 30% { transform: none; animation-timing-function: ease-in; } 62% { transform: scaleY(.02); animation-timing-function: var(--out); } } @keyframes back-off { from { opacity: 1; } 62%, to { opacity: 0; } }
+.stage[data-thing='letters'] .pair span { animation: turn-over var(--letters) backwards; } .stage[data-thing='letters'] .pair i { animation: back-off var(--letters) step-end; }
+@keyframes turn-over { from, 20% { transform: none; animation-timing-function: ease-in; } 62% { transform: scaleX(.02); animation-timing-function: var(--out); } }
+/* Whoever laughs, the mouth goes. It straightens again if the name was a mistake. */
+.mouth path { transition: transform .32s cubic-bezier(.3, 1.9, .5, 1), stroke .1s; }
+/* The hook comes up out of the bottom of the sheet, a little too far, and what hangs on it swings. */
+.hooked { clip-path: inset(0 -100vw -100vh -100vw); } .stage[data-thing='hook'] .cord { animation: reel var(--hook) backwards; } @keyframes reel { from { transform: translateY(1500px); animation-timing-function: cubic-bezier(.2, .7, .4, 1); } 66% { transform: translateY(-54px); animation-timing-function: ease-in-out; } 86% { transform: translateY(14px); } }
+.stage[data-thing='hook'] .tag { transform-origin: 560px 330px; animation: swing calc(var(--hook) + .3s) ease-in-out backwards; } @keyframes swing { from { transform: rotate(16deg); } 46% { transform: rotate(-12deg); } 66% { transform: rotate(7deg); } 84% { transform: rotate(-3deg); } }
+/* Bars grow one by one to the real number, the red one last. */
+.bar { transform-box: fill-box; transform-origin: 50% 100%; } .stage[data-thing='bars'] .bar { animation: rise .18s var(--at) var(--out) backwards; } @keyframes rise { from { transform: scaleY(0); } }
+/* One finger after another points on. */
+.stage[data-thing='trail'] .trail .finger { animation: show .1s calc(var(--i) * 120ms) backwards; } .stage[data-thing='trail'] .reach { animation: reach .17s calc(var(--i) * 120ms + 50ms) var(--out) backwards; } @keyframes show { from { opacity: 0; } } @keyframes reach { from { transform: scaleX(.1); opacity: 0; } }
+/* All fingers close in on whoever got the most, and pull back if it was a mistake. On the poster beside the game as well. */
+:is(.aim, .hung) .finger { transition: transform .24s calc(var(--i) * 12ms) var(--out); } .aim:not([data-on]) .finger, .stage:has(.chips):not(:has(.chips [aria-pressed='true'])) .hung .finger { transform: translateX(-62px); }
+.aim .name { transform-box: fill-box; transform-origin: 50% 50%; } .aim[data-on] .name { animation: hit .3s var(--out); }
+/* The ??? comes unstuck at one corner and drops off the name. */
+.stage[data-thing='badge'] .badge i { animation: unstick var(--badge) backwards; } @keyframes unstick { from { opacity: 1; transform: none; } 26% { opacity: 1; transform: rotate(5deg); animation-timing-function: cubic-bezier(.6, 0, .9, .6); } 88% { opacity: 1; } to { opacity: 0; transform: translate(-6%, 210%) rotate(24deg); } }
+/* The side with fewer people comes off the rail. */
+.stage[data-thing='camps'] .camps [data-few] { animation: come-off var(--camps) backwards; } @keyframes come-off { from { transform: none; } 38% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 80% { transform: translateY(32px) rotate(-6deg); animation-timing-function: ease-out; } 90% { transform: translateY(20px) rotate(-1.5deg); } }
+/* An envelope drops into its place, and at the count the phone's two after it. */
+.stage[data-thing='ballot'] .falls { animation: post .3s calc(var(--i) * 70ms) backwards; } @keyframes post { from { transform: translateY(-620px) rotate(-18deg); animation-timing-function: cubic-bezier(.5, 0, .9, .7); } 74% { transform: none; animation-timing-function: ease-out; } 87% { transform: translateY(-16px) rotate(2deg); animation-timing-function: ease-in; } }
+/* Night into morning: the moon is down before the sun is up. */
+.stage[data-thing='sky'] .moon { animation: moonset calc(var(--sky) * .55) cubic-bezier(.5, 0, .9, .7) backwards; } @keyframes moonset { from { transform: none; } } .stage[data-thing='sky'] .sun { animation: sunrise calc(var(--sky) * .62) calc(var(--sky) * .38) cubic-bezier(.2, .7, .3, 1) backwards; } @keyframes sunrise { from { transform: translateY(330px); } }
+/* The next question is pulled up from between the three slabs, and the boss is dealt three cards. Both carry their own words, so nothing waits for them. */
+.stage[data-thing='ticket'] .ticket { animation: feed var(--ticket) var(--out); } @keyframes feed { from { transform: translateY(100%); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(0); } }
+.stage[data-thing='deal'] .cards button { animation: dealt .16s calc(var(--nth, 0) * 100ms) var(--out) backwards; } .cards button:nth-child(2) { --nth: 1; } .cards button:nth-child(3) { --nth: 2; } @keyframes dealt { from { opacity: 0; transform: translate(70px, -120px) rotate(9deg); } }
 
 /* The bottle has stopped at somebody. */
 .ring span[data-hit] { animation: hit .32s var(--out); } @keyframes hit { 30% { transform: scale(1.4); } }

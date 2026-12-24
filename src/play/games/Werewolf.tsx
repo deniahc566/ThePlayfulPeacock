@@ -3,6 +3,7 @@ import { present } from '../../engine/house';
 import type { UI } from '../../i18n/ui';
 import { Title } from '../../posters/type';
 import { Private, type Eyes } from '../Private';
+import { Sky } from '../things';
 import { Bill, Btn, Name, Names, PayList, Settle, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -76,6 +77,7 @@ export function werewolfView({ s, ctx, ledger, t, send, onExit, onRestart }: Vie
         body: (
           <Bill key={`${s.phase}-${s.night}`}>
             <Who name={s.phase === 'dawn' ? t.wwMorning(s.night) : t.wwVoted} />
+            {s.phase === 'dawn' && <Sky />}
             <Title class="title">{title}</Title>
             <p class="line">{s.lost ? t.wwQuiet : t.wwSafeBody}</p>
             {s.payers.length > 0 && <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />}

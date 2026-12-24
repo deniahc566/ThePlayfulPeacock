@@ -3,6 +3,7 @@ import type { Call } from '../../engine/call';
 import { present } from '../../engine/house';
 import { Scene } from '../../posters/Scene';
 import { Title } from '../../posters/type';
+import { Pair, Trail } from '../things';
 import { Bill, Btn, NamePicker, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -17,7 +18,7 @@ export function callView({ s, ctx, ledger, t, lang, send }: ViewProps<Call>): Vi
       body: (
         <Bill key={s.turn}>
           <Who name={name} does={t.turnsOver} />
-          {letters ? <p class="side-big" aria-hidden="true">? ?</p> : <Scene slug={s.id} lang={lang} />}
+          {letters ? <Pair /> : <Scene slug={s.id} lang={lang} />}
           <Title class="title">{title}</Title>
           <p class="line">{body}</p>
         </Bill>
@@ -31,7 +32,7 @@ export function callView({ s, ctx, ledger, t, lang, send }: ViewProps<Call>): Vi
     say: `${letters ? `${x}, ${y}` : s.number}. ${body}`,
     body: (
       <Bill key={s.promptId ?? s.number}>
-        <h1 class="side-big">{letters ? `${x} ${y}` : s.number}</h1>
+        {letters ? <Pair up={[x!, y!]} /> : <Trail n={s.number!} />}
         <p class="line">{body}</p>
         <NamePicker ask={letters ? t.tlAsk : t.ffAsk} people={present(ctx.players)} on={s.payers} ledger={ledger} t={t} onTap={(player) => send({ type: 'payer', player })} />
       </Bill>

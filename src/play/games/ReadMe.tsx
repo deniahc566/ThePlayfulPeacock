@@ -1,7 +1,7 @@
 import { decks, find } from '../../data/decks';
 import { readers, type ReadMe } from '../../engine/readme';
-import { Title } from '../../posters/type';
 import { Private, type Eyes } from '../Private';
+import { Slip } from '../things';
 import { Bill, Btn, Name, PayList, Say, Settle, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -44,7 +44,8 @@ export function readMeView({ s, ctx, ledger, t, lang, send }: ViewProps<ReadMe>)
       actions: <><Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn><Btn kind="main" onClick={() => send({ type: 'reveal' })}>{t.rmReveal}</Btn></>,
     };
   }
-  const told = pick(s.questionId, s.answer ?? 'a')?.[lang] ?? '';
+  const side = s.answer ?? 'a';
+  const told = pick(s.questionId, side)?.[lang] ?? '';
   const line = !Object.keys(s.calls).length ? t.noGuess : s.payers[0] === s.turn ? t.rmOpen(name) : '';
   return {
     say: `${name}: ${told}. ${line}`,
@@ -52,7 +53,7 @@ export function readMeView({ s, ctx, ledger, t, lang, send }: ViewProps<ReadMe>)
       <Bill key="told">
         <Who name={name} does={t.rmPicked} />
         <p class="line">{q}</p>
-        <Title class="title">{told}</Title>
+        <Slip side={side} letter={t[side]}>{told}</Slip>
         {line && <p class="line">{line}</p>}
         {s.payers.length > 0 && <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />}
       </Bill>

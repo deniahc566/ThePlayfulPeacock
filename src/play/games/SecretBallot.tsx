@@ -3,6 +3,7 @@ import { decks, find } from '../../data/decks';
 import { HOUSE_VOTES, type Ballot } from '../../engine/ballot';
 import { present } from '../../engine/house';
 import { Private, type Eyes } from '../Private';
+import { Envelopes } from '../things';
 import { Title } from '../../posters/type';
 import { Bill, Btn, PayList, Say } from '../parts';
 import type { View, ViewProps } from './view';
@@ -10,12 +11,13 @@ import type { View, ViewProps } from './view';
 /** The choices live only on this screen until the ballot drops, then only the count goes on. */
 export function BallotVote({ s, ...eyes }: { s: Ballot } & Eyes) {
   const { t, lang, send } = eyes;
-  const max = present(eyes.players).length + HOUSE_VOTES;
+  const voters = present(eyes.players).length;
+  const max = voters + HOUSE_VOTES;
   const [yes, setYes] = useState<boolean | null>(null);
   const [bet, setBet] = useState<number | null>(null);
   const shown = bet ?? Math.round(max / 2);
   return (
-    <Private {...eyes} turn={s.turn} actions={<Btn kind="main" onClick={() => send({ type: 'ballot', yes, bet })}>{t.drop}</Btn>}>
+    <Private {...eyes} turn={s.turn} scene={<Envelopes of={voters} in={s.voted.length} />} actions={<Btn kind="main" onClick={() => send({ type: 'ballot', yes, bet })}>{t.drop}</Btn>}>
       <Say>{find(decks.ballot, s.questionId)?.[lang] ?? ''}</Say>
       <div class="votes" role="group">
         <button type="button" aria-pressed={yes === true} onClick={() => setYes(true)}>{t.yes}</button>
@@ -40,6 +42,7 @@ export function ballotView({ s, ctx, ledger, t, lang, send }: ViewProps<Ballot>)
     body: (
       <Bill key="count">
         <p class="line">{q}</p>
+        <Envelopes of={s.votes} in={s.votes} own={HOUSE_VOTES} />
         <Title class="title huge" size="result">{t.yesCount(s.total!)}</Title>
         <p class="line">{t.outOf(s.votes + HOUSE_VOTES)}</p>
         {s.payers.length ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{Object.keys(s.bets).length ? t.allSame : t.noGuess}</p>}
