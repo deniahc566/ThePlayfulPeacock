@@ -65,6 +65,12 @@ const picture = abs(shareImage(lang, share));
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     {ld && listed && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld(abs)).replace(/</g, '\\u003c')} />}
     {[bigFont, bodyFont, ...(lang === 'vi' ? [bigFontVi, bodyFontVi] : [])].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    {Astro.site && (
+      <script is:inline define:vars={{ home: Astro.site.origin }}>
+        // The site used to live on workers.dev. Send old links on. Previews of pull requests have longer names and stay put.
+        if (/^theplayfulpeacock\.[^.]+\.workers\.dev$/.test(location.hostname) && navigator.onLine) location.replace(home + location.pathname + location.search + location.hash);
+      </script>
+    )}
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
