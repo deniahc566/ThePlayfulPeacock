@@ -35,6 +35,8 @@ function build(): AudioContext {
  */
 export async function wake(): Promise<AudioContext | undefined> {
   if (!on.sound && !on.music) return undefined;
+  // Nobody has touched the page yet, so the answer would be no.
+  if (!ctx && navigator.userActivation?.hasBeenActive === false) return undefined;
   try {
     ctx ??= build();
     const mine = ctx;
@@ -60,17 +62,27 @@ export function setSwitches(next: Switches) {
   on = { ...next };
   if (on.sound) stock().catch(() => {});
   else hush();
+  // Let go of the speaker once the band has faded out.
+  if (!on.sound && !on.music) setTimeout(() => { if (!on.sound && !on.music) ctx?.suspend().catch(() => {}); }, 1500);
 }
+
+/** A dial that is dragged asks for its click sixty times a second. */
+const lately = new Map<Sound, number>();
 
 export function play(sound: Sound, gain = 1, at = 0) {
   if (!on.sound) return;
+  if (!at) {
+    const now = performance.now();
+    if (now - (lately.get(sound) ?? -1e9) < 40) return;
+    lately.set(sound, now);
+  }
   const c = running();
   if (!c) {
     // The tap that asks for this sound is often the one that lets us play at all. Late by a blink is fine, later is not.
     const asked = performance.now();
     void wake().then((ok) => {
       const late = performance.now() - asked;
-      if (ok && late < 400) play(sound, gain, Math.max(0, at - late));
+      if (ok && late < 400) play(sound, gain, Math.max(1, at - late));
     });
     return;
   }

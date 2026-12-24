@@ -8,6 +8,7 @@ import { paperOf, type Paper } from '../posters/ink';
 import { Poster } from '../posters/Poster';
 import { SYMBOL } from '../posters/symbols';
 import { sayAt } from '../posters/type';
+import { LAND, type Thing } from './motion';
 import { briefAt } from './names';
 
 export const reducedMotion = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -22,7 +23,10 @@ export const HOLD_MS = 500;
  * When `hold` changes, taps on the sheet and its buttons are ignored for a moment: the second half of a
  * double tap must not turn over the next person's card, or answer for them.
  */
-export function Stage(props: { slug: string; paper?: Paper; dark?: boolean; top: ComponentChildren; children: ComponentChildren; actions: ComponentChildren; lang: Lang; hold?: string; holdMs?: number }) {
+/** When each thing comes down, for the stylesheet. */
+const TIMES = Object.fromEntries(Object.entries(LAND).map(([k, ms]) => [`--${k}`, `${ms}ms`]));
+
+export function Stage(props: { slug: string; paper?: Paper; dark?: boolean; /** A lamp has just come on over this sheet. */ lamp?: boolean; /** What is in the air. Until it is down, the sheet doesn't say what came out. */ air?: Thing; down?: boolean; top: ComponentChildren; children: ComponentChildren; actions: ComponentChildren; lang: Lang; hold?: string; holdMs?: number }) {
   const paper = props.paper ?? paperOf(props.slug);
   const { hold } = props;
   const since = useMemo(() => (hold === undefined ? 0 : Date.now()), [hold]);
@@ -32,7 +36,7 @@ export function Stage(props: { slug: string; paper?: Paper; dark?: boolean; top:
     e.preventDefault();
   };
   return (
-    <main class="stage" data-paper={paper} data-dark={props.dark ? '' : undefined}>
+    <main class="stage" data-paper={paper} data-dark={props.dark ? '' : undefined} data-lamp={props.lamp ? '' : undefined} data-air={props.down ? undefined : props.air} data-down={props.down ? props.air : undefined} style={TIMES}>
       <aside class="hung" aria-hidden="true"><Poster g={gameById(props.slug as GameId)} lang={props.lang} /></aside>
       <div class="desk">
         <header class="top">{props.top}</header>
@@ -61,7 +65,48 @@ export const CardFace = ({ card }: { card: PlayingCard }) => (
     <rect width="150" height="210" fill="var(--bright)" />
     <text x="75" y="122" text-anchor="middle">{RANK[card.rank]}</text>
     <path d={SUITS[card.suit]} transform="translate(51 140) scale(2)" fill="currentColor" />
+    {/* Only seen while the card is being turned over. */}
+    <g class="back"><rect width="150" height="210" fill="var(--bright)" /><path d="M10 10H140V200H10ZM75 40L118 105L75 170L32 105Z" fill="var(--night)" fill-rule="evenodd" /></g>
   </svg>
+);
+/** Heads has the peacock's card on it, tails is struck with lines. */
+export const Coin = ({ heads }: { heads: boolean }) => (
+  <svg class="coin" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="48" fill="var(--amber)" />
+    <circle cx="50" cy="50" r="39" fill="none" stroke="var(--night)" stroke-width="3" />
+    {heads ? <path d="M50 24C61 33 66 42 65 51C64 60 57 64 50 64C43 64 36 60 35 51C34 42 39 33 50 24ZM42 70H58V76H42Z" fill="var(--night)" /> : <path d="M34 34H66M29 45H71M29 56H71M34 67H66" stroke="var(--night)" stroke-width="5" />}
+  </svg>
+);
+/** What stands over the dice until somebody lifts it. Only seen in that moment. */
+export const Lid = ({ of }: { of: 'bowl' | 'cup' }) => (of === 'bowl' ? (
+  <svg class="lid" viewBox="0 0 296 170" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M112 0H184L190 16H106Z" fill="var(--teal)" />
+    <path d="M0 170V104C4 36 62 12 148 12C234 12 292 36 296 104V170Z" fill="var(--bright)" />
+    <path d="M0 148H296V170H0ZM0 122H296V132H0Z" fill="var(--teal)" />
+  </svg>
+) : (
+  <svg class="lid" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M9 0H191L200 120H0Z" fill="var(--ink)" />
+    <path d="M2 98H198L199 110H1Z" fill="var(--sheet)" />
+  </svg>
+));
+/** The water round: a glass that fills. The only drink this site ever draws being poured. */
+export const Glass = () => (
+  <svg class="pour" viewBox="0 0 120 150" aria-hidden="true">
+    <clipPath id="glass"><path d="M12 8H108L96 142H24Z" /></clipPath>
+    <g clip-path="url(#glass)"><rect class="water" x="0" y="34" width="120" height="120" fill="var(--key)" /></g>
+    <path d="M12 8L24 142H96L108 8" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linejoin="miter" />
+  </svg>
+);
+
+/** Sound is off until somebody asks for it, so the way to ask is always in sight. One tap also silences everything. */
+export const SoundChip = ({ t, on, onTap }: { t: UI; on: boolean; onTap: () => void }) => (
+  <button type="button" class="chip ear" aria-label={t.ear} aria-pressed={on} onClick={onTap}>
+    <svg viewBox="0 0 28 24" aria-hidden="true">
+      <path d="M2 8H7L14 2V22L7 16H2Z" fill="currentColor" />
+      <path d={on ? 'M18 8Q20.5 12 18 16M22 4.5Q27 12 22 19.5' : 'M18 8.5 25 15.5M25 8.5 18 15.5'} fill="none" stroke="currentColor" stroke-width="2.5" />
+    </svg>
+  </button>
 );
 
 export function Btn(props: { kind?: 'main' | 'plain'; onClick: () => void; children: ComponentChildren; id?: string; disabled?: boolean }) {

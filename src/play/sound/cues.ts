@@ -21,9 +21,10 @@ const cue = (sound: Sound, at = 0, gain?: number): Cue => (gain === undefined ? 
 export function cues(m: Move, was: Round, now: Round, still = false): Cue[] {
   // The water round comes in over whatever ended the turn. It gets the warmest sound of the lot.
   if (now.water && !was.water) return [cue('pour')];
-  const thing = throws(m, now);
-  if (still && thing) return thing === 'wheel' || thing === 'bottle' || thing === 'coin' ? [cue('stamp')] : heard(m, was, now).filter((c) => c.at === 0);
-  return heard(m, was, now);
+  const list = heard(m, was, now);
+  if (!still || !throws(m, now)) return list;
+  // For people who ask for less motion nothing flies, so there is nothing to wait for: what came out is heard at once.
+  return m.type === 'spin' ? [cue('stamp')] : list.filter((_, i) => !i || i === list.length - 1).map((c) => ({ ...c, at: c.at && 90 }));
 }
 
 /** The thing that is in the air after this move, if any. The answer is printed once it has landed. */
@@ -98,7 +99,7 @@ function heard(m: Move, was: Round, now: Round): Cue[] {
 
     // The race: a card, then a horse takes a step
     case 'run': return m.on ? [cue('bell')] : [cue('page')];
-    case 'step': return b.id === 'horse-race' && b.phase === 'won' ? [cue('hoof'), cue('hoof', 110), cue('bell', 260)] : [cue('hoof'), cue('hoof', 130, 0.8)];
+    case 'step': return b.id === 'horse-race' && b.phase === 'won' ? [cue('card', 0, 0.6), cue('hoof', LAND.card), cue('hoof', LAND.card + 130), cue('bell', LAND.card + 260)] : [cue('card', 0, 0.6), cue('hoof', LAND.card), cue('hoof', LAND.card + 130, 0.8)];
 
     // Closing time: the lights go, and a lamp comes back on over whoever holds the phone.
     case 'open': return [cue('lamp')];

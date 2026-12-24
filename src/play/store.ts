@@ -3,7 +3,10 @@ import type { Lang, LimitTag, Payment, Player } from '../engine/types';
 
 export interface Settings {
   lang: Lang;
+  /** Three switches, all off until somebody asks. */
   sound: boolean;
+  music: boolean;
+  buzz: boolean;
   slow: boolean;
 }
 

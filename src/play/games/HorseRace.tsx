@@ -75,9 +75,9 @@ export function horseView({ s, ctx, ledger, t, send, paused, slow }: ViewProps<H
   return {
     say: won ? title : '',
     body: (
-      <Bill key={won ? 'won' : 'race'}>
+      <Bill key="race">
         {/* The race is announced once, not once a second. */}
-        <div class={s.card ? 'turned low' : 'turned bare'}>{s.card && <CardFace card={s.card} />}<Title class="title">{title}</Title></div>
+        <div key={s.card ? `${s.card.rank}${s.card.suit}` : 'off'} class={s.card ? 'turned low' : 'turned bare'}>{s.card && <CardFace card={s.card} />}<Title class="title">{title}</Title></div>
         {won && !s.givers.length && <p class="line">{t.horseNone}</p>}
         <ul class="lanes" aria-label={LANES.map((x) => `${t.suits[x]} ${s.at[x]}/${FINISH}`).join(', ')}>
           {LANES.map((suit) => <li key={suit} data-suit={suit}><span style={{ width: `${((s.at[suit] + 1) / (FINISH + 1)) * 100}%` }}><SuitMark suit={suit} /></span></li>)}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import './fonts.css';
 import '../styles/base.css';
 import './play.css';
@@ -10,7 +10,8 @@ import { nav, playUrl, url } from '../site/nav';
 import { present } from '../engine/house';
 import { tidy } from './names';
 import { CoatCheck } from './Setup';
-import { enableSound } from './sound';
+import { encore, setTune } from './sound/band';
+import { doze, play, setSwitches, wake } from './sound/engine';
 import { loadPlayers, loadRound, loadSettings, saveDoor, savePlayers, saveRound, saveSettings, seatedTonight, takeSeats, type Settings } from './store';
 import { Table } from './Table';
 import { blank } from './TableSheet';
@@ -26,7 +27,7 @@ function ask() {
 
 export default function App({ lang }: { lang: Lang }) {
   const [want] = useState(ask);
-  const [settings, setSettings] = useState<Settings>(() => ({ sound: false, slow: false, ...loadSettings(), lang }));
+  const [settings, setSettings] = useState<Settings>(() => ({ sound: false, music: false, buzz: false, slow: false, ...loadSettings(), lang }));
   const [players, setPlayers] = useState<Player[]>(() => {
     const known = loadPlayers();
     // On a new night everybody on the list is asked again; tonight, whoever left stays away.
@@ -48,14 +49,29 @@ export default function App({ lang }: { lang: Lang }) {
     // Each language has its own address, so a shared link opens in the right one.
     if (settings.lang !== lang) nav.replace(want.id ? playUrl(settings.lang, want.id) : url(settings.lang, 'play'));
   }, [settings]);
-  // A saved "on" needs one tap before the browser allows audio.
+  // The band plays for the kind of game on the table. Before one is chosen it plays what suits people talking.
+  const mood = want.id ? gameById(want.id).mood : 'talk';
+  const asked = useRef(false);
   useEffect(() => {
-    if (!settings.sound) return;
-    enableSound();
-    const once = () => enableSound();
-    addEventListener('pointerdown', once, { once: true });
-    return () => removeEventListener('pointerdown', once);
-  }, [settings.sound]);
+    setSwitches(settings);
+    void setTune(settings.music ? mood : undefined);
+    // Switched on just now, not remembered from last night: a card says that it works and how loud the phone is.
+    if (settings.sound && asked.current) play('card', 1, 60);
+    asked.current = true;
+  }, [settings.sound, settings.music, settings.buzz]);
+  // Browsers allow sound from the first real tap on, and phones take it away when they are put down or somebody calls.
+  useEffect(() => {
+    const tap = () => { void wake(); encore(); };
+    const away = () => (document.visibilityState === 'hidden' ? doze() : tap());
+    addEventListener('click', tap, true);
+    addEventListener('keydown', tap, true);
+    document.addEventListener('visibilitychange', away);
+    return () => {
+      removeEventListener('click', tap, true);
+      removeEventListener('keydown', tap, true);
+      document.removeEventListener('visibilitychange', away);
+    };
+  }, []);
 
   const home = () => nav.go(url(settings.lang, 'games'));
   if (!want.id || !seated) {

@@ -7,9 +7,9 @@ import { Bill, Btn, Names, PayList, Settle, Who, nameOf } from '../parts';
 import { Die } from './ShipCrew';
 import type { View, ViewProps } from './view';
 
-const Pair = ({ dice, sum, n = 2 }: { dice: number[]; sum?: boolean; n?: number }) => (
+const Pair = ({ dice, sum, n = 2, lie }: { dice: number[]; sum?: boolean; n?: number; /** These were thrown a while ago. */ lie?: boolean }) => (
   <div class="dice">
-    {Array.from({ length: n }, (_, i) => <Die key={`${i}-${dice[i]}`} v={dice[i]} ghost={!dice[i]} tumble={!!dice[i]} i={i} />)}
+    {Array.from({ length: n }, (_, i) => <Die key={`${i}-${dice[i]}`} v={dice[i]} ghost={!dice[i]} tumble={!!dice[i] && !lie} i={i} />)}
     {sum && <b class="big">{dice[0]! + dice[1]!}</b>}
   </div>
 );
@@ -37,7 +37,7 @@ export function threeManView({ s, ctx, ledger, t, lang, send, onExit, onRestart 
     case 'hatted':
       return sheet('hatted', t.hatIs(man), <><Pair dice={s.dice} n={1} /><p class="line">{t.hatIsHelp}</p></>, <Settle due={false} t={t} send={send} next={t.onward} />);
     case 'roll':
-      return sheet(`roll-${s.turn}`, name, <><Pair dice={s.dice} />{hat}</>, roll(t.rollTwo), man, t.hatOn);
+      return sheet(`roll-${s.turn}`, name, <><Pair dice={s.dice} lie />{hat}</>, roll(t.rollTwo), man, t.hatOn);
     case 'result': {
       const double = s.dice[0] === s.dice[1];
       const lines = s.why.map((w) => t.threeWhy[w.for]);
@@ -56,7 +56,7 @@ export function threeManView({ s, ctx, ledger, t, lang, send, onExit, onRestart 
       };
     }
     case 'pass':
-      return sheet('pass', t.doubleAsk, <><Pair dice={s.dice} /><p class="line">{t.doubleHelp(name)}</p><Names ask={t.doubleAsk} people={others(s.turn)} onTap={(player) => send({ type: 'hand', player })} /></>, <Btn onClick={() => send({ type: 'skip' })}>{t.noOne}</Btn>, name, t.rollsDice);
+      return sheet('pass', t.doubleAsk, <><Pair dice={s.dice} lie /><p class="line">{t.doubleHelp(name)}</p><Names ask={t.doubleAsk} people={others(s.turn)} onTap={(player) => send({ type: 'hand', player })} /></>, <Btn onClick={() => send({ type: 'skip' })}>{t.noOne}</Btn>, name, t.rollsDice);
     case 'double': {
       const mark = nameOf(ctx.players, s.mark);
       return sheet('double', t.doubleTurn(mark), <><Pair dice={[]} /><p class="line">{t.doubleHelp(name)}</p></>, roll(t.rollTwo), mark, t.turn);

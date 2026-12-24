@@ -62,7 +62,7 @@ export function shipView({ s, ctx, ledger, t, send }: ViewProps<Ship>): View {
         <Title class="title">{name}</Title>
         <p class="line">{status}</p>
         <ul class="berths">
-          {CREW.map((v, i) => <li key={v} data-aboard={s.aboard > i ? '' : undefined}><b aria-hidden="true">{v}</b><span>{t.shipSlots[i]}</span><Die v={v} ghost={s.aboard <= i} /></li>)}
+          {CREW.map((v, i) => <li key={v} data-aboard={s.aboard > i ? '' : undefined}><b aria-hidden="true">{v}</b><span>{t.shipSlots[i]}</span><Die key={s.aboard > i ? 'in' : 'out'} v={v} ghost={s.aboard <= i} /></li>)}
         </ul>
         <div class="sea">
           <div class="loose">

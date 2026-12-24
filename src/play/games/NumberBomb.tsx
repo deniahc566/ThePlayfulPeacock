@@ -8,7 +8,7 @@ export function bombView({ s, ctx, ledger, t, send }: ViewProps<Bomb>): View {
   if (s.phase === 'boom' && !s.payers.length) {
     return {
       say: `${t.dud}. ${t.nobody}`,
-      body: <Bill key="dud"><p class="blast">{s.secret}</p><Title class="title">{t.dud}</Title><p class="line">{t.nobody}</p></Bill>,
+      body: <Bill key="dud"><p class="blast" data-dud>{s.secret}</p><Title class="title">{t.dud}</Title><p class="line">{t.nobody}</p></Bill>,
       actions: <Btn kind="main" onClick={() => send({ type: 'settle' })}>{t.nextRound}</Btn>,
     };
   }
@@ -39,13 +39,13 @@ export function bombView({ s, ctx, ledger, t, send }: ViewProps<Bomb>): View {
         <p class="line">{s.last ? t.lastSaid(nameOf(ctx.players, s.last.by), s.last.n) : t.bombAsk}</p>
         {/* The two ends squeeze towards the number in the middle, as on the poster. */}
         <div class="squeeze" role="group" aria-label={t.range(s.low, s.high)}>
-          <b>{s.low}</b>
+          <b data-new={s.last && s.last.n < s.secret ? '' : undefined}>{s.low}</b>
           <div class="dial">
             <button type="button" onClick={() => aim(s.aim - 1)} disabled={s.aim <= s.low} aria-label={t.less}>−</button>
             <output>{s.aim}</output>
             <button type="button" onClick={() => aim(s.aim + 1)} disabled={s.aim >= s.high} aria-label={t.more}>+</button>
           </div>
-          <b>{s.high}</b>
+          <b data-new={s.last && s.last.n > s.secret ? '' : undefined}>{s.high}</b>
         </div>
         {/* Slider for the big jumps, buttons for the last few numbers. */}
         <input class="slide" type="range" min={s.low} max={s.high} value={s.aim} aria-label={t.bombAsk} onInput={(e) => aim(Number(e.currentTarget.value))} />

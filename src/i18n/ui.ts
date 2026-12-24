@@ -17,7 +17,7 @@ const en = {
   exit: 'Exit', holdExit: 'Hold to leave', undo: 'Undo', tableBtn: 'Table', close: 'Close', next: 'Next',
   leaveGame: 'Leave this game', turn: 'turn', dealer: 'dealing', skip: 'Skip', done: 'Done',
   howTo: 'How it works', houseRules: 'House rules', settings: 'Settings', whoHere: 'At the table',
-  sound: 'Sound', slow: 'Slower clocks', language: 'Language', on: 'On', off: 'Off',
+  ear: 'Sound', sound: 'Sound effects', music: 'Background music', buzz: 'Vibration', silent: 'Hearing nothing? Check that the iPhone isn’t on silent.', slow: 'Slower clocks', language: 'Language', on: 'On', off: 'Off',
   hr: [
     'Drinking is optional. Water counts as a sip, every time.',
     'Skip is free. Nobody owes a reason.',
@@ -148,7 +148,7 @@ const vi: typeof en = {
   exit: 'Thoát', holdExit: 'Giữ để thoát', undo: 'Hoàn tác', tableBtn: 'Bàn', close: 'Đóng', next: 'Tiếp',
   leaveGame: 'Rời trò này', turn: 'tới lượt', dealer: 'cầm cái', skip: 'Bỏ qua', done: 'Xong',
   howTo: 'Cách chơi', houseRules: 'Luật nhà', settings: 'Cài đặt', whoHere: 'Trong bàn',
-  sound: 'Âm thanh', slow: 'Đồng hồ chậm', language: 'Ngôn ngữ', on: 'Bật', off: 'Tắt',
+  ear: 'Âm thanh', sound: 'Tiếng động', music: 'Nhạc nền', buzz: 'Rung', silent: 'Không nghe gì thì xem iPhone có đang để im lặng không.', slow: 'Đồng hồ chậm', language: 'Ngôn ngữ', on: 'Bật', off: 'Tắt',
   hr: [
     'Uống hay không tùy bạn. Nước lọc cũng tính là một ngụm.',
     'Muốn bỏ qua thì bỏ, khỏi giải thích.',

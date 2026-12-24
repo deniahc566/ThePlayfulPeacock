@@ -31,11 +31,17 @@ export const LangPicker = ({ t, s, set, name }: { t: UI; s: Settings; set: (s: S
 );
 
 export function SettingsRows({ t, s, set }: { t: UI; s: Settings; set: (s: Settings) => void }) {
+  // What this phone can do is only known once the page is running on it.
+  const [can, setCan] = useState({ buzz: false, silent: false });
+  useEffect(() => setCan({ buzz: 'vibrate' in navigator && matchMedia('(pointer: coarse)').matches, silent: /iP(hone|od|ad)/.test(navigator.userAgent) }), []);
+  const rows = (['sound', 'music', 'buzz', 'slow'] as const).filter((k) => k !== 'buzz' || can.buzz);
   return (
-    <div class="settings">
-      <label><span>{t.sound}</span><input type="checkbox" role="switch" checked={s.sound} onChange={() => set({ ...s, sound: !s.sound })} /></label>
-      <label><span>{t.slow}</span><input type="checkbox" role="switch" checked={s.slow} onChange={() => set({ ...s, slow: !s.slow })} /></label>
-    </div>
+    <>
+      <div class="settings">
+        {rows.map((k) => <label key={k}><span>{t[k]}</span><input type="checkbox" role="switch" checked={s[k]} onChange={() => set({ ...s, [k]: !s[k] })} /></label>)}
+      </div>
+      {can.silent && (s.sound || s.music) && <p class="fine hush">{t.silent}</p>}
+    </>
   );
 }
 
