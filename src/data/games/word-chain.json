@@ -5,6 +5,7 @@
     "vi": "Nối từ"
   },
   "room": "bar",
+  "mood": "quick",
   "hook": {
     "en": "Your word starts where the last one ended.",
     "vi": "Lấy chữ cuối của người trước làm chữ đầu của mình."

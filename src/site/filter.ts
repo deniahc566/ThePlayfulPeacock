@@ -1,4 +1,5 @@
-import { onPhone, type GameInfo, type Kit, type Room } from '../data';
+import { onPhone, type GameInfo, type Kit, type Mood, type Room } from '../data';
+import { MOODS } from '../data/mood';
 import type { Lang } from '../engine/types';
 
 export interface Filters {
@@ -12,6 +13,7 @@ export interface Filters {
   /** At most a few sips a game. */
   light: boolean;
   room?: Room;
+  mood?: Mood;
 }
 export const NONE: Filters = { q: '', kit: [], lv: [], light: false };
 
@@ -34,6 +36,7 @@ export function parse(query: string): Filters {
     lv: [1, 2, 3, 4, 5].filter((l) => list('lv').includes(String(l))),
     light: p.get('light') === '1',
     room: ROOMS.includes(room) ? room : undefined,
+    mood: MOODS.find((x) => x === p.get('mood')),
   };
 }
 
@@ -46,6 +49,7 @@ export function serialize(f: Filters): string {
   if (f.lv.length) out.push(`lv=${f.lv.join(',')}`);
   if (f.light) out.push('light=1');
   if (f.room) out.push(`room=${f.room}`);
+  if (f.mood) out.push(`mood=${f.mood}`);
   return out.length ? `?${out.join('&')}` : '';
 }
 
@@ -84,6 +88,7 @@ export function matches(g: GameInfo, f: Filters): boolean {
   if (f.lv.length && !f.lv.includes(g.spice)) return false;
   if (f.light && g.drinkLevel > 1) return false;
   if (f.room && g.room !== f.room) return false;
+  if (f.mood && g.mood !== f.mood) return false;
   const typed = wordsOf(f.q);
   if (!typed.length || wantsSoft(f.q)) return true;
   const h = haystack(g);
@@ -109,5 +114,6 @@ export function parts(f: Filters): { key: keyof Filters; without: Filters }[] {
   if (f.lv.length) out.push({ key: 'lv', without: { ...f, lv: [] } });
   if (f.light) out.push({ key: 'light', without: { ...f, light: false } });
   if (f.room) out.push({ key: 'room', without: { ...f, room: undefined } });
+  if (f.mood) out.push({ key: 'mood', without: { ...f, mood: undefined } });
   return out;
 }

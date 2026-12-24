@@ -2,10 +2,13 @@ import type { GameId, Text } from '../engine/types';
 
 export type Kit = 'phone' | 'cards' | 'dice' | 'cups' | 'hands';
 export type Room = 'bar' | 'card-room' | 'back-room';
+/** What the table is in the mood for: telling on each other, luck, bluffing, quick hands or the Back Room. */
+export type Mood = 'talk' | 'luck' | 'bluff' | 'quick' | 'brave';
 export interface GameInfo {
   slug: string;
   name: Text;
   room: Room;
+  mood: Mood;
   hook: Text;
   minPlayers: number;
   maxPlayers: number;

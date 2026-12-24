@@ -3,72 +3,86 @@ import wallEn from '../assets/art/wall-en.webp?url';
 import wallVi from '../assets/art/wall-vi.webp?url';
 import wallTallEn from '../assets/art/wall-tall-en.webp?url';
 import wallTallVi from '../assets/art/wall-tall-vi.webp?url';
-import { everything, gameById, games, type GameInfo, type Kit, type Room } from '../data';
+import { everything, gameById, games, onPhone, type GameInfo, type Mood } from '../data';
 import type { GameId, Lang } from '../engine/types';
 import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
 import { loadPlayers, loadRound } from '../play/store';
 import { Poster } from '../posters/Poster';
-import { Crop } from '../posters/Crop';
 import { Title } from '../posters/type';
-import { Frame, Hung } from './bits';
+import { Frame } from './bits';
 import { nav, playUrl, url } from './nav';
+import { BY_MOOD, FIRST, MOODS, moodText } from '../data/mood';
+import { Row } from './Row';
 
 /** Levels 1-3 that fit the table. The Back Room is never dealt by chance. */
 export const dealable = (n: number, not?: string): GameInfo[] => games.filter((g) => g.spice <= 3 && n >= g.minPlayers && n <= g.maxPlayers && g.slug !== not);
 
-/** Say how many you are, get a poster pulled off the wall. */
+type Real = 'cards' | 'dice' | 'cups';
+const REAL: Real[] = ['cards', 'dice', 'cups'];
+
+/** Three games to start with, one of them in front. How many you are and what you feel like only change which three. */
 function Deal({ lang }: { lang: Lang }) {
   const s = site[lang];
+  const m = moodText[lang];
   const [n, setN] = useState(5);
-  const [g, setG] = useState<GameInfo>();
+  const [mood, setMood] = useState<Mood>();
+  const [have, setHave] = useState<Real[]>([]);
+  const [at, setAt] = useState(0);
   useEffect(() => {
     const here = loadPlayers()?.filter((p) => !p.away).length;
-    if (here) setN(Math.min(here, 12));
+    if (here) setN(Math.min(here, 18));
   }, []);
-  const deal = () => {
-    const from = dealable(n, g?.slug);
-    setG(from[Math.floor(Math.random() * from.length)]);
-  };
-  const count = (to: number) => {
-    setN(to);
-    setG(undefined);
-  };
+  const seats = (g: GameInfo) => n >= g.minPlayers && n <= g.maxPlayers;
+  // Nothing picked: whatever needs only the phone or bare hands. Something picked: the games that use it, on the phone or for real.
+  const usable = REAL.filter((k) => everything.some((g) => g.kit === k && g.spice <= 3 && seats(g)));
+  const using = have.filter((k) => usable.includes(k));
+  const fitting = (slugs: string[]) =>
+    slugs.map((x) => everything.find((g) => g.slug === x)!).filter((g) => seats(g) && (using.length ? using.includes(g.kit as Real) : onPhone(g) || g.kit === 'hands'));
+  const moods = MOODS.filter((k) => fitting(BY_MOOD[k]).length > 0);
+  const now = mood && moods.includes(mood) ? mood : undefined;
+  const mild = [...dealable(n), ...(using.length ? everything.filter((g) => g.spice <= 3) : [])].map((g) => g.slug);
+  const fits = fitting(now ? BY_MOOD[now] : [...new Set([...FIRST, ...mild])]);
+  // In threes to the end of the list, so nothing comes round again before everything has been seen.
+  const from = at < fits.length ? at : 0;
+  const [lead, ...rest] = fits.slice(from, from + 3);
+  const count = (to: number) => { setN(to); setAt(0); };
+  const pick = (k?: Mood) => { setMood(k); setAt(0); };
+  const have1 = (k: Real) => { setHave(using.includes(k) ? using.filter((x) => x !== k) : [...using, k]); setAt(0); };
+  const needs = (g: GameInfo) => (!g.props.length || (onPhone(g) && !using.length) ? m.ready : onPhone(g) ? `${s.phoneOr[g.kit as Real].toLocaleLowerCase()}.` : m.bring(g.props.map((x) => x[lang]).join(', ')));
   return (
     <div class="deal" data-paper="cream">
       <div class="counter">
         <p>{s.howMany}</p>
         <button type="button" aria-label={s.fewer} disabled={n <= 2} onClick={() => count(n - 1)}>−</button>
         <output>{n}</output>
-        <button type="button" aria-label={s.moreP} disabled={n >= 12} onClick={() => count(n + 1)}>+</button>
+        <button type="button" aria-label={s.moreP} disabled={n >= 18} onClick={() => count(n + 1)}>+</button>
       </div>
-      <div class="dealt-game" aria-live="polite">
-        {g && (
-          <div class="paper stamped" key={g.slug}>
-            <Poster g={g} lang={lang} />
-            <div><h2 class="title">{g.name[lang]}</h2><p>{g.hook[lang]}</p></div>
-          </div>
-        )}
+      <div class="have" role="group" aria-label={s.kitAsk}>
+        <p>{s.kitAsk}</p>
+        {REAL.map((k) => <button key={k} type="button" aria-pressed={using.includes(k)} disabled={!usable.includes(k)} onClick={() => have1(k)}>{s.kitShort[k]}</button>)}
       </div>
+      <div class="moods" role="group" aria-label={m.ask}>
+        <button type="button" aria-pressed={!now} onClick={() => pick()}>{m.any}</button>
+        {moods.map((k) => <button key={k} type="button" data-mood={k} aria-pressed={now === k} onClick={() => pick(k)}>{m[k][0]}</button>)}
+      </div>
+      {lead && (
+        <div class="lead-game stamped" key={lead.slug}>
+          <a href={url(lang, 'games', lead.slug)}><Poster g={lead} lang={lang} />
+            <span><b class="title">{lead.name[lang]}</b><span>{lead.hook[lang]}</span><em>{m.round(lead.minutes)}{needs(lead)}</em></span></a>
+          {onPhone(lead) ? <a class="btn main" href={playUrl(lang, lead.slug, n)}>{s.playThis}</a> : <a class="btn main" href={url(lang, 'games', lead.slug)}>{m.seeRules}</a>}
+        </div>
+      )}
+      {rest.length > 0 && <ul class="others">{rest.map((g) => <li key={g.slug}><Row g={g} lang={lang} real={using.length > 0} /></li>)}</ul>}
       <div class="deal-actions">
-        {g ? (
-          <>
-            <button type="button" class="btn plain" onClick={deal}>{s.another}</button>
-            <a class="btn main" href={playUrl(lang, g.slug, n)}>{s.playThis}</a>
-          </>
-        ) : (
-          <button type="button" class="btn main" onClick={deal}>{s.deal}</button>
-        )}
+        {fits.length > 3 && <button type="button" class="btn plain" onClick={() => setAt(from + 3 < fits.length ? from + 3 : 0)}>{m.other}</button>}
+        <a class="btn plain" href={url(lang, 'games')}>{m.all(everything.length)}</a>
       </div>
-      <a class="btn main to-back" href={`${url(lang, 'games')}?room=back-room`}>{s.backIn}</a>
     </div>
   );
 }
 
-const TOOL = { cards: ['xi-dach', '20 253 860 642'], dice: ['liars-dice', '40 860 340 255'], cups: ['flip-cup', '40 400 820 615'], hands: ['five-fingers', '36 186 480 360'] } as const;
 const HOW = ['amber', 'sage', 'red'] as const;
-/** What each row of the props index is printed on when somebody points at it. */
-const KIT_PAPER: Record<Exclude<Kit, 'phone'>, string> = { cards: 'red', dice: 'amber', cups: 'teal', hands: 'rose' };
 
 export default function Home({ lang }: { lang: Lang }) {
   const s = site[lang];
@@ -79,15 +93,7 @@ export default function Home({ lang }: { lang: Lang }) {
     if (r) setLeft(gameById(r.game.id as GameId));
   }, []);
 
-  const inRoom = (r: Room) => games.filter((g) => g.room === r);
-  const Head = ({ r }: { r: Room }) => (
-    <header>
-      <Title as="h2">{s.rooms[r].name}</Title>
-      <p>{s.rooms[r].line}</p>
-    </header>
-  );
   const forTwo = everything.filter((g) => g.minPlayers <= 2);
-  const table: Exclude<Kit, 'phone'>[] = ['cards', 'dice', 'cups', 'hands'];
   const [wide, tall] = lang === 'vi' ? [wallVi, wallTallVi] : [wallEn, wallTallEn];
 
   return (
@@ -114,28 +120,6 @@ export default function Home({ lang }: { lang: Lang }) {
       <section class="how" aria-labelledby="how">
         <h2 id="how" class="sr">{s.howH}</h2>
         <ol>{s.how.map(([what, more], i) => <li key={what} class="paper" data-paper={HOW[i]}><Title as="h3" size="sub">{what!}</Title><p>{more}</p></li>)}</ol>
-      </section>
-
-      {(['bar', 'card-room'] as const).map((r) => (
-        <section key={r} class="room-row" data-room={r}>
-          <Head r={r} />
-          <ul class="wall-grid">{inRoom(r).map((g, i, all) => <li key={g.slug}><Hung g={g} lang={lang} as="h3" hook={i === 0 && all.length % 2 === 1} /></li>)}</ul>
-        </section>
-      ))}
-
-      <section class="back paper" data-paper="plum">
-        <Head r="back-room" />
-        <ul class="peek" aria-hidden="true">{inRoom('back-room').map((g) => <li key={g.slug}><Crop slug={g.slug} lang={lang} box="0 0 900 1200" /></li>)}</ul>
-        <p><a class="btn main" href={`${url(lang, 'games')}?room=back-room`}>{s.backGo(inRoom('back-room').length)}</a></p>
-      </section>
-
-      <section class="on-table">
-        <header><Title as="h2">{s.kitAsk}</Title><p>{s.kitLine}</p></header>
-        <ul>
-          {table.map((k) => (
-            <li key={k} data-paper={KIT_PAPER[k]}><a href={`${url(lang, 'games')}?kit=${k}`}><Crop slug={TOOL[k][0]} lang={lang} box={TOOL[k][1]} /><b>{s.kit[k]}</b><span>{s.count(everything.filter((g) => g.kit === k).length)}</span></a></li>
-          ))}
-        </ul>
       </section>
 
       <section class="house paper" data-paper="cream" id="house-rules">

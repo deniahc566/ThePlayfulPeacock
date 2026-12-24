@@ -88,7 +88,8 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 - Nút trên các trang cao 56px. Nút khi chơi cao 60px, trên máy thấp 58px. Nút nằm trong lề trang, cách nhau 8px.
 - Nút chính đổ màu, nút còn lại chỉ có viền. "Bỏ qua" luôn to bằng nút chính. Có ba lối ra thì ba nút nằm cạnh nhau, rộng bằng nhau.
 - Hàng nút dưới cùng của màn chơi không quá một phần mười chiều cao màn hình.
-- Nút "Dám chơi lớn không?" ở đầu trang chủ dẫn vào Phòng trong. Nút này to bằng nút "Chọn giúp một trò", cùng kiểu đổ màu nhưng in màu mận của Phòng trong.
+- Khối chọn trò ở đầu trang chủ bày sẵn ba trò, một trò nổi hơn và có nút chơi. Số người, "Trên bàn có gì?" và kiểu chơi chỉ để đổi ba trò đó. Lối vào Phòng trong là kiểu "Dám chơi lớn".
+- Nút chơi của trò đầu tiên phải nằm trong màn đầu trên máy 360 x 740.
 - Ô chọn: viền 2px, chọn rồi thì đổ đầy mực. Không chỉ dựa vào màu, luôn có `aria-pressed` hoặc nút radio thật.
 - Vùng bấm nhỏ nhất 48px.
 
@@ -106,7 +107,7 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 - Gạch đỏ trên chữ "chưa" ở Tôi chưa từng chỉ hiện khi đã có người nhận là từng.
 - "Uống nước lọc cũng được" chỉ hiện khi có người phải trả.
 - Máy tính: nội dung nằm trong 1200px, cột chữ không quá 640px. Áp phích treo bên trái, việc cần làm bên phải, cùng một loại giấy.
-- Danh mục: áp phích xếp lưới đều. Dưới mỗi tờ luôn có tên, câu tóm tắt, số người, thời gian. Hình gợi luật, chữ nói chắc.
+- Danh mục chia theo năm kiểu chơi, mỗi kiểu hiện ba trò trước. Mở một kiểu hoặc tìm theo tên thì áp phích xếp lưới đều. Dưới mỗi tờ luôn có tên, câu tóm tắt, số người, thời gian. Hình gợi luật, chữ nói chắc.
 - Con công trên bảng hiệu là logo phóng to: thân tôn sơn, đeo nơ đỏ, sáu lá bài làm đuôi, viền ống neon. Ánh sáng nào trong cảnh cũng phải có đèn thật chiếu ra, không có vệt sáng lơ lửng.
 - Bảng hiệu neon chỉ là cảnh. Trên máy tính, chữ của trang nằm ở phần tường tối bên trái, không đè lên đèn. Trên điện thoại, chữ neon hiện trọn vẹn và luôn có một hàng áp phích ngay dưới bảng hiệu.
 

@@ -5,6 +5,7 @@
     "vi": "3-6-9"
   },
   "room": "bar",
+  "mood": "quick",
   "hook": {
     "en": "Count. Except when you mustn’t.",
     "vi": "Tới số có 3, 6, 9 thì vỗ tay, đừng nói."

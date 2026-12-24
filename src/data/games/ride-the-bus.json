@@ -5,6 +5,7 @@
     "vi": "Lên xe buýt"
   },
   "room": "card-room",
+  "mood": "luck",
   "hook": {
     "en": "Four guesses, a pyramid, and one unlucky passenger.",
     "vi": "Đúng liền bốn câu mới được xuống xe."

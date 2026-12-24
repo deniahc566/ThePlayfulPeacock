@@ -5,6 +5,7 @@
     "vi": "Số bom"
   },
   "room": "bar",
+  "mood": "luck",
   "hook": {
     "en": "One number between 1 and 100. Don’t say it.",
     "vi": "Ai nói trúng số máy giấu thì uống."

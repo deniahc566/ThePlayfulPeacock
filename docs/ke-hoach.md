@@ -62,7 +62,9 @@ Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Ph
 | Ma Sói | Máy chia vai và nhắc quản trò gọi ai dậy, quản trò vẫn là người. Có tiên tri từ 8 người chơi, bảo vệ từ 10, bàn đổi được | `src/engine/werewolf.ts` |
 | Phiếu kín | Nhà cái bỏ thêm hai phiếu bí mật, nên không ai suy chắc được người khác bỏ gì | `src/engine/ballot.ts` |
 | Hỏi ai lái xe | Mỗi đêm một lần, sau 8 tiếng hỏi lại | `src/play/store.ts` |
-| Nút "Chọn giúp một trò" | Chỉ chọn trò mức 1 đến 3, không bao giờ tự đưa vào Phòng trong | `src/site/Home.tsx` |
+| Ba trò bày sẵn ở trang chủ | Số bom, Bầu cua, Ai dễ nhất, rồi tới các trò mức 1 đến 3 khác chơi trên máy. "Trò khác" đi hết rồi mới lặp. Trò Phòng trong chỉ hiện khi khách chọn "Dám chơi lớn" | `FIRST` trong `src/data/mood.ts` |
+| Kiểu chơi | Khui chuyện, Hên xui, Nói xạo, Lẹ tay lẹ miệng, Dám chơi lớn. Mỗi trò một kiểu, ghi ở `mood` trong dữ liệu trò. Tên và cách chia là phán đoán, chưa thử với bàn thật | `src/data/games`, thứ tự ở `src/data/mood.ts` |
+| Trên bàn có gì | Không chọn thì ra trò chỉ cần máy hoặc tay không. Chọn món nào thì chỉ còn trò dùng món đó | `src/site/Home.tsx` |
 | Phòng trong | Một người từ chối là không vào, máy không nói ai từ chối. Đồng ý một lần dùng cho các trò cùng mức hoặc nhẹ hơn, tới khi đóng tab. Giới hạn đổi được giữa chừng | `src/play/Consent.tsx` |
 | Đừng ghép tôi với ai | Mỗi người chọn riêng, máy không ghép hai người đó và không nói ra | `src/engine/house.ts` |
 | Số ngụm | Tính chung cả đêm, đổi trò không tính lại từ đầu, xóa sau 8 tiếng. Chỉ nằm trên máy | `src/play/store.ts` |
