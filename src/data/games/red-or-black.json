@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Call the next card. The dealer turns it over.",
-    "vi": "Đoán lá kế tiếp đỏ hay đen rồi chờ nhà cái lật."
+    "vi": "Đoán lá sắp lật đỏ hay đen."
   },
   "minPlayers": 2,
   "maxPlayers": 12,
@@ -20,33 +20,33 @@
   "steps": [
     {
       "en": "The dealer holds the phone. Everyone else says red or black.",
-      "vi": "Nhà cái cầm máy. Những người còn lại nói đỏ hoặc đen."
+      "vi": "Nhà cái cầm máy. Mấy người còn lại nói đỏ hoặc đen."
     },
     {
       "en": "Tap each person’s call, then turn the card.",
-      "vi": "Chạm vào màu từng người gọi rồi lật bài."
+      "vi": "Chạm màu từng người chọn rồi lật bài."
     },
     {
       "en": "Wrong callers pay one sip. The deal moves left.",
-      "vi": "Ai gọi sai trả một ngụm. Nhà cái chuyển sang người kế tiếp."
+      "vi": "Đoán sai thì uống một ngụm. Rồi đổi nhà cái."
     }
   ],
   "rules": [
     {
       "en": "Not calling is allowed and costs nothing.",
-      "vi": "Không muốn gọi màu thì ngồi xem ván đó."
+      "vi": "Không muốn đoán thì ngồi xem ván đó."
     },
     {
       "en": "If two or more people called and all of them were wrong, the dealer pays instead.",
-      "vi": "Nếu có từ hai người gọi trở lên mà tất cả đều sai, nhà cái trả thay cả bàn."
+      "vi": "Từ hai người đoán trở lên mà sai hết thì chỉ nhà cái uống."
     },
     {
       "en": "Hearts and diamonds are red. Spades and clubs are black. There are no jokers.",
-      "vi": "Cơ và rô là đỏ. Bích và chuồn là đen. Không có joker."
+      "vi": "Cơ, rô là đỏ. Bích, chuồn là đen. Không có joker."
     },
     {
       "en": "Cards are not returned until the deck runs out, so counting helps.",
-      "vi": "Bài đã lật không trả lại cho tới khi hết bộ, nên nhớ bài có lợi."
+      "vi": "Lá lật rồi thì tới hết bộ mới quay lại, nên nhớ bài sẽ dễ đoán hơn."
     }
   ],
   "sources": [

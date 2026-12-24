@@ -7,7 +7,7 @@
   "room": "back-room",
   "hook": {
     "en": "The same game, later in the night.",
-    "vi": "Vẫn là Tôi chưa từng, nhưng câu hỏi để dành cho lúc khuya."
+    "vi": "Vẫn là Tôi chưa từng, câu hỏi bạo hơn."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -24,7 +24,7 @@
     },
     {
       "en": "Anyone who has done it may own up with a sip.",
-      "vi": "Ai đã từng thì nhận bằng một ngụm."
+      "vi": "Ai từng làm thì uống một ngụm."
     },
     {
       "en": "Tap their names, then pass the phone.",
@@ -34,15 +34,15 @@
   "rules": [
     {
       "en": "Keeping quiet is allowed. Nobody checks.",
-      "vi": "Im lặng cũng được. Không ai kiểm tra."
+      "vi": "Không muốn nhận thì cứ im lặng, không ai hỏi tới."
     },
     {
       "en": "No names of people who aren’t here.",
-      "vi": "Không nêu tên người vắng mặt."
+      "vi": "Đừng nhắc tên người không có mặt."
     },
     {
       "en": "Lines that touch anyone’s private limits never come up.",
-      "vi": "Câu chạm vào giới hạn riêng của bất kỳ ai sẽ không xuất hiện."
+      "vi": "Không muốn đụng tới chuyện gì thì chọn riêng trên máy, máy bỏ mấy câu đó ra."
     }
   ],
   "sources": [

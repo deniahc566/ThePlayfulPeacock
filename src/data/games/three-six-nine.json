@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Count. Except when you mustn’t.",
-    "vi": "Đếm bình thường, tới số có 3, 6, 9 thì vỗ tay."
+    "vi": "Tới số có 3, 6, 9 thì vỗ tay, đừng nói."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -20,31 +20,31 @@
   "steps": [
     {
       "en": "Count round the table from 1.",
-      "vi": "Lần lượt đếm từ 1 quanh bàn."
+      "vi": "Lần lượt đếm từ 1."
     },
     {
       "en": "If your number has a 3, 6 or 9 in it, clap instead of speaking.",
-      "vi": "Số có chữ số 3, 6 hoặc 9 thì vỗ tay thay vì nói."
+      "vi": "Số có chữ số 3, 6 hoặc 9 thì vỗ tay, đừng nói."
     },
     {
       "en": "Slip up and you take one sip. Start again from 1.",
-      "vi": "Sai thì trả một ngụm. Đếm lại từ 1."
+      "vi": "Sai thì uống một ngụm, đếm lại từ 1."
     }
   ],
   "rules": [
     {
       "en": "Two of those digits means two claps: 33 is clap, clap.",
-      "vi": "Có hai chữ số như vậy thì vỗ hai cái: 33 là vỗ, vỗ."
+      "vi": "Có hai chữ số như vậy thì vỗ hai cái, ví dụ 33."
     },
     {
       "en": "Too slow counts as a slip. Agree how slow is too slow.",
-      "vi": "Chậm quá cũng tính là sai. Thống nhất thế nào là chậm."
+      "vi": "Chậm quá cũng tính là sai."
     }
   ],
   "variants": [
     {
       "en": "Harder: clap for multiples of 3 as well.",
-      "vi": "Khó hơn: số chia hết cho 3 cũng phải vỗ tay."
+      "vi": "Khó hơn: số chia hết cho 3 cũng phải vỗ."
     }
   ],
   "sources": [

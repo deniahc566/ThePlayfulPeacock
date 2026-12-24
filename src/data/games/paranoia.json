@@ -7,7 +7,7 @@
   "room": "back-room",
   "hook": {
     "en": "You heard your name. You didn’t hear the question.",
-    "vi": "Bạn bị gọi tên mà không biết vì chuyện gì."
+    "vi": "Bị gọi tên thì tung xu, ngửa mới được biết vì sao."
   },
   "minPlayers": 4,
   "maxPlayers": 12,
@@ -20,44 +20,44 @@
   "steps": [
     {
       "en": "The phone shows you a “who” question. Read it to yourself.",
-      "vi": "Máy cho riêng bạn xem một câu hỏi “ai”. Đọc thầm thôi."
+      "vi": "Đọc thầm câu hỏi trên máy, ví dụ “ai hay đi trễ nhất?”."
     },
     {
       "en": "Say a name aloud, and tap it.",
-      "vi": "Nói to một cái tên rồi chạm tên đó."
+      "vi": "Nói to tên người bạn chọn rồi chạm tên đó."
     },
     {
       "en": "The person named may flip a coin to find out why.",
-      "vi": "Người bị gọi tên được tung xu để biết lý do."
+      "vi": "Người bị gọi tên tung xu để biết câu hỏi."
     }
   ],
   "rules": [
     {
       "en": "Heads: the question is shown to everybody. Tails: it stays secret for good.",
-      "vi": "Ngửa thì cả bàn thấy câu hỏi. Sấp thì không ai được biết."
+      "vi": "Ngửa thì cả bàn được xem câu hỏi. Sấp thì không ai được biết."
     },
     {
       "en": "Not wanting to know is fine, and free.",
-      "vi": "Không muốn biết thì khỏi tung xu."
+      "vi": "Không muốn biết thì khỏi tung."
     },
     {
       "en": "You can swap a question you’d rather not answer.",
-      "vi": "Câu nào không muốn trả lời thì bỏ qua."
+      "vi": "Không thích câu nào thì bỏ qua câu đó."
     }
   ],
   "variants": [
     {
       "en": "Without a phone, the person on your right whispers the question.",
-      "vi": "Không có máy thì người ngồi bên phải thì thầm câu hỏi."
+      "vi": "Không dùng máy thì người bên phải nói nhỏ câu hỏi vào tai bạn."
     },
     {
       "en": "On GameRules the person named takes a sip to ask, and the other may still refuse to tell.",
-      "vi": "GameRules bắt người bị gọi tên uống để được hỏi, và người kia vẫn có quyền không nói."
+      "vi": "Có bản phải uống mới được hỏi, mà người kia vẫn có quyền không nói."
     }
   ],
   "changed": {
     "en": "Finding out never costs a drink. The coin decides.",
-    "vi": "Muốn biết không phải uống. Đồng xu quyết định."
+    "vi": "Muốn biết câu hỏi thì tung xu, không phải uống."
   },
   "sources": [
     "https://blog.xdares.com/drinking-game-rules-compendium/",

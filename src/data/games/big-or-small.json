@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Three dice under a cup. Call it.",
-    "vi": "Đoán ba viên xí ngầu dưới bát ra tài hay xỉu."
+    "vi": "Ba viên xí ngầu trong bát, đoán tài hay xỉu."
   },
   "minPlayers": 2,
   "maxPlayers": 12,
@@ -20,35 +20,35 @@
   "steps": [
     {
       "en": "One person holds the phone. Everyone else calls big or small.",
-      "vi": "Một người cầm máy. Những người còn lại gọi tài hoặc xỉu."
+      "vi": "Một người cầm máy, mấy người còn lại đoán tài hay xỉu."
     },
     {
       "en": "Lift the cup on three dice: 4 to 10 is small, 11 to 17 is big.",
-      "vi": "Mở bát ba viên: 11 đến 17 là tài, 4 đến 10 là xỉu."
+      "vi": "Mở bát: 4 đến 10 là xỉu, 11 đến 17 là tài."
     },
     {
       "en": "Wrong callers take one sip.",
-      "vi": "Ai gọi sai trả một ngụm."
+      "vi": "Đoán sai thì uống một ngụm."
     }
   ],
   "rules": [
     {
       "en": "Three of a kind is neither. The whole table raises a glass instead.",
-      "vi": "Ba viên giống nhau thì không tính tài hay xỉu. Cả bàn cùng nâng ly."
+      "vi": "Ba viên giống nhau thì không tính tài xỉu, cả bàn cùng nâng ly."
     },
     {
       "en": "The person with the phone doesn’t call. The phone moves on each round.",
-      "vi": "Người cầm máy không gọi. Mỗi ván đổi người cầm máy."
+      "vi": "Mỗi ván đổi người cầm máy. Người cầm máy không đoán."
     },
     {
       "en": "Sips only. This is never played for money here.",
-      "vi": "Chỉ tính ngụm. Ở đây không chơi ăn tiền."
+      "vi": "Không chơi ăn tiền."
     }
   ],
   "variants": [
     {
       "en": "A Hong Kong bar version uses six dice: 20 or less is small, 21 or more is big.",
-      "vi": "Bản quán bar Hồng Kông dùng sáu viên: từ 20 trở xuống là xỉu, từ 21 trở lên là tài."
+      "vi": "Quán bar Hồng Kông chơi sáu viên: 20 trở xuống là xỉu, 21 trở lên là tài."
     }
   ],
   "sources": [

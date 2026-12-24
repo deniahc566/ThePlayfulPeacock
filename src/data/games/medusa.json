@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Don’t meet anyone’s eyes.",
-    "vi": "Ngẩng lên nhìn một người, trúng người đang nhìn mình là cả hai cùng trả."
+    "vi": "Cùng ngẩng lên, đừng để nhìn trúng nhau."
   },
   "minPlayers": 4,
   "maxPlayers": 12,
@@ -20,30 +20,30 @@
   "steps": [
     {
       "en": "Everyone looks down at the table.",
-      "vi": "Cả bàn cúi mặt nhìn xuống."
+      "vi": "Cả bàn cúi mặt xuống."
     },
     {
       "en": "On three, look up straight at someone.",
-      "vi": "Đếm tới ba, ngẩng lên nhìn thẳng một người."
+      "vi": "Đếm tới ba thì ngẩng lên, nhìn thẳng vào một người."
     },
     {
       "en": "If they’re looking back at you, you both take one sip.",
-      "vi": "Người đó cũng đang nhìn bạn thì cả hai trả một ngụm."
+      "vi": "Hai người nhìn trúng nhau thì cùng uống một ngụm."
     }
   ],
   "rules": [
     {
       "en": "You can’t change your mind once you’ve looked up.",
-      "vi": "Đã ngẩng lên thì không được đổi người."
+      "vi": "Ngẩng lên rồi thì không được đổi người."
     },
     {
       "en": "If nobody locks eyes, go again.",
-      "vi": "Không ai chạm mắt thì chơi lại."
+      "vi": "Không ai nhìn trúng nhau thì chơi lại."
     }
   ],
   "changed": {
     "en": "Sips only. The original puts spirits in the middle of the table.",
-    "vi": "Chỉ tính ngụm. Bản gốc đặt rượu mạnh giữa bàn."
+    "vi": "Bản gốc uống rượu mạnh. Ở đây một ngụm, uống gì cũng được."
   },
   "sources": [
     "https://blog.xdares.com/drinking-game-rules-compendium/",

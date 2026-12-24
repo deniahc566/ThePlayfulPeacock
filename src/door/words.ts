@@ -34,7 +34,7 @@ const vi: typeof en = {
   no: 'Hẹn bạn dịp khác.',
   noBody: 'Chỗ này chỉ dành cho người đủ tuổi uống rượu bia theo luật nơi bạn đang ở.',
   talk: 'Nơi đọc và trao đổi về rượu bia (tiếng Anh):',
-  script: 'Cửa cần JavaScript để kiểm tra tuổi. Hãy bật JavaScript rồi tải lại trang.',
+  script: 'Trang cần JavaScript để kiểm tra tuổi. Bật JavaScript rồi tải lại trang nhé.',
   everyone: 'Ai ngồi vào bàn cũng phải đủ tuổi uống hợp pháp.',
 };
 export const words: Record<Lang, typeof en> = { en, vi };

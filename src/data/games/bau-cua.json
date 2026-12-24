@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Vietnam’s New Year dice. Pick your animal.",
-    "vi": "Chọn một ô, mở bát, trật thì một ngụm."
+    "vi": "Chọn một ô rồi chờ mở bát."
   },
   "minPlayers": 2,
   "maxPlayers": 12,
@@ -20,29 +20,29 @@
   "steps": [
     {
       "en": "One person holds the bowl. Everyone else picks one symbol.",
-      "vi": "Một người cầm bát. Mỗi người còn lại chọn một ô."
+      "vi": "Một người cầm bát, mấy người còn lại mỗi người chọn một ô."
     },
     {
       "en": "Lift the bowl: three dice show three symbols.",
-      "vi": "Mở bát: ba viên hiện ba hình."
+      "vi": "Mở bát, coi ra ba hình gì."
     },
     {
       "en": "If your symbol isn’t there, take one sip.",
-      "vi": "Ô của bạn không ra thì trả một ngụm."
+      "vi": "Không có hình của bạn thì bạn uống một ngụm."
     }
   ],
   "rules": [
     {
       "en": "The six symbols are gourd, crab, shrimp, fish, rooster and deer. Several people may pick the same one.",
-      "vi": "Sáu ô là bầu, cua, tôm, cá, gà, nai. Nhiều người chọn cùng một ô cũng được."
+      "vi": "Có sáu ô: bầu, cua, tôm, cá, gà, nai. Chọn trùng nhau cũng được."
     },
     {
       "en": "If two or more people picked and every one of them hit, the person with the bowl takes the sip.",
-      "vi": "Từ hai người chọn trở lên mà ai cũng trúng thì người cầm bát trả một ngụm."
+      "vi": "Từ hai người chọn trở lên mà ai cũng trúng thì người cầm bát uống."
     },
     {
       "en": "You may sit a round out for free.",
-      "vi": "Muốn nghỉ một ván thì cứ nghỉ."
+      "vi": "Muốn nghỉ ván nào thì nghỉ."
     },
     {
       "en": "The bowl moves on after each round.",
@@ -50,18 +50,18 @@
     },
     {
       "en": "Sips only. This is never played for money here.",
-      "vi": "Chỉ tính ngụm. Ở đây không chơi ăn tiền."
+      "vi": "Không chơi ăn tiền."
     }
   ],
   "variants": [
     {
       "en": "A Hong Kong version: no match is two sips, one match is half a sip, two or more is free.",
-      "vi": "Bản Hồng Kông: không trúng viên nào uống hai ngụm, trúng một viên nửa ngụm, trúng hai viên trở lên thì thoát."
+      "vi": "Bản Hồng Kông: không trúng viên nào thì uống hai ngụm, trúng một viên thì nửa ngụm, trúng hai viên trở lên thì khỏi uống."
     }
   ],
   "changed": {
     "en": "One sip for a miss, whatever the version. The bowl paying when everybody hits is ours, so nobody just watches.",
-    "vi": "Trật thì một ngụm, bản nào cũng vậy. Cả bàn trúng thì người cầm bát trả là luật của chúng tôi, để không ai chỉ ngồi nhìn."
+    "vi": "Ở đây trật thì uống một ngụm. Luật người cầm bát uống khi ai cũng trúng là trang này thêm vào."
   },
   "sources": [
     "https://vi.wikipedia.org/wiki/L%E1%BA%AFc_b%E1%BA%A7u_cua",

@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Three, two, one, point.",
-    "vi": "Đọc câu hỏi, đếm tới ba rồi cả bàn cùng chỉ một người."
+    "vi": "Đếm tới ba, cả bàn cùng chỉ một người."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -24,40 +24,40 @@
     },
     {
       "en": "On three, everybody points at one person.",
-      "vi": "Đếm tới ba, ai cũng chỉ vào một người."
+      "vi": "Đếm tới ba, mỗi người chỉ một người."
     },
     {
       "en": "The most-picked person takes one sip.",
-      "vi": "Người bị chỉ nhiều nhất trả một ngụm."
+      "vi": "Ai bị chỉ nhiều nhất thì uống một ngụm."
     }
   ],
   "rules": [
     {
       "en": "You may point at yourself.",
-      "vi": "Được tự chỉ vào mình."
+      "vi": "Tự chỉ mình cũng được."
     },
     {
       "en": "If two people tie, both pay.",
-      "vi": "Hai người bằng nhau thì cả hai cùng trả."
+      "vi": "Hai người bằng nhau thì cùng uống."
     },
     {
       "en": "Keep it kind: the questions are jokes, not verdicts.",
-      "vi": "Chỉ để cười với nhau, đừng lấy câu hỏi ra chê ai."
+      "vi": "Chỉ cho vui thôi, đừng chê nhau thật."
     }
   ],
   "variants": [
     {
       "en": "Some tables take one sip for every finger pointed at you.",
-      "vi": "Có bàn tính một ngụm cho mỗi ngón tay chỉ vào mình."
+      "vi": "Có bàn bị mấy ngón chỉ thì uống mấy ngụm."
     },
     {
       "en": "In some Vietnamese versions the person picked asks the next question.",
-      "vi": "Có nơi người vừa bị chỉ sẽ đặt câu hỏi kế tiếp."
+      "vi": "Có nơi ai vừa bị chỉ thì ra câu hỏi sau."
     }
   ],
   "changed": {
     "en": "One sip for the most-picked person, however many fingers there are.",
-    "vi": "Người bị chỉ nhiều nhất chỉ trả một ngụm, dù có bao nhiêu ngón tay."
+    "vi": "Bao nhiêu ngón chỉ vào cũng uống một ngụm thôi."
   },
   "sources": [
     "https://quay.com.vn/top-27-tro-choi-vui-tren-ban-nhau-don-gian-ma-cuc-cuon-n467",

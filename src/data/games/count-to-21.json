@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Say one, two or three numbers. Never the last.",
-    "vi": "Mỗi người đếm một tới ba số, ai kẹt số 21 thì thua."
+    "vi": "Cùng đếm tới 21, ai phải nói 21 là thua."
   },
   "minPlayers": 3,
   "maxPlayers": 10,
@@ -20,11 +20,11 @@
   "steps": [
     {
       "en": "Count towards 21 together. On your turn, say one, two or three numbers.",
-      "vi": "Cùng đếm tới 21. Tới lượt thì nói một, hai hoặc ba số liền nhau."
+      "vi": "Tới lượt thì đếm tiếp một, hai hoặc ba số."
     },
     {
       "en": "Whoever has to say 21 takes one sip.",
-      "vi": "Ai phải nói 21 thì trả một ngụm."
+      "vi": "Ai phải nói 21 thì uống một ngụm."
     },
     {
       "en": "They add a rule for the next round.",
@@ -34,21 +34,21 @@
   "rules": [
     {
       "en": "Rules change a number: 5 becomes a word, 10 is a clap, 15 turns the direction round.",
-      "vi": "Luật thường đổi một số: 5 thành một chữ, 10 thì vỗ tay, 15 thì đổi chiều."
+      "vi": "Luật thường gắn vào một số. Ví dụ tới 10 thì vỗ tay, tới 15 thì đổi chiều."
     },
     {
       "en": "Break an added rule and you pay, then start again from 1.",
-      "vi": "Phạm luật mới đặt thì trả, rồi đếm lại từ 1."
+      "vi": "Quên luật thì uống, rồi đếm lại từ 1."
     }
   ],
   "variants": [
     {
       "en": "The Korean version counts to 31.",
-      "vi": "Bản Hàn Quốc đếm tới 31."
+      "vi": "Hàn Quốc đếm tới 31."
     },
     {
       "en": "In Cheers to the Governor each person says one number, and reaching 21 is a success the whole table toasts.",
-      "vi": "Bản Cheers to the Governor mỗi người nói một số, đếm được tới 21 là thành công và cả bàn nâng ly."
+      "vi": "Bản Cheers to the Governor: mỗi người nói một số, đếm được tới 21 thì cả bàn nâng ly."
     }
   ],
   "sources": [

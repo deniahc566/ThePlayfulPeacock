@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Ten cups a side, one ball each.",
-    "vi": "Hai đội ném bóng vào ly của nhau, hết ly trước là thua."
+    "vi": "Ném bóng vào ly của đội bên kia."
   },
   "minPlayers": 4,
   "maxPlayers": 8,
@@ -33,7 +33,7 @@
   "steps": [
     {
       "en": "Two teams. Set ten cups in a triangle at each end and fill them with water.",
-      "vi": "Chia hai đội. Xếp mười ly thành tam giác ở mỗi đầu bàn, đổ nước lọc."
+      "vi": "Chia hai đội. Mỗi đầu bàn xếp mười ly thành tam giác, đổ nước lọc."
     },
     {
       "en": "Take turns throwing. Hit a cup and it comes off the table.",
@@ -41,36 +41,36 @@
     },
     {
       "en": "Clear the other side’s cups to win.",
-      "vi": "Hết ly bên kia trước là thắng."
+      "vi": "Đội nào hết ly trước là thua."
     }
   ],
   "rules": [
     {
       "en": "When your cup is hit, one person on your team takes one sip from their own glass.",
-      "vi": "Ly bên bạn bị trúng thì một người trong đội trả một ngụm từ ly của mình."
+      "vi": "Ly bên mình bị trúng thì một người trong đội uống một ngụm trong ly của mình."
     },
     {
       "en": "Elbows stay behind the edge of the table.",
-      "vi": "Khuỷu tay không được vượt mép bàn."
+      "vi": "Khuỷu tay không được qua mép bàn."
     },
     {
       "en": "A bounced ball may be swatted away. If it lands anyway, two cups come off.",
-      "vi": "Bóng nảy trên bàn thì được gạt. Vẫn vào ly thì bỏ hai ly."
+      "vi": "Bóng nảy trên bàn thì được gạt. Gạt không kịp mà bóng vào ly thì bỏ hai ly."
     },
     {
       "en": "If both teammates score in a turn, they throw again.",
-      "vi": "Cả hai người trong đội cùng trúng thì được ném thêm lượt."
+      "vi": "Hai người cùng đội đều ném trúng thì được ném thêm lượt nữa."
     }
   ],
   "variants": [
     {
       "en": "Six cups a side is common on a small table.",
-      "vi": "Bàn nhỏ thường chơi sáu ly mỗi bên."
+      "vi": "Bàn nhỏ thì xếp sáu ly mỗi bên."
     }
   ],
   "changed": {
     "en": "Water in the cups, and sips from your own glass. It’s cleaner, and nobody has to empty a cup.",
-    "vi": "Trên bàn chỉ có nước lọc, uống thì uống ly của mình. Sạch hơn, và không ai phải uống hết ly."
+    "vi": "Bản gốc trúng ly nào phải uống hết ly đó. Ở đây ly trên bàn chỉ đựng nước lọc, mỗi lần uống một ngụm từ ly của mình."
   },
   "sources": [
     "https://gamerules.com/rules/beer-pong-drinking-game/",
