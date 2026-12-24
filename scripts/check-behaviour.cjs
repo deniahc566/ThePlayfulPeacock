@@ -7,12 +7,16 @@ const srv = http.createServer((q, r) => {
   let f = path.join(dist, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
   fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': e ? 'text/html' : T[f.split('.').pop()] || 'text/plain' }); r.end(e ? fs.readFileSync(path.join(dist, q.url.startsWith('/vi/') ? 'vi/404.html' : '404.html')) : b); });
 });
+// Dozens of pages open at once, so a busy machine can need several seconds for one of them.
+const WAIT = 15000;
 const ok = []; const bad = [];
 // On a busy machine a page can be up before the browser is ready to move a poster into it. It then skips the movement and says so. Nobody sees that.
 const broke = (e) => { if (!/^Transition was aborted because of invalid state\. Page already revealed$/.test(e.message)) bad.push('page error: ' + e.message); };
 const check = (n, c, x = '') => (c ? ok : bad).push(n + (c ? '' : ' -> ' + x));
 // The screen redraws a moment after a tap: wait up to 2 s for the expected count, then report what is there.
 const count = async (loc, n) => { let c; for (let i = 0; i < 40; i++) { c = await loc.count(); if (c === n) return true; await new Promise((r) => setTimeout(r, 50)); } return false; };
+// Focus moves just after the screen redraws, so it gets the same 2 s.
+const focused = (p, sel) => p.waitForFunction((s) => document.activeElement?.matches(s), sel, { timeout: 2000 }).then(() => true, () => false);
 srv.listen(0, async () => {
   const base = `http://localhost:${srv.address().port}`;
   const b = await chromium.launch();
@@ -20,7 +24,7 @@ srv.listen(0, async () => {
   const fresh = b.newContext.bind(b);
   b.newContext = async (o) => { const c = await fresh(o); await c.addInitScript(() => localStorage.setItem('door.v1', 'open')); return c; };
   const open = async (o = {}, url = '/play/', n = 4) => {
-    const c = await b.newContext({ viewport: { width: 390, height: 844 }, ...o }); const p = await c.newPage(); p.setDefaultTimeout(4000);
+    const c = await b.newContext({ viewport: { width: 390, height: 844 }, ...o }); const p = await c.newPage(); p.setDefaultTimeout(WAIT);
     p.on('pageerror', broke); p.on('console', (m) => m.type() === 'error' && bad.push('console: ' + m.text()));
     await p.goto(base + url);
     for (let i = 0; i < n; i++) await p.locator('.tickets input[type=text]').nth(i).fill('ABCD'[i] + 'nna');
@@ -57,7 +61,7 @@ srv.listen(0, async () => {
   const calm = []; const alone = (n, f) => guard(n, async () => { calm.push([n, f]); });
 
   const now = new Date(); const born = (years, days = 0) => { const d = new Date(now.getFullYear() - years, now.getMonth(), now.getDate() + days); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(String); };
-  const street = async (o = {}, url = '/') => { const c = await fresh({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Ho_Chi_Minh', ...o }); const p = await c.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', broke); await p.goto(base + url); if (o.javaScriptEnabled !== false) await p.locator('#door .btn:enabled, #door[data-state=refused]').first().waitFor(); return p; };
+  const street = async (o = {}, url = '/') => { const c = await fresh({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Ho_Chi_Minh', ...o }); const p = await c.newPage(); p.setDefaultTimeout(WAIT); p.on('pageerror', broke); await p.goto(base + url); if (o.javaScriptEnabled !== false) await p.locator('#door .btn:enabled, #door[data-state=refused]').first().waitFor(); return p; };
   const say = async (p, [d, m, y], country) => { await p.locator('[name=d]').fill(d); await p.locator('[name=m]').selectOption(m); await p.locator('[name=y]').fill(y); if (country) await p.locator('[name=country]').selectOption(country); await p.locator('#door .btn').click(); };
   const inside = (p) => p.locator('#door').waitFor({ state: 'detached' }).then(async () => (await p.locator('#inside[inert]').count()) === 0, () => false);
   const refused = (p) => p.locator('#door[data-state=refused]').waitFor().then(() => true, () => false);
@@ -68,7 +72,7 @@ srv.listen(0, async () => {
       const heard = (band = false) => p.evaluate((band) => window.heard.filter((x) => x[3] === band), band); const till = (n, band = false) => p.waitForFunction(([n, band]) => window.heard.filter((x) => x[3] === band).length >= n, [n, band]).then(() => true, () => false);
       await games(p, 'wheel'); await agree(p); const ear = p.locator('.top .ear');
       check('sound: off until asked for, and silent until then', (await ear.getAttribute('aria-pressed')) === 'false' && (await p.evaluate(() => window.heard.length)) === 0 && (await p.evaluate(() => performance.getEntriesByType('resource').filter((x) => /mp3/.test(x.name)).length)) === 0);
-      await ear.click(); check('sound: says so when it comes on', (await till(1)) && (await ear.getAttribute('aria-pressed')) === 'true' && (await heard())[0][2] === 'running'); check('sound: the band has its own switch', (await heard(true)).length === 0 && (await p.evaluate(() => JSON.parse(localStorage.getItem('settings.v1')))).music === false);
+      await ear.click(); const first = [await till(1), await ear.getAttribute('aria-pressed'), (await heard())[0]?.[2]]; check('sound: says so when it comes on', first.join() === 'true,true,running', first.join()); check('sound: the band has its own switch', (await heard(true)).length === 0 && (await p.evaluate(() => JSON.parse(localStorage.getItem('settings.v1')))).music === false);
       const n = (await heard()).length; await main(p); check('sound: the wheel clicks until it stops', (await till(n + 20)) && (await heard()).slice(n).at(-1)[1] > 3 && (await heard()).slice(n).at(-1)[1] < 3.6, JSON.stringify((await heard()).slice(-2)));
       await p.reload(); await p.locator('.stage').waitFor(); await p.waitForTimeout(500); await main(p); check('sound: still on after a reload, from the first tap', await till(1)); await p.locator('.top .ear').click(); const quiet = (await heard()).length; await p.waitForTimeout(300); await p.waitForFunction(() => document.querySelector('.actions .btn:enabled'), null, { timeout: 6000 }); await p.locator('.actions .btn').first().click(); await p.waitForTimeout(300); check('sound: off means off', (await heard()).length === quiet, `${quiet} ${(await heard()).length}`); await p.context().close();
     }),
@@ -88,7 +92,7 @@ srv.listen(0, async () => {
     }),
     alone('motion between pages', async () => {
       const go = async (o) => {
-        const c = await b.newContext({ viewport: { width: 390, height: 844 }, ...o }); const p = await c.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', broke);
+        const c = await b.newContext({ viewport: { width: 390, height: 844 }, ...o }); const p = await c.newPage(); p.setDefaultTimeout(WAIT); p.on('pageerror', broke);
         await p.addInitScript(() => addEventListener('pagereveal', (e) => { window.moved = ''; e.viewTransition?.ready.then(() => { window.moved = document.getAnimations().map((a) => a.effect.pseudoElement).join(); }, () => {}); }));
         await p.goto(base + '/games/'); await p.locator('.shelf .row').first().click(); await p.waitForURL('**/games/*/'); await p.waitForTimeout(700); return p;
       };
@@ -133,7 +137,7 @@ srv.listen(0, async () => {
     }),
     guard('language', async () => {
       const p = await open(); await p.getByRole('radio', { name: 'Tiếng Việt' }).check();
-      check('language: address follows', new URL(p.url()).pathname === '/vi/play/' && (await p.evaluate(() => document.documentElement.lang)) === 'vi');
+      check('language: address follows', await p.waitForFunction(() => location.pathname === '/vi/play/' && document.documentElement.lang === 'vi', null, { timeout: 2000 }).then(() => true, () => false), p.url());
       check('language: Vietnamese shown', (await text(p, 'h1')).includes('Phòng gửi áo'));
       await p.goto(base + '/'); check('language: / goes back to Vietnamese', await at(p, '/vi/'));
       await p.locator('[data-lang-switch]').click(); check('language: switching to English sticks', (await at(p, '/')) && /Drinking games/.test(await text(p, 'h1')));
@@ -244,7 +248,7 @@ srv.listen(0, async () => {
         'kings cup, longest card with names': { id: 'kings-cup', phase: 'card', card: { suit: 'club', rank: 8 }, deck: [card], kings: 2, payers: [] }, 'kings cup, every rule in force': { id: 'kings-cup', phase: 'back', deck: [card], kings: 2, thumb: 'p0', rule: 'p1', asker: 'p2', pair: ['p0', 'p3'], payers: [] },
       };
       for (const [n, game] of Object.entries(rounds)) {
-        const c = await b.newContext({ viewport: { width: 360, height: 640 }, reducedMotion: 'reduce' }); const p = await c.newPage(); p.setDefaultTimeout(4000);
+        const c = await b.newContext({ viewport: { width: 360, height: 640 }, reducedMotion: 'reduce' }); const p = await c.newPage(); p.setDefaultTimeout(WAIT);
         await p.addInitScript(([t, r]) => { localStorage.setItem('table.v1', t); localStorage.setItem('round.v1', r); localStorage.setItem('seated.v1', String(Date.now())); }, [JSON.stringify(seats), JSON.stringify({ game: { seed: 1, turn: 'p0', ...game }, ledger: [], waterAt: Date.now(), water: false })]);
         await p.goto(base + '/vi/play/?resume=1'); await p.locator('.stage').waitFor(); await p.evaluate(() => document.fonts.ready); await still(p);
         const m = await p.evaluate(() => { const s = document.querySelector('.play'); const box = (q) => [...document.querySelectorAll(q)].map((x) => x.getBoundingClientRect()); return { over: s.scrollHeight - s.clientHeight, small: box('.stage button').filter((r) => r.height < 48 || r.width < 48).length, low: box('.actions .btn').filter((r) => r.height < 58 || r.height > 60).length }; });
@@ -252,7 +256,8 @@ srv.listen(0, async () => {
       }
     }),
     guard('horse race', async () => {
-      const p = await open(); await p.clock.install(); await games(p, 'horse'); const tap = async (l) => { await p.clock.runFor(400); await l.click(); };
+      // The clock stands still between steps, or a slow machine turns a card of its own.
+      const p = await open(); await p.clock.install(); await games(p, 'horse'); await p.clock.pauseAt(await p.evaluate(() => Date.now() + 1000)); const tap = async (l) => { await p.clock.runFor(400); await l.click(); };
       for (let i = 0; i < 4; i++) await tap(p.locator('.board button').nth(i)); check('horse race: every horse has its backer', await count(p.locator('.board small i'), 4)); await tap(p.locator('.actions .btn.main'));
       await p.clock.runFor(3100); const place = () => p.locator('.lanes').getAttribute('aria-label'); const three = await place(); check('horse race: a card turns by itself every second', three.match(/\d(?=\/)/g).reduce((a, b) => a + Number(b), 0) === 3, three);
       check('horse race: undo cannot take a card back', await p.locator('.top .chip').nth(1).isDisabled()); await tap(p.getByRole('button', { name: 'Pause' })); await p.clock.runFor(5000); check('horse race: stops when told to', (await place()) === three);
@@ -329,7 +334,7 @@ srv.listen(0, async () => {
       check('ride the bus: the phone marks higher and in between correctly', wrong === 0 && asked >= 17, `${wrong} of ${asked}`); check('ride the bus: goes through the pyramid to the last stop', n < 220, `${n} ${laid}`);
     }),
     guard('werewolf', async () => {
-      const c = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await c.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', broke); await p.goto(base + '/play/?game=werewolf&n=9'); check('werewolf: nine chairs', await count(p.locator('.tickets li'), 9)); for (let i = 0; i < 9; i++) await p.locator('.tickets input[type=text]').nth(i).fill('ABCDEFGHI'[i] + 'nna');
+      const c = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await c.newPage(); p.setDefaultTimeout(WAIT); p.on('pageerror', broke); await p.goto(base + '/play/?game=werewolf&n=9'); check('werewolf: nine chairs', await count(p.locator('.tickets li'), 9)); for (let i = 0; i < 9; i++) await p.locator('.tickets input[type=text]').nth(i).fill('ABCDEFGHI'[i] + 'nna');
       await p.locator('.dock .btn').click(); await p.locator('.stage').waitFor(); check('werewolf: nobody is dealt in before there is a narrator', await p.locator('.actions .btn.main').isDisabled()); await p.waitForTimeout(540); await p.locator('.chips button').first().click(); check('werewolf: says what is in the pack', /1 wolf, seer, 6 villagers/.test(await text(p, '.play'))); await main(p);
       const role = {}; for (let i = 0; i < 8; i++) { await slow(p); role[await text(p, '.who b')] = await text(p, '.title'); await slow(p); } const wolf = Object.keys(role).find((x) => role[x] === 'Wolf'); const folk = Object.keys(role).filter((x) => role[x] === 'Villager'); check('werewolf: one wolf, one seer, six villagers, and none for the narrator', folk.length === 6 && !!wolf && !role.Anna && Object.values(role).includes('Seer'));
       check('werewolf: the night stays covered until every eye is shut', !(await text(p, '.play')).includes(wolf) && /eyes shut/i.test(await text(p, '.play'))); await slow(p); check('werewolf: the narrator sees who to wake', (await text(p, '.play .line')) === wolf); await p.waitForTimeout(540); await p.getByRole('button', { name: folk[0] }).click(); await slow(p); await p.waitForTimeout(540); await p.getByRole('button', { name: wolf }).click(); check('werewolf: the seer’s answer shows on the name', /a wolf/.test(await p.locator('.chips [aria-pressed=true]').textContent())); await slow(p);
@@ -377,7 +382,7 @@ srv.listen(0, async () => {
       const links = [...all.games.flatMap((g) => [g.url.en, g.url.vi, g.markdown.en, g.markdown.vi, ...(g.play_url ? [g.play_url.en] : [])]), ...['llms.txt', 'llms-full.txt', 'SKILL.md'].flatMap((f) => [...read(f).matchAll(/https?:\/\/[^\s)`]+/g)].map((x) => x[0].replace(/[.,]$/, '')).filter((u) => new URL(u).host === new URL(all.url).host && !/SLUG/.test(u)))]; const dead = [...new Set(links)].filter((u) => !local(u)); check(`assistants: ${new Set(links).size} links in their files all lead somewhere`, !dead.length, dead.slice(0, 5).join());
       const page = read('games/kings-cup/index.html'); check('assistants: rule pages point to their Markdown copy, and the footer to llms.txt', page.includes('type="text/markdown" href="/games/kings-cup.md"') && page.includes('<a href="/llms.txt">')); check('assistants: SKILL.md starts with a name and a description', /^---\nname: [a-z-]+\ndescription: .{40,}\n---\n/.test(read('SKILL.md')));
       const html = page.replace(/<script.*?<\/script>/gs, ''); check('assistants: the answer is in the page without any script', /Kings Cup is a drinking game for 3 to 12 people that takes about 30 minutes\. The whole table shares one phone, or you can use a deck of cards\./.test(html));
-      const c = await b.newContext(); await c.addInitScript(() => { window.told = []; window.toolManager = { registerTool: async (t) => { window.told.push(t); }, waitForToolsUntil: () => {} }; }); const p = await c.newPage(); p.setDefaultTimeout(4000); await p.goto(base + '/vi/'); await p.waitForFunction(() => window.told.length === 3);
+      const c = await b.newContext(); await c.addInitScript(() => { window.told = []; window.toolManager = { registerTool: async (t) => { window.told.push(t); }, waitForToolsUntil: () => {} }; }); const p = await c.newPage(); p.setDefaultTimeout(WAIT); await p.goto(base + '/vi/'); await p.waitForFunction(() => window.told.length === 3);
       const found = await p.evaluate(() => window.told[0].execute({ players: 2, have: ['phone'] })); check('assistants: a browser tool finds games for two, in the page’s language, none of them bold', found.count === 7 && found.games.every((g) => g.players.min <= 2 && g.boldness <= 3 && /\/vi\//.test(g.url)), JSON.stringify(found.games.map((g) => g.slug)));
       check('assistants: a wrong name gets a useful error', /find_games/.test(await p.evaluate(() => window.told[1].execute({ slug: 'nope' }).catch((e) => e.message)))); await p.evaluate(() => void window.told[2].execute({ slug: 'bau-cua', players: 3 })); check('assistants: and a tool can open a game', await at(p, '/vi/play/?game=bau-cua&n=3'));
     }),
@@ -387,19 +392,19 @@ srv.listen(0, async () => {
       check('last call: then good night', /Good night/.test(await text(p, '.tally'))); const kept = await p.evaluate(() => JSON.stringify(localStorage)); check('last call: nothing about it is kept', !/"car"|"walk"|"with"|"stay"/.test(kept), kept);
     }),
     guard('street pages', async () => {
-      const p = await fresh().then((c) => c.newPage()); p.setDefaultTimeout(4000); const r = await p.goto(base + '/nowhere/'); check('not found: says so, in both languages, with a way back', r.status() === 404 && /no page here/.test(await text(p, 'h1')) && (await p.locator('main .btn').count()) === 4);
+      const p = await fresh().then((c) => c.newPage()); p.setDefaultTimeout(WAIT); const r = await p.goto(base + '/nowhere/'); check('not found: says so, in both languages, with a way back', r.status() === 404 && /no page here/.test(await text(p, 'h1')) && (await p.locator('main .btn').count()) === 4);
       const v = await p.goto(base + '/vi/nowhere/'); check('not found: under /vi/ the whole page is in Vietnamese', v.status() === 404 && /không có trang nào/.test(await text(p, 'h1')) && (await p.locator('html').getAttribute('lang')) === 'vi' && (await text(p, '.bar nav a')) === 'Trò chơi' && (await p.locator('main .btn').count()) === 2);
       await p.goto(base + '/vi/privacy/'); check('privacy: can be read before the age check', (await p.locator('#door').count()) === 0 && (await p.locator('.prose').isVisible())); await p.locator('.prose').waitFor(); await p.locator('.foot a').first().click(); check('privacy: but the way in still leads past the doorman', (await at(p, '/vi/games/')) && (await p.locator('#door').isVisible()));
     }),
     guard('home', async () => {
-      const c = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await c.newPage(); p.setDefaultTimeout(4000); await p.goto(base + '/'); await p.waitForLoadState('networkidle');
+      const c = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await c.newPage(); p.setDefaultTimeout(WAIT); await p.goto(base + '/'); await p.waitForLoadState('networkidle');
       const way = (k) => p.locator(`.way[data-way=${k}]`); const shown = () => p.locator('.dealt .big').allTextContents(); const others = p.locator('.turn .btn').first();
       const boxes = await Promise.all(['easy', 'brave'].map((k) => way(k).boundingBox())); check('home: two ways in, the same size, both whole on the first screen', (await count(p.locator('.way'), 2)) && boxes[0].width === boxes[1].width && boxes[0].height === boxes[1].height && boxes.every((x) => x.y + x.height <= 844), JSON.stringify(boxes)); check('home: named as they are', /Take it easy tonight/.test(await way('easy').textContent()) && /Feeling brave/.test(await way('brave').textContent()));
       const walk = async () => { const seen = [...(await shown())]; for (let i = 0; i < 15; i++) { await others.click(); await p.waitForTimeout(60); const now = await shown(); if (now[0] === seen[0]) break; seen.push(...now); } return seen; };
       const bold = /Truth or Drink|Spin the Bottle|After Dark|Paranoia|Secret Ballot|Wheel of Vice|The Boss|Loaded Dice/;
-      await way('easy').click(); check('home: an easy night opens in place, with a game ready to play', (await count(p.locator('.dealt .big'), 3)) && (await shown())[0] === 'Number Bomb' && (await p.locator('.dealt .btn.main').isVisible())); check('home: the reader is taken along', (await p.evaluate(() => document.activeElement.id)) === 'way-in');
+      await way('easy').click(); check('home: an easy night opens in place, with a game ready to play', (await count(p.locator('.dealt .big'), 3)) && (await shown())[0] === 'Number Bomb' && (await p.locator('.dealt .btn.main').isVisible())); check('home: the reader is taken along', await focused(p, '#way-in'));
       const easy = await walk(); check('home: every easy game comes by once before any repeats', easy.length === 20 && new Set(easy).size === 20, easy.length + ' ' + easy.join()); check('home: none of them from the Back Room', !easy.some((g) => bold.test(g)), easy.join());
-      await p.goBack(); check('home: the phone’s own back button returns to the choice', (await count(p.locator('.way'), 2)) && new URL(p.url()).pathname === '/' && (await p.waitForFunction(() => document.activeElement.dataset.way === 'easy').then(() => true, () => false)));
+      await p.goBack(); check('home: the phone’s own back button returns to the choice', (await count(p.locator('.way'), 2)) && new URL(p.url()).pathname === '/' && (await focused(p, '.way[data-way=easy]')));
       await way('brave').click(); await count(p.locator('.dealt .big'), 3); const brave = await walk(); check('home: feeling brave shows the Back Room and nothing else', brave.length === 8 && brave[0] === 'Truth or Drink' && brave.every((g) => bold.test(g)), brave.join());
       await p.getByRole('button', { name: 'Back', exact: true }).first().click(); check('home: and so does the one on the page', await count(p.locator('.way'), 2));
       await p.goto(base + '/vi/#brave'); check('home: a link straight to the brave way works, and its back button too', (await count(p.locator('.dealt .big'), 3)) && /Dám chơi lớn/.test(await text(p, '#way-in'))); await p.getByRole('button', { name: 'Quay lại' }).first().click(); check('home: back from a direct link stays on the page', (await count(p.locator('.way'), 2)) && new URL(p.url()).pathname === '/vi/');
@@ -407,7 +412,7 @@ srv.listen(0, async () => {
       const q = await open(); await games(q, 'bomb'); await q.goto(base + '/#easy'); await count(q.locator('.dealt .big'), 3); const four = []; for (let i = 0; i < 12; i++) { four.push(...(await q.locator('.dealt .big').allTextContents())); await q.locator('.turn .btn').first().click(); await q.waitForTimeout(60); } check('home: once four people have sat down, only games for four', !four.includes('Werewolf') && new Set(four).size < 20 && new Set(four).size > 10, new Set(four).size + ' ' + four.join());
     }),
     guard('catalogue', async () => {
-      const c = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await c.newPage(); p.setDefaultTimeout(4000); await p.goto(base + '/vi/games/'); await p.waitForLoadState('networkidle'); const rows = p.locator('.games li, .shelf li');
+      const c = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await c.newPage(); p.setDefaultTimeout(WAIT); await p.goto(base + '/vi/games/'); await p.waitForLoadState('networkidle'); const rows = p.locator('.games li, .shelf li');
       check('catalogue: all 39 are in the page, three to a mood in view', (await count(rows, 39)) && (await p.locator('.shelf li:visible').count()) === 15); await p.locator('.shelf').nth(1).locator('.btn').click(); check('catalogue: one mood opens in full, and is in the address', (await count(p.locator('.games li'), 11)) && new URL(p.url()).search === '?mood=luck', p.url()); await p.locator('.active button').first().click(); check('catalogue: and closes again', await count(rows, 39)); await p.locator('.search input').fill('tai xiu'); check('catalogue: finds tài xỉu typed without marks', (await count(rows, 1)) && /Tài xỉu/.test(await text(p, '.games')));
       await p.locator('.search input').fill("king's game"); check('catalogue: finds a game by its other name', (await count(rows, 1)) && /Ông trùm/.test(await text(p, '.games')));
       await p.locator('.search input').fill(''); await p.locator('.filter-btn').click(); const sheet = p.locator('.filter-sheet'); for (let i = 0; i < 2; i++) await sheet.locator('.counter button').last().click(); await sheet.getByRole('button', { name: 'Bộ bài' }).click(); await sheet.getByRole('button', { name: 'Rất ít' }).click();
@@ -473,7 +478,7 @@ srv.listen(0, async () => {
       await p.goto(base + '/play/?game=the-boss'); check('consent: a bolder room asks again', /Pass the phone/.test(await text(p, '.bill'))); await p.context().close();
     }),
     guard('too many', async () => {
-      const c = await b.newContext({ viewport: { width: 360, height: 740 } }); const p = await c.newPage(); p.setDefaultTimeout(4000); await p.goto(base + '/vi/play/?n=12'); await p.goto(base + '/vi/play/?game=house-dealer&n=12'); await p.locator('.tickets li').nth(11).waitFor(); check('seats: a game for ten says so when twelve sit down', /nhiều nhất 10 người/.test(await text(p, '.coat-side')) && (await p.locator('.dock .btn').isDisabled()));
+      const c = await b.newContext({ viewport: { width: 360, height: 740 } }); const p = await c.newPage(); p.setDefaultTimeout(WAIT); await p.goto(base + '/vi/play/?n=12'); await p.goto(base + '/vi/play/?game=house-dealer&n=12'); await p.locator('.tickets li').nth(11).waitFor(); check('seats: a game for ten says so when twelve sit down', /nhiều nhất 10 người/.test(await text(p, '.coat-side')) && (await p.locator('.dock .btn').isDisabled()));
       for (let i = 0; i < 2; i++) await p.locator('.tickets li').nth(i).locator('.away').click(); check('seats: two can sit out and the rest play', await p.locator('.dock .btn').isEnabled());
     }),
     guard('keyboard', async () => {
@@ -481,8 +486,18 @@ srv.listen(0, async () => {
       check('keyboard: Exit opens the menu', (await count(p.locator('.sheet[open]'), 1))); await p.keyboard.press('Escape'); check('keyboard: Escape closes it', (await count(p.locator('.sheet[open]'), 0)));
       const small = await p.evaluate(() => [...document.querySelectorAll('button')].filter((x) => x.offsetParent && x.getBoundingClientRect().height < 48).map((x) => x.textContent)); check('targets: every button is 48px or taller', !small.length, small.join());
     }),
+    guard('sound on an iPhone', async () => {
+      // An iPhone only hands over the speaker to code that asks while the tap itself is being handled.
+      const p = await open(); await p.context().addInitScript(() => {
+        let tap = false; addEventListener('click', () => { tap = true; setTimeout(() => { tap = false; }); }, true); window.heard = 0;
+        const { start } = AudioBufferSourceNode.prototype; AudioBufferSourceNode.prototype.start = function (...a) { window.heard++; return start.apply(this, a); };
+        window.AudioContext = class extends AudioContext { ours = tap; get state() { return this.ours ? super.state : 'suspended'; } resume() { this.ours ||= tap; return this.ours ? super.resume() : new Promise(() => {}); } };
+      });
+      await games(p, 'ct'); await p.locator('.opening').waitFor({ state: 'detached' }); await p.locator('.top .ear').click(); check('sound: asks for the speaker inside the tap, or an iPhone stays silent', await p.waitForFunction(() => window.heard > 0, null, { timeout: 5000 }).then(() => true, () => false)); await p.context().close();
+    }),
   ]);
   for (const [n, f] of calm) await f().catch((e) => bad.push(n + ' threw: ' + e.message.split('\n')[0]));
   console.log(`${ok.length} passed\n` + ok.map((x) => '  ok ' + x).join('\n') + (bad.length ? `\n${bad.length} FAILED\n` + bad.join('\n') : '\nno failures'));
   await b.close(); srv.close();
+  if (bad.length) process.exitCode = 1;
 });
