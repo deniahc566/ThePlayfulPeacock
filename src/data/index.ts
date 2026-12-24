@@ -13,7 +13,7 @@ export interface GameInfo {
   spice: 1 | 2 | 3 | 4 | 5;
   drinkLevel: 0 | 1 | 2 | 3;
   play: 'one-phone' | 'many-phones' | 'rules-only';
-  /** What has to be on the table. */
+  /** What the real thing is played with. Whether the phone can stand in for it is `play`. */
   kit: Kit;
   /** Other names people search for. */
   aka: string[];
@@ -37,11 +37,12 @@ const all = Object.values(files);
 const PLAYABLE: GameId[] = [
   'number-bomb', 'would-you-rather', 'never-have-i-ever', 'most-likely-to', 'the-informant', 'closing-time',
   'red-or-black', 'big-or-small', 'bau-cua', 'house-dealer', 'ship-captain-crew',
+  'horse-race', 'three-man', 'kings-cup',
   'truth-or-drink', 'paranoia', 'never-after-dark', 'spin-the-bottle', 'secret-ballot', 'wheel-of-vice', 'the-boss', 'loaded-dice',
 ];
 /** Games the phone can run, in the order they appear. */
 export const games: GameInfo[] = PLAYABLE.map((id) => all.find((g) => g.slug === id)!);
 export const everything: GameInfo[] = all;
-/** Games played with cards, dice, cups or nothing at all: rules only. */
-export const rulebook: GameInfo[] = all.filter((g) => g.play === 'rules-only').sort((x, y) => x.spice - y.spice || x.name.en.localeCompare(y.name.en));
+/** The phone can run it, whether or not it can also be played with real cards or dice. */
+export const onPhone = (g: GameInfo): boolean => g.play === 'one-phone';
 export const gameById = (id: GameId): GameInfo => games.find((g) => g.slug === id)!;

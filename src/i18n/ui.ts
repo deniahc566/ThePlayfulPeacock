@@ -1,4 +1,4 @@
-import type { Lang, LimitTag, Role } from '../engine/types';
+import type { Lang, LimitTag, Role, Suit } from '../engine/types';
 
 const en = {
   // set-up
@@ -100,6 +100,17 @@ const en = {
   yes: 'Yes', no: 'No', blank: 'Leave blank', betAsk: 'How many yes votes in all?', betNote: 'The house adds two votes of its own.', noBet: 'No guess', drop: 'Drop it in the box', yesCount: (n: number) => (n === 1 ? '1 yes.' : `${n} yes.`), outOf: (n: number) => `Out of ${n} votes. Two of them are the house’s.`, noGuess: 'Nobody guessed, so nobody pays.', allSame: 'Every guess was as good as the next. Nobody pays.',
   bossIs: 'is the boss', bossAsk: 'Pick an order.', number: (n: number) => `Number ${n}`, reshuffle: 'Three others', bossOrders: 'The boss says', whoAre: (a: string, b: string) => `${a} and ${b}`,
   bothYes: 'We’re both in', rollThree: 'Roll all three', diceAsk: ['What', 'Where', 'Who'], reroll: 'Roll again', askBoth: 'Only if both of you want to. If not, skip.', askFirst: (n: string) => `Ask ${n} first.`,
+  // cards and dice the phone stands in for
+  suits: { spade: 'Spades', heart: 'Hearts', diamond: 'Diamonds', club: 'Clubs' } as Record<Suit, string>,
+  give: 'gives a sip', giveAsk: 'Who gets it?',
+  // horse race
+  horseCall: 'calls the race', horseGo: 'And they’re off', horseReady: 'Everyone has a horse.', horseStep: (x: string) => `${x} move up`, horseWon: (x: string) => `${x} win`, horseNone: 'Nobody backed them, so nobody gives.', horseStop: 'Pause', horseRun: 'Go on', horseFlip: 'Turn a card', horseRacing: 'The race is on', horseHand: 'Hand out the sips',
+  // three man
+  hatFind: 'Who is Three Man?', hatFindHelp: 'One die each. The first 3 gets the hat.', hatMiss: (v: number) => `A ${v}. Pass it on.`, hatIs: (n: string) => `${n} is Three Man`, hatIsHelp: 'Every 3 on the dice costs them a sip. Real hat, if you have one.', hatOn: 'Three Man', rollsDice: 'rolls', rollOne: 'Roll the die', rollTwo: 'Roll both',
+  threeWhy: { three: 'A three. Three Man pays.', seven: 'Seven. The person on the left pays.', eleven: 'Eleven. The person on the right pays.', double: 'No double. Whoever took the dice pays.', broke: 'Another double. It comes back to whoever sent it.' } as Record<'three' | 'seven' | 'eleven' | 'double' | 'broke', string>,
+  threeNone: 'Nothing happens.', threeAgain: 'Roll again', doubleTitle: 'Double', doubleAsk: 'Who rolls it off?', doubleHelp: (n: string) => `If they roll a double too, ${n} pays. If not, they do.`, doubleTurn: (n: string) => `The dice go to ${n}`, onward: 'Carry on', noOne: 'Nobody', handTitle: 'The hat moves', handAsk: (n: string) => `${n}, who gets it?`, hatEnd: 'Three heads, one hat', hatEndBody: 'The hat has been round enough for one game.', playAgain: 'Play again',
+  // kings cup
+  drew: (r: string) => `drew ${r}`, thumbNow: 'Thumb master', ruleBy: 'Rule by', kingToast: 'Make a toast. Nobody pays.', kingLast: 'The fourth King. Everyone raises a glass, and that’s the game.', owes: 'Somebody owes one?', owesAsk: 'Who owes a sip?', kingsEnd: 'Four Kings', kingsEndBody: 'That’s the deck. There was never a cup in the middle to finish.', kingsUp: (n: number) => `Kings so far: ${n}`,
 };
 
 const vi: typeof en = {
@@ -186,6 +197,13 @@ const vi: typeof en = {
   yes: 'Có', no: 'Không', blank: 'Bỏ trống', betAsk: 'Tổng cộng bao nhiêu phiếu “có”?', betNote: 'Nhà cái cũng bỏ thêm hai phiếu.', noBet: 'Không đoán', drop: 'Bỏ vào thùng phiếu', yesCount: (n) => `${n} phiếu “có”.`, outOf: (n) => `Trong ${n} phiếu. Hai phiếu là của nhà cái.`, noGuess: 'Không ai đoán, nên không ai trả.', allSame: 'Ai cũng đoán lệch như nhau. Không ai trả.',
   bossIs: 'là ông trùm', bossAsk: 'Chọn một lệnh.', number: (n) => `Số ${n}`, reshuffle: 'Ba lệnh khác', bossOrders: 'Ông trùm ra lệnh', whoAre: (a, b) => `${a} và ${b}`,
   bothYes: 'Cả hai đồng ý', rollThree: 'Đổ cả ba viên', diceAsk: ['Làm gì', 'Ở đâu', 'Với ai'], reroll: 'Đổ lại', askBoth: 'Cả hai cùng muốn thì hãy làm. Không thì bỏ qua.', askFirst: (n) => `Hỏi ${n} trước đã.`,
+  suits: { spade: 'Bích', heart: 'Cơ', diamond: 'Rô', club: 'Chuồn' },
+  give: 'được giao một ngụm', giveAsk: 'Giao cho ai?',
+  horseCall: 'cầm bài', horseGo: 'Xuất phát', horseReady: 'Ai cũng chọn ngựa rồi.', horseStep: (x) => `${x} tiến một bước`, horseWon: (x) => `${x} về nhất`, horseNone: 'Không ai chọn ngựa này, nên không ai giao ngụm.', horseStop: 'Dừng', horseRun: 'Chạy tiếp', horseFlip: 'Lật lá kế', horseRacing: 'Đang đua', horseHand: 'Giao ngụm',
+  hatFind: 'Ai là Người số ba?', hatFindHelp: 'Mỗi người đổ một viên. Ai ra 3 đầu tiên thì đội mũ.', hatMiss: (v) => `Ra ${v}. Chuyền đi.`, hatIs: (n) => `${n} là Người số ba`, hatIsHelp: 'Từ giờ cứ ra mặt 3 là người này trả. Có mũ thật thì đội luôn.', hatOn: 'Người số ba', rollsDice: 'đổ xí ngầu', rollOne: 'Đổ một viên', rollTwo: 'Đổ hai viên',
+  threeWhy: { three: 'Có số ba. Người số ba trả.', seven: 'Bảy điểm. Người bên trái trả.', eleven: 'Mười một điểm. Người bên phải trả.', double: 'Không ra đôi. Người đổ lại trả.', broke: 'Lại ra đôi. Người đưa xí ngầu trả.' },
+  threeNone: 'Không có gì xảy ra.', threeAgain: 'Đổ tiếp', doubleTitle: 'Ra đôi', doubleAsk: 'Đưa xí ngầu cho ai?', doubleHelp: (n) => `Người đó đổ lại. Cũng ra đôi thì ${n} trả, không thì người đó trả.`, doubleTurn: (n) => `Đưa xí ngầu cho ${n}`, onward: 'Tiếp', noOne: 'Không ai', handTitle: 'Chuyển mũ', handAsk: (n) => `${n} đưa mũ cho ai?`, hatEnd: 'Mũ đổi đầu ba lần', hatEndBody: 'Hết ván. Trả mũ về chỗ cũ.', playAgain: 'Chơi lại',
+  drew: (r) => `rút lá ${r}`, thumbNow: 'Vua ngón cái', ruleBy: 'Luật của', kingToast: 'Nói một lời chúc. Không ai trả.', kingLast: 'Lá Già thứ tư. Cả bàn nâng ly, hết ván.', owes: 'Có người phải trả?', owesAsk: 'Ai phải trả?', kingsEnd: 'Đủ bốn lá Già', kingsEndBody: 'Hết ván. Ở đây không có ly chung nào phải uống hết.', kingsUp: (n) => `Đã ra ${n} lá Già`,
 };
 
 export type UI = typeof en;

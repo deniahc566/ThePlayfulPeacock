@@ -25,7 +25,7 @@ srv.listen(0, async () => {
     await p.locator('.tickets li').nth(1).locator('.roles input').nth(2).check(); // B drives
     return p;
   };
-  const SLUG = { rb: 'red-or-black', hd: 'house-dealer', ship: 'ship-captain-crew', ct: 'closing-time', td: 'truth-or-drink', wheel: 'wheel-of-vice', big: 'big-or-small', bau: 'bau-cua', bomb: 'number-bomb', inf: 'the-informant', rather: 'would-you-rather', boss: 'the-boss', ballot: 'secret-ballot', bottle: 'spin-the-bottle', dice: 'loaded-dice', para: 'paranoia' };
+  const SLUG = { rb: 'red-or-black', hd: 'house-dealer', ship: 'ship-captain-crew', ct: 'closing-time', td: 'truth-or-drink', wheel: 'wheel-of-vice', big: 'big-or-small', bau: 'bau-cua', bomb: 'number-bomb', inf: 'the-informant', rather: 'would-you-rather', boss: 'the-boss', ballot: 'secret-ballot', bottle: 'spin-the-bottle', dice: 'loaded-dice', para: 'paranoia', horse: 'horse-race', three: 'three-man', kings: 'kings-cup' };
   /** Take seats, land on the catalogue, then open a game: seats already hold, so it starts at once. */
   const games = async (p, id) => {
     const vi = new URL(p.url()).pathname.startsWith('/vi'); await p.locator('.dock .btn').click(); await p.waitForURL('**/games/');
@@ -36,6 +36,8 @@ srv.listen(0, async () => {
   const main = async (p) => { await p.waitForTimeout(335); await p.locator('.actions .btn.main').click(); };
   // Private sheets ignore taps for half a second, so that a double tap can't show or answer the next one.
   const slow = async (p) => { await p.waitForTimeout(540); await p.locator('.actions .btn.main').click(); };
+  // A new sheet settles over its first moments. Measure it once it lies still.
+  const still = (p) => p.evaluate(() => Promise.race([Promise.allSettled(document.getAnimations().map((a) => a.finished)), new Promise((r) => setTimeout(r, 1000))]).then(() => {}));
   const skip = async (p) => { await p.waitForTimeout(335); await p.locator('.actions .btn.plain').last().click(); };
   // The page prints in capitals, so read what was written rather than how it looks.
   const text = (p, s) => p.locator(s).first().evaluate((x) => x.textContent.replace(/\s+/g, ' ').trim());
@@ -189,14 +191,39 @@ srv.listen(0, async () => {
         'red or black, calling': { id: 'red-or-black', phase: 'call', deck: [card], calls: {}, payers: [] }, 'red or black, six pay': { id: 'red-or-black', phase: 'result', deck: [card], card, calls: all(ids.slice(1), 'black'), payers: ids.slice(1, 7) },
         'big or small, calling': { id: 'big-or-small', phase: 'call', used: [], calls: {}, payers: [] }, 'big or small, seven pay': { id: 'big-or-small', phase: 'result', used: [], dice: [6, 5, 4], outcome: 'b', calls: all(ids.slice(1), 'a'), payers: ids.slice(1) },
         'would you rather, longest question': { id: 'would-you-rather', phase: 'call', used: [], promptId: 'wr05', calls: {}, payers: [] }, 'would you rather, three pay': { id: 'would-you-rather', phase: 'result', used: [], promptId: 'wr05', calls: {}, outcome: 'a', payers: ids.slice(0, 3) },
+        'horse race, everyone has a horse': { id: 'horse-race', phase: 'race', bets: Object.fromEntries(ids.map((x, i) => [x, ['spade', 'heart', 'diamond', 'club'][i % 4]])), track: [], deck: [card], card, at: { spade: 7, heart: 3, diamond: 0, club: 5 }, running: false, givers: [], payers: [] },
+        'three man, two pay': { id: 'three-man', phase: 'result', man: 'p3', dice: [3, 4], hits: 1, moves: 0, why: [{ id: 'p3', for: 'three' }, { id: 'p1', for: 'seven' }], payers: ['p3', 'p1'] },
+        'kings cup, longest card with names': { id: 'kings-cup', phase: 'card', card: { suit: 'club', rank: 8 }, deck: [card], kings: 2, payers: [] }, 'kings cup, every rule in force': { id: 'kings-cup', phase: 'back', deck: [card], kings: 2, thumb: 'p0', rule: 'p1', asker: 'p2', pair: ['p0', 'p3'], payers: [] },
       };
       for (const [n, game] of Object.entries(rounds)) {
         const c = await b.newContext({ viewport: { width: 360, height: 640 }, reducedMotion: 'reduce' }); const p = await c.newPage(); p.setDefaultTimeout(4000);
         await p.addInitScript(([t, r]) => { localStorage.setItem('table.v1', t); localStorage.setItem('round.v1', r); localStorage.setItem('seated.v1', String(Date.now())); }, [JSON.stringify(seats), JSON.stringify({ game: { seed: 1, turn: 'p0', ...game }, ledger: [], waterAt: Date.now(), water: false })]);
-        await p.goto(base + '/vi/play/?resume=1'); await p.locator('.stage').waitFor(); await p.evaluate(() => document.fonts.ready);
+        await p.goto(base + '/vi/play/?resume=1'); await p.locator('.stage').waitFor(); await p.evaluate(() => document.fonts.ready); await still(p);
         const m = await p.evaluate(() => { const s = document.querySelector('.play'); const box = (q) => [...document.querySelectorAll(q)].map((x) => x.getBoundingClientRect()); return { over: s.scrollHeight - s.clientHeight, small: box('.stage button').filter((r) => r.height < 48 || r.width < 48).length, low: box('.actions .btn').filter((r) => r.height < 58 || r.height > 60).length }; });
         check(`full table: eight long names on a small phone, no scrolling: ${n}`, m.over <= 0 && !m.small && !m.low, JSON.stringify(m)); await c.close();
       }
+    }),
+    guard('horse race', async () => {
+      const p = await open(); await p.clock.install(); await games(p, 'horse'); const tap = async (l) => { await p.clock.runFor(400); await l.click(); };
+      for (let i = 0; i < 4; i++) await tap(p.locator('.board button').nth(i)); check('horse race: every horse has its backer', await count(p.locator('.board small i'), 4)); await tap(p.locator('.actions .btn.main'));
+      await p.clock.runFor(3100); const place = () => p.locator('.lanes').getAttribute('aria-label'); const three = await place(); check('horse race: a card turns by itself every second', three.match(/\d(?=\/)/g).reduce((a, b) => a + Number(b), 0) === 3, three);
+      check('horse race: undo cannot take a card back', await p.locator('.top .chip').nth(1).isDisabled()); await tap(p.getByRole('button', { name: 'Pause' })); await p.clock.runFor(5000); check('horse race: stops when told to', (await place()) === three);
+      await tap(p.getByRole('button', { name: 'Go on' })); await p.clock.runFor(1100); await p.locator('.top .chip').last().click(); const held = await place(); await p.clock.runFor(5000); check('horse race: and while the menu is open', (await place()) === held); await p.locator('.sheet header .chip').click();
+      await p.clock.runFor(45000); check('horse race: somebody wins', /win$/.test(await text(p, '.title')) && /8\/8/.test(await place()), await text(p, '.title')); await tap(p.locator('.actions .btn.main')); const giver = await text(p, '.who b'); check('horse race: the backer gives to anyone but themselves', (await count(p.locator('.chips button'), 3)) && !(await text(p, '.chips')).includes(giver));
+    }),
+    guard('three man', async () => {
+      const p = await open({ reducedMotion: 'reduce' }); await games(p, 'three'); let n = 0, wrong = 0, rolls = 0;
+      while (n++ < 400 && !/Three heads/.test(await text(p, '.play'))) {
+        const bill = await text(p, '.play'); const dice = await p.locator('.die').evaluateAll((d) => d.map((x) => Number(x.getAttribute('aria-label'))).filter(Boolean));
+        if (/rolls/.test(bill) && dice.length === 2 && /Three Man: /.test(bill)) { rolls++; const [a, b] = dice; const owed = a === 3 || b === 3 || a + b === 3 || a + b === 7 || a + b === 11; if ((await p.locator('.pays li').count() > 0) !== owed) wrong++; }
+        if (await p.locator('.chips button').count()) { await p.waitForTimeout(335); await p.locator('.chips button').first().click(); } else await main(p);
+      }
+      check('three man: pays on 3, 7 and 11 and on nothing else', rolls > 3 && wrong === 0, `${rolls} ${wrong}`); check('three man: over once the hat has moved three times', n < 400, n);
+    }),
+    guard('kings cup', async () => {
+      const p = await open({ viewport: { width: 360, height: 740 } }, '/vi/play/'); await games(p, 'kings'); let n = 0, kings = 0, mute = 0;
+      while (n++ < 60 && !/Đủ bốn lá Già/.test(await text(p, '.play'))) { if (/Vòng nước/i.test(await text(p, '.play'))) await main(p); await main(p); if (/rút lá K$/.test(await text(p, '.title'))) kings++; if ((await text(p, '.prompt')).length < 6) mute++; await main(p); }
+      check('kings cup: every card says what to do, and the fourth King ends it', kings === 4 && !mute, `${n} ${kings} ${mute}`); await main(p); check('kings cup: a new deck starts', await count(p.locator('.circle'), 1));
     }),
     guard('number bomb', async () => {
       const p = await open(); await games(p, 'bomb'); let n = 0; while (n++ < 40 && !(await p.locator('.pays').count())) await main(p);
@@ -239,7 +266,7 @@ srv.listen(0, async () => {
       check('assistants: the catalogue file has all 39 with rules in both languages', all.count === 39 && all.games.every((g) => g.steps.length === 3 && g.rules.length && g.rules.every((r) => r.en && r.vi)));
       const links = [...all.games.flatMap((g) => [g.url.en, g.url.vi, g.markdown.en, g.markdown.vi, ...(g.play_url ? [g.play_url.en] : [])]), ...['llms.txt', 'llms-full.txt', 'SKILL.md'].flatMap((f) => [...read(f).matchAll(/https?:\/\/[^\s)`]+/g)].map((x) => x[0].replace(/[.,]$/, '')).filter((u) => new URL(u).host === new URL(all.url).host && !/SLUG/.test(u)))]; const dead = [...new Set(links)].filter((u) => !local(u)); check(`assistants: ${new Set(links).size} links in their files all lead somewhere`, !dead.length, dead.slice(0, 5).join());
       const page = read('games/kings-cup/index.html'); check('assistants: rule pages point to their Markdown copy, and the footer to llms.txt', page.includes('type="text/markdown" href="/games/kings-cup.md"') && page.includes('<a href="/llms.txt">')); check('assistants: SKILL.md starts with a name and a description', /^---\nname: [a-z-]+\ndescription: .{40,}\n---\n/.test(read('SKILL.md')));
-      const html = page.replace(/<script.*?<\/script>/gs, ''); check('assistants: the answer is in the page without any script', /Kings Cup is a drinking game for 3 to 12 people that takes about 30 minutes\. You need a deck of cards\./.test(html));
+      const html = page.replace(/<script.*?<\/script>/gs, ''); check('assistants: the answer is in the page without any script', /Kings Cup is a drinking game for 3 to 12 people that takes about 30 minutes\. The whole table shares one phone, or you can use a deck of cards\./.test(html));
       const c = await b.newContext(); await c.addInitScript(() => { window.told = []; window.toolManager = { registerTool: async (t) => { window.told.push(t); }, waitForToolsUntil: () => {} }; }); const p = await c.newPage(); p.setDefaultTimeout(4000); await p.goto(base + '/vi/'); await p.waitForFunction(() => window.told.length === 3);
       const found = await p.evaluate(() => window.told[0].execute({ players: 2, have: ['phone'] })); check('assistants: a browser tool finds games for two, in the page’s language, none of them bold', found.count === 5 && found.games.every((g) => g.players.min <= 2 && g.boldness <= 3 && /\/vi\//.test(g.url)), JSON.stringify(found.games.map((g) => g.slug)));
       check('assistants: a wrong name gets a useful error', /find_games/.test(await p.evaluate(() => window.told[1].execute({ slug: 'nope' }).catch((e) => e.message)))); await p.evaluate(() => void window.told[2].execute({ slug: 'bau-cua', players: 3 })); check('assistants: and a tool can open a game', await at(p, '/vi/play/?game=bau-cua&n=3'));
@@ -312,7 +339,7 @@ srv.listen(0, async () => {
     guard('one night', async () => {
       const p = await open(); await p.locator('.tickets input[type=text]').first().focus(); await p.keyboard.press('Enter'); check('coat check: Enter goes to the next name, not into the game', (await count(p.locator('.tickets li'), 4)) && (await p.evaluate(() => document.activeElement.value)) === 'Bnna');
       await p.locator('.dock .btn').click(); await p.waitForURL('**/games/'); await p.goto(base + '/play/?game=most-likely-to'); await p.locator('.stage').waitFor();
-      const top0 = (await p.locator('.chips button').first().boundingBox()).y; for (let i = 0; i < 4; i++) await p.locator('.chips button').nth(i).click(); check('names: stay put while they are tapped', (await p.locator('.chips button').first().boundingBox()).y === top0); for (let i = 1; i < 4; i++) await p.locator('.chips button').nth(i).click();
+      await still(p); const top0 = (await p.locator('.chips button').first().boundingBox()).y; for (let i = 0; i < 4; i++) await p.locator('.chips button').nth(i).click(); check('names: stay put while they are tapped', (await p.locator('.chips button').first().boundingBox()).y === top0); for (let i = 1; i < 4; i++) await p.locator('.chips button').nth(i).click();
       for (let i = 0; i < 6; i++) { if (i) await p.locator('.chips button').first().click(); await main(p); if (/Water round/.test(await text(p, '.play'))) await main(p); }
       await p.goto(base + '/play/?game=never-have-i-ever'); await p.locator('.chips button').first().click(); check('ledger: after six sips the next game pours water too', /water/.test(await text(p, '.chips button')), await text(p, '.chips button'));
       await p.locator('.top .chip').last().click(); await p.locator('.sheet .add').click(); await p.locator('.late input[type=text]').fill('Anna'); check('late: a name already taken is pointed out', /share this name/.test(await text(p, '.late'))); await p.locator('.late .roles input').nth(1).check({ force: true }); await p.locator('.late .btn').click();

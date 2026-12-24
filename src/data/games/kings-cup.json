@@ -21,7 +21,7 @@
   "spice": 2,
   "drinkLevel": 2,
   "alcoholFree": true,
-  "play": "rules-only",
+  "play": "one-phone",
   "steps": [
     {
       "en": "Spread the deck face down in a ring.",

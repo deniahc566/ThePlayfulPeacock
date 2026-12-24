@@ -54,6 +54,9 @@ export function after(players: Player[], id: string, skip: string[] = []): strin
   return id;
 }
 
+/** The person just before `id`, the other way round the table. */
+export const before = (players: Player[], id: string): string => after([...players].reverse(), id);
+
 /** `id` if they are at the table, otherwise whoever is next. */
 export function seated(players: Player[], id: string): string {
   const p = players.find((x) => x.id === id);

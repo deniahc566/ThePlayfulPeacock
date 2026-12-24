@@ -14,12 +14,15 @@ import { loadedView } from './games/LoadedDice';
 import { ParanoiaRead, paranoiaView } from './games/Paranoia';
 import { closingView, useClosingClock, useLightsOut } from './games/ClosingTime';
 import { houseDealerView } from './games/HouseDealer';
+import { horseView } from './games/HorseRace';
 import { InformantDeal, informantView } from './games/Informant';
 import { bombView } from './games/NumberBomb';
+import { kingsView } from './games/KingsCup';
 import { redBlackView } from './games/RedBlack';
 import { shipView } from './games/ShipCrew';
 import { splitView } from './games/Split';
 import { tapView } from './games/Tap';
+import { threeManView } from './games/ThreeMan';
 import { truthView } from './games/TruthDrink';
 import { useSettled, wheelView } from './games/WheelOfVice';
 import type { View, ViewProps } from './games/view';
@@ -36,7 +39,7 @@ const IDLE: Move['type'][] = ['aim', 'suspect'];
 const GUARD_MS = 320;
 const KEEP_UNDO = 20;
 
-const CUES: Partial<Record<Move['type'], Sound>> = { flip: 'card', draw: 'card', roll: 'dice', open: 'lamp', reveal: 'card', lift: 'dice', guess: 'tick', order: 'bell', 'flip-coin': 'clink', ballot: 'card', close: 'bell', sip: 'clink', spin: 'lamp' };
+const CUES: Partial<Record<Move['type'], Sound>> = { flip: 'card', draw: 'card', roll: 'dice', open: 'lamp', reveal: 'card', lift: 'dice', guess: 'tick', order: 'bell', 'flip-coin': 'clink', ballot: 'card', close: 'bell', step: 'card', sip: 'clink', spin: 'lamp' };
 
 const MAX = 12;
 const join = (d: Door, w: Wishes): Door => ({ ...d, limits: [...new Set([...d.limits, ...w.limits])], apart: [...d.apart, ...w.apart] });
@@ -247,6 +250,9 @@ export function Table(props: {
     case 'red-or-black': view = redBlackView({ ...vp, s: game }); break;
     case 'house-dealer': view = houseDealerView({ ...vp, s: game }); break;
     case 'ship-captain-crew': view = shipView({ ...vp, s: game }); break;
+    case 'horse-race': view = horseView({ ...vp, s: game }); break;
+    case 'three-man': view = threeManView({ ...vp, s: game }); break;
+    case 'kings-cup': view = kingsView({ ...vp, s: game }); break;
     case 'closing-time': view = closingView({ ...vp, s: game }, dark); break;
     case 'truth-or-drink': view = truthView({ ...vp, s: game }); break;
     case 'wheel-of-vice': view = wheelView({ ...vp, s: game }, settled); break;

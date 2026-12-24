@@ -3,7 +3,7 @@ import wallEn from '../assets/art/wall-en.webp?url';
 import wallVi from '../assets/art/wall-vi.webp?url';
 import wallTallEn from '../assets/art/wall-tall-en.webp?url';
 import wallTallVi from '../assets/art/wall-tall-vi.webp?url';
-import { everything, gameById, games, rulebook, type GameInfo, type Kit, type Room } from '../data';
+import { everything, gameById, games, type GameInfo, type Kit, type Room } from '../data';
 import type { GameId, Lang } from '../engine/types';
 import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
@@ -131,7 +131,7 @@ export default function Home({ lang }: { lang: Lang }) {
         <header><Title as="h2">{s.kitAsk}</Title><p>{s.kitLine}</p></header>
         <ul>
           {table.map((k) => (
-            <li key={k} data-paper={KIT_PAPER[k]}><a href={`${url(lang, 'games')}?kit=${k}`}><b>{s.kit[k]}</b><span>{s.count(rulebook.filter((g) => g.kit === k).length)}</span></a></li>
+            <li key={k} data-paper={KIT_PAPER[k]}><a href={`${url(lang, 'games')}?kit=${k}`}><b>{s.kit[k]}</b><span>{s.count(everything.filter((g) => g.kit === k).length)}</span></a></li>
           ))}
         </ul>
       </section>

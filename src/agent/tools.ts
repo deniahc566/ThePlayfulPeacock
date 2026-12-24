@@ -32,14 +32,14 @@ export const TOOLS: Tool[] = [
     inputSchema: {
       type: 'object', additionalProperties: false,
       properties: {
-        players: { type: 'integer', minimum: 2, maximum: 20 }, have: { type: 'array', items: { type: 'string', enum: KITS }, description: 'What is on the table. "hands" means nothing needed.' },
+        players: { type: 'integer', minimum: 2, maximum: 20 }, have: { type: 'array', items: { type: 'string', enum: KITS }, description: 'What is on the table. "hands" means nothing needed. "phone" finds everything the phone can run, card and dice games included.' },
         max_minutes: { type: 'integer', minimum: 5 }, max_boldness: { type: 'integer', minimum: 1, maximum: 5, description: '1 easy to 5 wild. Defaults to 3.' }, language,
       },
     },
     outputSchema: { type: 'object', properties: { count: { type: 'integer' }, games: { type: 'array', items: { type: 'object' } } }, required: ['count', 'games'] },
     execute: async (i: { players?: number; have?: string[]; max_minutes?: number; max_boldness?: number; language?: string }) => {
       const l = langOf(i.language);
-      const hit = (await games()).filter((g) => (!i.players || (i.players >= g.players.min && i.players <= g.players.max)) && (!i.have?.length || i.have.includes(g.needs)) && (!i.max_minutes || g.minutes <= i.max_minutes) && g.boldness <= (i.max_boldness ?? 3));
+      const hit = (await games()).filter((g) => (!i.players || (i.players >= g.players.min && i.players <= g.players.max)) && (!i.have?.length || i.have.includes(g.needs) || (i.have.includes('phone') && g.plays_on_phone)) && (!i.max_minutes || g.minutes <= i.max_minutes) && g.boldness <= (i.max_boldness ?? 3));
       return { count: hit.length, games: hit.map((g) => ({ slug: g.slug, name: g.name[l], hook: g.hook[l], players: g.players, minutes: g.minutes, boldness: g.boldness, needs: g.props.map((p) => p[l]).join(', ') || g.needs, plays_on_phone: g.plays_on_phone, url: g.url[l] })) };
     },
   },
