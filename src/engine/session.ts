@@ -13,6 +13,7 @@ import * as liar from './liar';
 import * as loaded from './loaded';
 import * as mia from './mia';
 import * as paranoia from './paranoia';
+import * as pyramid from './pyramid';
 import * as redblack from './redblack';
 import * as ship from './ship';
 import * as split from './split';
@@ -20,6 +21,7 @@ import * as tap from './tap';
 import * as threeman from './threeman';
 import * as truth from './truth';
 import * as wheel from './wheel';
+import * as xidach from './xidach';
 import { settle, waterDue } from './house';
 import type { Ctx, GameId, Outcome, Payment } from './types';
 
@@ -27,7 +29,8 @@ export type GameState =
   | redblack.RedBlack | dealer.Dealer | ship.Ship | closing.Closing | truth.Truth | wheel.Wheel
   | tap.Tap | split.Split | baucua.BauCua | bomb.Bomb | informant.Informant
   | paranoia.Paranoia | bottle.Bottle | ballot.Ballot | boss.Boss | loaded.Loaded
-  | horse.Horse | threeman.ThreeMan | kings.Kings | mia.Mia | liar.Liar;
+  | horse.Horse | threeman.ThreeMan | kings.Kings | mia.Mia | liar.Liar
+  | xidach.XiDach | pyramid.Pyramid;
 
 /** Everything undo can take back. Players and settings live outside it. */
 export interface Round {
@@ -47,6 +50,8 @@ export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: P
     'kings-cup': () => kings.init(ctx, seed),
     mia: () => mia.init(ctx, seed),
     'liars-dice': () => liar.init(ctx, seed),
+    'xi-dach': () => xidach.init(ctx, seed),
+    pyramid: () => pyramid.init(ctx, seed),
     'closing-time': () => closing.init(ctx, seed, decks.topics),
     'truth-or-drink': () => truth.init(ctx, seed, decks.questions),
     'wheel-of-vice': () => wheel.init(ctx, seed),
@@ -88,7 +93,9 @@ export type Move =
   | threeman.ThreeManMove
   | kings.KingsMove
   | mia.MiaMove
-  | liar.LiarMove;
+  | liar.LiarMove
+  | xidach.XiDachMove
+  | pyramid.PyramidMove;
 
 const tapDeck = (id: tap.Tap['id']) => ({ 'most-likely-to': decks.likely, 'never-have-i-ever': decks.never, 'never-after-dark': decks.neverDark })[id];
 
@@ -102,6 +109,8 @@ function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
     case 'kings-cup': return kings.move(g, m as kings.KingsMove, ctx);
     case 'mia': return mia.move(g, m as mia.MiaMove, ctx);
     case 'liars-dice': return liar.move(g, m as liar.LiarMove, ctx);
+    case 'xi-dach': return xidach.move(g, m as xidach.XiDachMove, ctx);
+    case 'pyramid': return pyramid.move(g, m as pyramid.PyramidMove, ctx);
     case 'closing-time': return closing.move(g, m as closing.ClosingMove, ctx, decks.topics);
     case 'truth-or-drink': return truth.move(g, m as truth.TruthMove, ctx, decks.questions);
     case 'wheel-of-vice': return wheel.move(g, m as wheel.WheelMove, ctx, decks.wheel);
@@ -126,10 +135,11 @@ function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
  * Taking one of those back would hand the next person a card that wasn't theirs.
  */
 export function sealed(r: Round, m: Move): boolean {
-  if (['close', 'seen', 'name', 'ballot', 'order', 'accuse', 'run', 'step', 'say', 'trust', 'doubt', 'bid', 'call-bluff'].includes(m.type)) return true;
+  if (['close', 'seen', 'name', 'ballot', 'order', 'accuse', 'run', 'step', 'say', 'trust', 'doubt', 'bid', 'call-bluff', 'hit', 'stand'].includes(m.type)) return true;
   const g = r.game;
   const secret = (g.id === 'paranoia' && g.phase === 'read') || (g.id === 'the-informant' && g.phase === 'deal') || (g.id === 'secret-ballot' && g.phase === 'vote')
-    || (g.id === 'mia' && g.phase === 'claim') || (g.id === 'liars-dice' && g.phase === 'bid');
+    || (g.id === 'mia' && g.phase === 'claim') || (g.id === 'liars-dice' && g.phase === 'bid')
+    || (g.id === 'xi-dach' && g.phase === 'play') || (g.id === 'pyramid' && g.phase === 'look');
   return m.type === 'skip' && secret;
 }
 
@@ -156,6 +166,8 @@ export function reseat(r: Round, ctx: Ctx): Round {
     case 'kings-cup': return { ...r, game: kings.reseat(g, ctx) };
     case 'mia': return { ...r, game: mia.reseat(g, ctx) };
     case 'liars-dice': return { ...r, game: liar.reseat(g, ctx) };
+    case 'xi-dach': return { ...r, game: xidach.reseat(g, ctx) };
+    case 'pyramid': return { ...r, game: pyramid.reseat(g, ctx) };
     case 'closing-time': return { ...r, game: closing.reseat(g, ctx) };
     case 'truth-or-drink': return { ...r, game: truth.reseat(g, ctx) };
     case 'wheel-of-vice': return { ...r, game: wheel.reseat(g, ctx) };

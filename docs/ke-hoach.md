@@ -18,13 +18,13 @@ Còn dùng tạm: mức cao nhất là táo bạo, không mô tả tình dục l
 
 ## 2. Danh sách trò
 
-39 trò có nội dung hai thứ tiếng: 24 trò chơi được trên máy (✦) và 15 trò chỉ có luật. Trò bài và xí ngầu có ✦ thì chơi trên máy hay bằng đồ thật đều được. Nguồn từng trò ghi trong `src/data/games`.
+39 trò có nội dung hai thứ tiếng: 26 trò chơi được trên máy (✦) và 13 trò chỉ có luật. Trò bài và xí ngầu có ✦ thì chơi trên máy hay bằng đồ thật đều được. Nguồn từng trò ghi trong `src/data/games`.
 
 | Mức | Trò |
 |---|---|
 | 1 Nhẹ nhàng (9) | Số bom ✦, Chọn một trong hai ✦, Đỏ hay đen ✦, Tài xỉu ✦, Hai thật một giả, 3-6-9, Đếm số bỏ bảy, Đếm đến 21, Nối từ |
-| 2 Khởi động (12) | Tôi chưa từng ✦, Ai dễ nhất ✦, Bầu cua ✦, Nhà cái ✦, Ship Captain Crew ✦, Kings Cup ✦, Đua ngựa ✦, Người số ba ✦, Xì dách, 5-10-15, Năm ngón tay, Medusa |
-| 3 Ganh đua (10) | Kẻ mạo danh ✦, Giờ đóng cửa ✦, Lên xe buýt, Kim tự tháp, Mia ✦, Xí ngầu nói dối ✦, Beer pong, Lật ly, Nảy đồng xu, Ma Sói |
+| 2 Khởi động (12) | Tôi chưa từng ✦, Ai dễ nhất ✦, Bầu cua ✦, Nhà cái ✦, Ship Captain Crew ✦, Kings Cup ✦, Đua ngựa ✦, Người số ba ✦, Xì dách ✦, 5-10-15, Năm ngón tay, Medusa |
+| 3 Ganh đua (10) | Kẻ mạo danh ✦, Giờ đóng cửa ✦, Lên xe buýt, Kim tự tháp ✦, Mia ✦, Xí ngầu nói dối ✦, Beer pong, Lật ly, Nảy đồng xu, Ma Sói |
 | 4 Táo bạo (5) | Thật hay uống ✦, Hoang tưởng ✦, Tôi chưa từng bản khuya ✦, Xoay chai ✦, Phiếu kín ✦ |
 | 5 Thác loạn (3) | Vòng quay thói hư ✦, Ông trùm ✦, Xí ngầu bạo ✦ |
 
@@ -56,6 +56,8 @@ Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Ph
 | Kings Cup | Luật giữ nguyên tới lá cùng số tiếp theo, máy nhắc ai đang giữ. Lá Già thứ tư là hết | `src/engine/kings.ts` |
 | Mia | Đôi 66 lớn nhất trong các đôi, chỉ thua 21. Gặp 21 thì chịu thua hoặc mở ly | `src/engine/mia.ts` |
 | Xí ngầu nói dối | Mặt 1 luôn là quân tự do. Mỗi người chỉ thấy xí ngầu của mình khi tới lượt. Người nói trước ở ván đầu do máy chọn | `src/engine/liar.ts` |
+| Xì dách | Nhà cái đầu tiên do máy chọn, sau đó chuyền theo bàn. Nhà cái cũng phải từ 16 mới được dằn, và trả nhiều nhất một ngụm mỗi ván | `src/engine/xidach.ts` |
+| Kim tự tháp | Mỗi người được nói một lần cho mỗi lá. Bắt bài thì máy tự mở lá thật, nếu có | `src/engine/pyramid.ts` |
 | Phiếu kín | Nhà cái bỏ thêm hai phiếu bí mật, nên không ai suy chắc được người khác bỏ gì | `src/engine/ballot.ts` |
 | Hỏi ai lái xe | Mỗi đêm một lần, sau 8 tiếng hỏi lại | `src/play/store.ts` |
 | Nút "Chọn giúp một trò" | Chỉ chọn trò mức 1 đến 3, không bao giờ tự đưa vào Phòng trong | `src/site/Home.tsx` |

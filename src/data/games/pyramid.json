@@ -21,7 +21,7 @@
   "spice": 3,
   "drinkLevel": 2,
   "alcoholFree": true,
-  "play": "rules-only",
+  "play": "one-phone",
   "steps": [
     {
       "en": "Lay 15 cards face down in rows of 5, 4, 3, 2, 1. Deal each player four.",
