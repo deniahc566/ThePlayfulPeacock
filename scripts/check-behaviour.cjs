@@ -13,6 +13,8 @@ const ok = []; const bad = [];
 const check = (n, c, x = '') => (c ? ok : bad).push(n + (c ? '' : ' -> ' + x));
 // The screen redraws a moment after a tap: wait up to 2 s for the expected count, then report what is there.
 const count = async (loc, n) => { let c; for (let i = 0; i < 40; i++) { c = await loc.count(); if (c === n) return true; await new Promise((r) => setTimeout(r, 50)); } return false; };
+// Focus moves just after the screen redraws, so it gets the same 2 s.
+const focused = (p, sel) => p.waitForFunction((s) => document.activeElement?.matches(s), sel, { timeout: 2000 }).then(() => true, () => false);
 srv.listen(0, async () => {
   const base = `http://localhost:${srv.address().port}`;
   const b = await chromium.launch();
@@ -209,7 +211,8 @@ srv.listen(0, async () => {
       }
     }),
     guard('horse race', async () => {
-      const p = await open(); await p.clock.install(); await games(p, 'horse'); const tap = async (l) => { await p.clock.runFor(400); await l.click(); };
+      // The clock stands still between steps, or a slow machine turns a card of its own.
+      const p = await open(); await p.clock.install(); await games(p, 'horse'); await p.clock.pauseAt(await p.evaluate(() => Date.now() + 1000)); const tap = async (l) => { await p.clock.runFor(400); await l.click(); };
       for (let i = 0; i < 4; i++) await tap(p.locator('.board button').nth(i)); check('horse race: every horse has its backer', await count(p.locator('.board small i'), 4)); await tap(p.locator('.actions .btn.main'));
       await p.clock.runFor(3100); const place = () => p.locator('.lanes').getAttribute('aria-label'); const three = await place(); check('horse race: a card turns by itself every second', three.match(/\d(?=\/)/g).reduce((a, b) => a + Number(b), 0) === 3, three);
       check('horse race: undo cannot take a card back', await p.locator('.top .chip').nth(1).isDisabled()); await tap(p.getByRole('button', { name: 'Pause' })); await p.clock.runFor(5000); check('horse race: stops when told to', (await place()) === three);
@@ -354,9 +357,9 @@ srv.listen(0, async () => {
       const boxes = await Promise.all(['easy', 'brave'].map((k) => way(k).boundingBox())); check('home: two ways in, the same size, both whole on the first screen', (await count(p.locator('.way'), 2)) && boxes[0].width === boxes[1].width && boxes[0].height === boxes[1].height && boxes.every((x) => x.y + x.height <= 844), JSON.stringify(boxes)); check('home: named as they are', /Take it easy tonight/.test(await way('easy').textContent()) && /Feeling brave/.test(await way('brave').textContent()));
       const walk = async () => { const seen = [...(await shown())]; for (let i = 0; i < 15; i++) { await others.click(); await p.waitForTimeout(60); const now = await shown(); if (now[0] === seen[0]) break; seen.push(...now); } return seen; };
       const bold = /Truth or Drink|Spin the Bottle|After Dark|Paranoia|Secret Ballot|Wheel of Vice|The Boss|Loaded Dice/;
-      await way('easy').click(); check('home: an easy night opens in place, with a game ready to play', (await count(p.locator('.dealt .big'), 3)) && (await shown())[0] === 'Number Bomb' && (await p.locator('.dealt .btn.main').isVisible())); check('home: the reader is taken along', (await p.evaluate(() => document.activeElement.id)) === 'way-in');
+      await way('easy').click(); check('home: an easy night opens in place, with a game ready to play', (await count(p.locator('.dealt .big'), 3)) && (await shown())[0] === 'Number Bomb' && (await p.locator('.dealt .btn.main').isVisible())); check('home: the reader is taken along', await focused(p, '#way-in'));
       const easy = await walk(); check('home: every easy game comes by once before any repeats', easy.length === 20 && new Set(easy).size === 20, easy.length + ' ' + easy.join()); check('home: none of them from the Back Room', !easy.some((g) => bold.test(g)), easy.join());
-      await p.goBack(); check('home: the phone’s own back button returns to the choice', (await count(p.locator('.way'), 2)) && new URL(p.url()).pathname === '/' && (await p.evaluate(() => document.activeElement.dataset.way)) === 'easy');
+      await p.goBack(); check('home: the phone’s own back button returns to the choice', (await count(p.locator('.way'), 2)) && new URL(p.url()).pathname === '/' && (await focused(p, '.way[data-way=easy]')));
       await way('brave').click(); await count(p.locator('.dealt .big'), 3); const brave = await walk(); check('home: feeling brave shows the Back Room and nothing else', brave.length === 8 && brave[0] === 'Truth or Drink' && brave.every((g) => bold.test(g)), brave.join());
       await p.getByRole('button', { name: 'Back', exact: true }).first().click(); check('home: and so does the one on the page', await count(p.locator('.way'), 2));
       await p.goto(base + '/vi/#brave'); check('home: a link straight to the brave way works, and its back button too', (await count(p.locator('.dealt .big'), 3)) && /Dám chơi lớn/.test(await text(p, '#way-in'))); await p.getByRole('button', { name: 'Quay lại' }).first().click(); check('home: back from a direct link stays on the page', (await count(p.locator('.way'), 2)) && new URL(p.url()).pathname === '/vi/');
