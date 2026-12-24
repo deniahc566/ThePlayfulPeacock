@@ -13,7 +13,7 @@
     "preview:file": "vite build --config vite.preview.config.ts",
     "check": "astro check",
     "test": "vitest run",
-    "test:site": "node scripts/check-behaviour.cjs 1/3 & node scripts/check-behaviour.cjs 2/3 & node scripts/check-behaviour.cjs 3/3 & wait",
+    "test:site": "node scripts/check-behaviour.cjs 1/3 & node scripts/check-behaviour.cjs 2/3 & node scripts/check-behaviour.cjs 3/3 & node scripts/check-update.cjs & wait",
     "art": "node scripts/art/draw.mjs",
     "deploy": "wrangler deploy"
   },

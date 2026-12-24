@@ -34,7 +34,7 @@ Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Ph
 - Astro: trang luật thành HTML tĩnh, dễ lên Google.
 - Preact và TypeScript: màn chơi chạy phía máy người dùng, gói nhẹ.
 - Zod: kiểm dữ liệu trò chơi mỗi lần chạy test, sai schema là báo lỗi.
-- Service worker tự viết: tải một lần rồi chơi được khi mất mạng.
+- Service worker tự viết: tải một lần rồi chơi được khi mất mạng. Chỉ lưu bản mới khi đã tải đủ và khớp nhau, và giữ file của hai bản trước cho trang đang mở. `scripts/check-update.cjs` thử lúc đang đổi bản.
 - Không có máy chủ, tài khoản hay công cụ theo dõi. Mọi thư viện đều mã nguồn mở.
 
 ## Lựa chọn đã đưa vào màn chơi, đổi được
