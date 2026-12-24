@@ -1,13 +1,12 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { decks, find } from '../../data/decks';
 import { present } from '../../engine/house';
 import { SEGMENTS, type Vice, type Wheel } from '../../engine/wheel';
 import type { Paper } from '../../posters/ink';
 import { Title } from '../../posters/type';
 import { Bill, Btn, PayList, Say, Who, nameOf, reducedMotion } from '../parts';
+import { SPIN, WHEEL, curve, passes } from '../motion';
 import type { View, ViewProps } from './view';
-
-export const SPIN_MS = 3200;
 
 /** True once the wheel or bottle has come to rest and the prompt may be shown. */
 export function useSettled(landed: boolean, angle: number | undefined): boolean {
@@ -15,7 +14,7 @@ export function useSettled(landed: boolean, angle: number | undefined): boolean 
   useEffect(() => {
     if (!landed) return set(false);
     if (reducedMotion()) return set(true);
-    const id = setTimeout(() => set(true), SPIN_MS + 250);
+    const id = setTimeout(() => set(true), SPIN + 250);
     return () => clearTimeout(id);
   }, [landed, angle]);
   return landed && settled;
@@ -30,9 +29,24 @@ const point = (r: number, deg: number) => {
 /** The wheel off the poster. Whatever stops under the arrow is yours. */
 const Dial = ({ s, labels }: { s: Wheel; labels: Record<Vice, string> }) => {
   const half = 360 / SEGMENTS.length / 2;
+  const arrow = useRef<HTMLSpanElement>(null);
+  const from = useRef(s.angle);
+  // Every edge that goes by knocks the arrow aside, at the same moments as it is heard.
+  useEffect(() => {
+    const start = from.current;
+    from.current = s.angle;
+    if (s.phase !== 'landed' || start === s.angle || reducedMotion()) return;
+    const at = passes(start, s.angle, SEGMENTS.length);
+    const frames = at.flatMap((ms, i) => {
+      const back = Math.min(ms + 90, (at[i + 1] ?? SPIN) - 1);
+      return [{ offset: Math.max(0, ms - 1) / SPIN, transform: 'none' }, { offset: ms / SPIN, transform: 'rotate(-16deg)' }, { offset: back / SPIN, transform: 'none' }];
+    });
+    const knock = arrow.current?.animate(frames, SPIN);
+    return () => knock?.cancel();
+  }, [s.angle, s.phase]);
   return (
     <div class="floor">
-      <svg viewBox="0 0 400 400" style={{ transform: `rotate(${s.angle}deg)`, transitionDuration: `${SPIN_MS}ms` }} data-still={s.phase === 'idle' ? '' : undefined} aria-hidden="true">
+      <svg viewBox="0 0 400 400" style={{ transform: `rotate(${s.angle}deg)`, transition: `transform ${SPIN}ms ${curve(WHEEL)}` }} data-still={s.phase === 'idle' ? '' : undefined} aria-hidden="true">
         {SEGMENTS.map((v, i) => {
           const mid = i * half * 2;
           return (
@@ -44,7 +58,7 @@ const Dial = ({ s, labels }: { s: Wheel; labels: Record<Vice, string> }) => {
         })}
         <circle cx="200" cy="200" r="34" fill="var(--night)" />
       </svg>
-      <span class="pointer" />
+      <span class="pointer" ref={arrow} />
     </div>
   );
 };

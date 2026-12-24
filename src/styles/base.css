@@ -37,7 +37,7 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 button:disabled { cursor: default; }
 ::selection { background: var(--ink); color: var(--sheet); }
 :focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .paper { background: var(--grain), var(--sheet); color: var(--ink); }
 
 /* Wood type, in four sizes. One hero to a page, one result to a playing screen. */
@@ -53,7 +53,8 @@ button:disabled { cursor: default; }
   display: grid; place-items: center; font: 800 var(--label)/1.12 var(--big); text-transform: uppercase; text-align: center; text-decoration: none; text-wrap: balance; letter-spacing: .015em;
 }
 .btn.main { background: var(--go); border-color: var(--go); color: var(--go-ink); }
-.btn:active:not(:disabled) { transform: translateY(1px); }
+/* It gives a little under the thumb. */
+.btn { transition: transform .12s var(--out); } .btn:active:not(:disabled) { transform: scale(.97); }
 .btn:disabled { opacity: .45; }
 @media (hover: hover) and (pointer: fine) { .btn:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--sheet); } }
 .chip { min-height: var(--tap); padding: 0 10px; border: 0; background: none; display: inline-flex; align-items: center; font: 600 16px/1 var(--body); white-space: nowrap; color: inherit; text-decoration: none; }
@@ -70,12 +71,13 @@ button:disabled { cursor: default; }
 .pays li[data-kind='soft'] { background: var(--teal); color: var(--bright); } .pays li[data-kind='rest'] { background: var(--sage); }
 /* Anything that cuts off long names needs headroom, or the cut takes the accents off Ấ and Ộ too. */
 .pays strong { min-width: 0; padding: .32em 0 .08em; margin: -.32em 0 -.08em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 900 24px/1.12 var(--big); text-transform: uppercase; }
-.pays span { text-align: right; font-weight: 500; font-size: 16px; line-height: 1.3; }
+.pays li > span { text-align: right; font-weight: 500; font-size: 16px; line-height: 1.3; }
 
 /* Sheets that come up from the edge */
 .sheet { width: 100%; max-width: 560px; max-height: 88dvh; margin: auto auto 0; padding: 0; border: 0; background: var(--grain), var(--sheet); color: var(--ink); overscroll-behavior: contain; }
 .sheet::backdrop { background: rgb(13 9 15 / .78); }
-.sheet[open] { animation: stamp .2s var(--out); }
+/* A drawer comes out of the edge it hangs on. On wide screens it lies in the middle and lands like any other sheet. */
+.sheet[open] { animation: drawer .26s var(--out); } @keyframes drawer { from { transform: translateY(100%); } }
 .sheet-in { padding: 0 var(--gut) 20px; display: grid; gap: 26px; }
 .sheet header { position: sticky; top: 0; z-index: 2; margin: 0 calc(var(--gut) * -1); padding: 6px 6px 6px var(--gut); display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--sheet); border-bottom: var(--rule) solid var(--ink); }
 .sheet h2 { font: 900 24px/1.16 var(--big); text-transform: uppercase; }
@@ -93,5 +95,5 @@ button:disabled { cursor: default; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
 @media (min-width: 960px) {
   :root { --hero: 60px; --title: 40px; --sub: 25px; --label: 20px; --text: 18px; --small: 16px; --result: 116px; --say-l: 52px; --say-m: 44px; --say-s: 36px; --gut: 40px; }
-  .sheet { --gut: 28px; margin: auto; }
+  .sheet { --gut: 28px; margin: auto; } .sheet[open] { animation-name: stamp; animation-duration: .18s; }
 }

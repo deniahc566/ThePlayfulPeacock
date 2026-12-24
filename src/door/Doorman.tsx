@@ -60,7 +60,7 @@ export default function Doorman({ lang, onOpen }: { lang: Lang; onOpen?: () => v
     remember('open');
     setState('opening');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.documentElement.classList.add('opening');
+    document.documentElement.classList.add('opening', 'lit', 'late');
     setTimeout(() => {
       document.documentElement.classList.add('let-in');
       document.documentElement.classList.remove('opening');

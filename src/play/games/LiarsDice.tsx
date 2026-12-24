@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { counts, onTable, raises, tally, type Liar } from '../../engine/liar';
 import { Title } from '../../posters/type';
 import { Private, type Eyes } from '../Private';
-import { Bill, Btn, Name, PayList, Settle, Who, nameOf } from '../parts';
+import { Bill, Btn, Lid, Name, PayList, Settle, Who, nameOf } from '../parts';
 import { Die } from './ShipCrew';
 import type { View, ViewProps } from './view';
 
@@ -60,7 +60,7 @@ export function liarView({ s, ctx, ledger, t, send }: ViewProps<Liar>): View {
           {ctx.players.filter((p) => p.id in s.hands).map((p) => (
             <li key={p.id}>
               <span class="nm"><Name of={p.name} among={ctx.players} /></span>
-              <span class="dice spill">{s.hands[p.id]!.map((v, i) => <Die key={i} v={v} dim={!counts(v, face)} />)}</span>
+              <span class="dice spill">{s.hands[p.id]!.map((v, i) => <Die key={i} v={v} dim={!counts(v, face)} />)}<Lid of="cup" /></span>
             </li>
           ))}
         </ul>

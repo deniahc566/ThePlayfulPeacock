@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { gameById } from '../data';
 import { anyPair, present } from '../engine/house';
 import { newSeed } from '../engine/rng';
-import { play, reseat, sealed, start, waterServed, type Move, type Round } from '../engine/session';
+import { hidden, play, reseat, sealed, start, waterServed, type Move, type Round } from '../engine/session';
 import type { Ctx, GameId, Player } from '../engine/types';
 import { ui } from '../i18n/ui';
 import { Consent, SecondThoughts, Shut, type Wishes } from './Consent';
@@ -33,8 +33,12 @@ import { WerewolfNight, WerewolfRole, werewolfView } from './games/Werewolf';
 import { XiDachHand, xiDachView } from './games/XiDach';
 import type { View, ViewProps } from './games/view';
 import { Title } from '../posters/type';
-import { Bill, Btn, HoldToExit, Say, Stage } from './parts';
-import { play as sound, type Sound } from './sound';
+import { paperOf, type Paper } from '../posters/ink';
+import { DARK, LAND, type Thing } from './motion';
+import { Opening } from './Opening';
+import { Bill, Btn, Glass, HoldToExit, Say, SoundChip, Stage, reducedMotion } from './parts';
+import { cues, throws } from './sound/cues';
+import { blackout, hush, perform } from './sound/engine';
 import { loadDoor, loadNight, saveDoor, saveNight, saveRound, type Door, type Settings } from './store';
 import { TableSheet } from './TableSheet';
 
@@ -44,8 +48,6 @@ const TOGGLES: Move['type'][] = ['call', 'payer', 'rule', 'partner', 'aim', 'sus
 const IDLE: Move['type'][] = ['aim', 'suspect', 'point', 'narrator', 'extra'];
 const GUARD_MS = 320;
 const KEEP_UNDO = 20;
-
-const CUES: Partial<Record<Move['type'], Sound>> = { flip: 'card', draw: 'card', roll: 'dice', open: 'lamp', reveal: 'card', lift: 'dice', guess: 'tick', order: 'bell', 'flip-coin': 'clink', ballot: 'card', close: 'bell', step: 'card', say: 'dice', trust: 'dice', doubt: 'lamp', bid: 'dice', 'call-bluff': 'lamp', hit: 'card', stand: 'card', 'next-card': 'card', take: 'clink', 'answer-card': 'card', 'wake-next': 'lamp', 'vote-out': 'bell', sip: 'clink', spin: 'lamp' };
 
 const MAX = 18;
 const join = (d: Door, w: Wishes): Door => ({ ...d, limits: [...new Set([...d.limits, ...w.limits])], apart: [...d.apart, ...w.apart] });
@@ -100,7 +102,13 @@ export function Table(props: {
   const [round, setRound] = useState<Round | undefined>(() => props.saved && { ...props.saved, ...loadNight() });
   const [past, setPast] = useState<Round[]>([]);
   const [sheet, setSheet] = useState(false);
-  const lastMove = useRef(0);
+  /** The next move counts from here on. */
+  const free = useRef(0);
+  /** What the last move threw, and whether it has come down. The answer is printed then, not before. */
+  const [drop, setDrop] = useState<{ thing: Thing; down: boolean }>();
+  const held = useRef<Paper | undefined>(undefined);
+  const [opening, setOpening] = useState(() => !props.saved && !reducedMotion());
+  const spoke = useRef({ sound: true, music: false });
   const visible = useVisible();
   useWakeLock();
 
@@ -129,33 +137,53 @@ export function Table(props: {
     (m: Move) => {
       const now = Date.now();
       if (!TOGGLES.includes(m.type) && m.type !== 'close') {
-        if (now - lastMove.current < GUARD_MS) return;
-        lastMove.current = now;
+        if (now < free.current) return;
+        free.current = now + GUARD_MS;
       }
       setRound((r) => {
         if (!r) return r;
         const next = play(r, m, ctx, now);
-        if (next !== r && !IDLE.includes(m.type)) {
-          setPast((h) => (sealed(r, m) ? [] : [...h, r].slice(-KEEP_UNDO)));
-          if (settings.sound && CUES[m.type]) sound(CUES[m.type]!);
-        }
+        if (next === r) return next;
+        if (!IDLE.includes(m.type)) setPast((h) => (sealed(r, m) ? [] : [...h, r].slice(-KEEP_UNDO)));
+        const still = reducedMotion();
+        const thing = still || next.water ? undefined : throws(m, next);
+        const flies = thing && thing in LAND ? (thing as Thing) : undefined;
+        if (flies) free.current = now + LAND[flies] + 60;
+        setDrop(flies && { thing: flies, down: false });
+        if (m.type === 'close') blackout(DARK);
+        perform(cues(m, r, next, still), hidden(r.game));
         return next;
       });
     },
-    [ctx, settings.sound],
+    [ctx],
   );
+  useEffect(() => {
+    if (!drop || drop.down) return;
+    const id = setTimeout(() => setDrop({ ...drop, down: true }), LAND[drop.thing]);
+    return () => clearTimeout(id);
+  }, [drop]);
+  /** Whatever was about to be heard or to land belonged to the sheet that is being taken away. */
+  const clear = () => {
+    hush();
+    setDrop(undefined);
+  };
   const undo = () => {
     const last = past[past.length - 1];
     if (!last) return;
+    clear();
+    perform([{ sound: 'page', at: 0 }]);
     setRound(reseat(last, ctx));
     setPast(past.slice(0, -1));
   };
   const restart = () => {
+    clear();
+    perform([{ sound: 'fan', at: 0 }]);
     setPast([]);
     setRound((r) => start(props.gameId, ctx, newSeed(), Date.now(), r?.ledger, r?.waterAt));
   };
   /** New wishes: the prompt on screen may be one of them, so move on to the next turn without a word. */
   const settleDoor = (d: Door) => {
+    clear();
     setDoor(d);
     saveDoor(d);
     const next: Ctx = { players, limits: d.limits, apart: d.apart };
@@ -164,6 +192,7 @@ export function Table(props: {
     setAside(undefined);
   };
   const leave = () => {
+    hush();
     saveRound(undefined);
     props.onExit();
   };
@@ -180,15 +209,23 @@ export function Table(props: {
     <>
       <HoldToExit t={t} onExit={leave} onKeyboard={() => setSheet(true)} />
       <button type="button" class="chip" onClick={undo} disabled={!past.length || asking.length > 0}>{t.undo}</button>
+      <SoundChip t={t} on={settings.sound || settings.music} onTap={() => {
+        const on = settings.sound || settings.music;
+        if (on) spoke.current = { sound: settings.sound, music: settings.music };
+        props.setSettings({ ...settings, ...(on ? { sound: false, music: false } : spoke.current) });
+      }} />
       <button type="button" class="chip" onClick={() => setSheet(true)}>{t.tableBtn}</button>
     </>
   );
   const menu = (
+    <>
+    {opening && round && !asking.length && <Opening paper={paperOf(info.slug)} onDone={() => setOpening(false)} />}
     <TableSheet
       open={sheet} onClose={() => setSheet(false)} onLeave={leave} game={info} players={players} setPlayers={props.setPlayers}
       settings={settings} setSettings={props.setSettings} t={t} max={Math.min(MAX, info.maxPlayers)}
       onJoin={() => bold && setSheet(false)} onMind={bold && !asking.length && round ? () => { setSheet(false); setAside('mind'); } : undefined}
     />
+    </>
   );
   const room = { slug: info.slug, t, lang: settings.lang, top };
 
@@ -224,14 +261,16 @@ export function Table(props: {
 
   if (round.water) {
     const served = () => {
-      if (Date.now() - lastMove.current < GUARD_MS) return;
-      lastMove.current = Date.now();
+      if (Date.now() < free.current) return;
+      free.current = Date.now() + GUARD_MS;
+      perform([{ sound: 'page', at: 0 }]);
       setRound(waterServed(round, Date.now()));
     };
     return (
       <>
         <Stage slug={info.slug} paper="sage" lang={settings.lang} top={top} actions={<><Btn onClick={served}>{t.skip}</Btn><Btn kind="main" onClick={served}>{t.waterDone}</Btn></>}>
           <Bill key="water">
+            <Glass />
             <Title class="title">{t.water}</Title>
             <Say as="p">{t.waterBody}</Say>
             <button type="button" class="text" onClick={() => { saveNight({ ledger: round.ledger, waterAt: Date.now() }); saveRound(undefined); props.onExit(); }}>{t.otherGame}</button>
@@ -289,17 +328,21 @@ export function Table(props: {
     case 'loaded-dice': view = loadedView({ ...vp, s: game }); break;
   }
 
+  // A red sheet under a card that is still face down would give it away.
+  const up = drop && !drop.down;
+  if (!up) held.current = view.paper;
+
   return (
     <>
       <Stage
-        slug={info.slug} paper={view.paper} lang={settings.lang} dark={view.dark} top={top} actions={view.actions}
+        slug={info.slug} paper={held.current} air={drop?.thing} down={drop?.down} lamp={closing && !dark && closing.phase !== 'ready'} lang={settings.lang} dark={view.dark} top={top} actions={view.actions}
         // When the lights come back, a thumb still passing the phone must not press Done.
         hold={closing?.phase === 'closed' ? `lights-${dark}` : ['the-informant', 'secret-ballot', 'paranoia', 'mia', 'liars-dice', 'xi-dach', 'pyramid', 'werewolf'].includes(game.id) && 'phase' in game ? game.phase : undefined}
         holdMs={closing ? 1000 : undefined}
       >
         {view.body}
       </Stage>
-      <p class="sr" role="status">{view.say}</p>
+      <p class="sr" role="status">{up ? '' : view.say}</p>
       {menu}
     </>
   );

@@ -2,11 +2,11 @@ import { useState } from 'preact/hooks';
 import { MIA, higher, type Mia } from '../../engine/mia';
 import { Title } from '../../posters/type';
 import { Private, type Eyes } from '../Private';
-import { Bill, Btn, PayList, Settle, Who, nameOf } from '../parts';
+import { Bill, Btn, Lid, PayList, Settle, Who, nameOf } from '../parts';
 import { Die } from './ShipCrew';
 import type { View, ViewProps } from './view';
 
-const Pair = ({ score }: { score: number }) => <div class="dice"><Die v={Math.floor(score / 10)} /><Die v={score % 10} i={1} /></div>;
+const Pair = ({ score }: { score: number }) => <div class="dice"><Die v={Math.floor(score / 10)} /><Die v={score % 10} i={1} /><Lid of="cup" /></div>;
 
 /** Under the cup: what is there, and what you are going to say it is. */
 export function MiaClaim({ s, ...eyes }: { s: Mia } & Eyes) {

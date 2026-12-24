@@ -10,7 +10,9 @@ import { nav, playUrl, url } from '../site/nav';
 import { present } from '../engine/house';
 import { tidy } from './names';
 import { CoatCheck } from './Setup';
-import { enableSound } from './sound';
+import { encore, setTune } from './sound/band';
+import { stock } from './sound/bank';
+import { doze, play, setSwitches } from './sound/engine';
 import { loadPlayers, loadRound, loadSettings, saveDoor, savePlayers, saveRound, saveSettings, seatedTonight, takeSeats, type Settings } from './store';
 import { Table } from './Table';
 import { blank } from './TableSheet';
@@ -26,7 +28,7 @@ function ask() {
 
 export default function App({ lang }: { lang: Lang }) {
   const [want] = useState(ask);
-  const [settings, setSettings] = useState<Settings>(() => ({ sound: false, slow: false, ...loadSettings(), lang }));
+  const [settings, keepSettings] = useState<Settings>(() => ({ sound: false, music: false, buzz: false, slow: false, ...loadSettings(), lang }));
   const [players, setPlayers] = useState<Player[]>(() => {
     const known = loadPlayers();
     // On a new night everybody on the list is asked again; tonight, whoever left stays away.
@@ -48,14 +50,33 @@ export default function App({ lang }: { lang: Lang }) {
     // Each language has its own address, so a shared link opens in the right one.
     if (settings.lang !== lang) nav.replace(want.id ? playUrl(settings.lang, want.id) : url(settings.lang, 'play'));
   }, [settings]);
-  // A saved "on" needs one tap before the browser allows audio.
+  // The band plays for the kind of game on the table. Before one is chosen it plays what suits people talking.
+  const mood = want.id ? gameById(want.id).mood : 'talk';
+  const listen = (s: Settings) => {
+    setSwitches(s);
+    void setTune(s.music ? mood : undefined);
+  };
+  useEffect(() => listen(settings), []);
+  const setSettings = (s: Settings) => {
+    // Inside the tap itself, or an iPhone says no. A card says that it works and how loud the phone is.
+    listen(s);
+    if (s.sound && !settings.sound) void stock().then(() => play('card'));
+    if (s.buzz && !settings.buzz) navigator.vibrate?.(30);
+    keepSettings(s);
+  };
+  // Browsers allow sound from the first real tap on, and phones take it away when they are put down or somebody calls.
   useEffect(() => {
-    if (!settings.sound) return;
-    enableSound();
-    const once = () => enableSound();
-    addEventListener('pointerdown', once, { once: true });
-    return () => removeEventListener('pointerdown', once);
-  }, [settings.sound]);
+    const tap = () => void encore();
+    const away = () => (document.visibilityState === 'hidden' ? doze() : tap());
+    addEventListener('click', tap, true);
+    addEventListener('keydown', tap, true);
+    document.addEventListener('visibilitychange', away);
+    return () => {
+      removeEventListener('click', tap, true);
+      removeEventListener('keydown', tap, true);
+      document.removeEventListener('visibilitychange', away);
+    };
+  }, []);
 
   const home = () => nav.go(url(settings.lang, 'games'));
   if (!want.id || !seated) {

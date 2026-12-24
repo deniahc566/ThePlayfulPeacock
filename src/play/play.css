@@ -62,8 +62,6 @@
 /* Dice */
 .die { width: 44px; height: auto; } .die rect { fill: var(--bright); } .die circle { fill: var(--night); }
 .die[data-ghost] rect { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-dasharray: 6 5; } .die[data-ghost] circle { fill: currentColor; opacity: .6; }
-.die[data-tumble], .worddice > span, .beasts span { animation: tumble .4s calc(var(--i) * 60ms) var(--stamp) backwards; }
-@keyframes tumble { from { transform: rotate(-120deg) scale(.4); opacity: 0; } }
 .throw { display: grid; gap: inherit; } .rolled { display: flex; align-items: center; gap: 10px; } .rolled .big { margin-left: 8px; }
 /* Ship, captain, crew: the three lines of the poster, then the sea */
 .bill.ship { padding-bottom: 0; }
@@ -77,12 +75,12 @@
 
 /* Wheel and bottle */
 .floor, .ring { position: relative; margin: auto; width: min(100%, 100dvh - 250px, 340px); aspect-ratio: 1; }
-.floor { margin-block: 20px auto; } .floor svg { display: block; width: 100%; height: 100%; transition-property: transform; transition-timing-function: cubic-bezier(.12, .72, .12, 1); }
-.floor svg[data-still], .ring svg[data-still] { transition: none; } .floor text { font: 900 29px/1 var(--big); text-transform: uppercase; }
+.floor { margin-block: 20px auto; } .floor svg { display: block; width: 100%; height: 100%; }
+.floor svg[data-still], .ring svg[data-still] { transition: none !important; } .floor text { font: 900 29px/1 var(--big); text-transform: uppercase; }
 .pointer { position: absolute; top: -16px; left: 50%; translate: -50% 0; width: 32px; height: 32px; background: var(--bright); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .ring { border-radius: 50%; background: var(--night); color: var(--bright); }
 .ring span { position: absolute; left: calc(50% + sin(var(--at)) * 40%); top: calc(50% - cos(var(--at)) * 40%); translate: -50% -50%; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--red); font: 900 22px/1 var(--big); } .ring span[data-hit] { background: var(--amber); color: var(--night); }
-.ring svg { position: absolute; inset: 20%; width: 60%; height: 60%; transition: transform 3.2s cubic-bezier(.12, .72, .12, 1); }
+.ring svg { position: absolute; inset: 20%; width: 60%; height: 60%; }
 
 /* Bau cua: the six squares of the board */
 .board { flex: 1; max-height: 500px; margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(84px, 1fr); gap: 6px; }
@@ -90,7 +88,6 @@
 [data-beast='deer'], [data-beast='crab'] { background: var(--red); color: var(--bright); } [data-beast='gourd'], [data-beast='shrimp'] { background: var(--teal); color: var(--bright); } [data-beast='rooster'] { background: var(--amber); color: var(--night); } [data-beast='fish'] { background: var(--night); color: var(--sage); }
 .board .sym { position: absolute; right: 8px; top: 50%; translate: 0 -50%; height: min(66%, 78px); width: auto; } .board span { position: relative; }
 .board small { position: absolute; left: 7px; top: 7px; right: 42%; display: flex; flex-wrap: wrap; gap: 3px; } .board small i { max-width: 100%; white-space: nowrap; padding: 5px 6px 2px; overflow: hidden; text-overflow: ellipsis; background: var(--bright); color: var(--night); font: 800 16px/1.12 var(--big); }
-.board button:active:not(:disabled) { transform: scale(.98); }
 .beasts { display: grid; grid-template-columns: repeat(3, 84px); gap: 8px; } .beasts span { aspect-ratio: 1; display: grid; place-items: center; } .beasts .sym { width: 72%; height: auto; }
 
 /* Horse race: four suits to back, then four bars and a finishing line */
@@ -98,7 +95,7 @@
 .lanes { margin-block: auto; display: grid; gap: 8px; }
 .lanes li { position: relative; height: 56px; border-bottom: 2px solid var(--ink); background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 9 - 2px), color-mix(in srgb, var(--ink) 30%, transparent) calc(100% / 9 - 2px) calc(100% / 9)); }
 .lanes li::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 12px; background: repeating-conic-gradient(var(--night) 0 25%, var(--sheet) 0 50%) 0 0 / 12px 12px; }
-.lanes span { position: absolute; z-index: 1; inset: 0 auto 6px 0; min-width: 42px; padding-right: 7px; display: flex; align-items: center; justify-content: flex-end; background: var(--night); color: var(--sage); transition: width .3s var(--out); } .lanes .suit { width: 28px; }
+.lanes span { position: absolute; z-index: 1; inset: 0 auto 6px 0; min-width: 42px; padding-right: 7px; display: flex; align-items: center; justify-content: flex-end; background: var(--night); color: var(--sage); transition: width .26s var(--card) steps(2, jump-start); } .lanes .suit { width: 28px; }
 .lanes [data-suit='heart'] span, .lanes [data-suit='diamond'] span { background: var(--red); color: var(--bright); }
 .backs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; font-weight: 500; font-size: 16px; line-height: 1.35; } .backs li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; } .backs .suit { width: 18px; margin-top: 2px; } .backs [data-suit='heart'], .backs [data-suit='diamond'] { color: var(--red); }
 .turned.low { grid-template-columns: 64px minmax(0, 1fr); } .turned.low + .prompt { font-size: var(--say-s); line-height: 1.3; }
@@ -205,7 +202,7 @@
   .calls:has(> li:nth-child(6)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 14px; }
   .calls:has(> li:nth-child(6)) li { min-height: 0; padding: 0; border: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px 6px; } .calls:has(> li:nth-child(6)) .nm { grid-column: 1 / -1; } .calls:has(> li:nth-child(6)) .call { min-height: var(--tap); }
   .bill:has(> .pays > li:nth-child(5)) { gap: 8px; } .pays:has(> li:nth-child(5)) { gap: 3px; }
-  .pays:has(> li:nth-child(5)) li { min-height: 46px; padding: 3px 10px; grid-template-columns: minmax(0, 1fr) 9em; gap: 10px; } .pays:has(> li:nth-child(5)) strong { font-size: var(--sub); } .pays:has(> li:nth-child(5)) span { line-height: 1.25; text-wrap: balance; }
+  .pays:has(> li:nth-child(5)) li { min-height: 46px; padding: 3px 10px; grid-template-columns: minmax(0, 1fr) 9em; gap: 10px; } .pays:has(> li:nth-child(5)) strong { font-size: var(--sub); } .pays:has(> li:nth-child(5)) li > span { line-height: 1.25; text-wrap: balance; }
   .bill:has(> .pays > li:nth-child(5)) .throw { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; } .bill:has(> .pays > li:nth-child(5)) .rolled { gap: 6px; } .bill:has(> .pays > li:nth-child(5)) .die { width: 38px; }
 }
 /* Phone on its side: the sheet on the left, the buttons on the right. */
@@ -257,3 +254,71 @@
 @media (min-width: 960px) and (min-height: 600px) { .gate { margin-inline: 0; max-width: 42svh; } .gate.small { display: none; } .ticket { flex-grow: 0; min-height: 260px; margin-block: auto; padding: 32px; } }
 /* The three slabs keep their own colours under a mouse, so two never look alike. */
 @media (hover: hover) and (pointer: fine) { .exits .btn:hover:not(:disabled) { outline: var(--rule) solid var(--ink); outline-offset: 2px; } .exits .btn:nth-child(2):hover:not(:disabled) { background: var(--night); border-color: var(--night); color: var(--bright); } .exits .btn:first-child:hover:not(:disabled) { background: var(--bright); border-color: var(--bright); color: var(--night); } .exits .btn:last-child:hover:not(:disabled) { background: var(--amber); border-color: var(--amber); color: var(--night); } }
+
+/* ---------- What moves ---------- */
+/* Things move, paper doesn't: a card, dice, a coin, a bowl, a bottle. How long each is in the air stands in motion.ts, where its sound reads it too. */
+.ear { width: var(--tap); justify-content: center; padding: 0; } .ear svg { width: 28px; height: 24px; }
+.hush { margin-top: 10px; }
+/* Only for a card that has just been turned: one that comes back with undo is already face up. */
+:is(.stage[data-air='card'], .stage[data-down='card'], .bill:has(> .lanes)) .turned .face-up { animation: flip var(--card) backwards; } .back { opacity: 0; } :is(.stage[data-air='card'], .stage[data-down='card'], .bill:has(> .lanes)) .turned .back { animation: back var(--card) step-end; }
+@keyframes flip { from { transform: translateY(-9%) scaleX(1); animation-timing-function: ease-in; } 45% { transform: translateY(-6%) scaleX(.02); animation-timing-function: var(--out); } }
+@keyframes back { from { opacity: 1; } 45%, to { opacity: 0; } }
+/* In the race the next card comes before anybody can wait for it: name and horse follow it by themselves, in the two beats of its hooves. */
+.bill:has(> .lanes) .turned.low .title { animation: stamp .18s var(--card) var(--out) backwards; }
+/* A card that comes to your hand is dropped on the pile, not turned over: only you can see it. */
+.hand:not(.four) .face-up { animation: deal .2s var(--out) backwards; } @keyframes deal { from { opacity: 0; transform: translate(14px, -26px) rotate(7deg) scale(1.06); } }
+.tower [data-up='now'] { animation: over .22s var(--out) backwards; } @keyframes over { from { transform: scaleX(0); } }
+
+/* Dice are thrown in from the left, knock once and lie down. The last of five is still when the time is up. */
+:is(.stage[data-air='dice'], .stage[data-down='dice']) :is(.die[data-tumble], .worddice:not([data-idle]) > span) { animation: throw calc(var(--dice) - 120ms) calc(var(--i) * 30ms) backwards; }
+@keyframes throw {
+  from { opacity: 0; transform: translate(-64px, -120px) rotate(-250deg) scale(1.12); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 6% { opacity: 1; }
+  54% { transform: translate(-10px, 0) rotate(-34deg); animation-timing-function: ease-out; } 70% { transform: translate(-4px, -13px) rotate(-12deg); animation-timing-function: ease-in; } 86% { transform: rotate(4deg); }
+}
+/* A die that finds its place on the ship is put there once it has stopped rolling. */
+.stage:is([data-air='dice'], [data-down='dice']) .berths .die:not([data-ghost]) { animation: stamp .18s var(--dice) var(--out) backwards; }
+
+/* The bowl comes off the three dice, the cup off the hand. */
+.lid { display: none; position: absolute; inset: auto -14px -10px; width: calc(100% + 28px); height: calc(100% + 76px); transform-origin: 100% 100%; } .beasts, .dice { position: relative; } .beasts, .dice:not(.five) { width: fit-content; }
+.dice .lid { inset: auto -8px -8px; width: calc(100% + 16px); height: calc(100% + 30px); } .dice.spill .lid { inset: auto -5px -4px; width: calc(100% + 10px); height: calc(100% + 9px); }
+.stage[data-air='bowl'] .beasts .lid { display: block; animation: lift var(--bowl) both; } .stage[data-air='cup'] .dice .lid { display: block; animation: lift var(--cup) both; }
+@keyframes lift { from { transform: none; } 24% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .5); } 82% { opacity: 1; } to { transform: translateY(-150%) rotate(14deg); opacity: 0; } }
+
+/* Up, four turns, and flat on the table before the word is printed. */
+.coin { width: 100%; height: auto; transform-origin: 50% 50%; } .stage[data-air='coin'] .coin { animation: toss var(--coin) linear; }
+@keyframes toss {
+  from { transform: none; animation-timing-function: cubic-bezier(.2, .7, .5, 1); } 43% { transform: translateY(-150%) scaleY(-1) rotate(20deg); animation-timing-function: cubic-bezier(.5, 0, .8, .4); }
+  87% { transform: none; } 93% { transform: scaleY(.8); } to { transform: none; }
+}
+
+/* Until the thing is down the sheet keeps its answer to itself. Then the answer is stamped, and the names come one by one. */
+.stage[data-air] :is(.play, .actions) { pointer-events: none; } .stage[data-air='card'] .who > span { opacity: 0; }
+.stage[data-air] :is(.bill:not(.ship) > :not(.turned, .dice, .throw, .beasts, .worddice, .cups, .who, .hatted, .scene), .turned > :not(.face-up, .coin), .throw > .title, .rolled .big, .dice > .big, .ship > .line, .ship .cargo, .actions > *) { opacity: 0; }
+.stage[data-down] :is(.bill:not(.ship) > :not(.turned, .dice, .throw, .beasts, .worddice, .cups, .who, .hatted, .scene, .pays), .turned > :not(.face-up, .coin), .throw > .title, .rolled .big, .dice > .big, .ship > .line, .ship .cargo, .actions > *) { animation: stamp .18s var(--out); }
+:is(.stage[data-down] .bill, .bill:has(> .blast)) > .pays li { animation: strip .2s calc(var(--nth, 0) * 45ms) var(--out) backwards; }
+.pays li:nth-child(2) { --nth: 1; } .pays li:nth-child(3) { --nth: 2; } .pays li:nth-child(4) { --nth: 3; } .pays li:nth-child(n + 5) { --nth: 4; }
+@keyframes strip { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+/* Number bomb: the end that has just moved closes in. Then one number too many, and the sheet takes the hit. A dud only drops. */
+.squeeze > b[data-new] { animation: close-in .26s var(--out) backwards; --from: -34px; } .squeeze > b[data-new]:last-child { --from: 34px; }
+@keyframes close-in { from { opacity: 0; transform: translateY(var(--from)); } }
+.blast { transform-origin: 0 60%; animation: slam .2s cubic-bezier(.5, 0, .9, .5) backwards; } @keyframes slam { from { opacity: 0; transform: scale(1.9); } 40% { opacity: 1; } }
+.stage:has(.blast:not([data-dud])) .desk { animation: jolt .36s .18s linear; } @keyframes jolt { 18% { transform: translate(-7px, 4px); } 38% { transform: translate(6px, -3px); } 60% { transform: translate(-3px, 2px); } 80% { transform: translate(2px, -1px); } }
+.blast[data-dud] { animation: drop .3s cubic-bezier(.5, 0, .9, .5) backwards; } @keyframes drop { from { opacity: 0; transform: translateY(-46px) rotate(-7deg); } 78% { opacity: 1; transform: rotate(2deg); } }
+
+/* The bottle has stopped at somebody. */
+.ring span[data-hit] { animation: hit .32s var(--out); } @keyframes hit { 30% { transform: scale(1.4); } }
+/* A felt pen, from left to right. */
+.stage .stroke { animation: stroke .26s var(--out) backwards; } @keyframes stroke { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+/* The lamp catches at the second try, as it is heard to: see LAMP in motion.ts. One flash, well under three a second. */
+.stage[data-lamp] { animation: lamp .5s step-end; } @keyframes lamp { from { filter: none; } 14% { filter: brightness(.12); } 32%, to { filter: none; } }
+/* The water round: the glass fills for as long as it is heard to. */
+.pour { flex: 0 1 190px; min-height: 90px; width: auto; align-self: start; } .water { animation: fill 1.3s cubic-bezier(.3, .1, .6, 1) backwards; } @keyframes fill { from { transform: translateY(112px); } }
+
+/* The peacock opens its tail, and the game is on the table. */
+.opening { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; } .opening svg { width: min(78vw, 56svh, 420px); overflow: visible; }
+.opening g { transform-origin: 32px 43.5px; transform: rotate(var(--turn)); animation: fan .2s var(--wait) var(--out) backwards; } @keyframes fan { from { opacity: 0; transform: rotate(-82deg); } }
+
+/* Whatever stands on its own gives a little under the thumb. Pieces joined in a row stay put. */
+:is(.chips, .votes, .ladder, .faces, .extras, .board) button, .call { transition: transform .12s var(--out); }
+:is(.chips, .votes, .ladder, .faces, .extras, .board) button:active:not(:disabled), .call:active { transform: scale(.97); }

@@ -4,7 +4,8 @@ import { fuseMs, type Closing } from '../../engine/closing';
 import { INK as C } from '../../posters/ink';
 import { Title } from '../../posters/type';
 import { Bill, Btn, PayList, Say, Who, nameOf } from '../parts';
-import { play } from '../sound';
+import { DARK } from '../motion';
+import { play } from '../sound/engine';
 import type { View, ViewProps } from './view';
 
 /** Runs the hidden clock. Time only passes while the round is live and the phone is in use. */
@@ -31,7 +32,7 @@ export function useClosingClock(s: Closing | undefined, running: boolean, slow: 
         close.current();
       } else if (sinceTick >= 1000) {
         sinceTick = 0;
-        play('tick', 0.35);
+        play('tick');
       }
     }, 100);
     return () => clearInterval(id);
@@ -44,7 +45,7 @@ export function useLightsOut(closed: boolean): boolean {
   useEffect(() => {
     if (!closed) return set(false);
     set(true);
-    const id = setTimeout(() => set(false), 900);
+    const id = setTimeout(() => set(false), DARK);
     return () => clearTimeout(id);
   }, [closed]);
   return dark;

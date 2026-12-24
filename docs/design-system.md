@@ -117,10 +117,30 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 
 - Tờ mới đóng xuống như con dấu: 0,18 giây, từ 103,5% về 100%. Không trượt, không mờ dần từ dưới lên.
 - Ô cửa: tấm chắn kéo ra rồi đứng yên. Đủ tuổi thì tấm chắn đóng sập và cả cánh cửa mở vào trong, hết 1,15 giây.
-- Xí ngầu, bánh xe, chai xoay có chuyển động riêng vì đó là trò chơi.
-- Máy bật chế độ giảm chuyển động thì bỏ hết, kết quả hiện ngay.
+- Đồ vật thì động, giấy thì không. Bài lật, xí ngầu ném, xu tung, bát và ly nhấc lên, bánh xe quay, chai xoay. Bay bao lâu ghi ở `src/play/motion.ts`, cả hình lẫn tiếng đều đọc từ đó nên luôn khớp nhau. Đổi số ở đó rồi chạy lại `scripts/sound/make.mjs` nếu là xu, bánh xe, chai, đèn hoặc con công.
+- Vật chưa đáp thì tờ giấy chưa nói kết quả: chữ, tên người trả, nút và cả màu giấy đều đợi. Đáp rồi thì chữ đóng xuống, tên người trả chạy ra từng hàng.
+- Hoàn tác hoặc mở lại ván đang chơi thì không ném lại, vật nằm sẵn đó.
+- Vào trò: con công xòe sáu lá bài, 0,64 giây. Chạm một cái là qua. Chơi lại ván mới thì không xòe nữa.
+- Số bom trúng thì con số đập xuống, tờ giấy giật một lần. Bom xịt chỉ rơi bẹp.
+- Đóng cửa: đèn cúp, tối 0,9 giây, đèn bắt ở lần thứ hai. Không thứ gì nháy tới ba lần trong một giây.
+- Vòng nước: cái ly đầy dần. Đây là thứ uống duy nhất được vẽ đang rót.
+- Nút, ô chọn đứng riêng lún còn 97% khi bấm. Các ô dính liền một hàng thì đứng yên.
+- Bảng menu và bộ lọc trên điện thoại kéo lên từ mép dưới, 0,26 giây. Trên máy tính thì đóng xuống giữa màn như tờ giấy.
+- Bảng neon trang chủ bật sáng khi khách từ ngoài vào, đi lại trong trang thì nó sáng sẵn. Bấm một áp phích thì chính tờ đó được mang sang trang luật, và về chỗ cũ khi quay lại.
+- Không thêm: hiện dần khi cuộn trang, số đếm nhảy, vật lơ lửng, chuyển động chỉ để cho vui mắt.
+- Máy bật chế độ giảm chuyển động thì bỏ hết, kết quả hiện ngay, không phải đợi.
 
-## 7. Vẽ một áp phích mới
+## 7. Âm thanh
+
+- Tắt sẵn, và tắt thì không mất gì: tiếng nào cũng đi kèm thứ đã hiện trên màn hình. Nút loa luôn nằm ở hàng trên cùng của màn chơi.
+- Dùng tiếng của đồ thật trên bàn: giấy, bài, xí ngầu, ly, chai, chuông. Không dùng tiếng máy điện tử, tiếng thắng cược hay tiếng reo.
+- "Uống rồi" và "Bỏ qua" kêu giống hệt nhau. Có test giữ luật này.
+- Màn chỉ một người xem không được kêu khác đi theo bài hay vai họ cầm, và không rung. Ban đêm ở Ma Sói, quản trò chỉ ai cũng không có tiếng.
+- Trò nào kêu gì nằm ở `src/play/sound/cues.ts`. Độ to từng tiếng nằm ở `scripts/sound/make.mjs`, cân theo dải mà loa điện thoại phát được.
+- Nhạc nền là bản thu có sẵn, giấy phép CC0, kiểu nhạc quán nhỏ: jazz, bossa, funk. Không lời, không tự sáng tác, không nhạc điện tử dồn dập.
+- Nhạc nhỏ hơn tiếng động, lùi xuống khi trên bàn có chuyện và im bặt lúc đóng cửa. Danh sách và nguồn ở `src/assets/music/CREDITS.md`, cách cân độ to ở `scripts/sound/music.mjs`.
+
+## 8. Vẽ một áp phích mới
 
 1. Khổ 900 x 1200. 90 đơn vị dưới cùng dành cho dòng số người và đồ cần có.
 2. Tìm hình nào nói được luật mà không cần chữ. Chưa tìm ra thì chưa vẽ.

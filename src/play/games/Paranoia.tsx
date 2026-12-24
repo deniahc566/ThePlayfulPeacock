@@ -3,7 +3,7 @@ import { present } from '../../engine/house';
 import type { Paranoia } from '../../engine/paranoia';
 import { Private, type Eyes } from '../Private';
 import { Title } from '../../posters/type';
-import { Bill, Btn, Names, Say, nameOf } from '../parts';
+import { Bill, Btn, Coin, Names, Say, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
 export function ParanoiaRead({ s, ...eyes }: { s: Paranoia } & Eyes) {
@@ -40,7 +40,7 @@ export function paranoiaView({ s, ctx, t, lang, send }: ViewProps<Paranoia>): Vi
     say: s.told ? `${t.heads} ${q}` : `${t.tails} ${t.staysSecret}`,
     body: (
       <Bill key="coin">
-        <Title class="title" size="result">{s.told ? t.heads : t.tails}</Title>
+        <div class="turned"><Coin heads={!!s.told} /><Title class="title" size="result">{s.told ? t.heads : t.tails}</Title></div>
         {s.told ? <><p class="line">{t.askedWas}</p><Say as="p">{q}</Say></> : <><Say as="p">{t.staysSecret}</Say><Redacted /></>}
       </Bill>
     ),

@@ -2,7 +2,7 @@ import { SYMBOLS, picking, type BauCua } from '../../engine/baucua';
 import { present } from '../../engine/house';
 import { SYMBOL } from '../../posters/symbols';
 import { Title } from '../../posters/type';
-import { Bill, Btn, Name, PayList, Who, nameOf } from '../parts';
+import { Bill, Btn, Lid, Name, PayList, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
 type Beast = (typeof SYMBOLS)[number];
@@ -22,7 +22,7 @@ export function bauCuaView({ s, ctx, ledger, t, send }: ViewProps<BauCua>): View
       body: (
         <Bill key="result">
           <Title class="title">{s.dice!.map((d) => t.sym[d]).join(', ')}</Title>
-          <div class="beasts">{s.dice!.map((d, i) => <span key={i} data-beast={d} style={{ '--i': i }}><Beast s={d} /></span>)}</div>
+          <div class="beasts">{s.dice!.map((d, i) => <span key={i} data-beast={d} style={{ '--i': i }}><Beast s={d} /></span>)}<Lid of="bowl" /></div>
           <p class="line">{line}</p>
           {s.payers.length ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{t.nobody}</p>}
         </Bill>

@@ -138,6 +138,13 @@ function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
   }
 }
 
+/** Screens that only the person holding the phone may see. */
+export const hidden = (g: GameState): boolean =>
+  (g.id === 'paranoia' && g.phase === 'read') || (g.id === 'the-informant' && g.phase === 'deal') || (g.id === 'secret-ballot' && g.phase === 'vote')
+  || (g.id === 'mia' && g.phase === 'claim') || (g.id === 'liars-dice' && g.phase === 'bid')
+  || (g.id === 'xi-dach' && g.phase === 'play') || (g.id === 'pyramid' && g.phase === 'look')
+  || (g.id === 'werewolf' && (g.phase === 'deal' || g.phase === 'night'));
+
 /**
  * Moves that undo may not cross: a clock that ran out, a race that is off, or a secret somebody has already seen.
  * Taking one of those back would hand the next person a card that wasn't theirs.
@@ -145,12 +152,9 @@ function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
 export function sealed(r: Round, m: Move): boolean {
   if (['close', 'seen', 'name', 'ballot', 'order', 'accuse', 'run', 'step', 'say', 'trust', 'doubt', 'bid', 'call-bluff', 'hit', 'stand', 'deal-roles', 'wake-next', 'vote-out'].includes(m.type)) return true;
   const g = r.game;
-  const secret = (g.id === 'paranoia' && g.phase === 'read') || (g.id === 'the-informant' && g.phase === 'deal') || (g.id === 'secret-ballot' && g.phase === 'vote')
-    || (g.id === 'mia' && g.phase === 'claim') || (g.id === 'liars-dice' && g.phase === 'bid')
-    || (g.id === 'xi-dach' && g.phase === 'play') || (g.id === 'pyramid' && g.phase === 'look');
   // The last night belongs to the narrator. Daylight can't lead back into it.
   if (g.id === 'werewolf' && ['settle', 'skip'].includes(m.type)) return true;
-  return m.type === 'skip' && secret;
+  return m.type === 'skip' && hidden(g);
 }
 
 export function play(r: Round, m: Move, ctx: Ctx, now: number): Round {
