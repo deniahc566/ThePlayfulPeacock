@@ -18,7 +18,7 @@ export function PyramidLook({ s, ...eyes }: { s: Pyramid } & Eyes) {
 }
 
 /** Drawn from the top down, though it is played from the bottom up. */
-function Tower({ s }: { s: Pyramid }) {
+export function Tower({ s }: { s: Pick<Pyramid, 'tower' | 'at'> }) {
   let from = 0;
   const rows = ROWS.map((n) => ({ n, from: (from += n) - n })).reverse();
   return (

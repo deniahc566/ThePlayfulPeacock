@@ -37,7 +37,7 @@ const all = Object.values(files);
 const PLAYABLE: GameId[] = [
   'number-bomb', 'would-you-rather', 'never-have-i-ever', 'most-likely-to', 'the-informant', 'closing-time',
   'red-or-black', 'big-or-small', 'bau-cua', 'house-dealer', 'ship-captain-crew',
-  'horse-race', 'three-man', 'kings-cup', 'mia', 'liars-dice', 'xi-dach', 'pyramid',
+  'horse-race', 'three-man', 'kings-cup', 'mia', 'liars-dice', 'xi-dach', 'pyramid', 'ride-the-bus', 'werewolf',
   'truth-or-drink', 'paranoia', 'never-after-dark', 'spin-the-bottle', 'secret-ballot', 'wheel-of-vice', 'the-boss', 'loaded-dice',
 ];
 /** Games the phone can run, in the order they appear. */

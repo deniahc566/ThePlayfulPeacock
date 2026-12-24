@@ -20,7 +20,7 @@ function ask() {
   const p = new URLSearchParams(nav.query());
   const saved = p.get('resume') === '1' ? loadRound() : undefined;
   const id = games.find((g) => g.slug === (saved?.game.id ?? p.get('game')))?.slug as GameId | undefined;
-  const n = Math.min(12, Math.max(2, Number(p.get('n')) || 0));
+  const n = Math.min(18, Math.max(2, Number(p.get('n')) || 0));
   return { saved, id, n: p.get('n') ? n : undefined };
 }
 

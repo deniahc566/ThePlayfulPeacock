@@ -11,7 +11,7 @@ import { present } from '../engine/house';
 import { sameName } from './names';
 import { LangPicker, NAME_MAX, RolePicker, SettingsRows, blank } from './TableSheet';
 
-const MAX = 12;
+const MAX = 18;
 
 /** Names, who is driving and who isn't drinking. Asked once a night. */
 export function CoatCheck(props: { players: Player[]; setPlayers: (p: Player[]) => void; onDone: () => void; t: UI; settings: Settings; setSettings: (s: Settings) => void; game?: GameInfo }) {

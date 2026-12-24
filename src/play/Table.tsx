@@ -20,6 +20,7 @@ import { bombView } from './games/NumberBomb';
 import { kingsView } from './games/KingsCup';
 import { PyramidLook, pyramidView } from './games/Pyramid';
 import { redBlackView } from './games/RedBlack';
+import { busView } from './games/RideTheBus';
 import { shipView } from './games/ShipCrew';
 import { LiarBid, liarView } from './games/LiarsDice';
 import { MiaClaim, miaView } from './games/Mia';
@@ -28,6 +29,7 @@ import { tapView } from './games/Tap';
 import { threeManView } from './games/ThreeMan';
 import { truthView } from './games/TruthDrink';
 import { useSettled, wheelView } from './games/WheelOfVice';
+import { WerewolfNight, WerewolfRole, werewolfView } from './games/Werewolf';
 import { XiDachHand, xiDachView } from './games/XiDach';
 import type { View, ViewProps } from './games/view';
 import { Title } from '../posters/type';
@@ -37,15 +39,15 @@ import { loadDoor, loadNight, saveDoor, saveNight, saveRound, type Door, type Se
 import { TableSheet } from './TableSheet';
 
 /** Toggles can be tapped fast. Moves that end a screen ignore a double tap. */
-const TOGGLES: Move['type'][] = ['call', 'payer', 'rule', 'partner', 'aim', 'suspect'];
+const TOGGLES: Move['type'][] = ['call', 'payer', 'rule', 'partner', 'aim', 'suspect', 'point', 'narrator', 'extra'];
 /** Moving a dial or a finger is not a step worth taking back. */
-const IDLE: Move['type'][] = ['aim', 'suspect'];
+const IDLE: Move['type'][] = ['aim', 'suspect', 'point', 'narrator', 'extra'];
 const GUARD_MS = 320;
 const KEEP_UNDO = 20;
 
-const CUES: Partial<Record<Move['type'], Sound>> = { flip: 'card', draw: 'card', roll: 'dice', open: 'lamp', reveal: 'card', lift: 'dice', guess: 'tick', order: 'bell', 'flip-coin': 'clink', ballot: 'card', close: 'bell', step: 'card', say: 'dice', trust: 'dice', doubt: 'lamp', bid: 'dice', 'call-bluff': 'lamp', hit: 'card', stand: 'card', 'next-card': 'card', take: 'clink', sip: 'clink', spin: 'lamp' };
+const CUES: Partial<Record<Move['type'], Sound>> = { flip: 'card', draw: 'card', roll: 'dice', open: 'lamp', reveal: 'card', lift: 'dice', guess: 'tick', order: 'bell', 'flip-coin': 'clink', ballot: 'card', close: 'bell', step: 'card', say: 'dice', trust: 'dice', doubt: 'lamp', bid: 'dice', 'call-bluff': 'lamp', hit: 'card', stand: 'card', 'next-card': 'card', take: 'clink', 'answer-card': 'card', 'wake-next': 'lamp', 'vote-out': 'bell', sip: 'clink', spin: 'lamp' };
 
-const MAX = 12;
+const MAX = 18;
 const join = (d: Door, w: Wishes): Door => ({ ...d, limits: [...new Set([...d.limits, ...w.limits])], apart: [...d.apart, ...w.apart] });
 
 function useWakeLock() {
@@ -249,6 +251,8 @@ export function Table(props: {
     : game.id === 'liars-dice' && game.phase === 'bid' ? <LiarBid key={`${game.turn}-${game.seed}-${game.bid?.n}-${game.bid?.face}`} s={game} {...eyes} />
     : game.id === 'xi-dach' && game.phase === 'play' ? <XiDachHand key={`${game.turn}-${game.seed}`} s={game} {...eyes} />
     : game.id === 'pyramid' && game.phase === 'look' ? <PyramidLook key={game.turn} s={game} {...eyes} />
+    : game.id === 'werewolf' && game.phase === 'deal' ? <WerewolfRole key={`${game.turn}-${game.seed}`} s={game} {...eyes} />
+    : game.id === 'werewolf' && game.phase === 'night' ? <WerewolfNight key={`night-${game.night}`} s={game} {...eyes} />
     : null;
   if (secret) return <>{secret}{menu}</>;
 
@@ -265,6 +269,8 @@ export function Table(props: {
     case 'liars-dice': view = liarView({ ...vp, s: game }); break;
     case 'xi-dach': view = xiDachView({ ...vp, s: game }); break;
     case 'pyramid': view = pyramidView({ ...vp, s: game }); break;
+    case 'ride-the-bus': view = busView({ ...vp, s: game }); break;
+    case 'werewolf': view = werewolfView({ ...vp, s: game }); break;
     case 'closing-time': view = closingView({ ...vp, s: game }, dark); break;
     case 'truth-or-drink': view = truthView({ ...vp, s: game }); break;
     case 'wheel-of-vice': view = wheelView({ ...vp, s: game }, settled); break;
@@ -288,7 +294,7 @@ export function Table(props: {
       <Stage
         slug={info.slug} paper={view.paper} lang={settings.lang} dark={view.dark} top={top} actions={view.actions}
         // When the lights come back, a thumb still passing the phone must not press Done.
-        hold={closing?.phase === 'closed' ? `lights-${dark}` : ['the-informant', 'secret-ballot', 'paranoia', 'mia', 'liars-dice', 'xi-dach', 'pyramid'].includes(game.id) && 'phase' in game ? game.phase : undefined}
+        hold={closing?.phase === 'closed' ? `lights-${dark}` : ['the-informant', 'secret-ballot', 'paranoia', 'mia', 'liars-dice', 'xi-dach', 'pyramid', 'werewolf'].includes(game.id) && 'phase' in game ? game.phase : undefined}
         holdMs={closing ? 1000 : undefined}
       >
         {view.body}

@@ -24,7 +24,7 @@ function Deal({ lang }: { lang: Lang }) {
   const [g, setG] = useState<GameInfo>();
   useEffect(() => {
     const here = loadPlayers()?.filter((p) => !p.away).length;
-    if (here) setN(here);
+    if (here) setN(Math.min(here, 12));
   }, []);
   const deal = () => {
     const from = dealable(n, g?.slug);
@@ -95,7 +95,7 @@ export default function Home({ lang }: { lang: Lang }) {
       <section class="hero">
         <picture class="wall">
           <source media="(min-width: 620px)" srcset={wide} width="1920" height="1200" />
-          <img src={tall} width="1168" height="884" alt={s.sign} fetchpriority="high" />
+          <img src={tall} width="1168" height="888" alt={s.sign} fetchpriority="high" />
         </picture>
         <div class="hero-words paper" data-paper="cream">
           <Title size="hero">{s.h1}</Title>
