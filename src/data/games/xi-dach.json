@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Vietnamese blackjack, for sips.",
-    "vi": "Xì dách như ngày Tết, nhưng tính ngụm chứ không tính tiền."
+    "vi": "Xì dách ngày Tết, thua thì uống."
   },
   "minPlayers": 2,
   "maxPlayers": 8,
@@ -25,56 +25,56 @@
   "steps": [
     {
       "en": "The dealer gives everyone two cards. Get as close to 21 as you can.",
-      "vi": "Nhà cái chia mỗi người hai lá. Cố đạt gần 21 điểm nhất."
+      "vi": "Nhà cái chia mỗi người hai lá. Ai gần 21 điểm hơn thì thắng."
     },
     {
       "en": "In turn, draw or stand. You need at least 16 to stand.",
-      "vi": "Lần lượt rút thêm hoặc dằn. Phải từ 16 điểm mới được dằn."
+      "vi": "Lần lượt rút thêm hoặc dằn. Từ 16 điểm mới được dằn."
     },
     {
       "en": "The dealer goes last and compares with each player. The loser of each pair takes one sip.",
-      "vi": "Nhà cái rút sau cùng rồi so với từng người. Ai thua trong mỗi cặp trả một ngụm."
+      "vi": "Nhà cái rút sau cùng rồi so với từng người. Ai thua thì uống một ngụm."
     }
   ],
   "rules": [
     {
       "en": "Cut the deck for the first deal: highest card is the dealer.",
-      "vi": "Mỗi người rút một lá để chọn nhà cái đầu tiên: lá lớn nhất làm cái."
+      "vi": "Mỗi người rút một lá, lá lớn nhất làm cái trước."
     },
     {
       "en": "Number cards count as printed. J, Q and K are 10. An ace is 1, 10 or 11.",
-      "vi": "Lá số tính theo số. J, Q, K là 10. Át là 1, 10 hoặc 11."
+      "vi": "J, Q, K là 10 điểm. Át là 1, 10 hoặc 11. Lá khác tính theo số."
     },
     {
       "en": "Two aces beat everything. An ace with a ten-point card comes next. Show either straight away.",
-      "vi": "Hai lá Át là xì bàng, thắng tất cả. Át với lá 10 điểm là xì dách, đứng sau. Có thì lật ngay."
+      "vi": "Hai lá Át là xì bàng, lớn nhất. Át với lá 10 điểm là xì dách, lớn nhì. Có thì lật liền."
     },
     {
       "en": "Five cards that total under 21 is ngu linh, and wins. Five cards that make exactly 21 count as an ordinary 21.",
-      "vi": "Năm lá mà tổng dưới 21 điểm là ngũ linh, thắng luôn. Năm lá đúng 21 điểm thì tính như 21 điểm thường."
+      "vi": "Năm lá mà dưới 21 điểm là ngũ linh, thắng luôn. Năm lá đúng 21 thì tính như 21 thường."
     },
     {
       "en": "Over 21 loses. A tie costs nobody anything, and so does going over together with the dealer. The deal then moves on.",
-      "vi": "Quá 21 là quắc, thua. Hòa, hoặc cùng quắc với nhà cái, thì không ai trả. Hết ván đổi nhà cái."
+      "vi": "Quá 21 là quắc, thua. Hòa hoặc cùng quắc với nhà cái thì không ai uống. Hết ván đổi nhà cái."
     },
     {
       "en": "The dealer pays one sip a round at most, however many players beat them.",
-      "vi": "Nhà cái trả nhiều nhất một ngụm mỗi ván, dù thua bao nhiêu người."
+      "vi": "Nhà cái thua bao nhiêu người cũng uống một ngụm thôi."
     },
     {
       "en": "Sips only. This is never played for money here.",
-      "vi": "Chỉ tính ngụm. Ở đây không chơi ăn tiền."
+      "vi": "Không chơi ăn tiền."
     }
   ],
   "variants": [
     {
       "en": "Some places let you stand on 14, or count the ace differently once you hold three cards.",
-      "vi": "Có nơi cho dằn từ 14 điểm, hoặc tính Át khác đi khi đã có ba lá."
+      "vi": "Có nơi 14 điểm đã được dằn, hoặc có ba lá rồi thì Át tính khác đi."
     }
   ],
   "changed": {
     "en": "One sip for any loss, and one a round for the dealer. The bar version charges two for going over 21.",
-    "vi": "Thua kiểu nào cũng một ngụm, nhà cái cũng chỉ một ngụm mỗi ván. Bản quán bar phạt hai ngụm khi quá 21."
+    "vi": "Thua kiểu nào cũng một ngụm. Quán bar hay phạt hai ngụm khi quắc."
   },
   "sources": [
     "https://vi.wikipedia.org/wiki/X%C3%AC_d%C3%A1ch",

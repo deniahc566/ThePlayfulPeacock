@@ -105,7 +105,7 @@ export default function Catalogue({ lang }: { lang: Lang }) {
             const all = BY_MOOD[k].flatMap((x) => list.filter((g) => g.slug === x));
             return all.length > 0 && (
               <section key={k} class="shelf">
-                <header><Title as="h2">{m[k][0]!}</Title><p>{m[k][1]}</p></header>
+                <header><Title as="h2">{m[k][0]!}</Title>{m[k][1] && <p>{m[k][1]}</p>}</header>
                 <ul>{all.map((g, i) => <li key={g.slug} hidden={i > 2}><Row g={g} lang={lang} /></li>)}</ul>
                 {all.length > 3 && <button type="button" class="btn plain" onClick={() => { set({ ...f, mood: k }); scrollTo(0, 0); }}>{m.all(all.length)}</button>}
               </section>

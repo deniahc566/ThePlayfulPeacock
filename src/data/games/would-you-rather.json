@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Two bad ideas. The smaller side pays.",
-    "vi": "Chọn một trong hai, phe nào ít người hơn thì trả."
+    "vi": "Chọn một trong hai. Phe ít người hơn thì uống."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -20,7 +20,7 @@
   "steps": [
     {
       "en": "Read both choices aloud.",
-      "vi": "Đọc to cả hai lựa chọn."
+      "vi": "Đọc to hai lựa chọn."
     },
     {
       "en": "Everyone picks. Tap A or B for each person.",
@@ -28,23 +28,23 @@
     },
     {
       "en": "The smaller side takes one sip each.",
-      "vi": "Phe ít người hơn mỗi người trả một ngụm."
+      "vi": "Phe ít người hơn thì mỗi người uống một ngụm."
     }
   ],
   "rules": [
     {
       "en": "Not choosing is allowed and costs nothing.",
-      "vi": "Không chọn được bên nào thì thôi, khỏi trả."
+      "vi": "Không chọn được thì thôi, không phải uống."
     },
     {
       "en": "If the sides are equal, or everyone agrees, nobody pays.",
-      "vi": "Hai phe bằng nhau hoặc cả bàn cùng phe thì không ai trả."
+      "vi": "Hai phe bằng nhau hoặc cả bàn cùng phe thì không ai uống."
     }
   ],
   "variants": [
     {
       "en": "Some tables have everyone drink on a tie.",
-      "vi": "Có bàn hòa thì cả bàn cùng uống."
+      "vi": "Có nơi hòa thì cả bàn uống."
     }
   ],
   "sources": [

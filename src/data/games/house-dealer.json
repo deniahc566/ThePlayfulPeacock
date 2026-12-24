@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Every card is an order from the house.",
-    "vi": "Rút trúng lá nào thì làm theo lời nhà cái lá đó."
+    "vi": "Rút một lá, làm theo lá đó."
   },
   "minPlayers": 3,
   "maxPlayers": 10,
@@ -24,37 +24,37 @@
     },
     {
       "en": "Do what the house says. Tap the name of whoever pays.",
-      "vi": "Làm theo lời nhà cái. Chạm tên người phải trả."
+      "vi": "Làm theo lời trên máy. Ai phải uống thì chạm tên người đó."
     },
     {
       "en": "The fourth King closes the deck.",
-      "vi": "Lá Già thứ tư kết thúc ván."
+      "vi": "Ra lá Già thứ tư là hết ván."
     }
   ],
   "rules": [
     {
       "en": "Ace: the whole table raises a glass. 2: you choose who pays. 3: you pay.",
-      "vi": "Át: cả bàn nâng ly. 2: bạn chọn người trả. 3: bạn trả."
+      "vi": "Át: cả bàn nâng ly. 2: chọn một người uống. 3: bạn uống."
     },
     {
       "en": "4: hands on the table, last one pays. 5: set a house rule that stays until the next 5.",
-      "vi": "4: đặt tay lên bàn, người chậm nhất trả. 5: đặt luật nhà, giữ tới lá 5 kế tiếp."
+      "vi": "4: úp tay lên bàn, ai chậm nhất thì uống. 5: đặt một luật, giữ tới lá 5 sau."
     },
     {
       "en": "6: name things in a category. 7: everyone looks up at someone, locked eyes pay. 8: choose a partner, you pay together until the next 8.",
-      "vi": "6: kể tên theo chủ đề. 7: cùng ngẩng lên nhìn một người, chạm mắt thì trả. 8: chọn một cặp, trả cùng nhau tới lá 8 kế tiếp."
+      "vi": "6: kể tên theo chủ đề. 7: cùng ngẩng lên nhìn một người, nhìn trúng nhau thì uống. 8: chọn một người kết đôi, hai người uống chung tới lá 8 sau."
     },
     {
       "en": "9: rhyme. 10: water for everyone. Jack: point at the most likely person. Queen: whoever answers your questions pays, until the next Queen.",
-      "vi": "9: bắt vần. 10: cả bàn uống nước lọc. Bồi: chỉ vào người dễ nhất. Đầm: ai lỡ trả lời câu hỏi của bạn thì trả, tới lá Đầm kế tiếp."
+      "vi": "9: bắt vần. 10: cả bàn uống nước lọc. Bồi: ai bị chỉ nhiều nhất thì uống. Đầm: ai lỡ trả lời câu hỏi của bạn thì uống, tới lá Đầm sau."
     },
     {
       "en": "King: a ten-second speech. No centre cup and no waterfall in this house.",
-      "vi": "Già: nói mười giây. Nhà này không có ly giữa bàn và không có màn uống nối đuôi."
+      "vi": "Già: nói mười giây. Ở đây không có ly chung giữa bàn và không uống nối đuôi."
     },
     {
       "en": "Someone broke a house rule between cards? Tap “Someone broke a rule?” and pick the name.",
-      "vi": "Có người phạm luật nhà giữa hai lá bài thì bấm “Có người phạm luật?” rồi chọn tên."
+      "vi": "Có người quên luật thì bấm “Có người phạm luật?” rồi chọn tên."
     }
   ],
   "sources": [

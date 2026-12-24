@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Own up with a sip.",
-    "vi": "Nghe một câu, ai từng làm rồi thì trả một ngụm."
+    "vi": "Nghe một câu, ai từng làm thì uống."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -24,7 +24,7 @@
     },
     {
       "en": "Anyone who has done it takes one sip.",
-      "vi": "Ai đã từng làm thì trả một ngụm."
+      "vi": "Ai từng làm thì uống một ngụm."
     },
     {
       "en": "Tap their names, then pass the phone.",
@@ -34,21 +34,17 @@
   "rules": [
     {
       "en": "Nobody has to explain, and nobody has to own up.",
-      "vi": "Không ai phải kể chi tiết, cũng không ai bị bắt phải nhận."
-    },
-    {
-      "en": "If nobody has done it, nobody pays.",
-      "vi": "Không ai từng làm thì không ai trả."
+      "vi": "Không phải kể chi tiết. Không muốn nhận cũng không sao."
     },
     {
       "en": "The app keeps no record of who said yes to what.",
-      "vi": "Máy không ghi lại ai đã nhận điều gì."
+      "vi": "Máy không lưu ai đã nhận gì."
     }
   ],
   "variants": [
     {
       "en": "Finger version: everyone holds up five or ten fingers and folds one for each yes. The first to run out pays.",
-      "vi": "Bản đếm ngón: mỗi người giơ năm hoặc mười ngón, dính câu nào gập một ngón. Hết ngón trước thì trả."
+      "vi": "Bản đếm ngón: mỗi người giơ năm hoặc mười ngón, từng làm thì gập một ngón. Ai hết ngón trước thì uống."
     }
   ],
   "sources": [

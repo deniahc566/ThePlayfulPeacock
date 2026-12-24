@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Fold a finger if it’s you.",
-    "vi": "Kể chuyện người ta từng làm, ai dính thì gập một ngón."
+    "vi": "Kể chuyện từng làm, ai dính thì gập một ngón."
   },
   "minPlayers": 4,
   "maxPlayers": 10,
@@ -20,35 +20,35 @@
   "steps": [
     {
       "en": "Everyone holds up one open hand.",
-      "vi": "Ai cũng giơ một bàn tay xòe."
+      "vi": "Ai cũng giơ một bàn tay."
     },
     {
       "en": "In turn, say something: “fold one if you’ve ever missed a flight.”",
-      "vi": "Lần lượt ra đề: “ai từng trễ chuyến bay thì gập một ngón”."
+      "vi": "Lần lượt ra đề, ví dụ “ai từng trễ máy bay thì gập một ngón”."
     },
     {
       "en": "First to fold all five takes one sip.",
-      "vi": "Ai gập hết năm ngón trước trả một ngụm."
+      "vi": "Ai gập hết năm ngón trước thì uống một ngụm."
     }
   ],
   "rules": [
     {
       "en": "It counts for the person who said it too.",
-      "vi": "Người ra đề trúng thì cũng phải gập."
+      "vi": "Người ra đề từng làm thì cũng gập."
     },
     {
       "en": "If two people run out together, both pay. The loser starts the next round.",
-      "vi": "Hai người cùng hết ngón thì cả hai trả. Người thua ra đề ván kế."
+      "vi": "Hai người hết ngón cùng lúc thì cùng uống. Ai thua thì ra đề ván sau."
     },
     {
       "en": "Clothes and hair are fair game. Bodies and money aren’t.",
-      "vi": "Nói về quần áo, kiểu tóc thì được. Cơ thể và tiền bạc thì không."
+      "vi": "Nói về quần áo, tóc tai thì được. Đừng nói chuyện cơ thể hay tiền bạc."
     }
   ],
   "variants": [
     {
       "en": "Winevn’s version: one person lists five things they’ve done, and everyone who shares one folds a finger.",
-      "vi": "Bản của Winevn: một người kể năm việc mình từng làm, ai có điểm chung thì gập một ngón."
+      "vi": "Có bản một người kể năm việc mình từng làm, ai giống thì gập một ngón."
     }
   ],
   "sources": [

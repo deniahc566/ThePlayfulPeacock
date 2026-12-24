@@ -7,7 +7,7 @@
   "room": "back-room",
   "hook": {
     "en": "Truth, dare, toast, water or a clean getaway.",
-    "vi": "Quay trúng ô nào thì làm ô đó, có cả ô được tha."
+    "vi": "Quay trúng ô nào thì làm ô đó."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -20,33 +20,33 @@
   "steps": [
     {
       "en": "Everyone agrees in private first.",
-      "vi": "Trước hết mỗi người đồng ý riêng trên máy."
+      "vi": "Mỗi người bấm đồng ý riêng trên máy."
     },
     {
       "en": "Spin. Whatever stops under the lamp is yours.",
-      "vi": "Quay. Ô nào dừng dưới đèn là của bạn."
+      "vi": "Quay. Ô dừng dưới đèn là của bạn."
     },
     {
       "en": "Do it or skip it. Skipping is free.",
-      "vi": "Làm hoặc bỏ qua. Bỏ qua không mất gì."
+      "vi": "Làm, hoặc bỏ qua."
     }
   ],
   "rules": [
     {
       "en": "Refusing never costs a sip. Only the toast involves a drink, and water counts.",
-      "vi": "Từ chối không bao giờ phải uống. Chỉ ô nâng ly mới có uống, và nước lọc cũng tính."
+      "vi": "Từ chối thì không phải uống. Chỉ ô nâng ly mới uống, nước lọc cũng được."
     },
     {
       "en": "A dare that involves someone else needs their yes as well.",
-      "vi": "Thử thách có người khác tham gia thì người đó cũng phải đồng ý."
+      "vi": "Thử thách có thêm người khác thì người đó cũng phải đồng ý."
     },
     {
       "en": "Dares stay at this table: no strangers, no photos of others, nothing posted.",
-      "vi": "Mọi thứ chỉ trong bàn này: không lôi người lạ vào, không chụp người khác, không đăng lên mạng."
+      "vi": "Không kéo người ngoài bàn vào, không chụp hình người khác, không đăng lên mạng."
     },
     {
       "en": "Dares that touch anyone’s private limits never come up.",
-      "vi": "Thử thách chạm vào giới hạn riêng của bất kỳ ai sẽ không xuất hiện."
+      "vi": "Không muốn đụng tới chuyện gì thì chọn riêng trên máy, máy bỏ mấy thử thách đó ra."
     }
   ],
   "sources": [
