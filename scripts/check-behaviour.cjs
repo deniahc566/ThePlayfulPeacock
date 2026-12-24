@@ -152,6 +152,7 @@ srv.listen(0, async () => {
       await main(p); const drawn = await text(p, '.title'); await p.locator('.top .chip').nth(1).click();
       check('undo: back to the face-down card', (await count(p.locator('.deck'), 1)));
       await main(p); check('undo: the same card comes back', (await text(p, '.title')) === drawn, drawn);
+      if (await p.locator('.pick button').count()) await p.locator('.pick button').first().click();
       const m = await p.locator('.actions .btn.main').boundingBox(); await p.waitForTimeout(400);
       await p.mouse.dblclick(m.x + 20, m.y + 20); await p.waitForTimeout(50); check('double tap moves one step only', (await count(p.locator('.deck'), 1)));
       const e = await x.boundingBox(); await p.mouse.move(e.x + 20, e.y + 20); await p.mouse.down(); await p.waitForTimeout(950); await p.mouse.up();
@@ -471,7 +472,10 @@ srv.listen(0, async () => {
     }),
     guard('on a scale', async () => {
       const p = await open(); await games(p, 'scale'); await agree(p); await slow(p); const n = Number(await text(p, '.side-big')); check('on a scale: a number from 1 to 10', n >= 1 && n <= 10, n); await slow(p);
-      check('on a scale: the number is off the screen while they guess', (await p.locator('.side-big').count()) === 0); const go = p.locator('.dial button').nth(n > 5 ? 1 : 0); await p.waitForTimeout(540); for (let i = 0; i < Math.abs(n - 5); i++) await go.click(); await p.locator('.actions .btn.main').click(); await p.locator('.stage[data-air=bars]').waitFor(); check('on a scale: the bars say it before the number does', (await p.locator('.gauge h1').evaluate((x) => getComputedStyle(x).opacity)) === '0' && (await text(p, '[role=status]')) === ''); await landed(p); check('on a scale: right on the number, nobody pays', (await text(p, '.side-big')) === String(n) && (await p.locator('.pays li').count()) === 0 && (await p.locator('.top .chip').nth(1).isDisabled()));
+      check('on a scale: the number is off the screen while they guess', (await p.locator('.side-big').count()) === 0); const go = p.locator('.dial button').nth(n > 5 ? 1 : 0); await p.waitForTimeout(540); for (let i = 0; i < Math.abs(n - 5); i++) await go.click();
+      // Read on the spot: on a busy machine the bars have landed by the time a second question gets through.
+      await p.evaluate(() => { window.__air = new Promise((done) => new MutationObserver((_, o) => { const st = document.querySelector('.stage[data-air=bars]'); if (st) { o.disconnect(); done(getComputedStyle(st.querySelector('.gauge h1')).opacity + document.querySelector('[role=status]').textContent.trim()); } }).observe(document.body, { subtree: true, childList: true, attributes: true })); });
+      await p.locator('.actions .btn.main').click(); const air = await p.evaluate(() => window.__air); check('on a scale: the bars say it before the number does', air === '0', air); await landed(p); check('on a scale: right on the number, nobody pays', (await text(p, '.side-big')) === String(n) && (await p.locator('.pays li').count()) === 0 && (await p.locator('.top .chip').nth(1).isDisabled()));
     }),
     guard('letters and fingers', async () => {
       const p = await open(); await games(p, 'two'); await main(p); check('two letters: two of them, in capitals', /^[A-Z]+ [A-Z]+$/.test((await p.locator('.pair b').allTextContents()).join(' ')), await text(p, '.side-big')); await p.waitForTimeout(540); await p.locator('.chips button').nth(0).click(); await p.locator('.chips button').nth(2).click(); check('two letters: one person was last', await count(p.locator('.chips [aria-pressed=true]'), 1));

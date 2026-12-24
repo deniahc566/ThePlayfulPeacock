@@ -23,6 +23,7 @@ export function bossView({ s, ctx, t, lang, send }: ViewProps<Boss>): View {
           <Who name={boss} does={t.bossIs} />
           <Scene slug="the-boss" lang={lang} />
           <Title class="title">{t.bossAsk}</Title>
+          <p class="line">{t.bossBlind}</p>
           <div class="orders cards">
             {s.offers.map((id) => <button key={id} type="button" onClick={() => send({ type: 'order', id })}>{fill(order(id), num(a), num(b))}</button>)}
           </div>

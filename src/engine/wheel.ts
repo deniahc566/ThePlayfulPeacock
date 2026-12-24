@@ -39,7 +39,7 @@ export function move(s: Wheel, m: WheelMove, ctx: Ctx, decks: WheelDecks): Outco
     const rng = new Rng(s.seed);
     const segment = rng.int(SEGMENTS.length);
     const slice = 360 / SEGMENTS.length;
-    // Stop with the segment under the lamp, a little off its centre line.
+    // Stop with the segment at the arrow, a little off its centre line.
     const rest = 360 - segment * slice + (rng.next() - 0.5) * slice * 0.6;
     const angle = Math.ceil(s.angle / 360) * 360 + 360 * 3 + rest;
     const deck = DECK[SEGMENTS[segment]!];
