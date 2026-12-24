@@ -7,7 +7,7 @@
   "room": "back-room",
   "mood": "brave",
   "hook": {
-    "en": "One says what. One says where. One says who.",
+    "en": "Three dice tell you what to do, where, and who with.",
     "vi": "Đổ xí ngầu xem phải làm gì, với ai."
   },
   "minPlayers": 3,
@@ -34,7 +34,7 @@
   ],
   "rules": [
     {
-      "en": "The other person’s yes counts as much as yours. Ask before you move.",
+      "en": "Always ask the other person before you do anything. If they say no, it doesn’t happen.",
       "vi": "Hỏi người kia trước, họ gật đầu mới làm."
     },
     {
@@ -46,7 +46,7 @@
       "vi": "Có người không muốn đụng chạm hay tán tỉnh thì máy bỏ mấy mặt đó ra."
     },
     {
-      "en": "The first throws are mild. They get bolder from there.",
+      "en": "It starts off tame and gets bolder as you go.",
       "vi": "Mấy lần đổ đầu còn nhẹ, chơi một lúc mới bạo."
     }
   ],

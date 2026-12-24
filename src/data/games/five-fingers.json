@@ -7,8 +7,8 @@
   "room": "bar",
   "mood": "talk",
   "hook": {
-    "en": "Fold a finger if it’s you.",
-    "vi": "Kể chuyện từng làm, ai dính thì gập một ngón."
+    "en": "Put a finger down if you’ve done it.",
+    "vi": "Nghe một câu, ai từng làm thì gập một ngón."
   },
   "minPlayers": 4,
   "maxPlayers": 10,
@@ -24,11 +24,11 @@
       "vi": "Ai cũng giơ một bàn tay."
     },
     {
-      "en": "In turn, say something: “fold one if you’ve ever missed a flight.”",
+      "en": "Take turns to say one, like “put a finger down if you’ve ever missed a flight”.",
       "vi": "Lần lượt ra đề, ví dụ “ai từng trễ máy bay thì gập một ngón”."
     },
     {
-      "en": "First to fold all five takes one sip.",
+      "en": "The first person to run out of fingers takes one sip.",
       "vi": "Ai gập hết năm ngón trước thì uống một ngụm."
     }
   ],
@@ -42,13 +42,13 @@
       "vi": "Hai người hết ngón cùng lúc thì cùng uống. Ai thua thì ra đề ván sau."
     },
     {
-      "en": "Clothes and hair are fair game. Bodies and money aren’t.",
-      "vi": "Nói về quần áo, tóc tai thì được. Đừng nói chuyện cơ thể hay tiền bạc."
+      "en": "Say what you like about clothes and hair, but leave people’s bodies and money out of it.",
+      "vi": "Ra đề về quần áo, tóc tai thì được. Đừng đụng tới thân hình hay tiền bạc."
     }
   ],
   "variants": [
     {
-      "en": "Winevn’s version: one person lists five things they’ve done, and everyone who shares one folds a finger.",
+      "en": "In one Vietnamese version, one person lists five things they’ve done, and everyone else puts a finger down for each one they’ve done too.",
       "vi": "Có bản một người kể năm việc mình từng làm, ai giống thì gập một ngón."
     }
   ],

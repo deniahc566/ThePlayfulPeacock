@@ -7,7 +7,7 @@
   "room": "card-room",
   "mood": "bluff",
   "hook": {
-    "en": "Count everyone’s dice. You can only see yours.",
+    "en": "Guess what the whole table’s rolled when you can only see your own dice.",
     "vi": "Đoán xem cả bàn có mấy con xí ngầu cùng mặt."
   },
   "minPlayers": 2,
@@ -30,14 +30,14 @@
   "steps": [
     {
       "en": "Everyone shakes five dice under a cup and peeks.",
-      "vi": "Mỗi người úp ly lắc năm viên rồi nhìn trộm."
+      "vi": "Mỗi người úp ly lắc năm viên rồi hé ly coi một mình."
     },
     {
-      "en": "Bid on the whole table: “five fours” means at least five.",
-      "vi": "Đoán cho cả bàn. “Năm con bốn” nghĩa là cả bàn có ít nhất năm viên mặt bốn."
+      "en": "Bid on all the dice on the table, not just yours. “Five fours” means you think there are at least five fours.",
+      "vi": "Đoán coi cả bàn có mấy viên cùng một mặt. “Năm con bốn” là cả bàn có ít nhất năm viên mặt bốn."
     },
     {
-      "en": "Raise the bid or call it. Loser of the call takes one sip.",
+      "en": "Raise the bid or call it. If somebody calls, whoever’s wrong takes one sip.",
       "vi": "Người kế nói cao hơn, hoặc bắt bài. Ai thua thì uống một ngụm."
     }
   ],
@@ -55,7 +55,7 @@
       "vi": "Mặt 1 tính là mặt nào cũng được."
     },
     {
-      "en": "On a call, all cups lift. Enough dice: the caller pays. Too few: the bidder pays.",
+      "en": "When somebody calls, everyone lifts their cup. If there are enough dice, the caller pays. If there aren’t, the bidder pays.",
       "vi": "Bắt bài thì cả bàn mở ly. Đủ số thì người bắt uống, thiếu thì người đoán uống."
     },
     {
@@ -74,7 +74,7 @@
     }
   ],
   "changed": {
-    "en": "One sip a round. GameRules gives three.",
+    "en": "It’s one sip a round here. The GameRules website says three.",
     "vi": "Có bản phạt ba ngụm. Ở đây một ngụm."
   },
   "sources": [

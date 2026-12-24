@@ -7,7 +7,7 @@
   "room": "bar",
   "mood": "talk",
   "hook": {
-    "en": "Two bad ideas. The smaller side pays.",
+    "en": "Pick one of two bad ideas. Whichever side has fewer people pays.",
     "vi": "Chọn một trong hai. Phe ít người hơn thì uống."
   },
   "minPlayers": 3,
@@ -34,7 +34,7 @@
   ],
   "rules": [
     {
-      "en": "Not choosing is allowed and costs nothing.",
+      "en": "You can sit one out. You won’t have to drink for it.",
       "vi": "Không chọn được thì thôi, không phải uống."
     },
     {

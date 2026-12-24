@@ -7,8 +7,8 @@
   "room": "card-room",
   "mood": "luck",
   "hook": {
-    "en": "Vietnam’s New Year dice. Pick your animal.",
-    "vi": "Chọn một ô rồi chờ mở bát."
+    "en": "The dice game Vietnamese families play at New Year.",
+    "vi": "Chọn một ô rồi ngồi chờ khui."
   },
   "minPlayers": 2,
   "maxPlayers": 12,
@@ -21,36 +21,36 @@
   "steps": [
     {
       "en": "One person holds the bowl. Everyone else picks one symbol.",
-      "vi": "Một người cầm bát, mấy người còn lại mỗi người chọn một ô."
+      "vi": "Một người lắc, mấy người còn lại mỗi người chọn một ô."
     },
     {
-      "en": "Lift the bowl: three dice show three symbols.",
-      "vi": "Mở bát, coi ra ba hình gì."
+      "en": "Lift the bowl and see what the three dice landed on.",
+      "vi": "Khui ra coi được ba con gì."
     },
     {
       "en": "If your symbol isn’t there, take one sip.",
-      "vi": "Không có hình của bạn thì bạn uống một ngụm."
+      "vi": "Không ra con mình chọn thì uống một ngụm."
     }
   ],
   "rules": [
     {
-      "en": "The six symbols are gourd, crab, shrimp, fish, rooster and deer. Several people may pick the same one.",
+      "en": "The six symbols are gourd, crab, shrimp, fish, rooster and deer. More than one person can pick the same one.",
       "vi": "Có sáu ô: bầu, cua, tôm, cá, gà, nai. Chọn trùng nhau cũng được."
     },
     {
-      "en": "If two or more people picked and every one of them hit, the person with the bowl takes the sip.",
-      "vi": "Từ hai người chọn trở lên mà ai cũng trúng thì người cầm bát uống."
+      "en": "If two or more people picked and they all got it right, whoever has the bowl takes the sip instead.",
+      "vi": "Có từ hai người chọn trở lên mà ai cũng trúng thì người lắc uống."
     },
     {
-      "en": "You may sit a round out for free.",
+      "en": "You can sit out a round whenever you like, and you won’t have to drink for it.",
       "vi": "Muốn nghỉ ván nào thì nghỉ."
     },
     {
       "en": "The bowl moves on after each round.",
-      "vi": "Mỗi ván đổi người cầm bát."
+      "vi": "Mỗi ván đổi người lắc."
     },
     {
-      "en": "Sips only. This is never played for money here.",
+      "en": "We only play for sips here, never money.",
       "vi": "Không chơi ăn tiền."
     }
   ],
@@ -61,8 +61,8 @@
     }
   ],
   "changed": {
-    "en": "One sip for a miss, whatever the version. The bowl paying when everybody hits is ours, so nobody just watches.",
-    "vi": "Ở đây trật thì uống một ngụm. Luật người cầm bát uống khi ai cũng trúng là trang này thêm vào."
+    "en": "It’s always one sip for a miss. We also added the rule where the bowl pays if everyone gets it right, so whoever’s holding it is in the game too.",
+    "vi": "Ở đây trật là uống một ngụm. Trang có thêm một luật: ai cũng trúng thì người lắc uống."
   },
   "sources": [
     "https://vi.wikipedia.org/wiki/L%E1%BA%AFc_b%E1%BA%A7u_cua",

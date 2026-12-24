@@ -7,7 +7,7 @@
   "room": "back-room",
   "mood": "brave",
   "hook": {
-    "en": "One question. Three ways out, all of them fine.",
+    "en": "Answer the question, take a sip, or just skip it.",
     "vi": "Trả lời thật, uống một ngụm, hoặc bỏ qua."
   },
   "minPlayers": 2,
@@ -20,29 +20,29 @@
   "play": "one-phone",
   "steps": [
     {
-      "en": "Everyone agrees in private first.",
-      "vi": "Mỗi người bấm đồng ý riêng trên máy."
-    },
-    {
       "en": "Read your question aloud.",
-      "vi": "Đọc to câu hỏi của bạn."
+      "vi": "Tới lượt ai thì người đó đọc to câu hỏi."
     },
     {
       "en": "Answer it, take a sip, or skip.",
       "vi": "Trả lời, uống một ngụm, hoặc bỏ qua."
+    },
+    {
+      "en": "Pass the phone to the next person.",
+      "vi": "Xong thì chuyền máy cho người kế."
     }
   ],
   "rules": [
     {
-      "en": "Skipping is free. Nobody asks why.",
+      "en": "You can always skip. You won’t have to drink, and nobody’s going to ask why.",
       "vi": "Bỏ qua thì không phải uống, cũng không ai hỏi vì sao."
     },
     {
-      "en": "Questions that touch anyone’s private limits are taken out of the deck for the whole table.",
-      "vi": "Không muốn đụng tới chuyện gì thì chọn riêng trên máy, máy bỏ mấy câu đó ra."
+      "en": "If anyone’s asked to leave a topic out, nobody at the table gets questions about it.",
+      "vi": "Không muốn đụng tới chuyện gì thì dặn riêng với máy, máy sẽ né mấy câu đó."
     },
     {
-      "en": "Answers stay at the table. The app records none of them.",
+      "en": "What you say stays at the table. The app doesn’t save any of it.",
       "vi": "Nghe xong thì thôi, đừng đem kể. Máy cũng không lưu câu trả lời."
     },
     {
@@ -50,8 +50,8 @@
       "vi": "Đừng nhắc tên người không có mặt."
     },
     {
-      "en": "The first questions are mild. They get hotter from there.",
-      "vi": "Mấy câu đầu còn nhẹ, chơi một lúc mới nóng."
+      "en": "It starts off tame and gets bolder as you go.",
+      "vi": "Mấy câu đầu còn nhẹ, chơi một hồi mới nóng."
     }
   ],
   "sources": [

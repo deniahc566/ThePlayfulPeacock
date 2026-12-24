@@ -34,7 +34,7 @@
   ],
   "rules": [
     {
-      "en": "Skipping passes the turn for free. If only the hidden number is left, skipping ends the round and nobody pays.",
+      "en": "You can skip your turn without drinking. If the hidden number is the only one left, skipping ends the round and nobody pays.",
       "vi": "Bỏ qua thì tới người kế. Còn đúng một số mà bỏ qua thì hết ván, không ai uống."
     },
     {

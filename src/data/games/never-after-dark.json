@@ -7,7 +7,7 @@
   "room": "back-room",
   "mood": "brave",
   "hook": {
-    "en": "The same game, later in the night.",
+    "en": "Never Have I Ever, but with bolder questions.",
     "vi": "Vẫn là Tôi chưa từng, câu hỏi bạo hơn."
   },
   "minPlayers": 3,
@@ -24,17 +24,17 @@
       "vi": "Đọc to câu trên thẻ."
     },
     {
-      "en": "Anyone who has done it may own up with a sip.",
+      "en": "If you’ve done it, you can own up and take a sip.",
       "vi": "Ai từng làm thì uống một ngụm."
     },
     {
-      "en": "Tap their names, then pass the phone.",
+      "en": "Tap the names of anyone who owned up, then pass the phone.",
       "vi": "Chạm tên họ rồi chuyền máy."
     }
   ],
   "rules": [
     {
-      "en": "Keeping quiet is allowed. Nobody checks.",
+      "en": "You don’t have to own up. Nobody’s going to check.",
       "vi": "Không muốn nhận thì cứ im lặng, không ai hỏi tới."
     },
     {
@@ -42,12 +42,12 @@
       "vi": "Đừng nhắc tên người không có mặt."
     },
     {
-      "en": "Lines that touch anyone’s private limits never come up.",
-      "vi": "Không muốn đụng tới chuyện gì thì chọn riêng trên máy, máy bỏ mấy câu đó ra."
+      "en": "If anyone’s asked to leave something out, it won’t come up.",
+      "vi": "Không muốn đụng tới chuyện gì thì dặn riêng với máy, máy sẽ né mấy câu đó."
     },
     {
-      "en": "The first lines are mild. They get hotter from there.",
-      "vi": "Mấy câu đầu còn nhẹ, chơi một lúc mới nóng."
+      "en": "It starts off tame and gets bolder as you go.",
+      "vi": "Mấy câu đầu còn nhẹ, chơi một hồi mới nóng."
     }
   ],
   "sources": [

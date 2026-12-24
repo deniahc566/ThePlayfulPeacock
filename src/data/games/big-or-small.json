@@ -7,8 +7,8 @@
   "room": "card-room",
   "mood": "luck",
   "hook": {
-    "en": "Three dice under a cup. Call it.",
-    "vi": "Ba viên xí ngầu trong bát, đoán tài hay xỉu."
+    "en": "Three dice under a cup. Guess big or small.",
+    "vi": "Lắc ba viên xí ngầu, đoán tài hay xỉu."
   },
   "minPlayers": 2,
   "maxPlayers": 12,
@@ -24,17 +24,17 @@
       "vi": "Một người cầm máy, mấy người còn lại đoán tài hay xỉu."
     },
     {
-      "en": "Lift the cup on three dice: 4 to 10 is small, 11 to 17 is big.",
-      "vi": "Mở bát: 4 đến 10 là xỉu, 11 đến 17 là tài."
+      "en": "Lift the cup and add up the three dice. 4 to 10 is small, 11 to 17 is big.",
+      "vi": "Khui ra, cộng điểm ba viên: 4 đến 10 là xỉu, 11 đến 17 là tài."
     },
     {
-      "en": "Wrong callers take one sip.",
+      "en": "Anyone who got it wrong takes one sip.",
       "vi": "Đoán sai thì uống một ngụm."
     }
   ],
   "rules": [
     {
-      "en": "Three of a kind is neither. The whole table raises a glass instead.",
+      "en": "Three of a kind doesn’t count as big or small. The whole table raises a glass instead.",
       "vi": "Ba viên giống nhau thì không tính tài xỉu, cả bàn cùng nâng ly."
     },
     {
@@ -42,7 +42,7 @@
       "vi": "Mỗi ván đổi người cầm máy. Người cầm máy không đoán."
     },
     {
-      "en": "Sips only. This is never played for money here.",
+      "en": "We only play for sips here, never money.",
       "vi": "Không chơi ăn tiền."
     }
   ],

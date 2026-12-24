@@ -7,8 +7,8 @@
   "room": "back-room",
   "mood": "brave",
   "hook": {
-    "en": "Your seven is somebody else’s three.",
-    "vi": "Bảy của bạn là ba của người khác."
+    "en": "Get someone to guess your number from 1 to 10 without saying what it is.",
+    "vi": "Nói sao cho người ta đoán ra bạn đang ở mức mấy."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -20,25 +20,25 @@
   "play": "one-phone",
   "steps": [
     {
-      "en": "The phone shows only you a topic and a number from 1 to 10.",
+      "en": "The phone gives you a topic and a number from 1 to 10. Don’t let anyone else see.",
       "vi": "Máy cho riêng bạn xem một đề và một số từ 1 tới 10."
     },
     {
-      "en": "Say or act out something that strong.",
-      "vi": "Nói hoặc diễn một câu mạnh đúng cỡ đó."
+      "en": "Say or act out something you’d give that number.",
+      "vi": "Nói hoặc diễn một câu theo đề, sao cho đúng với con số đó."
     },
     {
-      "en": "The person the phone picks names your number. More than one out, and you both take a sip.",
-      "vi": "Người được máy chọn đoán số của bạn. Lệch hơn một thì cả hai uống một ngụm."
+      "en": "The phone picks someone to guess your number. If they’re more than one out, you both take a sip.",
+      "vi": "Máy chọn một người đoán số của bạn. Đoán lệch hơn một số thì cả hai uống một ngụm."
     }
   ],
   "rules": [
     {
-      "en": "Don’t say the number, and keep your fingers out of it.",
+      "en": "Don’t say the number, or show it on your fingers.",
       "vi": "Không được nói con số, cũng không giơ ngón tay."
     },
     {
-      "en": "Anyone may argue. The person picked has the last word.",
+      "en": "Anyone can argue, but the person guessing has the last word.",
       "vi": "Cả bàn cãi thoải mái, nhưng người được chọn mới là người chốt."
     },
     {
@@ -46,12 +46,12 @@
       "vi": "Bí đề này thì đổi đề khác."
     },
     {
-      "en": "The first few are mild. It gets hotter from there.",
-      "vi": "Mấy thẻ đầu còn nhẹ, chơi một lúc mới nóng."
+      "en": "It starts off tame and gets bolder as you go.",
+      "vi": "Mấy thẻ đầu còn nhẹ, chơi một hồi mới nóng."
     },
     {
-      "en": "Anyone can ask the phone in private not to be paired with somebody.",
-      "vi": "Không muốn bị ghép với ai thì chọn riêng trên máy."
+      "en": "If there’s someone you’d rather not be paired with, tell the phone in private.",
+      "vi": "Không muốn ghép với ai thì dặn riêng với máy."
     }
   ],
   "variants": [
@@ -61,7 +61,7 @@
     }
   ],
   "changed": {
-    "en": "One number and one guesser at a time, so it runs on a single phone.",
+    "en": "There’s one number and one person guessing at a time, so you only need one phone.",
     "vi": "Mỗi lượt chỉ một con số và một người đoán, nên một máy là đủ."
   },
   "sources": [

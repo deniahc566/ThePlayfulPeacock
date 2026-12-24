@@ -26,7 +26,7 @@ Còn dùng tạm: mức cao nhất là táo bạo, không mô tả tình dục l
 | 2 Khởi động (12) | Tôi chưa từng ✦, Ai dễ nhất ✦, Bầu cua ✦, Nhà cái ✦, Ship Captain Crew ✦, Kings Cup ✦, Đua ngựa ✦, Người số ba ✦, Xì dách ✦, 5-10-15, Năm ngón tay, Medusa |
 | 3 Ganh đua (10) | Kẻ mạo danh ✦, Giờ đóng cửa ✦, Lên xe buýt ✦, Kim tự tháp ✦, Mia ✦, Xí ngầu nói dối ✦, Beer pong, Lật ly, Nảy đồng xu, Ma Sói ✦ |
 | 4 Táo bạo (9) | Thật hay uống ✦, Đọc vị ✦, Xoay chai ✦, Mặt lạnh ✦, Tôi chưa từng bản khuya ✦, Mức mấy? ✦, Hoang tưởng ✦, Nhiệm vụ mật ✦, Phiếu kín ✦ |
-| 5 Thác loạn (3) | Vòng quay thói hư ✦, Ông trùm ✦, Xí ngầu bạo ✦ |
+| 5 Quậy tưng (3) | Vòng quay thói hư ✦, Ông trùm ✦, Xí ngầu bạo ✦ |
 
 Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Phiếu kín, Vòng quay thói hư, Ông trùm, Xí ngầu bạo, Đọc vị, Mức mấy?, Nhiệm vụ mật. Trang "Trò nhà vua" cũ đã gộp vào Ông trùm.
 
@@ -45,13 +45,13 @@ Thẻ Phòng trong có ba độ nóng. Máy bắt đầu từ thẻ nhẹ và n�
 | Chỗ | Đang làm | Sửa ở đâu |
 |---|---|---|
 | Giới hạn mỗi người | Quá 6 ngụm có cồn trong 1 giờ thì đổi sang nước lọc | `src/engine/house.ts` |
-| Vòng nước cả bàn | Mỗi 20 phút, hoặc khi trung bình 3 ngụm mỗi người uống | `src/engine/house.ts` |
+| Cả bàn nghỉ uống nước | Mỗi 20 phút, hoặc khi trung bình 3 ngụm mỗi người uống | `src/engine/house.ts` |
 | Giờ đóng cửa | 18 đến 45 giây, chế độ chậm 45 đến 90 giây | `src/engine/closing.ts` |
 | Tài xỉu | Ba viên giống nhau thì cả bàn nâng ly, kể cả người cầm xí ngầu. Sòng bài tính nhà cái thắng | `src/engine/split.ts` |
 | Kẻ mạo danh | Bị bắt thì được đoán từ khóa một lần để thoát | `src/engine/informant.ts` |
 | Đỏ hay đen | Cả bàn sai thì nhà cái trả thay. Nguồn không nói rõ trả thay hay trả thêm | `src/engine/redblack.ts` |
 | Ship Captain Crew | Ít hàng nhất trả. Wikipedia ghi mọi người trừ người thắng đều uống | `src/engine/ship.ts` |
-| Bầu cua | Từ hai người chọn trở lên mà ai cũng trúng thì người cầm bát trả | `src/engine/baucua.ts` |
+| Bầu cua | Từ hai người chọn trở lên mà ai cũng trúng thì người lắc uống | `src/engine/baucua.ts` |
 | Thẻ Phòng trong nóng dần | Hết một vòng bàn (3 tới 6 thẻ) thì lên một nấc, cứ bốn thẻ có một thẻ được nhẹ hơn hẳn | `src/engine/decks.ts` |
 | Mức mấy? | Lệch một vẫn tính là đúng, lệch hơn thì cả hai uống | `src/engine/scale.ts` |
 | Nhiệm vụ mật | Có người đổi ý riêng thì cả bàn nhận nhiệm vụ mới, để không ai đoán được là ai | `src/engine/mission.ts` |

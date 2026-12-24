@@ -1,11 +1,11 @@
 ---
 name: them-tro-viet-the
-description: Thêm trò chơi mới, hoặc viết và làm hay hơn thẻ câu hỏi, thử thách (nhất là Phòng trong, mức 4-5) cho The Playful Peacock. Dùng khi chủ dự án muốn thêm trò, tìm trò, đổi luật, viết thêm thẻ, hoặc chê câu nhạt, lặp, sượng.
+description: Thêm trò chơi mới, hoặc viết và làm hay hơn thẻ câu hỏi, thử thách (nhất là Phòng trong, mức 4-5) cho The Playful Peacock. Dùng khi chủ dự án muốn thêm trò, tìm trò, đổi luật, viết thêm thẻ, chê câu nhạt, lặp, sượng, giống AI, hoặc muốn chấm điểm chữ trên trang.
 ---
 
 # Thêm trò, viết thẻ
 
-Hai nhánh. Chỉ viết thẻ thì làm bước 3, 4, 7, 8. Thêm trò thì làm đủ.
+Ba nhánh. Chỉ chấm và sửa chữ thì làm bước 4, 7, 8. Viết thẻ thì làm bước 3, 4, 7, 8. Thêm trò thì làm đủ.
 
 `CLAUDE.md` có quy tắc nội dung và quy tắc giao diện. Các bước dưới đây dựa trên đó và không nhắc lại. Tăng mức bạo vượt quy tắc thì hỏi chủ dự án trước.
 
@@ -35,7 +35,7 @@ Xong khi: nói được mỗi trò bằng một câu "ai làm gì, ai thua", và
 
 Bộ thẻ Phòng trong cần ít nhất 40 thẻ. Bàn bốn người bật hết giới hạn riêng vẫn phải còn hơn mười thẻ.
 
-## 4. Đo bộ thẻ
+## 4. Đo bộ thẻ, chấm câu
 
 ```bash
 npm run decks
@@ -45,6 +45,8 @@ npm run decks -- paranoia
 Lệnh đầu đếm thẻ theo độ nóng, đếm thẻ còn lại khi bật hết giới hạn, và chỉ ra cặp thẻ giống nhau giữa mọi bộ. Lệnh sau in một bộ từ nhẹ tới bạo để đọc thành tiếng.
 
 Xong khi: đọc hết danh sách cặp giống nhau và mỗi cặp hoặc đã thay một thẻ, hoặc chỉ giống chữ mà khác ý. Một bàn chơi ba trò bạo trong một đêm không nên gặp lại cùng một ý.
+
+Rồi chấm từng câu theo [cham-cau.md](cham-cau.md), cả luật chơi lẫn chữ mới trên màn hình.
 
 ## 5. Dữ liệu, máy chơi, màn chơi
 

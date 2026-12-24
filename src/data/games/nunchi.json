@@ -7,8 +7,8 @@
   "room": "bar",
   "mood": "quick",
   "hook": {
-    "en": "Count together. Nobody has a turn.",
-    "vi": "Cùng đếm mà không ai có lượt."
+    "en": "Count up together, but nobody says whose turn it is.",
+    "vi": "Cả bàn đếm chung, không chia lượt."
   },
   "minPlayers": 4,
   "maxPlayers": 12,
@@ -29,7 +29,7 @@
     },
     {
       "en": "Say it at the same moment as somebody else and you both take one sip.",
-      "vi": "Hai người nói trùng lúc thì cùng uống một ngụm."
+      "vi": "Hai người nói cùng một lúc thì cả hai uống một ngụm."
     }
   ],
   "rules": [

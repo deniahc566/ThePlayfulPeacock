@@ -7,7 +7,7 @@
   "room": "back-room",
   "mood": "brave",
   "hook": {
-    "en": "Say something shameless. Keep your face still.",
+    "en": "Say something ridiculous without smiling.",
     "vi": "Nói câu sến nhất đời mà không được cười."
   },
   "minPlayers": 2,
@@ -25,7 +25,7 @@
     },
     {
       "en": "One says it. The other asks “Really?”, and it has to be said again.",
-      "vi": "Một người nói. Người kia hỏi “Thiệt không?”, thế là phải nói lại."
+      "vi": "Một người nói. Người kia hỏi “Thiệt không?” thì phải nói lại."
     },
     {
       "en": "Whoever smiles or blushes first takes one sip.",
@@ -34,7 +34,7 @@
   ],
   "rules": [
     {
-      "en": "Three times is the limit. If both faces hold, nobody pays.",
+      "en": "You say it three times at most. If nobody cracks, nobody pays.",
       "vi": "Nói nhiều nhất ba lần. Không ai cười thì không ai uống."
     },
     {
@@ -46,12 +46,12 @@
       "vi": "Chỉ nói và nhìn, không đụng vào nhau."
     },
     {
-      "en": "The first few are mild. It gets hotter from there.",
-      "vi": "Mấy thẻ đầu còn nhẹ, chơi một lúc mới nóng."
+      "en": "It starts off tame and gets bolder as you go.",
+      "vi": "Mấy thẻ đầu còn nhẹ, chơi một hồi mới nóng."
     },
     {
-      "en": "Anyone can ask the phone in private not to be paired with somebody.",
-      "vi": "Không muốn bị ghép với ai thì chọn riêng trên máy."
+      "en": "If there’s someone you’d rather not be paired with, tell the phone in private.",
+      "vi": "Không muốn ghép với ai thì dặn riêng với máy."
     }
   ],
   "variants": [
@@ -61,7 +61,7 @@
     }
   ],
   "changed": {
-    "en": "The phone deals the line and the manner, so no two rounds sound alike.",
+    "en": "The phone picks the line and how to say it, so it’s different every time.",
     "vi": "Máy ghép câu với kiểu nói, nên hiếm khi nghe lại y như cũ."
   },
   "sources": [

@@ -7,7 +7,7 @@
   "room": "bar",
   "mood": "quick",
   "hook": {
-    "en": "B and C. Birthday cake? Taken.",
+    "en": "Think of two words for the two letters, like birthday cake for B and C.",
     "vi": "C với P. Cà phê? Có người nói rồi."
   },
   "minPlayers": 3,
@@ -34,7 +34,7 @@
   ],
   "rules": [
     {
-      "en": "Nobody waits for a turn. Whoever has one says it.",
+      "en": "Don’t wait your turn. If you’ve got two words, say them.",
       "vi": "Không cần chờ tới lượt, ai nghĩ ra thì nói."
     },
     {

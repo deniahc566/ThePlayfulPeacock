@@ -7,7 +7,7 @@
   "room": "bar",
   "mood": "quick",
   "hook": {
-    "en": "Count. Except when you mustn’t.",
+    "en": "Count round the table, but clap on the threes, sixes and nines.",
     "vi": "Tới số có 3, 6, 9 thì vỗ tay, đừng nói."
   },
   "minPlayers": 3,

@@ -7,7 +7,7 @@
   "room": "back-room",
   "mood": "brave",
   "hook": {
-    "en": "You heard your name. You didn’t hear the question.",
+    "en": "Someone says your name, and you don’t know what the question was.",
     "vi": "Bị gọi tên thì tung xu, ngửa mới được biết vì sao."
   },
   "minPlayers": 4,
@@ -28,7 +28,7 @@
       "vi": "Nói to tên người bạn chọn rồi chạm tên đó."
     },
     {
-      "en": "The person named may flip a coin to find out why.",
+      "en": "If it’s your name, you can flip a coin to find out why.",
       "vi": "Người bị gọi tên tung xu để biết câu hỏi."
     }
   ],
@@ -38,7 +38,7 @@
       "vi": "Ngửa thì cả bàn được xem câu hỏi. Sấp thì không ai được biết."
     },
     {
-      "en": "Not wanting to know is fine, and free.",
+      "en": "If you’d rather not know, that’s fine. You don’t have to drink for it.",
       "vi": "Không muốn biết thì khỏi tung."
     },
     {
@@ -46,8 +46,8 @@
       "vi": "Không thích câu nào thì bỏ qua câu đó."
     },
     {
-      "en": "The first questions are mild. They get hotter from there.",
-      "vi": "Mấy câu đầu còn nhẹ, chơi một lúc mới nóng."
+      "en": "It starts off tame and gets bolder as you go.",
+      "vi": "Mấy câu đầu còn nhẹ, chơi một hồi mới nóng."
     }
   ],
   "variants": [
@@ -56,7 +56,7 @@
       "vi": "Không dùng máy thì người bên phải nói nhỏ câu hỏi vào tai bạn."
     },
     {
-      "en": "On GameRules the person named takes a sip to ask, and the other may still refuse to tell.",
+      "en": "In the GameRules version, you take a sip to ask what the question was, and whoever answered it can still refuse to tell you.",
       "vi": "Có bản phải uống mới được hỏi, mà người kia vẫn có quyền không nói."
     }
   ],

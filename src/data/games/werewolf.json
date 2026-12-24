@@ -7,7 +7,7 @@
   "room": "bar",
   "mood": "bluff",
   "hook": {
-    "en": "By night they choose. By day you accuse.",
+    "en": "Some of you are wolves. Work out who before they get the rest of you.",
     "vi": "Ban đêm sói chọn người, ban ngày cả làng tìm sói."
   },
   "minPlayers": 7,
@@ -30,7 +30,7 @@
     },
     {
       "en": "Night: everyone shuts their eyes. The wolves open theirs and point at a victim.",
-      "vi": "Đêm: ai cũng nhắm mắt. Sói mở mắt, chỉ một người."
+      "vi": "Đêm: ai cũng nhắm mắt. Sói mở mắt, chỉ tay vào một người."
     },
     {
       "en": "Day: talk it over, then vote someone out. Repeat.",
@@ -39,7 +39,7 @@
   ],
   "rules": [
     {
-      "en": "Not counting whoever runs the game: one wolf for 6 to 8 players, two for 9 to 14, three from 15. An ace can mark a wolf.",
+      "en": "Not counting whoever runs the game: one wolf for 6 to 8 players, two for 9 to 14, three for 15 or more. If you’re using playing cards, let the aces be the wolves.",
       "vi": "Không tính quản trò, 6 đến 8 người thì một sói, 9 đến 14 người thì hai sói, từ 15 người thì ba sói. Chơi bằng bài thì lấy lá Át làm sói."
     },
     {
@@ -51,7 +51,7 @@
       "vi": "Hòa phiếu thì không ai bị loại."
     },
     {
-      "en": "The village wins when every wolf is out. The wolves win once they equal the villagers.",
+      "en": "The village wins when every wolf is out. The wolves win once there are as many of them as everyone else put together.",
       "vi": "Hết sói thì dân làng thắng. Số sói bằng số dân thì sói thắng."
     },
     {
@@ -61,7 +61,7 @@
   ],
   "variants": [
     {
-      "en": "Some tables keep the role of whoever is out hidden, or vote again between the two who tied.",
+      "en": "Some tables don’t say what you were when you go out. And if two people tie, some vote again between those two.",
       "vi": "Có nơi không cho lộ vai người bị loại, hoặc hòa phiếu thì bỏ phiếu lại giữa hai người đó."
     }
   ],

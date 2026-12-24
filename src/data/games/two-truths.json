@@ -7,7 +7,7 @@
   "room": "bar",
   "mood": "talk",
   "hook": {
-    "en": "Three stories. One is invented.",
+    "en": "Say three things about yourself and see who spots the lie.",
     "vi": "Kể ba chuyện về mình, cả bàn đoán chuyện nào bịa."
   },
   "minPlayers": 3,
@@ -28,8 +28,8 @@
       "vi": "Đếm tới ba, cả bàn giơ một, hai hoặc ba ngón để đoán."
     },
     {
-      "en": "Wrong guesses take one sip.",
-      "vi": "Đoán sai thì uống một ngụm."
+      "en": "Anyone who guessed wrong takes one sip, unless everybody did.",
+      "vi": "Ai đoán sai thì uống một ngụm, trừ khi cả bàn đều sai."
     }
   ],
   "rules": [

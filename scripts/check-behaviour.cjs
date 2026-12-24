@@ -139,7 +139,7 @@ srv.listen(0, async () => {
     guard('language', async () => {
       const p = await open(); await p.getByRole('radio', { name: 'Tiếng Việt' }).check();
       check('language: address follows', await p.waitForFunction(() => location.pathname === '/vi/play/' && document.documentElement.lang === 'vi', null, { timeout: 2000 }).then(() => true, () => false), p.url());
-      check('language: Vietnamese shown', (await text(p, 'h1')).includes('Phòng gửi áo'));
+      check('language: Vietnamese shown', (await text(p, 'h1')).includes('Điểm danh'));
       await p.goto(base + '/'); check('language: / goes back to Vietnamese', await at(p, '/vi/'));
       await p.locator('[data-lang-switch]').click(); check('language: switching to English sticks', (await at(p, '/')) && /Drinking games/.test(await text(p, 'h1')));
     }),
@@ -267,7 +267,7 @@ srv.listen(0, async () => {
     }),
     guard('three man', async () => {
       const p = await open({ reducedMotion: 'reduce' }); await games(p, 'three'); let n = 0, wrong = 0, rolls = 0;
-      while (n++ < 400 && !/Three heads/.test(await text(p, '.play'))) {
+      while (n++ < 400 && !/That’s the game/.test(await text(p, '.play'))) {
         const bill = await text(p, '.play'); const dice = await p.locator('.die').evaluateAll((d) => d.map((x) => Number(x.getAttribute('aria-label'))).filter(Boolean));
         if (/rolls/.test(bill) && dice.length === 2 && /Three Man: /.test(bill)) { rolls++; const [a, b] = dice; const owed = a === 3 || b === 3 || a + b === 3 || a + b === 7 || a + b === 11; if ((await p.locator('.pays li').count() > 0) !== owed) wrong++; }
         if (await p.locator('.chips button').count()) { await p.waitForTimeout(335); await p.locator('.chips button').first().click(); } else await main(p);
@@ -276,7 +276,7 @@ srv.listen(0, async () => {
     }),
     guard('kings cup', async () => {
       const p = await open({ viewport: { width: 360, height: 740 } }, '/vi/play/'); await games(p, 'kings'); let n = 0, kings = 0, mute = 0;
-      while (n++ < 60 && !/Đủ bốn lá Già/.test(await text(p, '.play'))) { if (/Vòng nước/i.test(await text(p, '.play'))) await main(p); await main(p); if (/rút lá K$/.test(await text(p, '.title'))) kings++; if ((await text(p, '.prompt')).length < 6) mute++; await main(p); }
+      while (n++ < 60 && !/Đủ bốn lá Già/.test(await text(p, '.play'))) { if (/Nghỉ uống nước/i.test(await text(p, '.play'))) await main(p); await main(p); if (/rút lá K$/.test(await text(p, '.title'))) kings++; if ((await text(p, '.prompt')).length < 6) mute++; await main(p); }
       check('kings cup: every card says what to do, and the fourth King ends it', kings === 4 && !mute, `${n} ${kings} ${mute}`); await main(p); check('kings cup: a new deck starts', await count(p.locator('.circle'), 1));
     }),
     guard('mia', async () => {
@@ -295,7 +295,7 @@ srv.listen(0, async () => {
       const p = await open(); await games(p, 'liar'); const own = [];
       for (let i = 0; i < 4; i++) { if (await p.locator('.die').count()) own.push('leak'); await slow(p); own.push(...(await p.locator('.five .die').evaluateAll((d) => d.map((x) => Number(x.getAttribute('aria-label')))))); if (!i) check('liar’s dice: nothing to call on the first bid', (await p.locator('.actions .btn').count()) === 2 && (await p.locator('.actions .btn.main').isDisabled())); await p.waitForTimeout(540); await p.locator('.faces button').nth(i + 1).click(); await slow(p); }
       await slow(p); await p.waitForTimeout(540); await p.getByRole('button', { name: 'Call it' }).click(); const said = (await text(p, '.play .line')).match(/said (\d+) (\w+)/); const face = { two: 2, three: 3, four: 4, five: 5, six: 6 }[said[2].replace(/(e?s)$/, (m) => (said[2] === 'fives' || said[2] === 'threes' ? 'e' : ''))]; const n = own.filter((v) => v === face || v === 1).length;
-      check('liar’s dice: the count on the table is right, ones included', own.length === 20 && (await text(p, '.title')).includes(` ${n} `), `${own.join()} ${said[0]} ${await text(p, '.title')}`); check('liar’s dice: enough dice and the caller pays', new RegExp(n >= Number(said[1]) ? 'Enough' : 'Not enough').test(await text(p, '.play .line')) && (await count(p.locator('.pays li'), 1)));
+      check('liar’s dice: the count on the table is right, ones included', own.length === 20 && (await text(p, '.title')).includes(` ${n} `), `${own.join()} ${said[0]} ${await text(p, '.title')}`); check('liar’s dice: enough dice and the caller pays', new RegExp(n >= Number(said[1]) ? 'there are enough' : 'aren’t enough').test(await text(p, '.play .line')) && (await count(p.locator('.pays li'), 1)));
     }),
     guard('xi dach', async () => {
       const p = await open(); await games(p, 'xi'); let wrong = 0, low = 0, leaks = 0, played = 0;
@@ -450,28 +450,28 @@ srv.listen(0, async () => {
     guard('read me', async () => {
       const p = await open(); await games(p, 'read'); await agree(p); const cover = await text(p, '.bill'); await slow(p); const q = await text(p, '.prompt'); check('read me: the question is covered until its reader taps', !cover.includes(q));
       const picks = await p.locator('.orders button').allTextContents(); await p.waitForTimeout(540); await p.locator('.orders button').nth(1).click(); await p.locator('.sides').waitFor(); check('read me: the table sees both answers and not which one', (await text(p, '.sides')).includes(picks[0]) && (await text(p, '.sides')).includes(picks[1]) && !(await p.locator('.calls [aria-pressed=true]').count()));
-      const calls = p.locator('.calls li'); check('read me: everybody guesses but the one being read', (await calls.count()) === 3 && !/Anna/.test(await text(p, '.calls'))); for (const [i, k] of [[0, 1], [1, 0], [2, 1]]) await calls.nth(i).locator('.call').nth(k).click(); await main(p);
+      const calls = p.locator('.calls li'); check('read me: everybody guesses but the one being read', (await calls.count()) === 3 && !/Anna/.test(await text(p, '.calls'))); await p.waitForTimeout(540); for (const [i, k] of [[0, 1], [1, 0], [2, 1]]) await calls.nth(i).locator('.call').nth(k).click(); await main(p);
       check('read me: only whoever misread them pays, and the answer can’t be guessed again', (await p.locator('.pays li').count()) === 1 && /Cnna/.test(await text(p, '.pays')) && (await text(p, '.t-title')) === picks[1] && (await p.locator('.top .chip').nth(1).isDisabled()));
       const kept = await p.evaluate(() => JSON.stringify(localStorage)); check('read me: no answer stays on the phone', !/"rm\d\d"|"answer"/.test(kept), kept);
     }),
     guard('straight face', async () => {
       const p = await open(); await games(p, 'face'); await agree(p); const two = p.locator('.chips button'); check('straight face: only the two of them can smile first', (await count(two, 2)) && (await text(p, '.actions .main')) === 'Nobody smiled');
-      await p.waitForTimeout(335); await two.first().click(); check('straight face: the button follows', (await text(p, '.actions .main')) !== 'Nobody smiled'); const line = await text(p, '.prompt'); await main(p); check('straight face: then another line', (await p.waitForFunction((l) => document.querySelector('.prompt').textContent !== l, line, { timeout: 2000 }).then(() => true, () => false)));
+      await p.waitForTimeout(540); await two.first().click(); check('straight face: the button follows', (await text(p, '.actions .main')) !== 'Nobody smiled'); const line = await text(p, '.prompt'); await main(p); check('straight face: then another line', (await p.waitForFunction((l) => document.querySelector('.prompt').textContent !== l, line, { timeout: 2000 }).then(() => true, () => false)));
     }),
     guard('secret mission', async () => {
       const p = await open(); await games(p, 'job'); await agree(p); const jobs = [];
       for (let i = 0; i < 4; i++) { await slow(p); jobs.push(await text(p, '.prompt')); await slow(p); }
       check('secret mission: four people, four missions', new Set(jobs).size === 4, jobs.join(' | ')); const table = await text(p, '.stage'); check('secret mission: none of them on the table', !jobs.some((j) => table.includes(j)) && (await p.locator('.chips button').count()) === 4);
-      await p.waitForTimeout(335); await p.locator('.chips button').nth(2).click(); check('secret mission: looking again needs the phone passed first', !(await text(p, '.stage')).includes(jobs[2])); await slow(p); check('secret mission: and it is still the same one', (await text(p, '.prompt')) === jobs[2]);
-      await p.waitForTimeout(540); await p.locator('.three .btn').nth(1).click(); check('secret mission: caught, so the owner pays and the table sees what it was', /Cnna/.test(await text(p, '.pays')) && (await text(p, '.prompt')) === jobs[2]); await main(p);
+      await p.waitForTimeout(540); await p.locator('.chips button').nth(2).click(); check('secret mission: looking again needs the phone passed first', !(await text(p, '.stage')).includes(jobs[2])); await slow(p); check('secret mission: and it is still the same one', (await text(p, '.prompt')) === jobs[2]);
+      await p.waitForTimeout(540); await p.locator('.three .btn').nth(1).click(); check('secret mission: caught, so the owner pays and the table sees what it was', /Cnna/.test(await text(p, '.pays')) && (await text(p, '.prompt')) === jobs[2]); await slow(p);
       await slow(p); check('secret mission: then only the owner gets a new one', (await text(p, '.prompt')) !== jobs[2]); await slow(p); check('secret mission: and everybody is back at the table', await count(p.locator('.chips button'), 4));
     }),
     guard('on a scale', async () => {
       const p = await open(); await games(p, 'scale'); await agree(p); await slow(p); const n = Number(await text(p, '.side-big')); check('on a scale: a number from 1 to 10', n >= 1 && n <= 10, n); await slow(p);
-      check('on a scale: the number is off the screen while they guess', (await p.locator('.side-big').count()) === 0); const go = p.locator('.dial button').nth(n > 5 ? 1 : 0); for (let i = 0; i < Math.abs(n - 5); i++) await go.click(); await main(p); check('on a scale: right on the number, nobody pays', (await text(p, '.side-big')) === String(n) && (await p.locator('.pays li').count()) === 0 && (await p.locator('.top .chip').nth(1).isDisabled()));
+      check('on a scale: the number is off the screen while they guess', (await p.locator('.side-big').count()) === 0); const go = p.locator('.dial button').nth(n > 5 ? 1 : 0); await p.waitForTimeout(540); for (let i = 0; i < Math.abs(n - 5); i++) await go.click(); await main(p); check('on a scale: right on the number, nobody pays', (await text(p, '.side-big')) === String(n) && (await p.locator('.pays li').count()) === 0 && (await p.locator('.top .chip').nth(1).isDisabled()));
     }),
     guard('letters and fingers', async () => {
-      const p = await open(); await games(p, 'two'); await main(p); check('two letters: two of them, in capitals', /^[A-Z]+ [A-Z]+$/.test(await text(p, '.side-big')), await text(p, '.side-big')); await p.waitForTimeout(335); await p.locator('.chips button').nth(0).click(); await p.locator('.chips button').nth(2).click(); check('two letters: one person was last', await count(p.locator('.chips [aria-pressed=true]'), 1));
+      const p = await open(); await games(p, 'two'); await main(p); check('two letters: two of them, in capitals', /^[A-Z]+ [A-Z]+$/.test(await text(p, '.side-big')), await text(p, '.side-big')); await p.waitForTimeout(540); await p.locator('.chips button').nth(0).click(); await p.locator('.chips button').nth(2).click(); check('two letters: one person was last', await count(p.locator('.chips [aria-pressed=true]'), 1));
       await p.goto(base + '/play/?game=finger-of-fate'); await p.locator('.stage').waitFor(); await main(p); const n = Number(await text(p, '.side-big')); check('finger of fate: a number from 5 to 15, and who to start from', n >= 5 && n <= 15 && (await text(p, '.bill')).includes('Anna'), n);
     }),
     guard('double tap', async () => {

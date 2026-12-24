@@ -7,7 +7,7 @@
   "room": "bar",
   "mood": "luck",
   "hook": {
-    "en": "You point at somebody. The number points back.",
+    "en": "Everyone points at someone, then you follow the fingers to see who drinks.",
     "vi": "Chỉ người ta một hồi lại trúng mình."
   },
   "minPlayers": 4,
@@ -21,7 +21,7 @@
   "steps": [
     {
       "en": "On three, everybody points at one person and keeps still.",
-      "vi": "Đếm tới ba, mỗi người chỉ một người rồi giữ yên tay."
+      "vi": "Đếm tới ba, ai cũng chỉ tay vào một người rồi giữ yên."
     },
     {
       "en": "The phone turns over a number from 5 to 15.",
@@ -35,21 +35,21 @@
   "rules": [
     {
       "en": "Whoever tapped the phone starts. The person they point at is 1.",
-      "vi": "Bắt đầu từ người bấm máy. Người họ đang chỉ là số 1."
+      "vi": "Bắt đầu từ người bấm máy. Người này đang chỉ ai thì người đó là số 1."
     },
     {
       "en": "Two people pointing at each other? The count bounces between them.",
       "vi": "Hai người chỉ nhau thì đếm qua đếm lại giữa hai người."
     },
     {
-      "en": "Once the number is up, no finger moves.",
+      "en": "Once the number’s up, nobody moves their finger.",
       "vi": "Ra số rồi thì không ai được đổi tay."
     }
   ],
   "variants": [
     {
       "en": "In Korea one person calls the number, always above 5 so that nobody can aim it.",
-      "vi": "Ở Hàn Quốc, một người hô con số, luôn lớn hơn 5 để không nhắm trước được ai."
+      "vi": "Bên Hàn thì một người hô số. Phải hô lớn hơn 5, không thì nhắm trước được ai dính."
     }
   ],
   "changed": {

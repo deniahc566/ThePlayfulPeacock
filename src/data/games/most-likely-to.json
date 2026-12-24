@@ -8,7 +8,7 @@
   "mood": "talk",
   "hook": {
     "en": "Three, two, one, point.",
-    "vi": "Đếm tới ba, cả bàn cùng chỉ một người."
+    "vi": "Nghe câu hỏi rồi chỉ mặt nhau."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -24,17 +24,17 @@
       "vi": "Đọc to câu hỏi."
     },
     {
-      "en": "On three, everybody points at one person.",
-      "vi": "Đếm tới ba, mỗi người chỉ một người."
+      "en": "Count down from three, then everybody points at one person.",
+      "vi": "Đếm tới ba, ai cũng chỉ tay vào một người."
     },
     {
-      "en": "The most-picked person takes one sip.",
+      "en": "Whoever gets the most fingers takes one sip.",
       "vi": "Ai bị chỉ nhiều nhất thì uống một ngụm."
     }
   ],
   "rules": [
     {
-      "en": "You may point at yourself.",
+      "en": "You can point at yourself.",
       "vi": "Tự chỉ mình cũng được."
     },
     {
@@ -42,13 +42,13 @@
       "vi": "Hai người bằng nhau thì cùng uống."
     },
     {
-      "en": "Keep it kind: the questions are jokes, not verdicts.",
+      "en": "Keep it friendly. It’s only a bit of fun.",
       "vi": "Chỉ cho vui thôi, đừng chê nhau thật."
     }
   ],
   "variants": [
     {
-      "en": "Some tables take one sip for every finger pointed at you.",
+      "en": "At some tables you take one sip for every finger pointing at you.",
       "vi": "Có bàn bị mấy ngón chỉ thì uống mấy ngụm."
     },
     {
@@ -56,12 +56,12 @@
       "vi": "Có nơi ai vừa bị chỉ thì ra câu hỏi sau."
     },
     {
-      "en": "A Korean twist: expect to be picked? Cross your arms as they point. If you are, everyone pointing at you drinks. If not, you do.",
-      "vi": "Kiểu Hàn Quốc: đoán mình sẽ bị chỉ thì khoanh tay chữ X đúng lúc đó. Trúng thì mấy người chỉ bạn uống, trật thì bạn uống."
+      "en": "In Korea, if you think you’ll be picked you can cross your arms as everyone points. If you’re right, everyone pointing at you drinks. If you’re wrong, you do.",
+      "vi": "Kiểu Hàn Quốc: nghi mình sắp bị chỉ thì lúc cả bàn chỉ, bạn khoanh tay chữ X. Nghi đúng thì mấy người chỉ vào bạn phải uống, nghi trật thì bạn uống."
     }
   ],
   "changed": {
-    "en": "One sip for the most-picked person, however many fingers there are.",
+    "en": "Whoever gets the most fingers takes one sip, however many that is.",
     "vi": "Bao nhiêu ngón chỉ vào cũng uống một ngụm thôi."
   },
   "sources": [

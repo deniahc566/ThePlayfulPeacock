@@ -7,7 +7,7 @@
   "room": "bar",
   "mood": "quick",
   "hook": {
-    "en": "Seven is bad luck tonight.",
+    "en": "Count round the table, but clap instead of saying a seven.",
     "vi": "Tới 7, 14, 17 thì vỗ tay, đừng nói."
   },
   "minPlayers": 3,
@@ -24,7 +24,7 @@
       "vi": "Lần lượt đếm từ 1."
     },
     {
-      "en": "Clap for any number with a 7 in it, or that 7 divides.",
+      "en": "Clap for any number that has a 7 in it or is in the seven times table.",
       "vi": "Số có chữ số 7 hoặc chia hết cho 7 thì vỗ tay, đừng nói."
     },
     {
@@ -40,7 +40,7 @@
   ],
   "variants": [
     {
-      "en": "In English this is often called Buzz: say “buzz” instead of clapping.",
+      "en": "You might know it as Buzz, where you say “buzz” instead of clapping.",
       "vi": "Bản tiếng Anh nói “buzz” thay vì vỗ tay."
     },
     {
