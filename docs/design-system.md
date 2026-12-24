@@ -94,6 +94,7 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 ## 5. Bố cục
 
 - Màn chơi trên điện thoại: tên người tới lượt ở trên, câu chính ở giữa, tên để chạm và nút ở dưới, trong tầm ngón cái.
+- Bàn 8 người trên máy 360 x 640 không phải cuộn ở Đỏ hay đen, Tài xỉu, Chọn một trong hai. Từ 6 người gọi thì tên xếp hai cột, hai ô bấm nằm dưới tên. Từ 5 người trả thì hàng tên thu lại một nấc.
 - Trang luật trên điện thoại: áp phích thu nhỏ cạnh tên trò, để số người, nút chơi và các bước nằm ngay màn đầu.
 - Máy tính: nội dung nằm trong 1200px, cột chữ không quá 640px. Áp phích treo bên trái, việc cần làm bên phải, cùng một loại giấy.
 - Danh mục: áp phích xếp lưới đều. Dưới mỗi tờ luôn có tên, câu tóm tắt, số người, thời gian. Hình gợi luật, chữ nói chắc.
