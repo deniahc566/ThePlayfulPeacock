@@ -16,11 +16,11 @@ import './front.css';
 const words = {
   vi: {
     h1: 'Trò chơi bàn\u00a0nhậu, mấy\u00a0người cũng chơi được', warm: 'Tối nay nhẹ\u00a0thôi', warmLine: (n: number) => `${n}\u00a0trò, ai chơi cũng được.`, warmGo: 'Vào chơi',
-    brave: 'Dám chơi lớn', braveLine: (n: number) => `${n}\u00a0trò, cả bàn phải đồng ý.`, braveGo: 'Vào chơi', back: 'Quay lại', all: (n: number) => `Xem cả ${n} trò`, other: 'Trò khác', play: 'Chơi trò này', people: 'người', min: 'phút',
+    brave: 'Dám chơi lớn', braveLine: (n: number) => `${n}\u00a0trò cho hội đã thân.`, braveGo: 'Vào chơi', back: 'Quay lại', all: (n: number) => `Xem cả ${n} trò`, other: 'Trò khác', play: 'Chơi trò này', people: 'người', min: 'phút',
   },
   en: {
     h1: 'Drinking games for whoever’s at the table', warm: 'Take it easy tonight', warmLine: (n: number) => `${n}\u00a0games anyone can play.`, warmGo: 'Let’s play',
-    brave: 'Feeling brave', braveLine: (n: number) => `${n}\u00a0games. The whole table has to agree.`, braveGo: 'Let’s play', back: 'Back', all: (n: number) => `See all ${n} games`, other: 'Others', play: 'Play this', people: 'players', min: 'min',
+    brave: 'Feeling brave', braveLine: (n: number) => `${n}\u00a0games for close friends.`, braveGo: 'Let’s play', back: 'Back', all: (n: number) => `See all ${n} games`, other: 'Others', play: 'Play this', people: 'players', min: 'min',
   },
 };
 type Way = 'warm' | 'brave';
