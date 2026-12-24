@@ -4,7 +4,7 @@
 .desk { min-height: 0; min-width: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
 .top { height: 52px; padding: 2px 6px 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .exit { position: relative; isolation: isolate; user-select: none; -webkit-user-select: none; touch-action: none; }
-.exit::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ink); opacity: .28; transform: scaleX(0); transform-origin: left; }
+.exit::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ink); opacity: .28; transform: scaleX(0); transform-origin: left; transition: transform .2s var(--out); }
 .exit[data-state='holding']::before { transform: none; transition: transform .8s linear; }
 .play { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; display: grid; grid-template-columns: minmax(0, 1fr); }
 .bill { min-width: 0; padding: 14px var(--gut) 10px; display: flex; flex-direction: column; gap: 14px; }
@@ -90,7 +90,7 @@
 [data-beast='deer'], [data-beast='crab'] { background: var(--red); color: var(--bright); } [data-beast='gourd'], [data-beast='shrimp'] { background: var(--teal); color: var(--bright); } [data-beast='rooster'] { background: var(--amber); color: var(--night); } [data-beast='fish'] { background: var(--night); color: var(--sage); }
 .board .sym { position: absolute; right: 8px; top: 50%; translate: 0 -50%; height: min(66%, 78px); width: auto; } .board span { position: relative; }
 .board small { position: absolute; left: 7px; top: 7px; right: 42%; display: flex; flex-wrap: wrap; gap: 3px; } .board small i { max-width: 100%; white-space: nowrap; padding: 5px 6px 2px; overflow: hidden; text-overflow: ellipsis; background: var(--bright); color: var(--night); font: 800 16px/1.12 var(--big); }
-.board button:active:not(:disabled) { transform: scale(.98); }
+.board button { transition: transform .16s var(--out); } .board button:active:not(:disabled) { transform: scale(.98); }
 .beasts { display: grid; grid-template-columns: repeat(3, 84px); gap: 8px; } .beasts span { aspect-ratio: 1; display: grid; place-items: center; } .beasts .sym { width: 72%; height: auto; }
 
 /* Horse race: four suits to back, then four bars and a finishing line */
@@ -171,7 +171,7 @@
 .roles input:focus-visible + span, .langs input:focus-visible + span { outline: 4px solid var(--ink); outline-offset: 2px; }
 .settings { border-bottom: 2px solid var(--ink); } .settings > * { min-height: 52px; display: flex; align-items: center; justify-content: space-between; border-top: 2px solid var(--ink); font-weight: 500; cursor: pointer; }
 .settings input[role='switch'] { appearance: none; -webkit-appearance: none; width: 56px; height: 30px; margin: 0; box-shadow: inset 0 0 0 2px var(--ink); position: relative; cursor: pointer; }
-.settings input[role='switch']::before { content: ''; position: absolute; inset: 6px auto 6px 6px; width: 20px; background: var(--ink); } .settings input[role='switch']:checked { background: var(--ink); } .settings input[role='switch']:checked::before { background: var(--sheet); inset: 6px 6px 6px auto; }
+.settings input[role='switch']::before { content: ''; position: absolute; inset: 6px auto 6px 6px; width: 20px; background: var(--ink); } .settings input[role='switch']:checked { background: var(--ink); } .settings input[role='switch']::before { transition: transform .16s var(--out); } .settings input[role='switch']:checked::before { background: var(--sheet); transform: translateX(24px); }
 .langs { width: fit-content; display: flex; } .langs label span { padding: 0 12px; font: 600 16px/1 var(--body); text-transform: none; } .sheet .langs { margin-bottom: 14px; }
 .ends { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
@@ -257,3 +257,29 @@
 @media (min-width: 960px) and (min-height: 600px) { .gate { margin-inline: 0; max-height: 220px; } .gate.small { display: none; } .ticket { flex-grow: 0; min-height: 260px; margin-block: auto; padding: 32px; } }
 /* The three slabs keep their own colours under a mouse, so two never look alike. */
 @media (hover: hover) and (pointer: fine) { .exits .btn:hover:not(:disabled) { outline: var(--rule) solid var(--ink); outline-offset: 2px; } .exits .btn:nth-child(2):hover:not(:disabled) { background: var(--night); border-color: var(--night); color: var(--bright); } .exits .btn:first-child:hover:not(:disabled) { background: var(--bright); border-color: var(--bright); color: var(--night); } .exits .btn:last-child:hover:not(:disabled) { background: var(--amber); border-color: var(--amber); color: var(--night); } }
+
+/* ---------- What moves, and what waits for it ---------- */
+:is(.chips, .votes, .ladder, .faces, .extras) button, .call { transition: transform .16s var(--out); }
+:is(.chips, .votes, .ladder, .faces, .extras) button:active:not(:disabled), .call:active { transform: scale(.97); }
+/* A card is turned over: its back for the first third, then its face. The race turns one every second, so there it just lies. */
+:is(.turned, .hand:not(.four)) .face-up { animation: turn .36s backwards; } .back { opacity: 0; }
+:is(.turned, .hand:not(.four)) .back { animation: back .36s step-end; }
+.bill:has(> .lanes) .face-up, .bill:has(> .lanes) .back { animation: none; }
+@keyframes turn { from { transform: perspective(700px) rotateY(-180deg); animation-timing-function: linear; } 33% { transform: perspective(700px) rotateY(-90deg); animation-timing-function: var(--out); } to { transform: perspective(700px) rotateY(0); } }
+@keyframes back { from { opacity: 1; } 33%, to { opacity: 0; } }
+/* The words hold their breath until the card or the dice have landed, then come the names, one after the other. */
+.bill:has(> .turned > .face-up) { --lands: .16s; } .bill:has(> .throw) { --lands: .4s; }
+.bill:not(:has(> .lanes)) > .turned > .face-up + *, .throw > .t-result, .throw .big, .bill:not(:has(> .lanes)) > .turned:has(> .face-up) + .line, .throw + .line { animation: stamp .18s var(--lands, 0s) var(--out) backwards; }
+.bill > .pays li { animation: strip .24s calc(var(--lands, 0s) + var(--nth, 0) * 45ms) var(--out) backwards; }
+.pays li:nth-child(2) { --nth: 1; } .pays li:nth-child(3) { --nth: 2; } .pays li:nth-child(4) { --nth: 3; } .pays li:nth-child(n + 5) { --nth: 4; }
+@keyframes strip { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* Number bomb: the ends close in on the number. When it goes off, the sheet takes the hit. */
+.squeeze > b { animation: close-in .3s var(--out) backwards; --from: -28px; } .squeeze > b:last-child { --from: 28px; }
+@keyframes close-in { from { opacity: 0; transform: translateY(var(--from)); } }
+.blast { transform-origin: 0 60%; animation: blast .34s var(--stamp) backwards; } @keyframes blast { from { opacity: 0; transform: scale(1.5); } }
+.stage:has(.blast ~ .pays) .play { animation: jolt .32s .08s linear; } @keyframes jolt { 20% { transform: translate(-6px, 3px); } 40% { transform: translate(5px, -3px); } 60% { transform: translate(-3px, 2px); } 80% { transform: translate(2px, -1px); } }
+/* The bottle has stopped: whoever it points at lights up. */
+.ring span[data-hit] { animation: hit .4s var(--out); } @keyframes hit { 30% { transform: scale(1.35); } }
+/* The red stroke is drawn, not switched on. */
+.stage .strike { animation: strike .28s var(--out) backwards; } @keyframes strike { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+.stage:has(.chips):not(:has(.chips [aria-pressed='true'])) .hung .strike { animation: none; }

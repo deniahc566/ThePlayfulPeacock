@@ -71,6 +71,10 @@ const picture = abs(shareImage(lang, share));
         if (/^theplayfulpeacock\.[^.]+\.workers\.dev$/.test(location.hostname) && navigator.onLine) location.replace(home + location.pathname + location.search + location.hash);
       </script>
     )}
+    {/* Written into the page: from a style file it can come too late for the first visit, and the browser then drops the move between pages. Every page has it, since leaving for one without it is reported as an error. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    {/* On a slow line a rule page would show before its poster has arrived, and there would be nothing to carry it to. */}
+    {path?.[0] === 'games' && path[1] && <link rel="expect" href="#sheet" blocking="render" />}
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
@@ -111,6 +115,28 @@ const picture = abs(shareImage(lang, share));
       try {
         if (localStorage.getItem('door.v1') === 'open') document.documentElement.classList.add('let-in');
       } catch {}
+      // Coming in from outside: the sign on the front page is switched on. Behind the door it waits, see Doorman.tsx.
+      if (document.documentElement.classList.contains('let-in') && !document.referrer.startsWith(location.origin)) document.documentElement.classList.add('lit');
+      // Which poster travels between two pages: the one that leads to the other page, or else the one this page is about.
+      (() => {
+        const mark = (e, other) => {
+          if (!e.viewTransition) return;
+          // A move that is cut short, by a quick second tap for example, is not an error.
+          e.viewTransition.ready.catch(() => {});
+          e.viewTransition.finished.catch(() => {});
+          if (!other) return;
+          const path = new URL(other).pathname;
+          const seen = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < innerHeight; };
+          const links = [...document.querySelectorAll('#inside a')].filter((a) => a.pathname === path).map((a) => a.querySelector('.poster'));
+          const it = [...links, ...document.querySelectorAll('.thumb .poster, .pinned .poster')].find((el) => el && seen(el));
+          if (!it) return;
+          it.style.viewTransitionName = 'poster';
+          const done = () => { it.style.viewTransitionName = ''; };
+          e.viewTransition.finished.then(done, done);
+        };
+        addEventListener('pageswap', (e) => mark(e, e.activation?.entry?.url));
+        addEventListener('pagereveal', (e) => mark(e, window.navigation?.activation?.from?.url));
+      })();
     </script>
   </head>
   <body>

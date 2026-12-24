@@ -113,9 +113,20 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 
 ## 6. Chuyển động
 
-- Tờ mới đóng xuống như con dấu: 0,18 giây, từ 103,5% về 100%. Không trượt, không mờ dần từ dưới lên.
+Cách chọn theo [skill của Emil Kowalski](https://github.com/emilkowalski/skills): chuyển động phải có việc để làm (báo là đã bấm, cho thấy vật đi từ đâu tới đâu, đỡ giật), thứ gặp càng nhiều thì càng ngắn, và phần lớn dưới 0,3 giây. Bắt đầu nhanh, dừng êm. Chỉ dời, phóng, làm mờ hoặc cắt mép, không đổi kích thước thật.
+
+- Tờ mới đóng xuống như con dấu: 0,18 giây, từ 103,5% về 100%. Tờ giấy không trượt.
+- Nút, ô tên, ô chọn đứng riêng thì lún còn 97% khi bấm, 0,16 giây. Các ô dính liền một hàng thì đứng yên.
+- Bảng menu và bộ lọc trên điện thoại kéo lên từ mép dưới 0,36 giây, đóng thì về lại mép đó 0,22 giây. Trên máy tính thì hiện ngay giữa màn.
+- Lá bài lật từ mặt sau, 0,36 giây. Riêng Đua ngựa mỗi giây lật một lá nên không có.
+- Kết quả đợi vật nói ra nó: chữ hiện khi bài đã lật (0,16 giây) hoặc xí ngầu đã dừng (0,4 giây), rồi tên người trả chạy ra từng hàng, cách nhau 45 phần nghìn giây. Nút thì bấm được ngay, không phải đợi.
+- Số bom: hai đầu khép vào số ở giữa. Trúng thì con số đập xuống và tờ giấy rung một lần.
+- Gạch đỏ ở Tôi chưa từng được kéo từ trái sang, 0,28 giây.
+- Bảng neon trang chủ nháy hai cái rồi sáng hẳn, chỉ khi khách từ ngoài vào hoặc vừa qua cửa. Không quá ba lần nháy trong một giây.
+- Bấm một áp phích thì chính tờ đó bay sang trang luật, và bay về chỗ cũ khi quay lại. Trình duyệt chưa hỗ trợ thì chuyển trang như thường.
 - Ô cửa: tấm chắn kéo ra, đôi mắt chớp hai cái rồi đứng yên. Đủ tuổi thì tấm chắn đóng sập và cả cánh cửa mở vào trong, hết 1,15 giây.
 - Xí ngầu, bánh xe, chai xoay có chuyển động riêng vì đó là trò chơi.
+- Không thêm: hiện dần khi cuộn trang, chuyển động khi gõ tìm kiếm hoặc đổi bộ lọc, số đếm nhảy, vật lơ lửng.
 - Máy bật chế độ giảm chuyển động thì bỏ hết, kết quả hiện ngay.
 
 ## 7. Vẽ một áp phích mới

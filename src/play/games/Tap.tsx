@@ -13,11 +13,11 @@ const NeverHead = ({ lang, struck }: { lang: string; struck: boolean }) => {
     <>
       <span class="poster motif tall" aria-hidden="true"><svg viewBox="0 0 900 860">
         <Block lines={words} x={0} w={900} y={0} h={850} fill={C.night} />
-        {struck && <path d="M0 548L900 392" stroke={C.red} stroke-width="70" />}
+        {struck && <path class="strike" pathLength="1" d="M0 548L900 392" stroke={C.red} stroke-width="70" />}
       </svg></span>
       <span class="poster motif flat" aria-hidden="true"><svg viewBox="0 0 900 200">
         <Line x={0} y={188} w={900} max={400} fill={C.night}>{words.join(' ')}</Line>
-        {struck && <path d="M222 166L560 92" stroke={C.red} stroke-width="32" />}
+        {struck && <path class="strike" pathLength="1" d="M222 166L560 92" stroke={C.red} stroke-width="32" />}
       </svg></span>
     </>
   );

@@ -61,6 +61,8 @@ export const CardFace = ({ card }: { card: PlayingCard }) => (
     <rect width="150" height="210" fill="var(--bright)" />
     <text x="75" y="122" text-anchor="middle">{RANK[card.rank]}</text>
     <path d={SUITS[card.suit]} transform="translate(51 140) scale(2)" fill="currentColor" />
+    {/* Only seen while the card is being turned over. */}
+    <g class="back"><rect width="150" height="210" fill="var(--amber)" /><path d="M12 12H138V198H12ZM75 42L117 105L75 168L33 105Z" fill="var(--night)" fill-rule="evenodd" /></g>
   </svg>
 );
 

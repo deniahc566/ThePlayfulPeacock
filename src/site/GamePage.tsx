@@ -26,7 +26,7 @@ export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
         <div class="pinned"><Poster g={g} lang={lang} /></div>
         <article class="rulebook">
           <header>
-            <div class="thumb"><Poster g={g} lang={lang} bare /></div>
+            <div class="thumb" id="sheet"><Poster g={g} lang={lang} bare /></div>
             <div class="name">
             <p class="crumb"><a href={url(lang, 'games')}>{s.games}</a></p>
             <Title size="hero">{g.name[lang]}</Title>

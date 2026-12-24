@@ -13,7 +13,7 @@
   --hero: 38px; --title: 28px; --sub: 21px; --label: 19px; --text: 17px; --small: 16px; --result: 76px;
   --say-l: 40px; --say-m: 35px; --say-s: 30px;
   --btn: 56px; --btn-play: 60px; --tap: 48px; --rule: 3px; --gut: 16px;
-  --stamp: cubic-bezier(.2, 1.4, .4, 1); --out: cubic-bezier(.23, 1, .32, 1);
+  --stamp: cubic-bezier(.2, 1.4, .4, 1); --out: cubic-bezier(.23, 1, .32, 1); --move: cubic-bezier(.77, 0, .175, 1); --drawer: cubic-bezier(.32, .72, 0, 1);
   --grain: url(../assets/paper/grain.webp) 0 0 / 256px;
 }
 /* What each paper is printed with: ink to read, a second ink, the main slab and the quiet slab. */
@@ -53,7 +53,9 @@ button:disabled { cursor: default; }
   display: grid; place-items: center; font: 800 var(--label)/1.12 var(--big); text-transform: uppercase; text-align: center; text-decoration: none; text-wrap: balance; letter-spacing: .015em;
 }
 .btn.main { background: var(--go); border-color: var(--go); color: var(--go-ink); }
-.btn:active:not(:disabled) { transform: translateY(1px); }
+/* Whatever stands on its own gives a little under the thumb. Segments joined in a row stay put. */
+.btn, .chip { transition: transform .16s var(--out); }
+:is(.btn, .chip):active:not(:disabled) { transform: scale(.97); }
 .btn:disabled { opacity: .45; }
 @media (hover: hover) and (pointer: fine) { .btn:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--sheet); } }
 .chip { min-height: var(--tap); padding: 0 10px; border: 0; background: none; display: inline-flex; align-items: center; font: 600 16px/1 var(--body); white-space: nowrap; color: inherit; text-decoration: none; }
@@ -70,12 +72,16 @@ button:disabled { cursor: default; }
 .pays li[data-kind='soft'] { background: var(--teal); color: var(--bright); } .pays li[data-kind='rest'] { background: var(--sage); }
 /* Anything that cuts off long names needs headroom, or the cut takes the accents off Ấ and Ộ too. */
 .pays strong { min-width: 0; padding: .32em 0 .08em; margin: -.32em 0 -.08em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 900 24px/1.12 var(--big); text-transform: uppercase; }
-.pays span { text-align: right; font-weight: 500; font-size: 16px; line-height: 1.3; }
+.pays li > span { text-align: right; font-weight: 500; font-size: 16px; line-height: 1.3; }
 
 /* Sheets that come up from the edge */
 .sheet { width: 100%; max-width: 560px; max-height: 88dvh; margin: auto auto 0; padding: 0; border: 0; background: var(--grain), var(--sheet); color: var(--ink); overscroll-behavior: contain; }
 .sheet::backdrop { background: rgb(13 9 15 / .78); }
-.sheet[open] { animation: stamp .2s var(--out); }
+/* On a phone the sheet comes up from the bottom edge and goes back there, a little faster. On a wide screen it lands in the middle. */
+.sheet, .sheet::backdrop { transition: transform .22s var(--drawer), opacity .22s var(--out), overlay .22s allow-discrete, display .22s allow-discrete; }
+.sheet { transform: translateY(100%); } .sheet::backdrop { opacity: 0; } .sheet:not([open]) { pointer-events: none; }
+.sheet[open] { transform: none; } .sheet[open]::backdrop { opacity: 1; } .sheet[open], .sheet[open]::backdrop { transition-duration: .36s; }
+@starting-style { .sheet[open] { transform: translateY(100%); } .sheet[open]::backdrop { opacity: 0; } }
 .sheet-in { padding: 0 var(--gut) 20px; display: grid; gap: 26px; }
 .sheet header { position: sticky; top: 0; z-index: 2; margin: 0 calc(var(--gut) * -1); padding: 6px 6px 6px var(--gut); display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--sheet); border-bottom: var(--rule) solid var(--ink); }
 .sheet h2 { font: 900 24px/1.16 var(--big); text-transform: uppercase; }
@@ -87,11 +93,14 @@ button:disabled { cursor: default; }
 .trouble summary::after { content: '+'; margin-left: auto; font: 800 24px/1 var(--big); } .trouble[open] summary::after { content: '–'; }
 .trouble p { padding-bottom: 12px; font-size: 16px; }
 
-/* Ink meets paper: big, then flat. Nothing slides. */
+/* Ink meets paper: big, then flat. */
 @keyframes stamp { from { opacity: 0; transform: scale(1.035); } }
+/* From one page to the next. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
 .stamped { animation: stamp .18s var(--out); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
 @media (min-width: 960px) {
   :root { --hero: 60px; --title: 40px; --sub: 25px; --label: 20px; --text: 18px; --small: 16px; --result: 116px; --say-l: 52px; --say-m: 44px; --say-s: 36px; --gut: 40px; }
-  .sheet { --gut: 28px; margin: auto; }
+  .sheet { --gut: 28px; margin: auto; transform: scale(.97); opacity: 0; } .sheet[open] { opacity: 1; } .sheet[open], .sheet[open]::backdrop { transition-duration: .25s; }
+  @starting-style { .sheet[open] { transform: scale(.97); opacity: 0; } }
 }

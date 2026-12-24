@@ -75,6 +75,16 @@ srv.listen(0, async () => {
       await p.locator('#door .btn:enabled').waitFor(); await p.locator('[name=d]').focus(); await p.keyboard.type('5'); await p.keyboard.press('Tab'); await p.keyboard.type('5'); await p.keyboard.press('Tab'); await p.keyboard.type('1990'); await p.keyboard.press('Enter'); check('door: opens from the keyboard alone', await inside(p)); check('door: and the filters are still there', await count(p.locator('.active button'), 1));
       const q = await street(); let out = 0; for (let i = 0; i < 14; i++) { await q.keyboard.press('Tab'); if (await q.evaluate(() => !!document.activeElement?.closest('#inside'))) out++; } check('door: tabbing never reaches the page behind', out === 0, out);
     }),
+    guard('motion', async () => {
+      const go = async (o) => {
+        const c = await b.newContext({ viewport: { width: 390, height: 844 }, ...o }); const p = await c.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', (e) => bad.push('page error: ' + e.message));
+        await p.addInitScript(() => addEventListener('pagereveal', (e) => { window.moved = ''; e.viewTransition?.ready.then(() => { window.moved = document.getAnimations().map((a) => a.effect.pseudoElement).join(); }, () => {}); }));
+        await p.goto(base + '/games/'); await p.locator('.shelf .row').first().click(); await p.waitForURL('**/games/*/'); await p.waitForTimeout(700); return p;
+      };
+      const both = (p) => p.evaluate(() => /old\(poster\)/.test(window.moved) && /new\(poster\)/.test(window.moved));
+      const p = await go(); check('motion: a tapped poster is carried to its rules', await both(p)); await p.goBack(); await p.waitForTimeout(700); check('motion: and back to the list', await both(p));
+      const q = await go({ reducedMotion: 'reduce' }); check('motion: none of it for people who ask for less', (await q.evaluate(() => window.moved)) === '');
+    }),
     guard('offline', async () => {
       const p = await open(); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(500);
       await p.context().setOffline(true); await p.reload();
