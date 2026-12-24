@@ -13,7 +13,7 @@ export const FIRST = ['number-bomb', 'bau-cua', 'most-likely-to', 'the-informant
 export const moodText = {
   vi: {
     ask: 'Đang muốn chơi kiểu nào?', any: 'Gợi ý', other: 'Trò khác', all: (n: number) => `Xem cả ${n} trò`, rulesOnly: 'chỉ có luật', onPhone: 'chơi trên máy',
-    round: (n: number) => `Khoảng ${n} phút, `, bring: (x: string) => `cần ${x}.`, ready: 'khỏi chuẩn bị gì.', seeRules: 'Xem luật',
+    round: (n: number) => `Khoảng ${n} phút, `, bring: (x: string) => `cần ${x}.`, ready: 'khỏi chuẩn bị.', seeRules: 'Xem luật',
     talk: ['Khui chuyện'], luck: ['Hên xui'],
     bluff: ['Nói xạo'], quick: ['Lẹ tay lẹ miệng'], brave: ['Dám chơi lớn', 'Trò 18+, cả bàn đồng ý mới vào.'],
   },
