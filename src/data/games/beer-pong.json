@@ -5,6 +5,7 @@
     "vi": "Beer pong"
   },
   "room": "card-room",
+  "mood": "quick",
   "hook": {
     "en": "Ten cups a side, one ball each.",
     "vi": "Ném bóng vào ly của đội bên kia."

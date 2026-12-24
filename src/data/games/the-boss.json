@@ -5,6 +5,7 @@
     "vi": "Ông trùm"
   },
   "room": "back-room",
+  "mood": "brave",
   "hook": {
     "en": "Orders go to numbers. Only the phone knows whose.",
     "vi": "Ông trùm ra lệnh cho hai con số mà không biết là ai."

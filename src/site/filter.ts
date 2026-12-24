@@ -1,5 +1,5 @@
-import { onPhone, type GameInfo, type Kit, type Room } from '../data';
-import { BY_MOOD, MOODS, type Mood } from '../data/mood';
+import { onPhone, type GameInfo, type Kit, type Mood, type Room } from '../data';
+import { MOODS } from '../data/mood';
 import type { Lang } from '../engine/types';
 
 export interface Filters {
@@ -88,7 +88,7 @@ export function matches(g: GameInfo, f: Filters): boolean {
   if (f.lv.length && !f.lv.includes(g.spice)) return false;
   if (f.light && g.drinkLevel > 1) return false;
   if (f.room && g.room !== f.room) return false;
-  if (f.mood && !BY_MOOD[f.mood].includes(g.slug)) return false;
+  if (f.mood && g.mood !== f.mood) return false;
   const typed = wordsOf(f.q);
   if (!typed.length || wantsSoft(f.q)) return true;
   const h = haystack(g);

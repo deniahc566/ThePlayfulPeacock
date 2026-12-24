@@ -5,6 +5,7 @@
     "vi": "Kim tự tháp"
   },
   "room": "card-room",
+  "mood": "bluff",
   "hook": {
     "en": "Have the card, or say you do.",
     "vi": "Có lá trùng thì mời người khác uống. Nói xạo cũng được."

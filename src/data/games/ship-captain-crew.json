@@ -5,6 +5,7 @@
     "vi": "Tàu, Thuyền trưởng, Thủy thủ"
   },
   "room": "card-room",
+  "mood": "luck",
   "hook": {
     "en": "Three rolls to crew the ship and fill the hold.",
     "vi": "Đổ ba lần, tìm cho đủ 6, 5 và 4."

@@ -5,6 +5,7 @@
     "vi": "Nhà cái"
   },
   "room": "card-room",
+  "mood": "luck",
   "hook": {
     "en": "Every card is an order from the house.",
     "vi": "Rút một lá, làm theo lá đó."

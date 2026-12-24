@@ -5,6 +5,7 @@
     "vi": "Đỏ hay đen"
   },
   "room": "card-room",
+  "mood": "luck",
   "hook": {
     "en": "Call the next card. The dealer turns it over.",
     "vi": "Đoán lá sắp lật đỏ hay đen."

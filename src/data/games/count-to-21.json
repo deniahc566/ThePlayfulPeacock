@@ -5,6 +5,7 @@
     "vi": "Đếm đến 21"
   },
   "room": "bar",
+  "mood": "quick",
   "hook": {
     "en": "Say one, two or three numbers. Never the last.",
     "vi": "Cùng đếm tới 21, ai phải nói 21 là thua."

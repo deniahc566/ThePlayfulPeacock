@@ -5,6 +5,7 @@
     "vi": "Nảy đồng xu"
   },
   "room": "card-room",
+  "mood": "quick",
   "hook": {
     "en": "Bounce a coin into a glass.",
     "vi": "Nảy đồng xu xuống bàn cho rơi vào ly."

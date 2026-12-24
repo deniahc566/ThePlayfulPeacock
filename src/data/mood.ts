@@ -1,13 +1,19 @@
-/** What the table is in the mood for. The first three of each are the easiest way in. */
-export const MOODS = ['talk', 'luck', 'bluff', 'quick', 'brave'] as const;
-export type Mood = (typeof MOODS)[number];
-export const BY_MOOD: Record<Mood, string[]> = {
-  talk: ['never-have-i-ever', 'most-likely-to', 'would-you-rather', 'two-truths', 'five-fingers'],
-  luck: ['big-or-small', 'red-or-black', 'bau-cua', 'number-bomb', 'horse-race', 'xi-dach', 'ship-captain-crew', 'three-man', 'house-dealer', 'kings-cup', 'ride-the-bus'],
-  bluff: ['the-informant', 'mia', 'liars-dice', 'pyramid', 'werewolf'],
-  quick: ['closing-time', 'three-six-nine', 'word-chain', 'sevens', 'count-to-21', 'medusa', 'five-ten-fifteen', 'flip-cup', 'beer-pong', 'quarters'],
-  brave: ['truth-or-drink', 'spin-the-bottle', 'never-after-dark', 'paranoia', 'secret-ballot', 'wheel-of-vice', 'the-boss', 'loaded-dice'],
-};
+import { everything, type Mood } from './index';
+
+/** Kinds of game, in the order they are offered. Which kind a game is stands in its own file. */
+export const MOODS: Mood[] = ['talk', 'luck', 'bluff', 'quick', 'brave'];
+/** Inside each kind, the easiest way in comes first. A game left out of this list goes last. */
+const EASY = [
+  'never-have-i-ever', 'most-likely-to', 'would-you-rather', 'two-truths', 'five-fingers',
+  'big-or-small', 'red-or-black', 'bau-cua', 'number-bomb', 'horse-race', 'xi-dach', 'ship-captain-crew', 'three-man', 'house-dealer', 'kings-cup', 'ride-the-bus',
+  'the-informant', 'mia', 'liars-dice', 'pyramid', 'werewolf',
+  'closing-time', 'three-six-nine', 'word-chain', 'sevens', 'count-to-21', 'medusa', 'five-ten-fifteen', 'flip-cup', 'beer-pong', 'quarters',
+  'truth-or-drink', 'spin-the-bottle', 'never-after-dark', 'paranoia', 'secret-ballot', 'wheel-of-vice', 'the-boss', 'loaded-dice',
+];
+const place = (slug: string) => (EASY.includes(slug) ? EASY.indexOf(slug) : EASY.length);
+export const BY_MOOD = Object.fromEntries(
+  MOODS.map((m) => [m, everything.filter((g) => g.mood === m).map((g) => g.slug).sort((a, b) => place(a) - place(b))]),
+) as Record<Mood, string[]>;
 /** Shown before anybody has said what they like: five different kinds, no preparation, three to twelve people. */
 export const FIRST = ['number-bomb', 'bau-cua', 'most-likely-to', 'the-informant', 'closing-time'];
 export const moodText = {

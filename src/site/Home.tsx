@@ -3,7 +3,7 @@ import wallEn from '../assets/art/wall-en.webp?url';
 import wallVi from '../assets/art/wall-vi.webp?url';
 import wallTallEn from '../assets/art/wall-tall-en.webp?url';
 import wallTallVi from '../assets/art/wall-tall-vi.webp?url';
-import { everything, gameById, games, onPhone, type GameInfo } from '../data';
+import { everything, gameById, games, onPhone, type GameInfo, type Mood } from '../data';
 import type { GameId, Lang } from '../engine/types';
 import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
@@ -12,7 +12,7 @@ import { Poster } from '../posters/Poster';
 import { Title } from '../posters/type';
 import { Frame } from './bits';
 import { nav, playUrl, url } from './nav';
-import { BY_MOOD, FIRST, MOODS, moodText, type Mood } from '../data/mood';
+import { BY_MOOD, FIRST, MOODS, moodText } from '../data/mood';
 import { Row } from './Row';
 
 /** Levels 1-3 that fit the table. The Back Room is never dealt by chance. */
