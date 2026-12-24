@@ -1,0 +1,63 @@
+{
+  "slug": "nunchi",
+  "name": {
+    "en": "Nunchi",
+    "vi": "Đếm tranh"
+  },
+  "room": "bar",
+  "mood": "quick",
+  "hook": {
+    "en": "Count together. Nobody has a turn.",
+    "vi": "Cùng đếm mà không ai có lượt."
+  },
+  "minPlayers": 4,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 5,
+  "spice": 1,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "rules-only",
+  "steps": [
+    {
+      "en": "Somebody says “one” without warning. The game is on.",
+      "vi": "Một người bất ngờ nói “một” là bắt đầu."
+    },
+    {
+      "en": "Whoever dares says the next number. One number each.",
+      "vi": "Ai dám thì nói số kế tiếp. Mỗi người chỉ nói một số."
+    },
+    {
+      "en": "Say it at the same moment as somebody else and you both take one sip.",
+      "vi": "Hai người nói trùng lúc thì cùng uống một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Left with the last number, or said the wrong one? That’s one sip too.",
+      "vi": "Còn lại sau cùng hoặc nói sai số cũng uống một ngụm."
+    },
+    {
+      "en": "No signals. Reading each other’s faces is the point.",
+      "vi": "Không ra dấu cho nhau. Nhìn mặt mà đoán mới vui."
+    }
+  ],
+  "variants": [
+    {
+      "en": "Some tables let the last person off.",
+      "vi": "Có bàn không phạt người nói sau cùng."
+    }
+  ],
+  "sources": [
+    "https://punchdrink.com/articles/house-rules-keeping-up-with-the-korean-drinking-game/",
+    "https://sites.ualberta.ca/~acexc/presentaitons/DrinkingGames.pdf"
+  ],
+  "verified": true,
+  "note": "Từ Hàn Quốc.",
+  "aka": [
+    "Nunchi Game",
+    "눈치게임",
+    "The Awareness Game"
+  ],
+  "kit": "hands"
+}

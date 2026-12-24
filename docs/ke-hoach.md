@@ -18,17 +18,19 @@ Còn dùng tạm: mức cao nhất là táo bạo, không mô tả tình dục l
 
 ## 2. Danh sách trò
 
-39 trò có nội dung hai thứ tiếng: 28 trò chơi được trên máy (✦) và 11 trò chỉ có luật. Trò bài và xí ngầu có ✦ thì chơi trên máy hay bằng đồ thật đều được. Nguồn từng trò ghi trong `src/data/games`.
+46 trò có nội dung hai thứ tiếng: 34 trò chơi được trên máy (✦) và 12 trò chỉ có luật. Trò bài và xí ngầu có ✦ thì chơi trên máy hay bằng đồ thật đều được. Nguồn từng trò ghi trong `src/data/games`.
 
 | Mức | Trò |
 |---|---|
-| 1 Nhẹ nhàng (9) | Số bom ✦, Chọn một trong hai ✦, Đỏ hay đen ✦, Tài xỉu ✦, Hai thật một giả, 3-6-9, Đếm số bỏ bảy, Đếm đến 21, Nối từ |
+| 1 Nhẹ nhàng (12) | Số bom ✦, Chọn một trong hai ✦, Đỏ hay đen ✦, Tài xỉu ✦, Hai chữ cái ✦, Chỉ trúng ai ✦, Hai thật một giả, 3-6-9, Đếm số bỏ bảy, Đếm đến 21, Đếm tranh, Nối từ |
 | 2 Khởi động (12) | Tôi chưa từng ✦, Ai dễ nhất ✦, Bầu cua ✦, Nhà cái ✦, Ship Captain Crew ✦, Kings Cup ✦, Đua ngựa ✦, Người số ba ✦, Xì dách ✦, 5-10-15, Năm ngón tay, Medusa |
 | 3 Ganh đua (10) | Kẻ mạo danh ✦, Giờ đóng cửa ✦, Lên xe buýt ✦, Kim tự tháp ✦, Mia ✦, Xí ngầu nói dối ✦, Beer pong, Lật ly, Nảy đồng xu, Ma Sói ✦ |
-| 4 Táo bạo (5) | Thật hay uống ✦, Hoang tưởng ✦, Tôi chưa từng bản khuya ✦, Xoay chai ✦, Phiếu kín ✦ |
+| 4 Táo bạo (9) | Thật hay uống ✦, Đọc vị ✦, Xoay chai ✦, Mặt lạnh ✦, Tôi chưa từng bản khuya ✦, Mức mấy? ✦, Hoang tưởng ✦, Nhiệm vụ mật ✦, Phiếu kín ✦ |
 | 5 Thác loạn (3) | Vòng quay thói hư ✦, Ông trùm ✦, Xí ngầu bạo ✦ |
 
-Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Phiếu kín, Vòng quay thói hư, Ông trùm, Xí ngầu bạo. Trang "Trò nhà vua" cũ đã gộp vào Ông trùm.
+Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Phiếu kín, Vòng quay thói hư, Ông trùm, Xí ngầu bạo, Đọc vị, Mức mấy?, Nhiệm vụ mật. Trang "Trò nhà vua" cũ đã gộp vào Ông trùm.
+
+Thẻ Phòng trong có ba độ nóng. Máy bắt đầu từ thẻ nhẹ và nóng dần theo số thẻ cả bàn đã chơi, thẻ bị bỏ qua thì không tính. Muốn thêm trò hay viết thẻ, dùng skill `.claude/skills/them-tro-viet-the`.
 
 ## 3. Công nghệ
 
@@ -50,6 +52,10 @@ Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Ph
 | Đỏ hay đen | Cả bàn sai thì nhà cái trả thay. Nguồn không nói rõ trả thay hay trả thêm | `src/engine/redblack.ts` |
 | Ship Captain Crew | Ít hàng nhất trả. Wikipedia ghi mọi người trừ người thắng đều uống | `src/engine/ship.ts` |
 | Bầu cua | Từ hai người chọn trở lên mà ai cũng trúng thì người cầm bát trả | `src/engine/baucua.ts` |
+| Thẻ Phòng trong nóng dần | Hết một vòng bàn (3 tới 6 thẻ) thì lên một nấc, cứ bốn thẻ có một thẻ được nhẹ hơn hẳn | `src/engine/decks.ts` |
+| Mức mấy? | Lệch một vẫn tính là đúng, lệch hơn thì cả hai uống | `src/engine/scale.ts` |
+| Nhiệm vụ mật | Có người đổi ý riêng thì cả bàn nhận nhiệm vụ mới, để không ai đoán được là ai | `src/engine/mission.ts` |
+| Chỉ trúng ai | Máy ra số từ 5 tới 15 | `src/engine/call.ts` |
 | Số bom | Khoảng mở ra ngẫu nhiên, còn một số thì hết ván, không ai bị ép chọn trúng bom | `src/engine/bomb.ts` |
 | Đua ngựa | Mỗi giây tự lật một lá, bấm Dừng để lật tay. Chế độ chậm thì lật tay từ đầu | `src/play/games/HorseRace.tsx` |
 | Người số ba | Tổng 7 là người ngồi sau trong danh sách, 11 là người ngồi trước. Mũ đổi ba lần thì hết ván | `src/engine/threeman.ts` |

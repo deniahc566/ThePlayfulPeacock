@@ -37,7 +37,7 @@ const en = {
   ],
   faqTwo: 'Which drinking games work for two people?', faqTwoA: (n: number) => `${n} of them:`,
   // catalogue
-  catTitle: '39\u00a0posters, 39\u00a0games', catTag: 'All drinking games, by players, props and time', catLead: (n: number, phone: number) => `${n} drinking games. ${phone} play on your phone, the rest come with full rules.`, catDesc: 'Drinking games by number of players, props, time and level. Every one works without alcohol.',
+  catTitle: '46\u00a0posters, 46\u00a0games', catTag: 'All drinking games, by players, props and time', catLead: (n: number, phone: number) => `${n} drinking games. ${phone} play on your phone, the rest come with full rules.`, catDesc: 'Drinking games by number of players, props, time and level. Every one works without alcohol.',
   sixAnHour: 'No phone is counting here, so count for each other: after six sips in an hour, switch to water.',
   sixReal: 'With a real deck or real dice, no phone is counting. Count for each other: after six sips in an hour, switch to water.',
   noAlcohol: 'Every game here works without alcohol.',
@@ -88,7 +88,7 @@ const vi: typeof en = {
     ['Trang có lưu gì không?', 'Tên và cài đặt chỉ nằm trên điện thoại của bạn. Trang không có quảng cáo hay công cụ theo dõi. Câu trả lời trong Phòng trong thì không lưu.'],
   ],
   faqTwo: 'Hai người thì chơi được trò nào?', faqTwoA: (n) => `Có ${n} trò:`,
-  catTitle: 'Tất\u00a0cả 39\u00a0trò', catTag: 'Tất cả trò chơi bàn nhậu, lọc theo số người', catLead: (n, phone) => `Có ${n} trò chơi bàn nhậu, trong đó ${phone} trò chơi ngay trên máy và ${n - phone} trò chơi bằng tay, có sẵn luật.`, catDesc: 'Trò chơi bàn nhậu lọc theo số người, đồ có sẵn, thời gian và mức độ. Trò nào cũng chơi được không cần cồn.',
+  catTitle: 'Tất\u00a0cả 46\u00a0trò', catTag: 'Tất cả trò chơi bàn nhậu, lọc theo số người', catLead: (n, phone) => `Có ${n} trò chơi bàn nhậu, trong đó ${phone} trò chơi ngay trên máy và ${n - phone} trò chơi bằng tay, có sẵn luật.`, catDesc: 'Trò chơi bàn nhậu lọc theo số người, đồ có sẵn, thời gian và mức độ. Trò nào cũng chơi được không cần cồn.',
   sixAnHour: 'Trò này máy không đếm ngụm. Ai uống quá sáu ngụm trong một giờ thì đổi sang nước lọc.',
   sixReal: 'Chơi bằng bài hay xí ngầu thật thì máy không đếm ngụm. Ai uống quá sáu ngụm trong một giờ thì đổi sang nước lọc.',
   noAlcohol: 'Trò nào cũng chơi được mà không cần rượu bia.',

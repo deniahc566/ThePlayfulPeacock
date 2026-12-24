@@ -49,7 +49,13 @@ export type GameId =
   | 'spin-the-bottle'
   | 'secret-ballot'
   | 'the-boss'
-  | 'loaded-dice';
+  | 'loaded-dice'
+  | 'read-me'
+  | 'straight-face'
+  | 'secret-mission'
+  | 'on-a-scale'
+  | 'two-letters'
+  | 'finger-of-fate';
 
 /** The Back Room warms up as it goes. */
 export type Heat = 1 | 2 | 3;

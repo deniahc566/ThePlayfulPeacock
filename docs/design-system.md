@@ -8,7 +8,7 @@ Hệ này nằm trong code, không có file thiết kế riêng. Sửa ở đún
 |---|---|
 | Màu, chữ, nút, bảng trượt | `src/styles/base.css` |
 | Mỗi trò in trên giấy nào | `src/posters/ink.ts` |
-| 39 áp phích | `src/posters/art.tsx` |
+| 46 áp phích | `src/posters/art.tsx` |
 | Cách xếp chữ khít khổ | `src/posters/type.tsx` |
 | Màn chơi | `src/play/play.css`, `src/play/parts.tsx` |
 | Các trang | `src/site/site.css`, `src/site/bits.tsx` |

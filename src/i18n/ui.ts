@@ -133,6 +133,14 @@ const en = {
   threeNone: 'Nothing happens.', threeAgain: 'Roll again', doubleTitle: 'Double', doubleAsk: 'Who rolls it off?', doubleHelp: (n: string) => `If they roll a double too, ${n} pays. If not, they do.`, doubleTurn: (n: string) => `The dice go to ${n}`, onward: 'Carry on', noOne: 'Nobody', handTitle: 'The hat moves', handAsk: (n: string) => `${n}, who gets it?`, hatEnd: 'Three heads, one hat', hatEndBody: 'The hat has been round enough for one game.', playAgain: 'Play again',
   // kings cup
   drew: (r: string) => `drew ${r}`, thumbNow: 'Thumb master', ruleBy: 'Rule by', kingToast: 'Make a toast. Nobody pays.', kingLast: 'The fourth King. Everyone raises a glass, and that’s the game.', owes: 'Somebody owes one?', owesAsk: 'Who owes a sip?', kingsEnd: 'Four Kings', kingsEndBody: 'That’s the deck. There was never a cup in the middle to finish.', kingsUp: (n: number) => `Kings so far: ${n}`,
+  // read me, straight face, secret mission, on a scale
+  gotIt: 'Got it', rmHonest: 'Be honest. The table is about to guess.', rmDid: 'picked one. Which?', rmWhat: (n: string) => `What did ${n} pick?`, rmReveal: 'Show the answer', rmPicked: 'picked', rmOpen: (n: string) => `Everyone got it right. ${n} is an open book.`,
+  faceTo: (n: string) => `says to ${n}`, faceWay: (w: string) => `Say it ${w}.`, faceAgain: (a: string, b: string) => `${b} asks “Really?” and ${a} says it again. Three times at most.`, faceAsk: 'Who smiled first?', faceNone: 'Nobody smiled',
+  smSwap: 'Another mission', smHint: 'Don’t rush it, and don’t get caught.', smOwn: 'Tap the first two and the table sees your mission.', smDid: 'Did it', smFound: 'Caught', smNotYet: 'Not yet', smLive: 'Everyone has a mission', smLiveBody: 'Leave the phone in the middle. Done it, been caught or forgotten yours? Tap your name.', smDone: 'did it', smCaught: 'got caught',
+  osYours: 'Your number', osSwap: 'Another topic', osDoes: 'gives an answer that strong', osAsk: (n: string) => `${n}, which number is it?`, osLock: (n: number) => `Say ${n}`, osWas: (n: number) => `It was ${n}`, osOff: (n: string, v: number, off: number) => (off === 0 ? `${n} said ${v}. Exactly.` : off === 1 ? `${n} said ${v}. Close enough.` : `${n} said ${v}. That’s ${off} out.`),
+  // two letters, finger of fate
+  turnsOver: 'taps for everyone', tlReady: 'Phone in the middle', tlReadyBody: 'Everybody has to see it. Then count to three.', tlTurn: 'Show the letters', tlBody: (a: string, b: string) => `Two words: the first starts with ${a}, the second with ${b}. No repeats.`, tlAsk: 'Who was last?',
+  ffReadyBody: 'Everyone points at one person and keeps still.', ffTurn: 'Show the number', ffBody: (n: string, k: number) => `Whoever ${n} points at is 1. Whoever they point at is 2. Follow the fingers to ${k}.`, ffAsk: 'Who did it land on?',
 };
 
 const vi: typeof en = {
@@ -242,6 +250,12 @@ const vi: typeof en = {
   threeWhy: { three: 'Có mặt 3, Người số ba uống.', seven: 'Bảy điểm, người bên trái uống.', eleven: 'Mười một điểm, người bên phải uống.', double: 'Không ra đôi, người đổ lại uống.', broke: 'Lại ra đôi, người đưa xí ngầu uống.' },
   threeNone: 'Lượt này không ai uống.', threeAgain: 'Đổ tiếp', doubleTitle: 'Ra đôi', doubleAsk: 'Đưa xí ngầu cho ai?', doubleHelp: (n) => `Người đó đổ lại. Lại ra đôi thì ${n} uống, không thì người đó uống.`, doubleTurn: (n) => `Đưa xí ngầu cho ${n}`, onward: 'Tiếp', noOne: 'Không ai', handTitle: 'Chuyển mũ', handAsk: (n) => `${n} đưa mũ cho ai?`, hatEnd: 'Mũ đổi đầu ba lần', hatEndBody: 'Hết ván.', playAgain: 'Chơi lại',
   drew: (r) => `rút lá ${r}`, thumbNow: 'Vua ngón cái', ruleBy: 'Luật của', kingToast: 'Nói một lời chúc. Lượt này không ai uống.', kingLast: 'Lá Già thứ tư. Cả bàn nâng ly, hết ván.', owes: 'Có người phải uống?', owesAsk: 'Ai phải uống?', kingsEnd: 'Đủ bốn lá Già', kingsEndBody: 'Hết ván.', kingsUp: (n) => `Đã ra ${n} lá Già`,
+  gotIt: 'Nhớ rồi', rmHonest: 'Chọn thật nhé. Cả bàn sắp đoán bạn đó.', rmDid: 'chọn gì?', rmWhat: (n) => `${n} chọn gì?`, rmReveal: 'Xem đáp án', rmPicked: 'chọn', rmOpen: (n) => `Ai cũng đoán đúng, nên ${n} uống.`,
+  faceTo: (n) => `nói với ${n}`, faceWay: (w) => `Nói ${w}.`, faceAgain: (a, b) => `${b} hỏi “Thiệt không?”, ${a} phải nói lại. Nhiều nhất ba lần.`, faceAsk: 'Ai cười trước?', faceNone: 'Không ai cười',
+  smSwap: 'Đổi nhiệm vụ', smHint: 'Cứ từ từ, đừng để ai nghi.', smOwn: 'Bấm “Xong rồi” hoặc “Bị lộ” thì cả bàn thấy nhiệm vụ này.', smDid: 'Xong rồi', smFound: 'Bị lộ', smNotYet: 'Chưa xong', smLive: 'Ai cũng có nhiệm vụ', smLiveBody: 'Để máy giữa bàn. Làm xong, bị lộ hay quên nhiệm vụ thì chạm tên mình.', smDone: 'làm xong nhiệm vụ', smCaught: 'bị lộ nhiệm vụ',
+  osYours: 'Số của bạn', osSwap: 'Đổi đề', osDoes: 'nói hoặc diễn cho đúng mức', osAsk: (n) => `${n} đoán mức mấy?`, osLock: (n) => `Chốt ${n}`, osWas: (n) => `Số thật là ${n}`, osOff: (n, v, off) => (off === 0 ? `${n} đoán ${v}. Trúng phóc.` : off === 1 ? `${n} đoán ${v}. Lệch một, tính là đúng.` : `${n} đoán ${v}. Lệch ${off}.`),
+  turnsOver: 'bấm cho cả bàn', tlReady: 'Để máy giữa bàn', tlReadyBody: 'Ai cũng phải thấy màn hình. Đếm tới ba rồi bấm.', tlTurn: 'Ra chữ', tlBody: (a, b) => `Nói một từ hai tiếng: tiếng đầu bắt đầu bằng ${a}, tiếng sau bằng ${b}. Không nói trùng.`, tlAsk: 'Ai nói sau cùng?',
+  ffReadyBody: 'Mỗi người chỉ một người rồi giữ yên tay.', ffTurn: 'Ra số', ffBody: (n, k) => `Người ${n} đang chỉ là số 1, người đó chỉ ai thì là số 2. Cứ vậy đếm tới ${k}.`, ffAsk: 'Số cuối rơi vào ai?',
 };
 
 export type UI = typeof en;

@@ -14,6 +14,10 @@ const PART: Record<string, string> = {
   pyramid: '48 44 804 860',
   'xi-dach': '30 330 850 780',
   'three-man': '110 30 720 330',
+  'read-me': '48 280 804 620',
+  'secret-mission': '60 0 800 760',
+  'on-a-scale': '48 372 804 640',
+  'finger-of-fate': '30 220 840 840',
 };
 /** Phones have no room for the poster beside the game, so its picture fills whatever the words leave empty. */
 export const Scene = ({ slug, lang }: { slug: string; lang: Lang }) => {

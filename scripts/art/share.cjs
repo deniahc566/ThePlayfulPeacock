@@ -43,7 +43,7 @@ const css = `
         const paper = document.querySelector('.site').dataset.paper;
         document.body.innerHTML = slug
           ? `<div class="share paper site" data-paper="${paper}">${q('.pinned .poster')}<div class="side"><span class="mark">${document.querySelector('.bar .mark').innerHTML}</span><div class="name">${q('h1')}${q('.hook')}</div>${q('.facts')}</div></div>`
-          : `<div class="front"><img src="${document.querySelector('.wall source').getAttribute('srcset')}">${q('h1')}</div>`;
+          : `<div class="front"><img src="${document.querySelector('.sign source').getAttribute('srcset')}">${q('h1')}</div>`;
       }, slug);
       // As large as fits: up to three lines, and no word wider than its column.
       await page.evaluate(async () => {

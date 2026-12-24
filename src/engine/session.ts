@@ -5,17 +5,22 @@ import * as bomb from './bomb';
 import * as boss from './boss';
 import * as bottle from './bottle';
 import * as bus from './bus';
+import * as call from './call';
 import * as closing from './closing';
 import * as dealer from './dealer';
+import * as face from './face';
 import * as horse from './horse';
 import * as informant from './informant';
 import * as kings from './kings';
 import * as liar from './liar';
 import * as loaded from './loaded';
 import * as mia from './mia';
+import * as mission from './mission';
 import * as paranoia from './paranoia';
 import * as pyramid from './pyramid';
+import * as readme from './readme';
 import * as redblack from './redblack';
+import * as scale from './scale';
 import * as ship from './ship';
 import * as split from './split';
 import * as tap from './tap';
@@ -32,7 +37,8 @@ export type GameState =
   | tap.Tap | split.Split | baucua.BauCua | bomb.Bomb | informant.Informant
   | paranoia.Paranoia | bottle.Bottle | ballot.Ballot | boss.Boss | loaded.Loaded
   | horse.Horse | threeman.ThreeMan | kings.Kings | mia.Mia | liar.Liar
-  | xidach.XiDach | pyramid.Pyramid | bus.Bus | werewolf.Werewolf;
+  | xidach.XiDach | pyramid.Pyramid | bus.Bus | werewolf.Werewolf
+  | readme.ReadMe | face.Face | mission.Mission | scale.Scale | call.Call;
 
 /** Everything undo can take back. Players and settings live outside it. */
 export interface Round {
@@ -72,6 +78,12 @@ export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: P
     'secret-ballot': () => ballot.init(ctx, seed, decks.ballot),
     'the-boss': () => boss.init(ctx, seed, decks.boss),
     'loaded-dice': () => loaded.init(ctx, seed),
+    'read-me': () => readme.init(ctx, seed, decks.readMe),
+    'straight-face': () => face.init(ctx, seed, decks.face),
+    'secret-mission': () => mission.init(ctx, seed, decks.missions),
+    'on-a-scale': () => scale.init(ctx, seed, decks.scale),
+    'two-letters': () => call.init('two-letters', ctx, seed),
+    'finger-of-fate': () => call.init('finger-of-fate', ctx, seed),
   } satisfies Record<GameId, () => GameState>;
   return { game: make[id](), ledger, waterAt, water: false };
 }
@@ -101,7 +113,12 @@ export type Move =
   | xidach.XiDachMove
   | pyramid.PyramidMove
   | bus.BusMove
-  | werewolf.WerewolfMove;
+  | werewolf.WerewolfMove
+  | readme.ReadMeMove
+  | face.FaceMove
+  | mission.MissionMove
+  | scale.ScaleMove
+  | call.CallMove;
 
 const tapDeck = (id: tap.Tap['id']) => ({ 'most-likely-to': decks.likely, 'never-have-i-ever': decks.never, 'never-after-dark': decks.neverDark })[id];
 
@@ -135,6 +152,12 @@ function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
     case 'secret-ballot': return ballot.move(g, m as ballot.BallotMove, ctx, decks.ballot);
     case 'the-boss': return boss.move(g, m as boss.BossMove, ctx, decks.boss);
     case 'loaded-dice': return loaded.move(g, m as loaded.LoadedMove, ctx, decks.dice);
+    case 'read-me': return readme.move(g, m as readme.ReadMeMove, ctx, decks.readMe);
+    case 'straight-face': return face.move(g, m as face.FaceMove, ctx, decks.face);
+    case 'secret-mission': return mission.move(g, m as mission.MissionMove, ctx, decks.missions);
+    case 'on-a-scale': return scale.move(g, m as scale.ScaleMove, ctx, decks.scale);
+    case 'two-letters':
+    case 'finger-of-fate': return call.move(g, m as call.CallMove, ctx, decks.letters);
   }
 }
 
@@ -143,7 +166,8 @@ export const hidden = (g: GameState): boolean =>
   (g.id === 'paranoia' && g.phase === 'read') || (g.id === 'the-informant' && g.phase === 'deal') || (g.id === 'secret-ballot' && g.phase === 'vote')
   || (g.id === 'mia' && g.phase === 'claim') || (g.id === 'liars-dice' && g.phase === 'bid')
   || (g.id === 'xi-dach' && g.phase === 'play') || (g.id === 'pyramid' && g.phase === 'look')
-  || (g.id === 'werewolf' && (g.phase === 'deal' || g.phase === 'night'));
+  || (g.id === 'werewolf' && (g.phase === 'deal' || g.phase === 'night'))
+  || (g.id === 'read-me' && g.phase === 'pick') || (g.id === 'on-a-scale' && g.phase === 'look') || (g.id === 'secret-mission' && (g.phase === 'deal' || g.phase === 'own'));
 
 /**
  * Moves that undo may not cross: a clock that ran out, a race that is off, or a secret somebody has already seen.
@@ -154,6 +178,10 @@ export function sealed(r: Round, m: Move): boolean {
   const g = r.game;
   // The last night belongs to the narrator. Daylight can't lead back into it.
   if (g.id === 'werewolf' && ['settle', 'skip'].includes(m.type)) return true;
+  // Once the answer or the number is out, nobody gets to guess again.
+  if ((g.id === 'read-me' && m.type === 'reveal') || (g.id === 'on-a-scale' && m.type === 'guess')) return true;
+  // A mission told to the table can't be a secret again.
+  if (m.type === 'report') return true;
   return m.type === 'skip' && hidden(g);
 }
 
@@ -200,5 +228,11 @@ export function reseat(r: Round, ctx: Ctx): Round {
     case 'secret-ballot': return { ...r, game: ballot.reseat(g, ctx, decks.ballot) };
     case 'the-boss': return { ...r, game: boss.reseat(g, ctx, decks.boss) };
     case 'loaded-dice': return { ...r, game: loaded.reseat(g, ctx) };
+    case 'read-me': return { ...r, game: readme.reseat(g, ctx, decks.readMe) };
+    case 'straight-face': return { ...r, game: face.reseat(g, ctx, decks.face) };
+    case 'secret-mission': return { ...r, game: mission.reseat(g, ctx, decks.missions) };
+    case 'on-a-scale': return { ...r, game: scale.reseat(g, ctx, decks.scale) };
+    case 'two-letters':
+    case 'finger-of-fate': return { ...r, game: call.reseat(g, ctx) };
   }
 }

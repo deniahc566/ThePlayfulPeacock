@@ -138,6 +138,9 @@
 [data-paper='red'] .call[data-side][aria-pressed='true'] { background: var(--bright); border-color: var(--bright); color: var(--red); }
 .side-big { font: 900 132px/.94 var(--big); color: var(--key); }
 
+/* What a 1 and a 10 mean tonight */
+.tens { margin: 0; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 10px; align-items: baseline; font-size: 17px; line-height: 1.35; } .tens dt { font: 900 30px/1 var(--big); color: var(--key); }
+
 /* Votes, redactions, word dice */
 .votes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .votes button { min-height: 54px; padding: 5px; border: 2px solid currentColor; background: none; font: 800 19px/1.1 var(--big); text-transform: uppercase; }
 .dial.small { grid-template-columns: 64px minmax(0, 1fr) 64px; background: var(--key); color: var(--plum); } .dial.small output { font-size: 34px; } .dial.small button { min-height: 52px; font-size: 32px; color: inherit; } .dial.small button:active:not(:disabled) { background: var(--cream); }

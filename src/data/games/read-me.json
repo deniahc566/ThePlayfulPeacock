@@ -1,0 +1,71 @@
+{
+  "slug": "read-me",
+  "name": {
+    "en": "Read Me",
+    "vi": "Đọc vị"
+  },
+  "room": "back-room",
+  "mood": "brave",
+  "hook": {
+    "en": "Friends for years? Prove it.",
+    "vi": "Chơi với nhau lâu vậy, có hiểu nhau không?"
+  },
+  "minPlayers": 3,
+  "maxPlayers": 10,
+  "props": [],
+  "minutes": 20,
+  "spice": 4,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "One person takes the phone and secretly picks one of two answers.",
+      "vi": "Một người cầm máy, chọn kín một trong hai câu trả lời."
+    },
+    {
+      "en": "Everyone else guesses which one it was.",
+      "vi": "Mấy người còn lại đoán xem người đó chọn câu nào."
+    },
+    {
+      "en": "Guess wrong and you take one sip. If nobody is wrong, the person you read takes it.",
+      "vi": "Đoán sai thì uống một ngụm. Cả bàn đoán đúng hết thì người bị đoán uống."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Swap the question as often as you like. The table never sees what you passed on.",
+      "vi": "Đổi câu mấy lần cũng được, không ai biết bạn né câu nào."
+    },
+    {
+      "en": "The first few are mild. It gets hotter from there.",
+      "vi": "Mấy thẻ đầu còn nhẹ, chơi một lúc mới nóng."
+    },
+    {
+      "en": "Cards that touch anyone’s private limits never come up.",
+      "vi": "Không muốn đụng tới chuyện gì thì chọn riêng trên máy, máy bỏ mấy câu đó ra."
+    }
+  ],
+  "variants": [
+    {
+      "en": "With paper: everyone writes an answer as if they were that person, then guesses which one is real.",
+      "vi": "Chơi bằng giấy: ai cũng viết một câu trả lời như thể mình là người đó, rồi cả bàn đoán tờ nào là thật."
+    }
+  ],
+  "changed": {
+    "en": "Two answers to choose from, so nobody has to write. No points.",
+    "vi": "Chỉ có hai câu để chọn nên khỏi phải viết. Không tính điểm."
+  },
+  "sources": [
+    "https://gamerules.com/rules/hot-seat/",
+    "https://ultraboardgames.com/hot-seat/game-rules.php"
+  ],
+  "verified": true,
+  "note": "Trò nguyên bản, dựa trên Hot Seat và Newlywed. Câu tự viết.",
+  "aka": [
+    "Hot Seat",
+    "Newlywed",
+    "Hiểu nhau tới đâu"
+  ],
+  "kit": "phone"
+}

@@ -1,0 +1,72 @@
+{
+  "slug": "two-letters",
+  "name": {
+    "en": "Two Letters",
+    "vi": "Hai chữ cái"
+  },
+  "room": "bar",
+  "mood": "quick",
+  "hook": {
+    "en": "B and C. Birthday cake? Taken.",
+    "vi": "C với P. Cà phê? Có người nói rồi."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 10,
+  "spice": 1,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Lay the phone in the middle and turn over two letters.",
+      "vi": "Để máy giữa bàn rồi mở hai chữ cái."
+    },
+    {
+      "en": "Call out two words that start with them, in that order.",
+      "vi": "Nói to một từ hai tiếng bắt đầu bằng hai chữ đó, đúng thứ tự."
+    },
+    {
+      "en": "The last person to find one takes one sip.",
+      "vi": "Người nói sau cùng uống một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Nobody waits for a turn. Whoever has one says it.",
+      "vi": "Không cần chờ tới lượt, ai nghĩ ra thì nói."
+    },
+    {
+      "en": "If it’s been said, find another.",
+      "vi": "Có người nói rồi thì phải tìm từ khác."
+    },
+    {
+      "en": "If the table doesn’t buy it, try again.",
+      "vi": "Cả bàn không công nhận thì nghĩ lại."
+    },
+    {
+      "en": "Everyone stuck? Skip, and turn over two more.",
+      "vi": "Cả bàn cùng bí thì bỏ qua, mở hai chữ khác."
+    }
+  ],
+  "variants": [
+    {
+      "en": "In Korea whoever sets the letters puts a thumb up. Say your word, then grab on to it. The last hand pays.",
+      "vi": "Ở Hàn Quốc, người ra đề giơ ngón cái lên. Ai nói xong thì nắm vào, tay nắm sau cùng bị phạt."
+    }
+  ],
+  "sources": [
+    "https://m.ppomppu.co.kr/new/bbs_view.php?id=freeboard&no=2790451",
+    "https://namu.wiki/w/%EC%B4%88%EC%84%B1%ED%80%B4%EC%A6%88",
+    "https://www.instiz.net/pt/3569518"
+  ],
+  "verified": true,
+  "note": "Dựa trên trò 훈민정음 của Hàn Quốc. Cặp chữ tự chọn.",
+  "aka": [
+    "Hunminjeongeum",
+    "훈민정음",
+    "Initials Game"
+  ],
+  "kit": "phone"
+}

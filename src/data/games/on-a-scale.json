@@ -1,0 +1,78 @@
+{
+  "slug": "on-a-scale",
+  "name": {
+    "en": "On a Scale",
+    "vi": "Mức mấy?"
+  },
+  "room": "back-room",
+  "mood": "brave",
+  "hook": {
+    "en": "Your seven is somebody else’s three.",
+    "vi": "Bảy của bạn là ba của người khác."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 20,
+  "spice": 4,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "The phone shows only you a topic and a number from 1 to 10.",
+      "vi": "Máy cho riêng bạn xem một đề và một số từ 1 tới 10."
+    },
+    {
+      "en": "Say or act out something that strong.",
+      "vi": "Nói hoặc diễn một câu mạnh đúng cỡ đó."
+    },
+    {
+      "en": "The person the phone picks names your number. More than one out, and you both take a sip.",
+      "vi": "Người được máy chọn đoán số của bạn. Lệch hơn một thì cả hai uống một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Don’t say the number, and keep your fingers out of it.",
+      "vi": "Không được nói con số, cũng không giơ ngón tay."
+    },
+    {
+      "en": "Anyone may argue. The person picked has the last word.",
+      "vi": "Cả bàn cãi thoải mái, nhưng người được chọn mới là người chốt."
+    },
+    {
+      "en": "Stuck on a topic? Swap it.",
+      "vi": "Bí đề này thì đổi đề khác."
+    },
+    {
+      "en": "The first few are mild. It gets hotter from there.",
+      "vi": "Mấy thẻ đầu còn nhẹ, chơi một lúc mới nóng."
+    },
+    {
+      "en": "Anyone can ask the phone in private not to be paired with somebody.",
+      "vi": "Không muốn bị ghép với ai thì chọn riêng trên máy."
+    }
+  ],
+  "variants": [
+    {
+      "en": "In the Japanese card game ito, everybody holds a number from 1 to 100 and the table lines them up in order.",
+      "vi": "Trong bộ bài ito của Nhật, ai cũng giữ một số từ 1 tới 100, rồi cả bàn cùng xếp từ nhỏ tới lớn."
+    }
+  ],
+  "changed": {
+    "en": "One number and one guesser at a time, so it runs on a single phone.",
+    "vi": "Mỗi lượt chỉ một con số và một người đoán, nên một máy là đủ."
+  },
+  "sources": [
+    "https://arcanewonders.com/wp-content/uploads/2024/09/ito_Rules_V2.pdf",
+    "https://boardgameguys.com/ito"
+  ],
+  "verified": true,
+  "note": "Cùng họ với ito và Wavelength. Đề tự viết.",
+  "aka": [
+    "ito",
+    "Wavelength"
+  ],
+  "kit": "phone"
+}

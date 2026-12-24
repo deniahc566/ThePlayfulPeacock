@@ -5,7 +5,7 @@ import { INK as C } from './ink';
 import { Block, Head, Line, Word } from './type';
 
 /**
- * Thirty-nine posters. On each one the drawing is the rule: the range closing in, the word that is a lie, the clap where a number should be.
+ * Forty-six posters. On each one the drawing is the rule: the range closing in, the word that is a lie, the clap where a number should be.
  * All of them share a 900 x 1200 sheet. The bottom 90 belongs to the footer.
  */
 type Art = (l: (en: string, vi: string) => string, lang: Lang) => ComponentChildren;
@@ -328,6 +328,67 @@ export const ART: Record<string, Art> = {
       <g transform="translate(300 660) rotate(-8)"><rect x="-200" y="-300" width="400" height="600" rx="22" fill={C.bright} /><Word x={0} y={160} s={460} a="middle" fill={C.night}>A</Word></g>
       <g transform="translate(610 700) rotate(9)"><rect x="-206" y="-306" width="412" height="612" rx="26" fill={C.red} /><rect x="-200" y="-300" width="400" height="600" rx="22" fill={C.night} /><Word x={0} y={160} s={460} a="middle" fill={C.bright}>10</Word></g>
       <circle cx="450" cy="1000" r="104" fill={C.amber} /><Word x={450} y={1050} s={142} a="middle" fill={C.night}>21</Word>
+    </>
+  ),
+  // A or B? Only one person knows, and the rest are still guessing. The two in red are wrong.
+  'read-me': (l) => (
+    <>
+      <Head h={196} fill={C.plum}>{l('READ ME', 'ĐỌC VỊ')}</Head>
+      {(['A', 'B'] as const).map((c, i) => <svg key={c} x="0" y={i ? 612 : 250} width="900" height={i ? 288 : 330} viewBox={i ? '0 612 900 288' : '0 250 900 330'} style={{ width: '900px', height: `${i ? 288 : 330}px`, mask: 'none', overflow: 'hidden' }}><Word x={450} y={880} s={740} a="middle" fill={i ? C.red : C.plum}>{c}</Word></svg>)}
+      <rect x="0" y="580" width="900" height="32" fill={C.plum} />
+      {[...'AABAAB'].map((c, i) => <g key={i}><rect x={48 + i * 136} y="936" width="124" height="148" fill={c === 'B' ? C.red : C.plum} /><Word x={110 + i * 136} y={1058} s={132} a="middle" fill={C.rose}>{c}</Word></g>)}
+    </>
+  ),
+  // The same line three times over. The third mouth didn't hold.
+  'straight-face': (l) => (
+    <>
+      <Head h={178} fill={C.night}>{l('STRAIGHT FACE', 'MẶT LẠNH')}</Head>
+      {range(3).map((i) => <g key={i}><Line x={48} y={416 + i * 290} w={804} max={210} fill={i === 2 ? C.red : C.night}>{l('I LOVE YOU', 'YÊU LẮM LUÔN')}</Line><path d={i === 2 ? 'M230 1040Q450 1130 670 1040' : `M230 ${470 + i * 290}H670`} fill="none" stroke={i === 2 ? C.red : C.night} stroke-width="34" /></g>)}
+    </>
+  ),
+  // Everything nice anyone says tonight may have a hook in it.
+  'secret-mission': (l) => (
+    <>
+      <path d="M560 0V560A190 190 0 0 1 180 560V500" fill="none" stroke={C.night} stroke-width="54" /><path d="M96 560L180 372L252 536Z" fill={C.night} />
+      <path d="M560 0V60" stroke={C.night} stroke-width="54" /><circle cx="560" cy="66" r="52" fill="none" stroke={C.night} stroke-width="26" />
+      <g transform="rotate(-8 590 440)"><rect x="330" y="300" width="520" height="250" fill={C.red} /><Block lines={l('YOU LOOK|GREAT', 'XINH|VẬY TA').split('|')} x={362} w={456} y={318} h={210} fill={C.bright} /></g>
+      {l('', '1') ? <Line x={48} y={1050} w={804} max={260} fill={C.night}>NHIỆM VỤ MẬT</Line> : <Block lines={['SECRET', 'MISSION']} y={800} h={286} fill={C.night} />}
+    </>
+  ),
+  // Ten steps. The one in red is yours to act out.
+  'on-a-scale': (l) => (
+    <>
+      <Head h={210} fill={C.night}>{l('ON A SCALE', 'MỨC MẤY?')}</Head>
+      {range(10).map((i) => <g key={i}><rect x={48 + i * 81} y={930 - i * 62} width="72" height={70 + i * 62} fill={i === 6 ? C.red : C.night} />{i === 6 && <Word x={84 + i * 81} y={986} s={92} a="middle" fill={C.bright}>?</Word>}</g>)}
+      <Word x={48} y={1086} s={84} fill={C.night}>{l('1 MILD', '1 NHẠT')}</Word><Word x={852} y={1086} s={84} a="end" fill={C.night}>{l('WILD 10', 'CHÁY 10')}</Word>
+    </>
+  ),
+  // Two are taken. The third line is still looking for a word.
+  'two-letters': (l) => (
+    <>
+      <Block lines={[l('B', 'C')]} x={48} w={390} y={48} h={600} fill={C.bright} /><Block lines={[l('C', 'P')]} x={462} w={390} y={48} h={600} fill={C.night} />
+      {(l('BIRTHDAY CAKE|BAD CALL', 'CÀ PHÊ|CON PHỐ').split('|')).map((t, i) => { const [a, ...b] = t.split(' '); return <g key={t}><Line x={48} y={810 + i * 146} w={390} max={130} fill={C.bright}>{a!}</Line><Line x={462} y={810 + i * 146} w={390} max={130} fill={C.night}>{b.join(' ')}</Line></g>; })}
+      <Word x={48} y={1090} s={118} fill={C.bright}>{l('B', 'C')}</Word><rect x="126" y="1066" width="312" height="20" fill={C.bright} /><Word x={462} y={1090} s={118} fill={C.night}>{l('C', 'P')}</Word><rect x="540" y="1066" width="312" height="20" fill={C.night} />
+    </>
+  ),
+  // Follow the fingers from one. Seven lands on somebody who only pointed.
+  'finger-of-fate': (l) => {
+    const at = range(8).map((i) => polar(450, 640, 336, i * 45));
+    const way = [0, 3, 6, 2, 5, 1, 4];
+    return (
+      <>
+        <Head h={186} fill={C.rose}>{l('FINGER OF FATE', 'CHỈ TRÚNG AI')}</Head>
+        {way.slice(1).map((to, i) => { const [[x, y], [tx, ty]] = [at[way[i]!]!, at[to]!]; const a = (Math.atan2(ty - y, tx - x) * 180) / Math.PI; const d = Math.hypot(tx - x, ty - y) - 74; return <g key={to} transform={`translate(${x} ${y}) rotate(${Math.round(a * 10) / 10})`} fill={C.rose}><rect x="64" y="-11" width={Math.round(d - 104)} height="22" /><path d={`M${Math.round(d - 48)}-34L${Math.round(d)} 0L${Math.round(d - 48)} 34Z`} /></g>; })}
+        {at.map(([x, y], i) => { const k = way.indexOf(i); return <g key={i}><circle cx={x} cy={y} r="70" fill={k === 6 ? C.amber : k < 0 ? 'none' : C.rose} stroke={k === 6 ? C.amber : C.rose} stroke-width="10" />{k >= 0 && <Word x={x} y={y + 38} s={108} a="middle" fill={C.plum}>{k + 1}</Word>}</g>; })}
+      </>
+    );
+  },
+  // Four went fine. Two people said five.
+  nunchi: (l) => (
+    <>
+      <Head h={196} fill={C.plum}>{l('NUNCHI', 'ĐẾM TRANH')}</Head>
+      {([[1, 150, 470, 210], [2, 420, 400, 170], [3, 730, 500, 250], [4, 190, 760, 280]] as const).map(([v, x, y, s]) => <Word key={v} x={x} y={y} s={s} a="middle" fill={C.plum}>{v}</Word>)}
+      <Word x={540} y={1060} s={620} a="middle" fill={C.plum}>5</Word><g style={{ mixBlendMode: 'multiply' }}><Word x={660} y={1030} s={620} a="middle" fill={C.red}>5</Word></g>
     </>
   ),
 };
