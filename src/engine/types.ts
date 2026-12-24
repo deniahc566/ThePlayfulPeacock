@@ -30,6 +30,8 @@ export type GameId =
   | 'kings-cup'
   | 'mia'
   | 'liars-dice'
+  | 'xi-dach'
+  | 'pyramid'
   | 'closing-time'
   | 'truth-or-drink'
   | 'wheel-of-vice'

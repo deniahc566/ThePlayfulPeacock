@@ -21,7 +21,7 @@
   "spice": 2,
   "drinkLevel": 2,
   "alcoholFree": true,
-  "play": "rules-only",
+  "play": "one-phone",
   "steps": [
     {
       "en": "The dealer gives everyone two cards. Get as close to 21 as you can.",

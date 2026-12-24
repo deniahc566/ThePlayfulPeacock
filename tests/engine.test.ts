@@ -19,13 +19,15 @@ import * as mia from '../src/engine/mia';
 import { Rng } from '../src/engine/rng';
 import { fill } from '../src/play/games/TheBoss';
 import { brief, briefAt, tidy } from '../src/play/names';
+import * as pyramid from '../src/engine/pyramid';
 import * as redblack from '../src/engine/redblack';
 import { play, reseat, sealed, start, waterServed, type Move, type Round } from '../src/engine/session';
 import * as ship from '../src/engine/ship';
 import * as split from '../src/engine/split';
 import * as threeman from '../src/engine/threeman';
-import type { Ctx, GameId, LimitTag, Player } from '../src/engine/types';
+import type { Card, Ctx, GameId, LimitTag, Player } from '../src/engine/types';
 import * as wheel from '../src/engine/wheel';
+import * as xidach from '../src/engine/xidach';
 
 const p = (id: string, role: Player['role'] = 'drinks', away = false): Player => ({ id, name: id, role, away });
 const table = (...players: Player[]): Ctx => ({ players, limits: [] });
@@ -601,6 +603,97 @@ describe('liar’s dice', () => {
   });
 });
 
+describe('xi dach', () => {
+  const s3 = table(p('a'), p('b'), p('c'));
+  const cards = (...ranks: number[]): Card[] => ranks.map((rank, i) => ({ rank, suit: SUITS[i % 4]! }));
+  const w = (...ranks: number[]) => xidach.worth(cards(...ranks));
+  it('counts an ace as 1, 10 or 11 and knows the special hands', () => {
+    expect(w(1, 1)).toMatchObject({ kind: 'aces' });
+    expect(w(1, 12)).toMatchObject({ kind: 'natural', points: 21 });
+    expect(w(1, 9)).toEqual({ kind: 'points', points: 20 });
+    expect(w(1, 1, 9)).toEqual({ kind: 'points', points: 21 });
+    expect(w(1, 13, 5)).toEqual({ kind: 'points', points: 16 });
+    expect(w(1, 4, 7)).toEqual({ kind: 'points', points: 21 });
+    expect(w(10, 9, 5)).toEqual({ kind: 'bust', points: 24 });
+    expect(w(2, 3, 4, 2, 5).kind).toBe('five');
+    expect(w(2, 3, 4, 2, 10)).toEqual({ kind: 'points', points: 21 });
+    expect(w(1, 10, 10)).toEqual({ kind: 'points', points: 21 });
+  });
+  it('ranks two aces, xi dach, ngu linh, then points, and calls two busts level', () => {
+    const line = [w(1, 1), w(1, 13), w(2, 2, 3, 3, 4), w(10, 13, 1), w(10, 8), w(10, 8, 9)];
+    for (let i = 1; i < line.length; i++) expect(xidach.versus(line[i - 1]!, line[i]!)).toBeGreaterThan(0);
+    expect(xidach.versus(w(10, 9, 9), w(10, 10, 2))).toBe(0);
+    expect(xidach.versus(w(10, 8), w(9, 9))).toBe(0);
+  });
+  it('makes 16 the least anyone can stand on, and stops at five cards or 21', () => {
+    expect([xidach.mayStand(cards(10, 5)), xidach.mayStand(cards(10, 6)), xidach.mayStand(cards(10, 5, 9))]).toEqual([false, true, true]);
+    expect([xidach.mayHit(cards(10, 6)), xidach.mayHit(cards(10, 5, 6)), xidach.mayHit(cards(2, 2, 2, 2, 2)), xidach.mayHit(cards(1, 10))]).toEqual([true, false, false, false]);
+  });
+  const on = (a: number[], b: number[], c: number[]): xidach.XiDach => ({ ...xidach.init(s3, 1), phase: 'play', dealer: 'a', turn: 'a', out: [], payers: [], hands: { a: cards(...a), b: cards(...b), c: cards(...c) } });
+  it('compares everyone with the dealer, who pays one sip at most', () => {
+    const over = (s: xidach.XiDach) => xidach.move(s, { type: 'stand' }, s3).state.payers;
+    expect(over(on([10, 8], [10, 7], [10, 9]))).toEqual(['b', 'a']);
+    expect(over(on([10, 8], [10, 9], [10, 10]))).toEqual(['a']);
+    expect(over(on([10, 8, 9], [10, 9, 9], [10, 6]))).toEqual(['a']);
+    expect(over(on([10, 8], [9, 9], [8, 10]))).toEqual([]);
+    expect(over({ ...on([10, 8], [10, 7], [10, 9]), out: ['b'] })).toEqual(['a']);
+  });
+  it('plays round to the dealer, then deals from the next person', () => {
+    let seed = 1;
+    while (xidach.init(s3, seed).phase !== 'play') seed++;
+    let s = xidach.init(s3, seed);
+    const { dealer } = s;
+    const seen: string[] = [];
+    while (s.phase === 'play') {
+      if (seen[seen.length - 1] !== s.turn) seen.push(s.turn);
+      s = xidach.move(s, { type: xidach.mayStand(s.hands[s.turn]!) ? 'stand' : 'hit' }, s3).state;
+    }
+    expect(seen).toHaveLength(3);
+    expect(seen[2]).toBe(dealer);
+    expect(xidach.move(s, { type: 'settle' }, s3).state.dealer).not.toBe(dealer);
+  });
+});
+
+describe('pyramid', () => {
+  const s3 = table(p('a'), p('b'), p('c'));
+  const looked = () => {
+    let s = pyramid.init(s3, 3);
+    for (let i = 0; i < 3; i++) s = pyramid.move(s, { type: 'seen' }, s3).state;
+    return s;
+  };
+  const claim = (has: boolean) => {
+    const s = looked();
+    const rank = s.tower[0]!.rank;
+    const hand: Card[] = [{ rank: has ? rank : (rank % 13) + 1, suit: 'spade' }];
+    const c = pyramid.move({ ...s, hands: { ...s.hands, b: hand } }, { type: 'claim', player: 'b' }, s3).state;
+    return pyramid.move(c, { type: 'hand', player: 'c' }, s3).state;
+  };
+  it('deals four each and fifteen on the table, with nothing dealt twice', () => {
+    const s = pyramid.init(s3, 3);
+    const all = [...s.tower, ...Object.values(s.hands).flat()].map((c) => c.suit + c.rank);
+    expect(all).toHaveLength(27);
+    expect(new Set(all).size).toBe(27);
+    expect(looked()).toMatchObject({ phase: 'up', at: 0, turn: 'a' });
+  });
+  it('charges whoever was wrong, and puts a proven card aside', () => {
+    const honest = pyramid.move(claim(true), { type: 'call-bluff' }, s3).state;
+    expect(honest).toMatchObject({ payers: ['c'], hands: { b: [] } });
+    expect(honest.proof).toBeDefined();
+    const bluff = pyramid.move(claim(false), { type: 'call-bluff' }, s3).state;
+    expect(bluff.payers).toEqual(['b']);
+    expect(bluff.proof).toBeUndefined();
+    expect(pyramid.move(claim(false), { type: 'take' }, s3).paid).toEqual(['c']);
+  });
+  it('lets each person claim a card once, and ends after the fifteenth', () => {
+    let s = pyramid.move(claim(true), { type: 'take' }, s3).state;
+    expect(pyramid.claimants(s, s3)).toEqual(['a', 'c']);
+    for (let i = 0; i < 14; i++) s = pyramid.move(s, { type: 'next-card' }, s3).state;
+    expect(s).toMatchObject({ phase: 'up', at: 14 });
+    expect(pyramid.claimants(s, s3)).toHaveLength(3);
+    expect(pyramid.move(s, { type: 'next-card' }, s3).state.phase).toBe('end');
+  });
+});
+
 describe('undo and secrets', () => {
   it('cannot cross a secret somebody has seen, but can cross an ordinary skip', () => {
     const at = (id: GameId) => start(id, four, 1, 0);
@@ -610,6 +703,8 @@ describe('undo and secrets', () => {
     expect(sealed(at('the-boss'), { type: 'order', id: 'bo01' })).toBe(true);
     expect(sealed(at('mia'), { type: 'skip' })).toBe(true);
     expect(sealed(at('liars-dice'), { type: 'bid', n: 1, face: 2 })).toBe(true);
+    expect(sealed(at('xi-dach'), { type: 'skip' })).toBe(true);
+    expect(sealed(at('pyramid'), { type: 'seen' })).toBe(true);
     expect(sealed(at('horse-race'), { type: 'step' })).toBe(true);
     expect(sealed(at('truth-or-drink'), { type: 'skip' })).toBe(false);
     expect(sealed(at('red-or-black'), { type: 'settle' })).toBe(false);
@@ -667,6 +762,8 @@ describe('a long random night', () => {
     'loaded-dice': ['roll', 'reroll', 'done', 'skip'],
     'horse-race': ['back', 'back', 'pass-pick', 'run', 'step', 'step', 'step', 'payer', 'settle', 'skip'],
     'three-man': ['roll', 'roll', 'roll', 'hand', 'settle', 'settle', 'skip'],
+    'xi-dach': ['hit', 'hit', 'stand', 'stand', 'stand', 'settle', 'skip'],
+    pyramid: ['seen', 'claim', 'hand', 'take', 'call-bluff', 'next-card', 'settle', 'skip'],
     mia: ['say', 'say', 'trust', 'doubt', 'fold', 'settle', 'skip'],
     'liars-dice': ['bid', 'bid', 'bid', 'call-bluff', 'settle', 'skip'],
     'kings-cup': ['draw', 'foul', 'payer', 'partner', 'settle', 'skip'],
