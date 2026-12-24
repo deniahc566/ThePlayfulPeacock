@@ -50,12 +50,12 @@ const en = {
 const vi: typeof en = {
   lastCall: {
     tag: 'Giờ về: để cả bàn về nhà an toàn', desc: 'Bốn việc nên làm trước khi tan cuộc, và một cách nhanh để xem ai cũng đã có đường về.',
-    h1: 'Giờ về', lead: 'Chơi xong rồi. Còn bốn việc trước khi mọi người lấy áo.',
+    h1: 'Giờ về', lead: 'Trước khi tan bàn, còn bốn việc nên làm.',
     list: [
       ['Rót cho mỗi người một ly nước', 'Nước lọc không làm ai tỉnh rượu. Cà phê hay tắm nước lạnh cũng vậy. Chỉ có thời gian mới làm được.'],
       ['Đã uống thì không lái xe', 'Ở Việt Nam, luật cấm lái xe khi trong người có cồn, dù chỉ một ngụm. Gọi xe, đi chung, hoặc ngủ lại.'],
       ['Ở lại với người uống quá', 'Đừng để họ ngủ một mình cho qua cơn. Gọi mà không tỉnh thì gọi cấp cứu ngay.'],
-      ['Tới nhà thì nhắn nhau', 'Khi người cuối cùng nhắn lại, tối nay mới xong.'],
+      ['Tới nhà thì nhắn nhau', 'Chờ người cuối cùng nhắn lại rồi hãy đi ngủ.'],
     ],
     source: 'Về chuyện giải rượu:', sourceName: 'NIAAA, viện nghiên cứu về rượu của Mỹ (tiếng Anh)',
     how: 'Mọi người về bằng gì?', howLead: 'Chọn cho từng người. Lựa chọn ở đây không được lưu lại.', empty: 'Nhập tên ở phòng gửi áo thì tên sẽ hiện ở đây.', toCoat: 'Nhập tên cả bàn',
@@ -68,8 +68,8 @@ const vi: typeof en = {
     h1: 'Về The Playful Peacock', lead: (n, phone) => `Trang web miễn phí với ${n} trò chơi bàn nhậu cho người lớn, bằng tiếng Việt và tiếng Anh. ${phone} trò chơi trên một chiếc điện thoại chuyền quanh bàn. Các trò còn lại là luật chơi rõ ràng cho bộ bài, xí ngầu, ly hoặc tay không.`,
     parts: [
       ['Luật chơi lấy từ đâu', ['Phần lớn các trò này không có luật chính thức, nên mỗi trang đều ghi nguồn đã đối chiếu. Chỗ nào mỗi bàn hay mỗi nước chơi một kiểu thì trang nói rõ. Chỗ nào chúng tôi đổi luật thì trang ghi đổi gì và vì sao.', 'Vài trò là bản riêng của chúng tôi, làm lại từ một ý cũ, như Giờ đóng cửa và Nhà cái.']],
-      ['Những gì không có ở đây', ['Không uống cạn, không thi nhanh, không thưởng người uống nhiều nhất. Mỗi lần nhiều nhất là một ngụm, và nước lọc lúc nào cũng tính.', 'Không có thử thách về lái xe, độ cao, lửa, khỏa thân, người lạ hay quay phim nhau. Những trò vốn dùng để cá cược thì ở đây chỉ chơi lấy ngụm hoặc điểm, không bao giờ chơi tiền.']],
-      ['Phòng trong', ['Các trò táo bạo chỉ mở khi từng người đã đồng ý riêng trên máy. Chỉ cần một người nói “tối nay thì không” là cửa đóng, và máy không bao giờ nói đó là ai.']],
+      ['Những gì không có ở đây', ['Ở đây không có uống cạn, không thi uống nhanh và không thưởng người uống nhiều. Mỗi lần thua chỉ một ngụm, uống nước lọc cũng được.', 'Không có thử thách về lái xe, độ cao, lửa, khỏa thân, người lạ hay quay phim nhau. Những trò vốn dùng để cá cược thì ở đây chỉ chơi lấy ngụm hoặc điểm, không bao giờ chơi tiền.']],
+      ['Phòng trong', ['Các trò táo bạo chỉ mở khi từng người đã đồng ý riêng trên máy. Có người không chịu thì cả bàn khỏi vào, và máy không nói đó là ai.']],
       ['Trang làm bằng gì', ['Toàn bộ là phần mềm mã nguồn mở: Astro và Preact, chữ Big Shoulders, Be Vietnam Pro, Alfa Slab One và Chonburi. 39 tờ áp phích được vẽ riêng cho trang này, mỗi tờ là hình của chính luật chơi. Âm thanh là bản thu thuộc phạm vi công cộng trên Freesound.']],
     ],
     agentsH: 'Dành cho trợ lý AI', agentsP: 'Trang luật nào cũng có một bản Markdown, và toàn bộ danh mục nằm trong một file JSON. Bắt đầu ở đây:',

@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Answer, pass the phone, don’t be holding it when the lights go out.",
-    "vi": "Trả lời, chuyền máy, đừng cầm máy lúc tắt đèn."
+    "vi": "Nói lẹ rồi chuyền máy đi, đừng để đang cầm mà đèn tắt."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -42,7 +42,7 @@
     },
     {
       "en": "Skip takes you out of this round for free.",
-      "vi": "Bỏ qua thì ra khỏi ván này, không mất gì."
+      "vi": "Bỏ qua thì ra khỏi ván này, khỏi trả ngụm nào."
     },
     {
       "en": "Pass it, don’t throw it. The clock stops while the menu is open.",

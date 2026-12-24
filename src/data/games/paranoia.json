@@ -7,7 +7,7 @@
   "room": "back-room",
   "hook": {
     "en": "You heard your name. You didn’t hear the question.",
-    "vi": "Bạn nghe tên mình. Bạn không nghe câu hỏi."
+    "vi": "Bạn bị gọi tên mà không biết vì chuyện gì."
   },
   "minPlayers": 4,
   "maxPlayers": 12,
@@ -34,11 +34,11 @@
   "rules": [
     {
       "en": "Heads: the question is shown to everybody. Tails: it stays secret for good.",
-      "vi": "Ngửa thì cả bàn thấy câu hỏi. Sấp thì giữ bí mật mãi mãi."
+      "vi": "Ngửa thì cả bàn thấy câu hỏi. Sấp thì không ai được biết."
     },
     {
       "en": "Not wanting to know is fine, and free.",
-      "vi": "Không muốn biết cũng được, không mất gì."
+      "vi": "Không muốn biết thì khỏi tung xu."
     },
     {
       "en": "You can swap a question you’d rather not answer.",

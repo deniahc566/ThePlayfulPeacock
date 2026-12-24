@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Four aces. One finish line.",
-    "vi": "Bốn lá Át. Một vạch đích."
+    "vi": "Chọn một con Át rồi hò cho nó về nhất."
   },
   "minPlayers": 3,
   "maxPlayers": 12,

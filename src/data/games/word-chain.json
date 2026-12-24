@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Your word starts where the last one ended.",
-    "vi": "Từ của bạn bắt đầu ở chỗ từ trước kết thúc."
+    "vi": "Lấy chữ cuối của người trước làm chữ đầu của mình."
   },
   "minPlayers": 2,
   "maxPlayers": 12,

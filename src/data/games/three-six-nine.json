@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Count. Except when you mustn’t.",
-    "vi": "Đếm. Trừ những lúc không được đếm."
+    "vi": "Đếm bình thường, tới số có 3, 6, 9 thì vỗ tay."
   },
   "minPlayers": 3,
   "maxPlayers": 12,

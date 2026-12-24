@@ -152,7 +152,7 @@ srv.listen(0, async () => {
     }),
     guard('full deck', async () => {
       const p = await open({}, '/vi/play/'); await games(p, 'hd'); let n = 0;
-      while (n++ < 130 && !/đóng bài/.test(await text(p, '.bill'))) await main(p);
+      while (n++ < 130 && !/Hết ván/.test(await text(p, '.bill'))) await main(p);
       check('dealer: fourth King ends the deck', n < 130, n); await main(p); check('dealer: new deck starts', (await count(p.locator('.deck'), 1)));
     }),
     guard('informant', async () => {

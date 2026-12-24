@@ -5,13 +5,13 @@
   {"id": "wr04", "en": "have your thoughts read for a minute", "vi": "bị đọc suy nghĩ trong một phút", "or": {"en": "have your search history read for a minute", "vi": "bị đọc lịch sử tìm kiếm trong một phút"}},
   {"id": "wr05", "en": "sing everything you say tonight", "vi": "tối nay nói câu nào cũng phải hát", "or": {"en": "whisper everything you say tonight", "vi": "tối nay nói câu nào cũng phải thì thầm"}},
   {"id": "wr06", "en": "be the funniest person in the room", "vi": "là người hài hước nhất phòng", "or": {"en": "be the best-looking person in the room", "vi": "là người đẹp nhất phòng"}},
-  {"id": "wr07", "en": "live in the 1930s with money", "vi": "sống ở những năm 1930 mà giàu", "or": {"en": "live today without any", "vi": "sống ở thời nay mà không có tiền"}},
+  {"id": "wr07", "en": "live in the 1930s with money", "vi": "sống thời ông bà mà giàu", "or": {"en": "live today without any", "vi": "sống thời nay mà không có tiền"}},
   {"id": "wr08", "en": "lose your keys every week", "vi": "tuần nào cũng mất chìa khóa", "or": {"en": "lose your phone every month", "vi": "tháng nào cũng mất điện thoại"}},
   {"id": "wr09", "en": "eat only breakfast food forever", "vi": "cả đời chỉ ăn đồ ăn sáng", "or": {"en": "never eat breakfast food again", "vi": "cả đời không được ăn đồ ăn sáng nữa"}},
   {"id": "wr10", "en": "be stuck in a lift with your boss", "vi": "kẹt thang máy với sếp", "or": {"en": "be stuck in a lift with a very chatty stranger", "vi": "kẹt thang máy với một người lạ nói không ngừng"}},
   {"id": "wr11", "en": "always say what you think", "vi": "nghĩ gì là nói nấy", "or": {"en": "never be able to speak your mind", "vi": "không bao giờ được nói điều mình nghĩ"}},
-  {"id": "wr12", "en": "have free taxis for life", "vi": "đi taxi miễn phí cả đời", "or": {"en": "have free dinners for a year", "vi": "ăn tối miễn phí một năm"}},
-  {"id": "wr13", "en": "be famous for something silly", "vi": "nổi tiếng vì một chuyện ngớ ngẩn", "or": {"en": "be unknown for something brilliant", "vi": "làm nên chuyện lớn mà không ai biết"}},
+  {"id": "wr12", "en": "have free taxis for life", "vi": "đi xe ôm miễn phí cả đời", "or": {"en": "have free dinners for a year", "vi": "ăn tối miễn phí một năm"}},
+  {"id": "wr13", "en": "be famous for something silly", "vi": "nổi tiếng vì một chuyện vô duyên", "or": {"en": "be unknown for something brilliant", "vi": "làm được chuyện lớn mà không ai biết"}},
   {"id": "wr14", "en": "travel to the past once", "vi": "về quá khứ một lần", "or": {"en": "travel to the future once", "vi": "tới tương lai một lần"}},
   {"id": "wr15", "en": "only wear black", "vi": "chỉ mặc đồ đen", "or": {"en": "never wear black again", "vi": "không bao giờ mặc đồ đen nữa"}},
   {"id": "wr16", "en": "win every argument", "vi": "cãi nhau lúc nào cũng thắng", "or": {"en": "win every card game", "vi": "đánh bài lúc nào cũng thắng"}},
@@ -20,7 +20,7 @@
   {"id": "wr19", "en": "forget everyone’s name", "vi": "quên tên tất cả mọi người", "or": {"en": "have everyone forget yours", "vi": "ai cũng quên tên mình"}},
   {"id": "wr20", "en": "always have wet socks", "vi": "lúc nào cũng mang vớ ướt", "or": {"en": "always have a hair in your mouth", "vi": "lúc nào cũng vướng sợi tóc trong miệng"}},
   {"id": "wr21", "en": "speak every language", "vi": "nói được mọi thứ tiếng", "or": {"en": "play every instrument", "vi": "chơi được mọi nhạc cụ"}},
-  {"id": "wr22", "en": "be a detective", "vi": "làm thám tử", "or": {"en": "be the one who got away", "vi": "làm người thoát được thám tử"}},
+  {"id": "wr22", "en": "be a detective", "vi": "làm công an bắt trộm", "or": {"en": "be the one who got away", "vi": "làm tên trộm chưa từng bị bắt"}},
   {"id": "wr23", "en": "have rain every day", "vi": "ngày nào cũng mưa", "or": {"en": "have no rain at all", "vi": "không bao giờ có mưa"}},
-  {"id": "wr24", "en": "tell your best friend a hard truth", "vi": "nói sự thật khó nghe với bạn thân", "or": {"en": "hear one from them", "vi": "nghe bạn thân nói sự thật khó nghe"}}
+  {"id": "wr24", "en": "tell your best friend a hard truth", "vi": "nói thẳng một sự thật mất lòng với bạn thân", "or": {"en": "hear one from them", "vi": "nghe bạn thân nói thẳng một sự thật mất lòng"}}
 ]

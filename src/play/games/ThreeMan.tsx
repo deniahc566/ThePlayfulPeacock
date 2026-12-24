@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { present } from '../../engine/house';
 import { HAT_HITS, type ThreeMan } from '../../engine/threeman';
+import { Scene } from '../../posters/Scene';
 import { Title } from '../../posters/type';
 import { Bill, Btn, Names, PayList, Settle, Who, nameOf } from '../parts';
 import { Die } from './ShipCrew';
@@ -13,7 +14,7 @@ const Pair = ({ dice, sum, n = 2 }: { dice: number[]; sum?: boolean; n?: number 
   </div>
 );
 
-export function threeManView({ s, ctx, ledger, t, send, onExit, onRestart }: ViewProps<ThreeMan>): View {
+export function threeManView({ s, ctx, ledger, t, lang, send, onExit, onRestart }: ViewProps<ThreeMan>): View {
   const name = nameOf(ctx.players, s.turn);
   const man = nameOf(ctx.players, s.man);
   const others = (not?: string) => present(ctx.players).filter((p) => p.id !== not);
@@ -26,7 +27,7 @@ export function threeManView({ s, ctx, ledger, t, send, onExit, onRestart }: Vie
   );
   const sheet = (key: string, title: string, body: ComponentChildren, actions: ComponentChildren, who = name, does?: string): View => ({
     say: `${who}. ${title}`,
-    body: <Bill key={key}><Who name={who} does={does} /><Title class="title">{title}</Title>{body}</Bill>,
+    body: <Bill key={key}><Who name={who} does={does} />{/^ha/.test(key) && <Scene slug="three-man" lang={lang} />}<Title class="title">{title}</Title>{body}</Bill>,
     actions,
   });
 
@@ -67,7 +68,7 @@ export function threeManView({ s, ctx, ledger, t, send, onExit, onRestart }: Vie
     case 'end':
       return {
         say: t.hatEnd,
-        body: <Bill key="end"><Title class="title">{t.hatEnd}</Title><p class="line">{t.hatEndBody}</p></Bill>,
+        body: <Bill key="end"><Scene slug="three-man" lang={lang} /><Title class="title">{t.hatEnd}</Title><p class="line">{t.hatEndBody}</p></Bill>,
         actions: <><Btn onClick={onExit}>{t.otherGame}</Btn><Btn kind="main" onClick={onRestart}>{t.playAgain}</Btn></>,
       };
   }

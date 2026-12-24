@@ -9,6 +9,7 @@ import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
 import { loadPlayers, loadRound } from '../play/store';
 import { Poster } from '../posters/Poster';
+import { Crop } from '../posters/Crop';
 import { Title } from '../posters/type';
 import { Frame, Hung } from './bits';
 import { nav, playUrl, url } from './nav';
@@ -64,6 +65,7 @@ function Deal({ lang }: { lang: Lang }) {
   );
 }
 
+const TOOL = { cards: ['xi-dach', '20 253 860 642'], dice: ['liars-dice', '40 860 340 255'], cups: ['flip-cup', '40 400 820 615'], hands: ['five-fingers', '36 186 480 360'] } as const;
 const HOW = ['amber', 'sage', 'red'] as const;
 /** What each row of the props index is printed on when somebody points at it. */
 const KIT_PAPER: Record<Exclude<Kit, 'phone'>, string> = { cards: 'red', dice: 'amber', cups: 'teal', hands: 'rose' };
@@ -93,7 +95,7 @@ export default function Home({ lang }: { lang: Lang }) {
       <section class="hero">
         <picture class="wall">
           <source media="(min-width: 620px)" srcset={wide} width="1920" height="1200" />
-          <img src={tall} width="1168" height="846" alt={s.sign} fetchpriority="high" />
+          <img src={tall} width="1168" height="888" alt={s.sign} fetchpriority="high" />
         </picture>
         <div class="hero-words paper" data-paper="cream">
           <Title size="hero">{s.h1}</Title>
@@ -123,7 +125,7 @@ export default function Home({ lang }: { lang: Lang }) {
 
       <section class="back paper" data-paper="plum">
         <Head r="back-room" />
-        <ul class="face-down" aria-hidden="true">{inRoom('back-room').map((g, i) => <li key={g.slug} data-paper={i % 3 === 1 ? 'red' : i % 3 === 2 ? 'night' : 'rose'}>18+</li>)}</ul>
+        <ul class="peek" aria-hidden="true">{inRoom('back-room').map((g) => <li key={g.slug}><Crop slug={g.slug} lang={lang} box="0 0 900 1200" /></li>)}</ul>
         <p><a class="btn main" href={`${url(lang, 'games')}?room=back-room`}>{s.backGo(inRoom('back-room').length)}</a></p>
       </section>
 
@@ -131,7 +133,7 @@ export default function Home({ lang }: { lang: Lang }) {
         <header><Title as="h2">{s.kitAsk}</Title><p>{s.kitLine}</p></header>
         <ul>
           {table.map((k) => (
-            <li key={k} data-paper={KIT_PAPER[k]}><a href={`${url(lang, 'games')}?kit=${k}`}><b>{s.kit[k]}</b><span>{s.count(everything.filter((g) => g.kit === k).length)}</span></a></li>
+            <li key={k} data-paper={KIT_PAPER[k]}><a href={`${url(lang, 'games')}?kit=${k}`}><Crop slug={TOOL[k][0]} lang={lang} box={TOOL[k][1]} /><b>{s.kit[k]}</b><span>{s.count(everything.filter((g) => g.kit === k).length)}</span></a></li>
           ))}
         </ul>
       </section>

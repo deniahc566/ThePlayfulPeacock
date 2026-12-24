@@ -7,7 +7,7 @@
   "room": "back-room",
   "hook": {
     "en": "Orders go to numbers. Only the phone knows whose.",
-    "vi": "Lệnh gọi theo số. Chỉ có máy biết số của ai."
+    "vi": "Ông trùm ra lệnh cho hai con số mà không biết đó là ai."
   },
   "minPlayers": 4,
   "maxPlayers": 10,
@@ -34,7 +34,7 @@
   "rules": [
     {
       "en": "Either of the two can refuse for free, and that settles it. Anyone can also ask the phone in private not to be paired with somebody.",
-      "vi": "Một trong hai người không muốn là bỏ qua, không mất gì. Ai cũng có thể dặn riêng máy đừng ghép mình với một người nào đó."
+      "vi": "Một trong hai người không muốn thì bỏ qua lệnh đó. Ai cũng có thể dặn riêng máy đừng ghép mình với một người nào đó."
     },
     {
       "en": "Don’t like the three orders? Ask for three more.",

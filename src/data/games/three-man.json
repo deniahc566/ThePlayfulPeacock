@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Somebody wears the hat. Threes are their problem.",
-    "vi": "Một người đội mũ. Cứ ra ba là phần họ."
+    "vi": "Ai làm Người số ba thì cứ thấy mặt ba là phải trả."
   },
   "minPlayers": 3,
   "maxPlayers": 8,

@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Two bad ideas. The smaller side pays.",
-    "vi": "Hai lựa chọn khó. Phe ít người trả."
+    "vi": "Chọn một trong hai, phe nào ít người hơn thì trả."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -34,7 +34,7 @@
   "rules": [
     {
       "en": "Not choosing is allowed and costs nothing.",
-      "vi": "Không chọn cũng được và không mất gì."
+      "vi": "Không chọn được bên nào thì thôi, khỏi trả."
     },
     {
       "en": "If the sides are equal, or everyone agrees, nobody pays.",

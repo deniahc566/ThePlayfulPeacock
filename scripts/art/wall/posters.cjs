@@ -17,7 +17,7 @@ const server = http.createServer((req, res) => {
   await new Promise((r) => server.listen(0, r));
   const browser = await chromium.launch();
   await Promise.all(['en', 'vi'].map(async (lang) => {
-    const page = await browser.newPage({ viewport: { width: 940, height: 1240 } });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 1240 } });
     await page.addInitScript(() => localStorage.setItem('door.v1', 'open'));
     for (const f of fs.readdirSync(path.join(root, 'src/data/games'))) {
       const slug = f.slice(0, -5);

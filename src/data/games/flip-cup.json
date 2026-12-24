@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "A relay for steady hands.",
-    "vi": "Chạy tiếp sức cho người khéo tay."
+    "vi": "Hai đội chạy tiếp sức, hất úp được ly thì người kế mới tới lượt."
   },
   "minPlayers": 6,
   "maxPlayers": 20,

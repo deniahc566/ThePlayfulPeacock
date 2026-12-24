@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "One number between 1 and 100. Don’t say it.",
-    "vi": "Một con số từ 1 đến 100. Đừng nói trúng."
+    "vi": "Né con số máy đang giấu, càng về sau càng khó né."
   },
   "minPlayers": 2,
   "maxPlayers": 12,
@@ -38,7 +38,7 @@
     },
     {
       "en": "Skipping passes the turn for free. If only the hidden number is left, skipping ends the round and nobody pays.",
-      "vi": "Bỏ qua thì chuyển lượt, không mất gì. Chỉ còn đúng số bị giấu mà bỏ qua thì hết ván, không ai trả."
+      "vi": "Bỏ qua thì tới lượt người kế. Chỉ còn đúng số bị giấu mà bỏ qua thì hết ván, không ai trả."
     },
     {
       "en": "Whoever hit it starts the next round.",

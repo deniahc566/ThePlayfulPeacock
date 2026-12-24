@@ -13,11 +13,11 @@ export function truthView({ s, ctx, ledger, t, lang, send }: ViewProps<Truth>): 
     body: (
       <Bill key={s.questionId}>
         <Who name={nameOf(ctx.players, s.turn)} />
-        <Say>{q}</Say>
+        <div class="ticket"><Say>{q}</Say></div>
       </Bill>
     ),
     actions: (
-      <div class="three">
+      <div class="three exits">
         <Btn kind="main" onClick={() => send({ type: 'answer' })}>{t.answered}</Btn>
         <Btn onClick={() => send({ type: 'sip' })}>{{ sip: t.sipOne, soft: t.sipSoft, rest: t.sipRest }[kind]}</Btn>
         <Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn>

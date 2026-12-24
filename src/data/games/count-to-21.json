@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Say one, two or three numbers. Never the last.",
-    "vi": "Nói một, hai hoặc ba số. Đừng nói số cuối."
+    "vi": "Mỗi người đếm một tới ba số, ai kẹt số 21 thì thua."
   },
   "minPlayers": 3,
   "maxPlayers": 10,

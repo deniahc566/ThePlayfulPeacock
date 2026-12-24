@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Three rolls to crew the ship and fill the hold.",
-    "vi": "Ba lần đổ để đủ người và chất đầy hàng."
+    "vi": "Có ba lần đổ để tìm đủ tàu, thuyền trưởng và thủy thủ."
   },
   "minPlayers": 2,
   "maxPlayers": 10,

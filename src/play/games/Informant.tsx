@@ -3,6 +3,7 @@ import type { Prompt } from '../../engine/types';
 import { present } from '../../engine/house';
 import type { Informant } from '../../engine/informant';
 import { Private, type Eyes } from '../Private';
+import { Scene } from '../../posters/Scene';
 import { Title } from '../../posters/type';
 import { Bill, Btn, Names, PayList, Say, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
@@ -33,6 +34,7 @@ export function informantView({ s, ctx, ledger, t, lang, send }: ViewProps<Infor
       body: (
         <Bill key="talk">
           <Who name={nameOf(ctx.players, s.turn)} does={t.starts} />
+          <Scene slug="the-informant" lang={lang} />
           <Title class="title">{t.clues}</Title>
           <p class="ask">{t.accuse}</p>
           <Names ask={t.accuse} people={present(ctx.players)} on={s.suspect ? [s.suspect] : []} onTap={(player) => send({ type: 'suspect', player })} />

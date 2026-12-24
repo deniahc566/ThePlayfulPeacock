@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Seven is bad luck tonight.",
-    "vi": "Tối nay số bảy là xui."
+    "vi": "Đếm vòng quanh bàn, gặp số bảy thì vỗ tay thay vì nói."
   },
   "minPlayers": 3,
   "maxPlayers": 12,

@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Have the card, or say you do.",
-    "vi": "Có lá đó, hoặc nói là có."
+    "vi": "Nói mình có lá trùng để giao một ngụm, có thật hay không là chuyện khác."
   },
   "minPlayers": 3,
   "maxPlayers": 8,

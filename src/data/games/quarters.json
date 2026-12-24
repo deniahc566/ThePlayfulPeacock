@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Bounce a coin into a glass.",
-    "vi": "Nảy đồng xu vào ly."
+    "vi": "Nảy đồng xu xuống bàn cho nhảy vào ly."
   },
   "minPlayers": 3,
   "maxPlayers": 10,

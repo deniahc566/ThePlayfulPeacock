@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import './door.css';
 import type { Lang } from '../engine/types';
 import { ui } from '../i18n/ui';
+import { Slot } from '../posters/Slot';
 import { Title } from '../posters/type';
 import { Lockup } from '../site/Lockup';
 import { nav, url } from '../site/nav';
@@ -69,7 +70,7 @@ export default function Doorman({ lang, onOpen }: { lang: Lang; onOpen?: () => v
       inside?.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
       setState('open');
       onOpen?.();
-    }, still ? 0 : 900);
+    }, still ? 0 : 1150);
   };
   const submit = (e: Event) => {
     e.preventDefault();
@@ -96,6 +97,7 @@ export default function Doorman({ lang, onOpen }: { lang: Lang; onOpen?: () => v
       <div class="porch"><p class="mark"><Lockup /></p><button type="button" class="chip tongue" lang={other} onClick={() => nav.go(otherLanguage(nav.path(), other) + nav.query())}>{other === 'vi' ? 'Tiếng Việt' : 'English'}</button></div>
       {state === 'refused' ? (
         <div class="step">
+          <Slot class="slot" look="shut" />
           <Title as="h2" id="door-title" class="title">{w.no}</Title>
           <div class="ask-in">
             <p class="line">{w.noBody}</p>
@@ -105,6 +107,7 @@ export default function Doorman({ lang, onOpen }: { lang: Lang; onOpen?: () => v
         </div>
       ) : (
         <form class="step" ref={form} onSubmit={submit} noValidate autocomplete="off">
+          <Slot class="slot" />
           <div class="ask-out"><p class="line">{w.role}</p><Title as="h2" id="door-title" class="title" size="hero">{w.ask}</Title></div>
           <div class="ask-in">
             <div class="date">

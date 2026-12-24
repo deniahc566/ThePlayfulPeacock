@@ -3,8 +3,8 @@
   {"id": "dd02", "en": "Run one finger slowly along {p}’s {s}", "vi": "Lướt một ngón tay thật chậm trên {s} của {p}", "tags": ["touch", "flirt"], "short": {"en": "Trace", "vi": "Lướt"}},
   {"id": "dd03", "en": "Rub {p}’s {s} for ten seconds", "vi": "Xoa {s} cho {p} mười giây", "tags": ["touch"], "short": {"en": "Rub", "vi": "Xoa"}},
   {"id": "dd04", "en": "Blow softly on {p}’s {s}", "vi": "Thổi nhẹ lên {s} của {p}", "tags": ["touch", "flirt"], "short": {"en": "Blow", "vi": "Thổi"}},
-  {"id": "dd05", "en": "Praise {p}’s {s} like a poet", "vi": "Khen {s} của {p} như một nhà thơ", "tags": ["flirt"], "short": {"en": "Praise", "vi": "Khen"}},
-  {"id": "dd06", "en": "Describe {p}’s {s} like a detective at the scene", "vi": "Tả {s} của {p} như thám tử tại hiện trường", "short": {"en": "Describe", "vi": "Tả"}},
-  {"id": "dd07", "en": "Tell {p}’s fortune from their {s}", "vi": "Xem bói cho {p} dựa trên {s}", "short": {"en": "Read", "vi": "Bói"}},
+  {"id": "dd05", "en": "Praise {p}’s {s} like a poet", "vi": "Khen {s} của {p} như đang làm thơ", "tags": ["flirt"], "short": {"en": "Praise", "vi": "Khen"}},
+  {"id": "dd06", "en": "Describe {p}’s {s} like a detective at the scene", "vi": "Tả {s} của {p} như bình luận viên bóng đá", "short": {"en": "Describe", "vi": "Tả"}},
+  {"id": "dd07", "en": "Tell {p}’s fortune from their {s}", "vi": "Coi bói cho {p} dựa trên {s}", "short": {"en": "Read", "vi": "Bói"}},
   {"id": "dd08", "en": "Sell {p}’s {s} to the table in one sentence", "vi": "Rao bán {s} của {p} cho cả bàn bằng một câu", "short": {"en": "Sell", "vi": "Rao bán"}}
 ]

@@ -22,7 +22,7 @@ const css = `
   .share .side{padding:34px 48px 40px 50px;display:flex;flex-direction:column;border-left:6px solid var(--ink);min-width:0}
   .share .mark{font-size:27px;min-height:0} .share .mark i{width:74px} .share .mark>span>span{display:inline}
   .share .name{margin:auto 0} .share .t-hero{font-size:180px;overflow-wrap:normal} .share .hook{margin:14px 0 0;font:800 40px/1.16 var(--big);text-wrap:balance} .share .facts{border-bottom:0;border-top-width:4px} .share .facts li+li{border-left-width:4px} .share .facts b{font-size:52px} .share .facts li{font-size:23px;padding:12px 22px 0} .share .facts li:first-child{padding-left:0}
-  .front{position:relative;width:1200px;height:630px;background:#0d090f;color:var(--bright)} .front img{position:absolute;inset:0;width:1200px;height:750px;top:-52px} .front .t-hero{position:absolute;left:46px;top:78px;width:520px;font-size:70px;line-height:1.1}`;
+  .front{position:relative;width:1200px;height:630px;background:#0d090f;color:var(--bright)} .front img{position:absolute;inset:0;width:1200px;height:750px;top:-16px} .front .t-hero{position:absolute;left:46px;top:78px;width:520px;font-size:70px;line-height:1.1}`;
 
 (async () => {
   fs.mkdirSync(out, { recursive: true });

@@ -55,7 +55,7 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
   const said = Object.values(s.calls);
   const title = dice ? (s.outcome === 'triple' ? t.total(sum) : `${s.outcome === 'a' ? t.small : t.big}, ${t.total(sum)}`) : s.outcome === 'a' ? t.fewA : s.outcome === 'b' ? t.fewB : !said.length ? t.bcNone : new Set(said).size === 1 ? t.oneSide : t.even;
   const triple = s.outcome === 'triple';
-  const line = triple ? t.triple : dice ? (Object.keys(s.calls).length === 0 ? t.rbNone : s.payers.length ? t.rbMiss : t.rbHit) : '';
+  const line = triple ? t.triple : dice ? (!said.length ? t.rbNone : s.payers.length ? t.rbMiss : t.rbHit) : '';
   return {
     say: `${title}. ${line}`,
     body: (
@@ -72,7 +72,7 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
           </>
         )}
         {line && <p class="line">{line}</p>}
-        {s.payers.length > 0 ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{dice ? t.nobody : ''}</p>}
+        {s.payers.length > 0 ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{dice && said.length > 0 ? t.nobody : ''}</p>}
       </Bill>
     ),
     actions: s.payers.length ? (
