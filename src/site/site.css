@@ -81,11 +81,11 @@ main header:has(> .shout), .faq, .alike, .cat-head, .page-head, .call, .ways { c
 .prose dl > div { padding: 11px 0; border-top: 1px solid var(--ink); } .prose dt { font: 800 25px/1.15 var(--big); } .prose ul { display: grid; gap: 8px; padding-left: 20px; list-style: square; } .prose li a { display: inline-block; padding: 6px 0; } .prose a, .source a { text-underline-offset: 4px; }
 .four { counter-reset: f; border-bottom: var(--rule) solid var(--ink); } .four li { counter-increment: f; padding: 16px 0 20px 74px; border-top: var(--rule) solid var(--ink); position: relative; } .four li::before { content: counter(f); position: absolute; left: 0; top: 10px; font: 900 92px/.9 var(--big); color: var(--key); } .four h2 { font: 900 32px/1.08 var(--big); text-transform: uppercase; text-wrap: balance; } .four p { margin-top: 6px; font-size: 18px; max-width: 46ch; }
 .ways > p { margin: 6px 0 14px; font-size: 18px; font-weight: 500; } .ways fieldset { padding: 12px 0 18px; border-top: var(--rule) solid var(--sage); } .ways legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font: 900 44px/1.1 var(--big); text-transform: uppercase; color: var(--key); overflow-wrap: anywhere; } .ways legend + .picks { clear: both; }
-.ways .pick-chip[aria-pressed='true'] { background: var(--cream); color: var(--night); } .ways > .tally { margin: 0 calc(var(--gut) * -1); padding: 18px var(--gut); background: var(--amber); color: var(--night); font: 900 32px/1.08 var(--big); text-transform: uppercase; } .ways .btn { width: 100%; }
+.ways .pick-chip[aria-pressed='true'] { background: var(--cream); color: var(--night); } .ways > .tally { margin: 0 calc(var(--gut) * -1); padding: 18px var(--gut); background: var(--amber); color: var(--night); font: 900 32px/1.12 var(--big); text-transform: uppercase; text-wrap: balance; } .ways .btn { width: 100%; }
 .last-call .last .call { display: none; }
 
-@media (max-width: 379px) { .bar { gap: 4px; } .bar nav a { padding: 0 7px; } .bar nav a:last-child { margin-right: -7px; } .on-wall .big { font-size: 22px; } }
-@media (max-height: 720px) and (max-width: 700px) { .wall img { height: 38svh; } .hero-words .shout { --max: 40px !important; } .counter { height: 76px; } .counter output { font-size: 66px; } .deal-actions .btn { min-height: 72px; font-size: 30px; } }
+@media (max-width: 379px) { .counter { grid-template-columns: minmax(0, 1fr) 64px 72px 64px; } .counter .big { font-size: 24px; } .bar { gap: 4px; } .bar nav a { padding: 0 7px; } .bar nav a:last-child { margin-right: -7px; } .on-wall .big { font-size: 22px; } }
+@media (max-height: 720px) and (max-width: 700px) { .wall { background: #0d090f; } .wall img { width: 82%; height: 66vw; margin: 0 auto; -webkit-mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent); } .hero-words .shout { --max: 40px !important; } .counter { height: 76px; } .counter output { font-size: 66px; } .deal-actions .btn { min-height: 72px; font-size: 30px; } }
 @media (max-width: 959px) { .rulebook .shout { --max: 76px !important; } }
 @media (max-width: 619px) { .room-row .wall-grid li:first-child:nth-last-child(odd) { grid-column: 1 / -1; } }
 @media (min-width: 620px) { .wall-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 12px; } .face-down { grid-template-columns: repeat(8, minmax(0, 1fr)); } .face-down li { font-size: 5.6vw; } .ways-out { grid-template-columns: 1fr 1fr; max-width: 720px; } }
@@ -93,7 +93,7 @@ main header:has(> .shout), .faq, .alike, .cat-head, .page-head, .call, .ways { c
 @media (min-width: 960px) {
   .site { --gut: 40px; }
   /* The sign takes the right, the words take the left, and the posters run along the bottom. */
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr); height: max(620px, min(100svh, 66vw)); overflow: clip; } .wall { grid-area: 1 / 1; } .wall img { position: absolute; inset: 0; height: 100%; object-position: 50% 100%; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr); height: max(620px, min(100svh, 66vw)); overflow: clip; } .wall { grid-area: 1 / 1; } .wall img { position: absolute; inset: 0; height: 100%; object-position: 50% 0; }
   .hero-words { grid-area: 1 / 1; z-index: 1; align-self: start; width: 48%; padding: clamp(92px, 12svh, 132px) 0 0 var(--gut); background: none; color: var(--bright); } .hero-words p { margin-top: 12px; font-size: 20px; max-width: 34em; }
   .deal { grid-area: 1 / 1; z-index: 2; align-self: end; margin: 0 var(--gut) clamp(20px, 4svh, 44px); display: grid; grid-template-columns: auto auto; justify-content: start; justify-self: start; } .counter { height: 100px; border: 0; grid-template-columns: auto 80px 112px 80px; } .counter .big { padding: 0 26px; font-size: 32px; } .counter output { font-size: 88px; } .deal-actions .btn { min-height: 100px; padding: 0 34px; white-space: nowrap; font-size: 38px; }
   .dealt-game { grid-row: 1; grid-column: 1 / -1; } .dealt-game > div { border: 0; border-bottom: 5px solid var(--night); grid-template-columns: 150px minmax(0, 1fr); gap: 24px; } .dealt-game .title { font-size: 60px; } .dealt-game p { font-size: 19px; }
@@ -119,3 +119,6 @@ main header:has(> .shout), .faq, .alike, .cat-head, .page-head, .call, .ways { c
   /* A few are pasted up at twice the size. */
   .games:not(:has(li:nth-child(-n + 23):last-child)) li:is(:nth-child(1), :nth-child(12), :nth-child(23)) { grid-area: span 2 / span 2; }
 }
+@media (min-width: 1600px) { .hero-words .shout { --max: 148px !important; } .hero-words p { font-size: 24px; } }
+/* Half the window is poster here, so the bar keeps to what matters. */
+@media (min-width: 960px) and (max-width: 1239px) { .game-page .bar .wide { display: none !important; } .rulebook { padding-left: 36px; } .facts li { padding-inline: 12px; } }

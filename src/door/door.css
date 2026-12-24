@@ -23,7 +23,7 @@ html.let-in #door { display: none; }
 #door a { color: inherit; text-underline-offset: 4px; } #door .trouble { margin: 0; }
 #door[data-state='opening'] { pointer-events: none; animation: tear .8s cubic-bezier(.7, 0, .84, 0) forwards; }
 @keyframes tear { 0% { transform: none; } 22% { transform: rotate(1.6deg) translateY(4px); } 100% { transform: rotate(9deg) translate(6%, 128%); } }
-@media (max-width: 899px) { #door .title { --max: 10.8dvh !important; } }
+@media (max-width: 899px) { #door .title { --max: 9.5dvh !important; } }
 @media (max-height: 720px) and (max-width: 899px) { #door .title { --max: 9dvh !important; } #door .date input, #door .date select { height: 60px; font-size: 44px !important; } #door .date select { font-size: 38px !important; } #door .step, #door .ask-in { gap: 8px; } #door .ask-out { padding-top: 0; gap: 4px; } #door label > span { margin-bottom: 2px; } #door .btn { min-height: 76px; font-size: 38px; } #door .where select { height: 54px; font-size: 25px; } #door .ask-in { padding-bottom: 12px; } }
 @media (min-width: 900px) {
   #door { --gut: 40px; } #door .porch { padding: 14px 30px 0 var(--gut); }

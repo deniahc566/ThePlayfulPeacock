@@ -28,7 +28,7 @@
 .help, .fine { font-size: 16px; line-height: 1.45; }
 .ask { margin-top: auto; padding-top: 6px; font-weight: 600; }
 .text { align-self: start; min-height: var(--tap); padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
-.nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 30px/1.12 var(--big); text-transform: uppercase; }
+.nm { min-width: 0; padding: .32em 0 .08em; margin: -.32em 0 -.08em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 30px/1.12 var(--big); text-transform: uppercase; }
 .glass { display: block; }
 
 /* Whoever pays: stripes across the whole sheet, down by the buttons. */
@@ -101,7 +101,7 @@
 .board button { position: relative; min-width: 0; padding: 10px 8px 8px 12px; border: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; text-align: left; font: 900 38px/1.08 var(--big); text-transform: uppercase; overflow: hidden; }
 [data-beast='deer'], [data-beast='crab'] { background: var(--red); color: var(--bright); } [data-beast='gourd'], [data-beast='shrimp'] { background: var(--teal); color: var(--bright); } [data-beast='rooster'] { background: var(--amber); color: var(--night); } [data-beast='fish'] { background: var(--night); color: var(--sage); }
 .board .sym { position: absolute; right: 8px; top: 50%; translate: 0 -50%; height: min(74%, 118px); width: auto; } .board span { position: relative; }
-.board small { position: absolute; left: 8px; top: 8px; right: 38%; display: flex; flex-wrap: wrap; gap: 4px; } .board small i { max-width: 100%; white-space: nowrap; padding: 3px 7px; overflow: hidden; text-overflow: ellipsis; background: var(--bright); color: var(--night); font: 800 19px/1.08 var(--big); }
+.board small { position: absolute; left: 8px; top: 8px; right: 38%; display: flex; flex-wrap: wrap; gap: 4px; } .board small i { max-width: 100%; white-space: nowrap; padding: 6px 7px 3px; overflow: hidden; text-overflow: ellipsis; background: var(--bright); color: var(--night); font: 800 19px/1.08 var(--big); }
 .board button:active:not(:disabled) { transform: scale(.97); }
 .beasts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .beasts span { aspect-ratio: 1; display: grid; place-items: center; } .beasts .sym { width: 72%; height: auto; }
 
@@ -161,18 +161,18 @@
 .page { min-height: 100dvh; } .coat-side > *, .coat-list { max-width: 720px; margin-inline: auto; padding-inline: var(--gut); }
 .page-top { padding-block: 6px 10px; padding-left: 8px !important; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .coat-head { container-type: inline-size; } .page .lead { margin-top: 8px; font-size: 18px; line-height: 1.45; font-weight: 500; }
-.next-up { margin-bottom: 14px !important; display: flex; align-items: center; gap: 14px; } .next-up .poster { width: 66px; flex: none; } .next-up span:last-child { display: grid; font-weight: 600; } .next-up b { font: 900 34px/1.08 var(--big); text-transform: uppercase; }
+.next-up { margin-bottom: 14px !important; display: flex; align-items: center; gap: 14px; } .next-up .poster { width: 66px; flex: none; } .next-up span:last-child { display: grid; font-weight: 600; } .next-up b { padding-top: .12em; font: 900 34px/1.08 var(--big); text-transform: uppercase; }
 .short { max-width: none !important; margin-bottom: 14px !important; padding-block: 12px; background: var(--night); color: var(--cream); font-weight: 600; }
 .tickets { margin-top: 18px; }
 .tickets li { padding: 8px 0 14px; border-top: var(--rule) solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; align-items: center; }
-.tickets .no { display: none; } .tickets input[type='text'] { width: 100%; min-height: 62px; padding: 0; border: 0; background: none; font: 900 46px/1.2 var(--big); text-transform: uppercase; } .tickets input::placeholder { color: var(--ink); opacity: .62; } .tickets input[type='text']:focus-visible { outline: 0; box-shadow: inset 0 -6px 0 var(--red); }
+.tickets .no { display: none; } .tickets input[type='text'] { width: 100%; height: 74px; padding: 0; border: 0; background: none; font: 900 46px/74px var(--big); text-transform: uppercase; } .tickets input::placeholder { color: var(--ink); opacity: .62; } .tickets input[type='text']:focus-visible { outline: 0; box-shadow: inset 0 -6px 0 var(--red); }
 .tickets .roles { grid-column: 1 / -1; }
 .remove { min-height: var(--tap); padding: 0 4px; border: 0; background: none; font-weight: 600; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
 .add { width: 100%; min-height: 66px; padding: 0; border: 0; border-block: var(--rule) solid var(--ink); background: none; text-align: left; font: 900 32px/1 var(--big); text-transform: uppercase; } .add::before { content: '+ '; }
 
 .page .dock { position: sticky; bottom: 0; z-index: 1; margin: 22px calc(var(--gut) * -1) 26px; padding-bottom: env(safe-area-inset-bottom); background: var(--go); } .dock .btn { width: 100%; min-height: 88px; font-size: 42px; }
 .page .settings { margin-bottom: 40px; }
-@media (min-width: 960px) { .page { --gut: 40px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .coat-side { position: sticky; top: 0; height: 100dvh; padding-top: 14px; } .coat-side > * { max-width: none; } .coat-side .page-top { padding-left: 30px !important; } .next-up { margin-top: 26px; } .next-up .poster { width: 150px; } .next-up b { font-size: 60px; } .page .lead { font-size: 22px; } .coat-list { width: 100%; max-width: none; border-left: 6px solid var(--ink); } .tickets { margin-top: 0; } .tickets li:first-child { border-top: 0; } }
+@media (min-width: 960px) { .page { --gut: 40px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .coat-side { position: sticky; top: 0; height: 100dvh; padding-top: 14px; } .coat-side > * { max-width: none; } .coat-side .page-top { padding-left: 30px !important; } .next-up { margin-top: 26px; } .next-up { gap: 26px; margin-bottom: 40px !important; } .next-up .poster { width: min(260px, 26dvh); } .next-up b { font-size: 76px; } .page .lead { font-size: 22px; } .coat-list { width: 100%; max-width: none; border-left: 6px solid var(--ink); } .tickets { margin-top: 0; } .tickets li:first-child { border-top: 0; } }
 .dock .btn:disabled { opacity: 1; background: var(--ink); color: var(--sheet); }
 
 /* A full table still has to fit. */
@@ -181,7 +181,7 @@
 /* Short phones give up size, not words. */
 @media (max-height: 700px) {
   .top { height: 50px; padding-top: 0; } .bill { gap: 10px; padding-bottom: 12px; } .actions .btn { min-height: 72px; font-size: 27px; } .actions .three .btn { min-height: 64px; }
-  .who b { --most: 32px; } .bill:has(.calls, .chips, .orders) > .title { --max: 56px !important; } .bill.ship { padding-bottom: 0; } .board button { font-size: 27px; padding: 6px 8px 5px 10px; } .board .sym { height: 56px; right: 5px; top: 42%; } .board small { left: 4px; top: 4px; right: 4px; } .board small i { font-size: 16px; padding: 2px 5px; white-space: nowrap; } .calls li { min-height: 58px; padding: 3px 0; } .pays li { min-height: 62px; padding-block: 6px; } .pays strong { font-size: 34px; } .berths li { min-height: 54px; font-size: 28px; } .berths b { font-size: 48px; } .berths .die { width: 40px; } .orders button { min-height: 72px; font-size: 24px; } .chips button { min-height: 52px; font-size: 24px; } .turned { grid-template-columns: 96px minmax(0, 1fr); } .face-up { width: 96px; } .sides { font-size: 24px; } .sides b { font-size: 54px; } .limits label { min-height: 48px; }
+  .who b { --most: 32px; } .bill:has(.calls, .chips, .orders) > .title { --max: 56px !important; } .bill.ship { padding-bottom: 0; } .board button { font-size: 27px; padding: 6px 8px 5px 10px; } .board .sym { height: 56px; right: 5px; top: 42%; } .board small { left: 4px; top: 4px; right: 4px; } .board small i { font-size: 16px; padding: 5px 5px 2px; white-space: nowrap; } .calls li { min-height: 58px; padding: 3px 0; } .pays li { min-height: 62px; padding-block: 6px; } .pays strong { font-size: 34px; } .berths li { min-height: 54px; font-size: 28px; } .berths b { font-size: 48px; } .berths .die { width: 40px; } .orders button { min-height: 72px; font-size: 24px; } .chips button { min-height: 52px; font-size: 24px; } .turned { grid-template-columns: 96px minmax(0, 1fr); } .face-up { width: 96px; } .sides { font-size: 24px; } .sides b { font-size: 54px; } .limits label { min-height: 48px; }
 }
 /* Phone on its side: the sheet on the left, the slabs on the right. */
 @media (orientation: landscape) and (max-height: 520px) {
