@@ -141,7 +141,7 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 
 ## 7. Âm thanh
 
-- Tắt sẵn, và tắt thì không mất gì: tiếng nào cũng đi kèm thứ đã hiện trên màn hình. Nút loa luôn nằm ở hàng trên cùng của màn chơi, bấm một cái là có cả tiếng động lẫn nhạc, bấm nữa là im hết. Ai đã chọn riêng một thứ ở bảng Bàn thì nút loa chỉ bật lại đúng thứ đó.
+- Tắt sẵn, và tắt thì không mất gì: tiếng nào cũng đi kèm thứ đã hiện trên màn hình. Nút loa luôn nằm ở hàng trên cùng của màn chơi, bấm một cái là có cả tiếng động lẫn nhạc, bấm nữa là im hết. Ai đã chọn riêng một thứ ở bảng Luật & bàn thì nút loa chỉ bật lại đúng thứ đó.
 - Dùng tiếng của đồ thật trên bàn: giấy, bài, xí ngầu, ly, chai, chuông. Không dùng tiếng máy điện tử, tiếng thắng cược hay tiếng reo.
 - "Uống rồi" và "Bỏ qua" kêu giống hệt nhau. Có test giữ luật này.
 - Màn chỉ một người xem không được kêu khác đi theo bài hay vai họ cầm, và không rung. Ban đêm ở Ma Sói, quản trò chỉ ai cũng không có tiếng.

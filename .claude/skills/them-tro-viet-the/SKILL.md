@@ -72,7 +72,16 @@ Trò mới cần: bài thử máy chơi trong `tests/engine.test.ts` (ai uống,
 
 Sau đó tự chơi hết một vòng ở 360px với năm tên dài kiểu "Nguyễn Hoàng Bảo Quyên", chụp từng màn rồi nhìn từng tấm.
 
-Xong khi: mọi lệnh qua, và từng màn đã được nhìn ở 360px và 1280px.
+Cuối cùng cho một agent chưa đọc code chơi thử trên trang đã build, đóng vai cả bàn, chỉ được dựa vào chữ trên màn. Ở mỗi màn nó trả lời: ai làm gì, bấm gì, ai uống, vì sao. Tự kiểm từng chỗ nó báo rồi mới sửa. Lần thử 46 trò ngày 24/12/2026 vấp nhiều nhất ở mấy chỗ này:
+
+- Tên to nhất trên màn phải là người làm tiếp, kể cả ngay sau khi người trước vừa xong lượt.
+- Kết quả đứng cạnh thứ nó được so với. "2, sai" không ai hiểu, "2, sai, hai lá đầu là 8 và A" thì hiểu.
+- Chưa ai phải uống thì đừng hiện "Ai uống?".
+- Phải chọn rồi mới đi tiếp được thì khóa nút chính tới khi chọn xong.
+- Máy tự làm gì giúp cả bàn thì nói ra.
+- Chữ rút gọn từ trang luật ("trong hay ngoài") phải giải thích lại ngay trên màn.
+
+Xong khi: mọi lệnh qua, từng màn đã được nhìn ở 360px và 1280px, và người chơi thử không bị kẹt ở màn nào.
 
 ## 8. Đưa chủ dự án xem
 
