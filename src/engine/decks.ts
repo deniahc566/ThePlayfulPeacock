@@ -1,7 +1,7 @@
 import type { Card, LimitTag, Prompt, Suit } from './types';
 import type { Rng } from './rng';
 
-const SUITS: Suit[] = ['spade', 'heart', 'diamond', 'club'];
+export const SUITS: Suit[] = ['spade', 'heart', 'diamond', 'club'];
 export const freshDeck = (rng: Rng): Card[] =>
   rng.shuffle(SUITS.flatMap((suit) => Array.from({ length: 13 }, (_, i) => ({ rank: i + 1, suit }))));
 

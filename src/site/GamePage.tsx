@@ -1,4 +1,4 @@
-import { CHECKED, everything, type GameInfo } from '../data';
+import { CHECKED, everything, onPhone, type GameInfo } from '../data';
 import type { Lang } from '../engine/types';
 import { site, summary } from '../i18n/site';
 import { paperOf } from '../posters/ink';
@@ -19,7 +19,7 @@ const alike = (g: GameInfo): GameInfo[] => {
 /** The poster, and beside it the same rule in words, on the same paper. No script needed to read it. */
 export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
   const s = site[lang];
-  const phone = g.kit === 'phone';
+  const phone = onPhone(g);
   return (
     <Frame lang={lang} path={['games', g.slug]} class="game-page" paper={paperOf(g.slug)}>
       <div class="spread">
@@ -43,7 +43,7 @@ export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
           {g.table && <section><h2>{s.tableH}</h2><dl class="ranks">{g.table.map((r) => <div key={r.on}><dt>{r.on}</dt><dd>{r[lang]}</dd></div>)}</dl></section>}
           <section>
             <h2>{s.rulesH(g.name[lang])}</h2>
-            <ul class="law">{g.rules.map((x, i) => <li key={i}>{x[lang]}</li>)}{!phone && <li>{s.sixAnHour}</li>}</ul>
+            <ul class="law">{g.rules.map((x, i) => <li key={i}>{x[lang]}</li>)}{g.kit !== 'phone' && <li>{phone ? s.sixReal : s.sixAnHour}</li>}</ul>
           </section>
           {g.variants && <section><h2>{s.differs}</h2><ul class="law">{g.variants.map((x, i) => <li key={i}>{x[lang]}</li>)}</ul></section>}
           {g.changed && <section><h2>{s.changed}</h2><p>{g.changed[lang]}</p></section>}

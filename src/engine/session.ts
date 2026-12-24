@@ -6,13 +6,16 @@ import * as boss from './boss';
 import * as bottle from './bottle';
 import * as closing from './closing';
 import * as dealer from './dealer';
+import * as horse from './horse';
 import * as informant from './informant';
+import * as kings from './kings';
 import * as loaded from './loaded';
 import * as paranoia from './paranoia';
 import * as redblack from './redblack';
 import * as ship from './ship';
 import * as split from './split';
 import * as tap from './tap';
+import * as threeman from './threeman';
 import * as truth from './truth';
 import * as wheel from './wheel';
 import { settle, waterDue } from './house';
@@ -21,7 +24,8 @@ import type { Ctx, GameId, Outcome, Payment } from './types';
 export type GameState =
   | redblack.RedBlack | dealer.Dealer | ship.Ship | closing.Closing | truth.Truth | wheel.Wheel
   | tap.Tap | split.Split | baucua.BauCua | bomb.Bomb | informant.Informant
-  | paranoia.Paranoia | bottle.Bottle | ballot.Ballot | boss.Boss | loaded.Loaded;
+  | paranoia.Paranoia | bottle.Bottle | ballot.Ballot | boss.Boss | loaded.Loaded
+  | horse.Horse | threeman.ThreeMan | kings.Kings;
 
 /** Everything undo can take back. Players and settings live outside it. */
 export interface Round {
@@ -36,6 +40,9 @@ export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: P
     'red-or-black': () => redblack.init(ctx, seed),
     'house-dealer': () => dealer.init(ctx, seed, decks.dealer),
     'ship-captain-crew': () => ship.init(ctx, seed),
+    'horse-race': () => horse.init(ctx, seed),
+    'three-man': () => threeman.init(ctx, seed),
+    'kings-cup': () => kings.init(ctx, seed),
     'closing-time': () => closing.init(ctx, seed, decks.topics),
     'truth-or-drink': () => truth.init(ctx, seed, decks.questions),
     'wheel-of-vice': () => wheel.init(ctx, seed),
@@ -72,7 +79,10 @@ export type Move =
   | bottle.BottleMove
   | ballot.BallotMove
   | boss.BossMove
-  | loaded.LoadedMove;
+  | loaded.LoadedMove
+  | horse.HorseMove
+  | threeman.ThreeManMove
+  | kings.KingsMove;
 
 const tapDeck = (id: tap.Tap['id']) => ({ 'most-likely-to': decks.likely, 'never-have-i-ever': decks.never, 'never-after-dark': decks.neverDark })[id];
 
@@ -81,6 +91,9 @@ function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
     case 'red-or-black': return redblack.move(g, m as redblack.RedBlackMove, ctx);
     case 'house-dealer': return dealer.move(g, m as dealer.DealerMove, ctx, decks.dealer);
     case 'ship-captain-crew': return ship.move(g, m as ship.ShipMove, ctx);
+    case 'horse-race': return horse.move(g, m as horse.HorseMove, ctx);
+    case 'three-man': return threeman.move(g, m as threeman.ThreeManMove, ctx);
+    case 'kings-cup': return kings.move(g, m as kings.KingsMove, ctx);
     case 'closing-time': return closing.move(g, m as closing.ClosingMove, ctx, decks.topics);
     case 'truth-or-drink': return truth.move(g, m as truth.TruthMove, ctx, decks.questions);
     case 'wheel-of-vice': return wheel.move(g, m as wheel.WheelMove, ctx, decks.wheel);
@@ -101,11 +114,11 @@ function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
 }
 
 /**
- * Moves that undo may not cross: a clock that ran out, or a secret somebody has already seen.
+ * Moves that undo may not cross: a clock that ran out, a race that is off, or a secret somebody has already seen.
  * Taking one of those back would hand the next person a card that wasn't theirs.
  */
 export function sealed(r: Round, m: Move): boolean {
-  if (['close', 'seen', 'name', 'ballot', 'order', 'accuse'].includes(m.type)) return true;
+  if (['close', 'seen', 'name', 'ballot', 'order', 'accuse', 'run', 'step'].includes(m.type)) return true;
   const g = r.game;
   const secret = (g.id === 'paranoia' && g.phase === 'read') || (g.id === 'the-informant' && g.phase === 'deal') || (g.id === 'secret-ballot' && g.phase === 'vote');
   return m.type === 'skip' && secret;
@@ -115,7 +128,7 @@ export function play(r: Round, m: Move, ctx: Ctx, now: number): Round {
   const o = step(r.game, m, ctx);
   if (o.state === r.game) return r;
   const ledger = o.paid?.length ? settle(o.paid, ctx.players, r.ledger, now) : r.ledger;
-  const ended = o.state.id === 'house-dealer' && o.state.phase === 'end';
+  const ended = 'phase' in o.state && o.state.phase === 'end';
   const water = !!o.between && !ended && waterDue(ctx.players, ledger, r.waterAt, now);
   return { ...r, game: o.state, ledger, water };
 }
@@ -129,6 +142,9 @@ export function reseat(r: Round, ctx: Ctx): Round {
     case 'red-or-black': return { ...r, game: redblack.reseat(g, ctx) };
     case 'house-dealer': return { ...r, game: dealer.reseat(g, ctx) };
     case 'ship-captain-crew': return { ...r, game: ship.reseat(g, ctx) };
+    case 'horse-race': return { ...r, game: horse.reseat(g, ctx) };
+    case 'three-man': return { ...r, game: threeman.reseat(g, ctx) };
+    case 'kings-cup': return { ...r, game: kings.reseat(g, ctx) };
     case 'closing-time': return { ...r, game: closing.reseat(g, ctx) };
     case 'truth-or-drink': return { ...r, game: truth.reseat(g, ctx) };
     case 'wheel-of-vice': return { ...r, game: wheel.reseat(g, ctx) };

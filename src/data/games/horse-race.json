@@ -21,7 +21,7 @@
   "spice": 2,
   "drinkLevel": 1,
   "alcoholFree": true,
-  "play": "rules-only",
+  "play": "one-phone",
   "steps": [
     {
       "en": "Line up the four aces. Lay seven cards beside them as the track.",

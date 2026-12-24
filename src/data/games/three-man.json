@@ -25,7 +25,7 @@
   "spice": 2,
   "drinkLevel": 2,
   "alcoholFree": true,
-  "play": "rules-only",
+  "play": "one-phone",
   "steps": [
     {
       "en": "Take turns rolling one die. The first 3 makes you Three Man.",

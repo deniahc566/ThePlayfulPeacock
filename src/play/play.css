@@ -17,7 +17,7 @@
 /* The name stays at the top, the controls stay by the thumb, and what matters now sits between them. */
 .bill:not(.ship, .wheel, .bomb):not(:has(> .who, > .board))::before { content: ''; margin-top: auto; }
 .bill:not(.ship, .wheel, .bomb):not(:has(> .board)) > .who { margin-bottom: auto; }
-.bill:not(.ship, .wheel, .bomb):not(:has(> .ask, > .pays, > .calls, > .chips, > .orders, > .board, > .standing, > .scores))::after { content: ''; margin-bottom: auto; }
+.bill:not(.ship, .wheel, .bomb):not(:has(> .ask, > .pays, > .calls, > .chips, > .orders, > .board, > .standing, > .scores, > .lanes))::after { content: ''; margin-bottom: auto; }
 
 /* ---------- Words ---------- */
 .key { color: var(--key); }
@@ -92,6 +92,20 @@
 .board button:active:not(:disabled) { transform: scale(.98); }
 .beasts { display: grid; grid-template-columns: repeat(3, 84px); gap: 8px; } .beasts span { aspect-ratio: 1; display: grid; place-items: center; } .beasts .sym { width: 72%; height: auto; }
 
+/* Horse race: four suits to back, then four bars and a finishing line */
+.board[data-suits] button { background: var(--night); color: var(--sage); } .board[data-suits] [data-suit='heart'], .board[data-suits] [data-suit='diamond'] { background: var(--red); color: var(--bright); } .board[data-suits] .suit { position: absolute; right: 10px; top: 50%; translate: 0 -50%; height: min(56%, 72px); width: auto; }
+.lanes { margin-block: auto; display: grid; gap: 8px; }
+.lanes li { position: relative; height: 56px; border-bottom: 2px solid var(--ink); background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 9 - 2px), color-mix(in srgb, var(--ink) 30%, transparent) calc(100% / 9 - 2px) calc(100% / 9)); }
+.lanes li::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 12px; background: repeating-conic-gradient(var(--night) 0 25%, var(--sheet) 0 50%) 0 0 / 12px 12px; }
+.lanes span { position: absolute; z-index: 1; inset: 0 auto 6px 0; min-width: 42px; padding-right: 7px; display: flex; align-items: center; justify-content: flex-end; background: var(--night); color: var(--sage); transition: width .3s var(--out); } .lanes .suit { width: 28px; }
+.lanes [data-suit='heart'] span, .lanes [data-suit='diamond'] span { background: var(--red); color: var(--bright); }
+.backs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; font-weight: 500; font-size: 16px; line-height: 1.35; } .backs li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; } .backs .suit { width: 18px; margin-top: 2px; } .backs [data-suit='heart'], .backs [data-suit='diamond'] { color: var(--red); }
+.turned.low { grid-template-columns: 64px minmax(0, 1fr); } .turned.low + .prompt { font-size: var(--say-s); line-height: 1.3; }
+/* Kings Cup: the ring of cards, and nothing in the middle */
+.circle { width: min(100%, 100dvh - 420px, 300px); min-width: 190px; height: auto; margin-inline: auto; } .circle.small { width: clamp(104px, 100dvh - 560px, 260px); min-width: 0; } .circle text { font: 900 110px/1 var(--big); fill: var(--ink); }
+.dice { display: flex; align-items: center; gap: 12px; } .dice .die { width: 84px; } .dice .big { font-size: 34px; }
+.hatted { padding: 8px 14px; background: var(--night); color: var(--amber); font-weight: 600; font-size: 16px; }
+
 /* Number bomb: the two ends squeeze in on the number in the middle */
 .squeeze { margin: auto calc(var(--gut) * -1); display: grid; } .squeeze > b { padding: 6px var(--gut); font: 900 52px/1 var(--big); color: var(--teal); } .squeeze > b:last-child { text-align: right; }
 .dial { display: grid; grid-template-columns: 76px minmax(0, 1fr) 76px; align-items: center; background: var(--teal); color: var(--bright); text-align: center; }
@@ -161,7 +175,7 @@
 /* Short phones */
 @media (max-height: 700px) {
   :root { --say-l: 34px; --say-m: 29px; --say-s: 25px; --hero: 34px; --title: 25px; --result: 60px; --btn: 52px; --btn-play: 58px; }
-  .top { height: 48px; } .bill { gap: 10px; padding-block: 8px 6px; } .actions { padding-top: 6px; } .calls li { padding: 3px 0; min-height: 54px; } .pays li { min-height: 46px; } .berths li { min-height: 48px; } .orders button { min-height: 56px; font-size: 19px; } .turned { grid-template-columns: 78px minmax(0, 1fr); } .board { grid-auto-rows: minmax(76px, 1fr); } .dial output { font-size: 68px; } .squeeze > b { font-size: 36px; } .blast, .side-big { font-size: 92px; }
+  .top { height: 48px; } .bill { gap: 10px; padding-block: 8px 6px; } .actions { padding-top: 6px; } .calls li { padding: 3px 0; min-height: 54px; } .pays li { min-height: 46px; } .berths li { min-height: 48px; } .orders button { min-height: 56px; font-size: 19px; } .turned { grid-template-columns: 78px minmax(0, 1fr); } .turned.low { grid-template-columns: 52px minmax(0, 1fr); } .lanes li { height: 46px; } .dice .die { width: 64px; } .board { grid-auto-rows: minmax(76px, 1fr); } .dial output { font-size: 68px; } .squeeze > b { font-size: 36px; } .blast, .side-big { font-size: 92px; }
 }
 /* A full table on a phone: the question shrinks a step to leave room for the names. */
 @media (max-width: 959px) and (max-height: 860px) {

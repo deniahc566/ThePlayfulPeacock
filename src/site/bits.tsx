@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import type { GameInfo } from '../data';
+import { onPhone, type GameInfo } from '../data';
 import type { Lang } from '../engine/types';
 import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
@@ -31,7 +31,7 @@ export function Hung({ g, lang, line, hook = line, as: Tag = 'b' }: { g: GameInf
         <Tag class="big">{g.name[lang]}</Tag>
         {hook && <span class="hook">{g.hook[lang]}</span>}
         <span class="when">{people(g)} {t.players}, {g.minutes} {t.min}</span>
-        {line && <span class="when">{g.kit === 'phone' ? site[lang].phone : site[lang].kit[g.kit]}</span>}
+        {line && <span class="when">{g.kit === 'phone' ? site[lang].phone : onPhone(g) ? site[lang].phoneOr[g.kit] : site[lang].kit[g.kit]}</span>}
       </span>
     </a>
   );

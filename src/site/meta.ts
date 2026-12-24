@@ -1,4 +1,4 @@
-import { everything, type GameInfo } from '../data';
+import { everything, onPhone, type GameInfo } from '../data';
 import type { Lang } from '../engine/types';
 import { site, summary } from '../i18n/site';
 import { playUrl, url } from './nav';
@@ -42,7 +42,7 @@ export const gameLd = (g: GameInfo, lang: Lang, abs: Abs): Ld =>
       numberOfPlayers: { '@type': 'QuantitativeValue', minValue: g.minPlayers, maxValue: g.maxPlayers }, timeRequired: `PT${g.minutes}M`,
       ...(g.props.length ? { gameItem: g.props.map((p) => ({ '@type': 'Thing', name: p[lang] })) } : {}),
       image: abs(shareImage(lang, g.slug)), citation: g.sources, publisher: { '@id': abs('/#house') },
-      ...(g.kit === 'phone' ? { potentialAction: { '@type': 'PlayAction', target: abs(playUrl(lang, g.slug)) } } : {}),
+      ...(onPhone(g) ? { potentialAction: { '@type': 'PlayAction', target: abs(playUrl(lang, g.slug)) } } : {}),
     },
     house(abs),
     crumbs(abs, [[site[lang].home, url(lang)], [site[lang].games, url(lang, 'games')], [g.name[lang], url(lang, 'games', g.slug)]]),

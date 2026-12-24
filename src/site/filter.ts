@@ -1,4 +1,4 @@
-import type { GameInfo, Kit, Room } from '../data';
+import { onPhone, type GameInfo, type Kit, type Room } from '../data';
 import type { Lang } from '../engine/types';
 
 export interface Filters {
@@ -79,7 +79,7 @@ const haystack = (g: GameInfo): Word[] => {
 
 export function matches(g: GameInfo, f: Filters): boolean {
   if (f.n && (f.n < g.minPlayers || f.n > g.maxPlayers)) return false;
-  if (f.kit.length && !f.kit.includes(g.kit)) return false;
+  if (f.kit.length && !f.kit.includes(g.kit) && !(f.kit.includes('phone') && onPhone(g))) return false;
   if (f.t && g.minutes > f.t) return false;
   if (f.lv.length && !f.lv.includes(g.spice)) return false;
   if (f.light && g.drinkLevel > 1) return false;
@@ -96,7 +96,7 @@ export function search(all: GameInfo[], f: Filters, lang: Lang): GameInfo[] {
   const named = (g: GameInfo) => (q && [g.name.en, g.name.vi, ...g.aka].some((x) => plain(x).startsWith(q)) ? 0 : 1);
   return all
     .filter((g) => matches(g, f))
-    .sort((a, b) => named(a) - named(b) || Number(b.kit === 'phone') - Number(a.kit === 'phone') || a.spice - b.spice || a.name[lang].localeCompare(b.name[lang], lang));
+    .sort((a, b) => named(a) - named(b) || Number(onPhone(b)) - Number(onPhone(a)) || a.spice - b.spice || a.name[lang].localeCompare(b.name[lang], lang));
 }
 
 /** Each filter in use, with the list you'd get by dropping it. */

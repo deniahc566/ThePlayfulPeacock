@@ -54,6 +54,7 @@ export const Who = ({ name, does }: { name: string; does?: string }) => <p class
 
 export const RANK = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 const SUITS: Record<Suit, string> = { heart: SYMBOL.suit.h, diamond: SYMBOL.suit.d, spade: SYMBOL.suit.s, club: SYMBOL.suit.c };
+export const SuitMark = ({ suit }: { suit: Suit }) => <svg class="suit" data-suit={suit} viewBox="0 0 24 24" aria-hidden="true"><path d={SUITS[suit]} fill="currentColor" /></svg>;
 /** The card that was turned, big enough to read across a table. */
 export const CardFace = ({ card }: { card: PlayingCard }) => (
   <svg class="face-up" viewBox="0 0 150 210" data-suit={card.suit} aria-hidden="true">
@@ -70,6 +71,17 @@ export function Btn(props: { kind?: 'main' | 'plain'; onClick: () => void; child
     </button>
   );
 }
+
+/** Nobody owes: one button. Somebody does: skipping is as big as paying. */
+export const Settle = ({ due, t, send, next = t.nextRound }: { due: boolean; t: UI; send: (m: { type: 'settle' } | { type: 'skip' }) => void; next?: string }) =>
+  due ? (
+    <>
+      <Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn>
+      <Btn kind="main" onClick={() => send({ type: 'settle' })}>{t.took}</Btn>
+    </>
+  ) : (
+    <Btn kind="main" onClick={() => send({ type: 'settle' })}>{next}</Btn>
+  );
 
 export const nameOf = (players: Player[], id?: string) => players.find((p) => p.id === id)?.name ?? '';
 
