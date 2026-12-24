@@ -1,12 +1,18 @@
 import { SYMBOLS, picking, type BauCua } from '../../engine/baucua';
 import { present } from '../../engine/house';
-import { Btn, Card, PayList, nameOf } from '../parts';
-import { Symbol } from './symbols';
+import { SYMBOL } from '../../posters/symbols';
+import { Title } from '../../posters/type';
+import { Bill, Btn, PayList, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
+
+type Beast = (typeof SYMBOLS)[number];
+const Beast = ({ s }: { s: Beast }) => (
+  <svg class="sym" viewBox="-4 -4 108 108" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{SYMBOL.beast[s].map((d) => <path key={d} d={d} />)}</svg>
+);
 
 export function bauCuaView({ s, ctx, ledger, t, send }: ViewProps<BauCua>): View {
   const who = picking(s, ctx);
-  const on = (sym: (typeof SYMBOLS)[number]) => present(ctx.players).filter((p) => s.picks[p.id] === sym);
+  const on = (sym: Beast) => present(ctx.players).filter((p) => s.picks[p.id] === sym);
 
   if (s.phase === 'result') {
     const picked = Object.values(s.picks).some(Boolean);
@@ -14,12 +20,12 @@ export function bauCuaView({ s, ctx, ledger, t, send }: ViewProps<BauCua>): View
     return {
       say: `${s.dice!.map((d) => t.sym[d]).join(', ')}. ${line}`,
       body: (
-        <Card class="dealt">
-          <h1 class="title">{s.dice!.map((d) => t.sym[d]).join(', ')}</h1>
-          <div class="felt"><div class="loose three-dice">{s.dice!.map((d, i) => <span key={i} class="symdie" data-tumble style={{ '--i': i }}><Symbol s={d} size={44} /></span>)}</div></div>
+        <Bill key="result">
+          <Title class="title">{s.dice!.map((d) => t.sym[d]).join(', ')}</Title>
+          <div class="beasts">{s.dice!.map((d, i) => <span key={i} data-beast={d} style={{ '--i': i }}><Beast s={d} /></span>)}</div>
           <p class="line">{line}</p>
           {s.payers.length ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{t.nobody}</p>}
-        </Card>
+        </Bill>
       ),
       actions: s.payers.length ? (
         <>
@@ -35,21 +41,20 @@ export function bauCuaView({ s, ctx, ledger, t, send }: ViewProps<BauCua>): View
   const title = who ? t.pickFor(nameOf(ctx.players, who)) : t.allIn;
   return {
     say: title,
-    lit: who ?? s.turn,
     body: (
-      <Card>
-        <p class="who"><b>{nameOf(ctx.players, s.turn)}</b> <span>{t.bowl}</span></p>
-        <h1 class="prompt">{title}</h1>
+      <Bill>
+        <Who name={nameOf(ctx.players, s.turn)} does={t.bowl} />
+        <Title class="prompt title">{title}</Title>
         <div class="board">
           {SYMBOLS.map((sym) => (
-            <button key={sym} type="button" disabled={!who} onClick={() => send({ type: 'pick', symbol: sym })}>
-              <Symbol s={sym} />
+            <button key={sym} type="button" data-beast={sym} disabled={!who} onClick={() => send({ type: 'pick', symbol: sym })}>
+              <Beast s={sym} />
               <span>{t.sym[sym]}</span>
-              <small>{on(sym).map((p) => p.name).join(', ')}</small>
+              <small>{on(sym).map((p) => <i key={p.id}>{p.name}</i>)}</small>
             </button>
           ))}
         </div>
-      </Card>
+      </Bill>
     ),
     actions: who ? (
       <Btn onClick={() => send({ type: 'pass-pick' })}>{t.sitThis}</Btn>

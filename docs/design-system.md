@@ -1,0 +1,117 @@
+# Design system: Tường áp phích
+
+Hướng đã chốt ngày 24/12/2026. Mỗi trò là một tờ áp phích, và hình trên tờ đó chính là luật chơi: khoảng số khép dần quanh quả bom, câu nói dối bị in ngược, ba lối ra to bằng nhau. Đèn neon của con công chiếu xuống bức tường đó.
+
+Hệ này nằm trong code, không có file thiết kế riêng. Sửa ở đúng một chỗ:
+
+| Phần | File |
+|---|---|
+| Màu, chữ, nút, bảng trượt | `src/styles/base.css` |
+| Mỗi trò in trên giấy nào | `src/posters/ink.ts` |
+| 39 áp phích | `src/posters/art.tsx` |
+| Cách xếp chữ khít khổ | `src/posters/type.tsx` |
+| Màn chơi | `src/play/play.css`, `src/play/parts.tsx` |
+| Các trang | `src/site/site.css`, `src/site/bits.tsx` |
+| Cửa xác nhận tuổi | `src/door/door.css` |
+
+## 1. Mực và giấy
+
+Mỗi bề mặt là một tờ giấy, chọn bằng `data-paper`. Tờ giấy quyết định luôn mực chữ, mực nhấn, nút chính và nút phụ. Không gán màu lẻ cho từng nút.
+
+| Giấy | Nền | Chữ | Nhấn | Nút chính | Nút phụ |
+|---|---|---|---|---|---|
+| `amber` | #EBA237 | #1B1420 | #1B1420 | son | đêm |
+| `cream` | #EBE0C9 | #1B1420 | #C43520 | son | đêm |
+| `sage` | #A9C9BB | #1B1420 | #0B635F | son | đêm |
+| `rose` | #E6AB98 | #2E1026 | #4A1D3C | son | mận |
+| `teal` | #0B635F | #FBF0DA | #EBA237 | hổ phách | đêm |
+| `red` | #C43520 | #FBF0DA | #1B1420 | kem | đêm |
+| `plum` | #4A1D3C | #F6E4D8 | #E6AB98 | kem | hồng |
+| `night` | #1B1420 | #EBE0C9 | #EBA237 | hổ phách | kem |
+| `street` | #17111B | #EBE0C9 | #EBA237 | son | kem |
+
+- Chữ để đọc luôn dùng mực `--ink` của tờ giấy, đạt tương phản 4,5:1 trở lên. Mực nhấn `--key` chỉ dành cho chữ đậm từ 19px.
+- Mỗi trò giữ một loại giấy ở mọi nơi: áp phích, trang luật, màn chơi, ảnh chia sẻ.
+- Màu trong ly không đổi: hổ phách là có uống, xanh cổ vịt là không cồn, xanh lá nhạt là nước lọc. Trên giấy trùng màu thì đổi sang đêm hoặc kem.
+- Giấy có hạt mịn (`--grain`), mực trên áp phích có chỗ mòn (`wear.webp`). Chữ để đọc thì không bao giờ bị mòn.
+
+## 2. Chữ
+
+| Font | Dùng cho |
+|---|---|
+| Big Shoulders Display 900 / 800 | Tên người, tên trò, tiêu đề, nút, câu hỏi khi chơi |
+| Be Vietnam Pro 400 / 500 / 600 | Mọi thứ để đọc: luật, giải thích, nhãn nhập |
+| Alfa Slab One | Chữ trên áp phích Hai thật một giả |
+| Chonburi | Chỉ tên The Playful Peacock |
+
+Mọi cỡ chữ và cỡ nút lấy từ một thang duy nhất ở đầu `src/styles/base.css`. Chỉ áp phích mới được tự đặt cỡ.
+
+| Tên | Điện thoại | Máy tính | Dùng cho |
+|---|---|---|---|
+| `--hero` | 38 | 60 | Tiêu đề trang, mỗi trang một lần. Trang chủ và trang luật dùng nhỏ hơn một nấc |
+| `--title` | 28 | 40 | Tiêu đề phần, tên người tới lượt |
+| `--sub` | 21 | 25 | Tiêu đề nhỏ |
+| `--say-l / m / s` | 40 / 35 / 30 | 52 / 44 / 36 | Câu cả bàn cần đọc khi chơi, câu dài thì chữ nhỏ hơn |
+| `--result` | 76 | 116 | Một chữ kết quả: TÀI, ĐỎ, SẤP. Mỗi màn nhiều nhất một chữ |
+| `--label` | 19 | 20 | Chữ trên nút |
+| `--text` | 17 | 18 | Chữ để đọc |
+| `--small` | 16 | 16 | Số người, thời gian, nguồn. Đây là cỡ nhỏ nhất, trừ dòng chân áp phích |
+
+- Tiêu đề dùng `<Title size="hero | title | sub | result">`. Câu đọc khi chơi dùng `<Say>`.
+- Mỗi màn chỉ một thứ lớn. Đang chơi thì đó là câu hỏi hoặc kết quả, còn tên, nút và chú thích đều lùi lại.
+- Không kéo chữ cho đầy bề ngang màn hình. Muốn mạnh thì dùng màu giấy và nét đậm, không dùng cỡ.
+- Dùng dấu cách không ngắt khi hai chữ phải đi cùng nhau, ví dụ "bàn nhậu".
+- In hoa bằng CSS, dữ liệu vẫn viết thường. Tiêu đề tiếng Việt in hoa cần giãn dòng 1,2 để dấu hai tầng không chạm dòng trên. Chỗ nào cắt tên dài thì chừa thêm khoảng phía trên, nếu không dấu của Ấ, Ộ sẽ bị cắt theo.
+- Câu dài để đọc không in hoa và không dùng Big Shoulders.
+
+Câu đọc khi chơi giãn dòng 1,2 đến 1,3, câu càng dài càng rộng.
+
+### Vì sao là những con số này
+
+Bản đầu của hướng này kéo tiêu đề cho đầy màn hình, có chỗ 190px, nút cao 88px. Chủ dự án thấy chữ và nút nuốt hết màn hình, nên thang trên được chỉnh theo các nguồn sau (đọc ngày 24/12/2026):
+
+- Cỡ lớn nhất mặc định của Material 3 là 57, của iOS là 34, và 60 ở mức phóng to trợ năng cao nhất. Tiêu đề phần của Material, Apple và GOV.UK đều nằm trong khoảng 20 đến 32 trên điện thoại. [Material 3](https://developer.android.com/develop/ui/compose/designsystems/material3), [Apple](https://developer.apple.com/design/human-interface-guidelines/typography), [GOV.UK](https://design-system.service.gov.uk/get-started/new-type-scale/)
+- GOV.UK giữ chữ nhỏ nhất ở 16 trên mọi màn hình.
+- Thử nghiệm bấm bằng ngón cái cho thấy lỗi ngừng giảm ở nút cao khoảng 58 đến 60px, và khoảng 70px là cỡ lớn nhất còn đáng làm. Đây là một nghiên cứu năm 2006 với 20 người tỉnh táo, nên nút khi chơi không xuống dưới 58px. [Parhi, Karlson, Bederson](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/parhi-mobileHCI06.pdf)
+- IBM Carbon dùng bộ chữ nhỏ, cỡ cố định cho chỗ người ta thao tác, và chỉ cho chữ lớn ở trang mở đầu. [Carbon](https://carbondesignsystem.com/elements/typography/style-strategies/)
+
+Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng tối, hay về dấu tiếng Việt chồng tầng. Cỡ câu hỏi khi chơi là phán đoán, cần thử trên bàn thật.
+
+## 3. Hình khối
+
+- Không bo góc, không đổ bóng, không viền mảnh trang trí. Ngăn cách bằng nét 2 đến 3px hoặc bằng đổi màu giấy.
+- Hình tròn chỉ có khi chính vật đó tròn: mặt chai xoay, bánh xe, quả bom.
+- Biểu tượng tự vẽ, một nét dày, nằm ở `src/posters/symbols.ts`. Không dùng bộ biểu tượng có sẵn, không dùng emoji.
+
+## 4. Nút và ô bấm
+
+- Nút trên các trang cao 56px. Nút khi chơi cao 60px, trên máy thấp 58px. Nút nằm trong lề trang, cách nhau 8px.
+- Nút chính đổ màu, nút còn lại chỉ có viền. "Bỏ qua" luôn to bằng nút chính. Có ba lối ra thì ba nút nằm cạnh nhau, rộng bằng nhau.
+- Hàng nút dưới cùng của màn chơi không quá một phần mười chiều cao màn hình.
+- Ô chọn: viền 2px, chọn rồi thì đổ đầy mực. Không chỉ dựa vào màu, luôn có `aria-pressed` hoặc nút radio thật.
+- Vùng bấm nhỏ nhất 48px.
+
+## 5. Bố cục
+
+- Màn chơi trên điện thoại: tên người tới lượt ở trên, câu chính ở giữa, tên để chạm và nút ở dưới, trong tầm ngón cái.
+- Trang luật trên điện thoại: áp phích thu nhỏ cạnh tên trò, để số người, nút chơi và các bước nằm ngay màn đầu.
+- Máy tính: nội dung nằm trong 1200px, cột chữ không quá 640px. Áp phích treo bên trái, việc cần làm bên phải, cùng một loại giấy.
+- Danh mục: áp phích xếp lưới đều. Dưới mỗi tờ luôn có tên, câu tóm tắt, số người, thời gian. Hình gợi luật, chữ nói chắc.
+- Bảng hiệu neon chỉ là cảnh. Trên máy tính, chữ của trang nằm ở phần tường tối bên trái, không đè lên đèn.
+
+## 6. Chuyển động
+
+- Tờ mới đóng xuống như con dấu: 0,18 giây, từ 103,5% về 100%. Không trượt, không mờ dần từ dưới lên.
+- Cửa xác nhận tuổi: tờ áp phích bị giật khỏi tường.
+- Xí ngầu, bánh xe, chai xoay có chuyển động riêng vì đó là trò chơi.
+- Máy bật chế độ giảm chuyển động thì bỏ hết, kết quả hiện ngay.
+
+## 7. Vẽ một áp phích mới
+
+1. Khổ 900 x 1200. 90 đơn vị dưới cùng dành cho dòng số người và đồ cần có.
+2. Tìm hình nào nói được luật mà không cần chữ. Chưa tìm ra thì chưa vẽ.
+3. Một giấy, hai mực. Thêm mực thứ ba khi luật cần, như sáu ô bầu cua.
+4. Vẽ trong `ART` ở `art.tsx`, chọn giấy ở `ink.ts`. Chữ trên hình đi qua `l('English', 'Tiếng Việt')` để có cả hai bản.
+5. Chạy `npm run build` rồi `node scripts/art/share.cjs` để có ảnh chia sẻ.
+
+Cảnh đêm ở trang chủ dựng bằng Blender, cách làm lại ghi ở đầu `scripts/art/wall/wall.py`.

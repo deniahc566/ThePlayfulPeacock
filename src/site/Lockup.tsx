@@ -1,9 +1,7 @@
-import markArt from '../assets/art/mark.svg?url';
-
-/** The logo with the name beside it. The name breaks into two lines where there is little room. */
+/** The logo with the name beside it, in the ink of whatever it is printed on. */
 export const Lockup = () => (
   <>
-    <img src={markArt} width="64" height="44" alt="" />
+    <i aria-hidden="true" />
     <span>The Playful <span>Peacock</span></span>
   </>
 );

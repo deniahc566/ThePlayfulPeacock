@@ -1,6 +1,7 @@
 import { decks, find } from '../../data/decks';
 import type { Boss } from '../../engine/boss';
-import { Btn, Card, nameOf } from '../parts';
+import { Title } from '../../posters/type';
+import { Bill, Btn, Say, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
 /** Drop the two people (or their numbers) into an order, with capitals where a sentence starts. */
@@ -17,13 +18,13 @@ export function bossView({ s, ctx, t, lang, send }: ViewProps<Boss>): View {
     return {
       say: `${boss} ${t.bossIs}. ${t.bossAsk}`,
       body: (
-        <Card class="dealt">
-          <p class="who"><b>{boss}</b> <span>{t.bossIs}</span></p>
-          <h1 class="prompt">{t.bossAsk}</h1>
+        <Bill key={s.offers.join()}>
+          <Who name={boss} does={t.bossIs} />
+          <Title class="title">{t.bossAsk}</Title>
           <div class="orders">
             {s.offers.map((id) => <button key={id} type="button" onClick={() => send({ type: 'order', id })}>{fill(order(id), num(a), num(b))}</button>)}
           </div>
-        </Card>
+        </Bill>
       ),
       actions: (
         <>
@@ -36,12 +37,11 @@ export function bossView({ s, ctx, t, lang, send }: ViewProps<Boss>): View {
   const text = fill(order(s.orderId), nameOf(ctx.players, a), nameOf(ctx.players, b));
   return {
     say: text,
-    lit: a,
     body: (
-      <Card class="dealt">
-        <p class="who"><span>{t.bossOrders}</span></p>
-        <h1 class="prompt big">{text}</h1>
-      </Card>
+      <Bill key={s.orderId}>
+        <p class="line">{t.bossOrders}</p>
+        <Say>{text}</Say>
+      </Bill>
     ),
     actions: (
       <>

@@ -3,8 +3,9 @@
 import '../play/fonts.css';
 import '../styles/base.css';
 import bodyFont from '../assets/fonts/be-vietnam-pro-latin-400-normal.woff2?url';
-import titleFont from '../assets/fonts/chonburi-latin-400-normal.woff2?url';
-import titleFontVi from '../assets/fonts/chonburi-vietnamese-400-normal.woff2?url';
+import bodyFontVi from '../assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2?url';
+import bigFont from '../assets/fonts/big-shoulders-display-latin-wght-normal.woff2?url';
+import bigFontVi from '../assets/fonts/big-shoulders-display-vietnamese-wght-normal.woff2?url';
 import Doorman from '../door/Doorman';
 import { site } from '../i18n/site';
 import { shareImage } from '../site/meta';
@@ -36,7 +37,7 @@ const picture = abs(shareImage(lang, share));
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#1A1220" />
+    <meta name="theme-color" content="#17111b" />
     <title>{full}</title>
     {description && <meta name="description" content={description} />}
     {listed && path ? (
@@ -63,7 +64,7 @@ const picture = abs(shareImage(lang, share));
     {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     {ld && listed && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld(abs)).replace(/</g, '\\u003c')} />}
-    {[titleFont, bodyFont, ...(lang === 'vi' ? [titleFontVi] : [])].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    {[bigFont, bodyFont, ...(lang === 'vi' ? [bigFontVi, bodyFontVi] : [])].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />

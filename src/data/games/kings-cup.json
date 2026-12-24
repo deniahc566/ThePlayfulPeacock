@@ -36,14 +36,77 @@
       "vi": "Lá Già thứ tư kết thúc ván."
     }
   ],
+  "table": [
+    {
+      "on": "A",
+      "en": "Everyone raises a glass",
+      "vi": "Cả bàn nâng ly"
+    },
+    {
+      "on": "2",
+      "en": "You pick someone",
+      "vi": "Chỉ một người"
+    },
+    {
+      "on": "3",
+      "en": "You",
+      "vi": "Chính mình"
+    },
+    {
+      "on": "4",
+      "en": "Last to touch the floor",
+      "vi": "Ai chạm sàn chậm nhất"
+    },
+    {
+      "on": "5",
+      "en": "Thumb master",
+      "vi": "Vua ngón cái"
+    },
+    {
+      "on": "6",
+      "en": "Up to the table",
+      "vi": "Bàn tự đặt"
+    },
+    {
+      "on": "7",
+      "en": "Last to point at the sky",
+      "vi": "Ai chỉ trời chậm nhất"
+    },
+    {
+      "on": "8",
+      "en": "Choose a mate who sips when you do",
+      "vi": "Chọn bạn uống cùng"
+    },
+    {
+      "on": "9",
+      "en": "Rhymes",
+      "vi": "Bắt vần"
+    },
+    {
+      "on": "10",
+      "en": "Categories",
+      "vi": "Chủ đề"
+    },
+    {
+      "on": "J",
+      "en": "Make a rule",
+      "vi": "Đặt luật"
+    },
+    {
+      "on": "Q",
+      "en": "Question master",
+      "vi": "Vua câu hỏi"
+    },
+    {
+      "on": "K",
+      "en": "The fourth one: a last toast",
+      "vi": "Lá thứ tư: nâng ly lần cuối"
+    }
+  ],
   "rules": [
     {
       "en": "Agree on the card list first. There is no official one, and most tables have their own.",
       "vi": "Thống nhất luật từng lá trước. Không có bản chính thức nào, mỗi bàn một kiểu."
-    },
-    {
-      "en": "A common list. Ace: everyone sips. 2: pick someone. 3: you. 4: last to touch the floor. 5: thumb master. 7: last to point up. 8: choose a mate who sips when you do. 9: rhymes. 10: categories. Jack: make a rule. Queen: question master.",
-      "vi": "Bản hay gặp. Át: cả bàn. 2: chỉ một người. 3: mình. 4: chạm sàn chậm nhất. 5: vua ngón cái. 7: chỉ trời chậm nhất. 8: chọn bạn uống cùng. 9: bắt vần. 10: chủ đề. Bồi: đặt luật. Đầm: vua câu hỏi."
     },
     {
       "en": "6 is up to the table. Older lists tie 5 and 6 to men and women; many groups have dropped that.",

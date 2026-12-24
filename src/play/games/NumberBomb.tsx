@@ -1,5 +1,6 @@
 import type { Bomb } from '../../engine/bomb';
-import { Btn, Card, PayList, nameOf } from '../parts';
+import { Title } from '../../posters/type';
+import { Bill, Btn, PayList, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
 export function bombView({ s, ctx, ledger, t, send }: ViewProps<Bomb>): View {
@@ -8,10 +9,11 @@ export function bombView({ s, ctx, ledger, t, send }: ViewProps<Bomb>): View {
     return {
       say: t.boom(s.secret),
       body: (
-        <Card class="dealt">
-          <h1 class="title">{t.boom(s.secret)}</h1>
+        <Bill key="boom">
+          <p class="blast">{s.secret}</p>
+          <Title class="title">{t.boomWord}</Title>
           <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />
-        </Card>
+        </Bill>
       ),
       actions: (
         <>
@@ -25,18 +27,22 @@ export function bombView({ s, ctx, ledger, t, send }: ViewProps<Bomb>): View {
   return {
     say: `${name}. ${t.range(s.low, s.high)}`,
     body: (
-      <Card>
-        <h1 class="title">{name}</h1>
+      <Bill key={s.turn} class="bomb">
+        <h1 class="who title"><b>{name}</b></h1>
         <p class="line">{s.last ? t.lastSaid(nameOf(ctx.players, s.last.by), s.last.n) : t.bombAsk}</p>
-        <p class="rangeline">{t.range(s.low, s.high)}</p>
-        {/* Slider for the big jumps, buttons for the last few numbers. */}
-        <div class="dial">
-          <button type="button" onClick={() => aim(s.aim - 1)} disabled={s.aim <= s.low} aria-label={t.less}>−</button>
-          <output>{s.aim}</output>
-          <button type="button" onClick={() => aim(s.aim + 1)} disabled={s.aim >= s.high} aria-label={t.more}>+</button>
-          <input type="range" min={s.low} max={s.high} value={s.aim} aria-label={t.bombAsk} onInput={(e) => aim(Number(e.currentTarget.value))} />
+        {/* The two ends squeeze towards the number in the middle, as on the poster. */}
+        <div class="squeeze" role="group" aria-label={t.range(s.low, s.high)}>
+          <b>{s.low}</b>
+          <div class="dial">
+            <button type="button" onClick={() => aim(s.aim - 1)} disabled={s.aim <= s.low} aria-label={t.less}>−</button>
+            <output>{s.aim}</output>
+            <button type="button" onClick={() => aim(s.aim + 1)} disabled={s.aim >= s.high} aria-label={t.more}>+</button>
+          </div>
+          <b>{s.high}</b>
         </div>
-      </Card>
+        {/* Slider for the big jumps, buttons for the last few numbers. */}
+        <input class="slide" type="range" min={s.low} max={s.high} value={s.aim} aria-label={t.bombAsk} onInput={(e) => aim(Number(e.currentTarget.value))} />
+      </Bill>
     ),
     actions: (
       <>

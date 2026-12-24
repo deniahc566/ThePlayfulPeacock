@@ -1,18 +1,20 @@
 # The Playful Peacock
 
-Website tổng hợp drinking game cho người lớn, theme lounge art deco noir, Mỹ thập niên 30-40. Nói chuyện với chủ dự án bằng tiếng Việt.
+Website tổng hợp drinking game cho người lớn. Hướng hình ảnh: tường áp phích dưới ánh neon. Nói chuyện với chủ dự án bằng tiếng Việt.
 
 ## Đọc trước khi làm
 
 1. `README.md`: cách chạy, thư mục nào chứa gì, cách đưa lên mạng.
-2. `docs/ke-hoach.md`: các quyết định đã chốt và việc còn lại.
+2. `docs/design-system.md`: màu, chữ, nút, bố cục, cách vẽ áp phích. Đọc trước khi sửa bất cứ thứ gì nhìn thấy được.
+3. `docs/ke-hoach.md`: các quyết định đã chốt và việc còn lại.
 
 Repo này công khai. Brief gốc, prompt và ghi chú nghiên cứu (đối thủ, kiếm tiền, pháp lý) nằm ở bộ file riêng của chủ dự án và không được đưa vào đây.
 
 ## Đã chốt
 
 - Tên: The Playful Peacock. Không dịch tên sang tiếng Việt.
-- Hình chính: bảng hiệu neon con công trên nóc nhà. Bảng hiệu chỉ là cảnh. Mọi chữ để đọc và nút để bấm nằm trên nền tối trơn, không đặt lên cảnh.
+- Art direction: hướng "Tường áp phích". Mỗi trò là một tờ áp phích hai màu, và hình trên tờ chính là luật chơi.
+- Hình chính: con công neon sáng trên tường áp phích. Bảng hiệu chỉ là cảnh, chữ của trang không đè lên đèn.
 - Logo: con công với đuôi là sáu lá bài.
 - Giữ cả tiếng Anh và tiếng Việt.
 - Đặt trên Cloudflare Workers dạng file tĩnh.
@@ -48,10 +50,11 @@ Chủ dự án chỉ thích phần mềm mã nguồn mở. Astro, Preact, TypeSc
 ## Quy tắc giao diện
 
 - Thiết kế cho điện thoại trước, dùng trong phòng tối, chuyền tay quanh bàn.
-- Vỏ tối, phần cần đọc là chữ tối trên thẻ ngà. Cỡ chữ nội dung 16-18px, câu lệnh khi chơi 24-32px.
-- Font: Chonburi, Josefin Sans, Be Vietnam Pro. Tự host. Không dùng Limelight, Cinzel, Federo.
-- Tên phòng luôn đi kèm nhãn thường. Không làm trang chủ dạng căn phòng bấm vào đồ vật.
-- Nút tối thiểu 48px, nút chính khi chơi 64px. Đạt WCAG 2.2 AA. Có chế độ giảm chuyển động. Âm thanh tắt sẵn.
+- Theo `docs/design-system.md`. Tóm tắt: một tờ giấy, hai mực, mỗi màn chỉ một thứ lớn, không bo góc, không đổ bóng, không bộ biểu tượng có sẵn.
+- Chủ dự án đã chê bản chữ và nút chiếm hết màn hình. Cỡ chữ và nút chỉ lấy từ thang ở đầu `src/styles/base.css`, không đặt cỡ riêng cho từng chỗ.
+- Áp phích luôn đi kèm tên trò và số người bằng chữ. Hình gợi luật, chữ nói chắc.
+- Font: Big Shoulders Display, Be Vietnam Pro, Alfa Slab One, Chonburi (chỉ cho tên trang). Tự host.
+- Vùng bấm tối thiểu 48px, nút khi chơi 58 đến 60px. Chữ không dưới 16px. Đạt WCAG 2.2 AA. Có chế độ giảm chuyển động. Âm thanh tắt sẵn.
 
 ## Hỏi chủ dự án trước khi
 
@@ -64,4 +67,4 @@ Chủ dự án chỉ thích phần mềm mã nguồn mở. Astro, Preact, TypeSc
 
 - `npm test`, `npm run check`, `npm run build`, `npm run test:site`.
 - Mở thật ở bề rộng 360px và 1280px, thử với tên và câu tiếng Việt dài. Nhìn kỹ dấu tiếng Việt ở tiêu đề.
-- Sửa font hoặc hình thì chạy lại `npm run art` và `node scripts/art/share.cjs`.
+- Sửa áp phích, font hoặc tên trò thì build rồi chạy `node scripts/art/share.cjs`, sau đó build lại. Sửa logo thì chạy `npm run art`.

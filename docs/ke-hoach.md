@@ -8,7 +8,8 @@ Cập nhật: 24/12/2026.
 |---|---|
 | Ngôn ngữ | Cả tiếng Anh và tiếng Việt. `/` là tiếng Anh, `/vi/` là tiếng Việt |
 | Tên | The Playful Peacock |
-| Hình chính | Bảng hiệu neon con công trên nóc nhà, chữ trên trang phải rõ ràng |
+| Art direction | Tường áp phích, xem `docs/design-system.md` |
+| Hình chính | Con công neon sáng trên tường áp phích, chữ trên trang phải rõ ràng |
 | Logo | Con công với đuôi là sáu lá bài |
 | Nơi đặt trang | Cloudflare |
 

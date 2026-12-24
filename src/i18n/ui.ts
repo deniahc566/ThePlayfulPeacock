@@ -73,7 +73,7 @@ const en = {
   viceWater: 'Water for you. Take your time.', viceFree: 'You’re off the hook. Nothing to do, nothing to drink.', did: 'Done',
   // consent
   cTitle: 'Before the Back Room', cPass: (n: string) => `Pass the phone to ${n}`, cPrivate: 'Only you should see the next screen.', cIam: (n: string) => `I’m ${n}`,
-  cAsk: 'Going in?', cWild: 'Bold questions and dares. Skipping is always free.', cLimits: 'Leave out:', cYes: 'I’m in', cNo: 'Not tonight',
+  cAsk: 'Going in?', cWild: 'Bold questions and dares. Skipping is always free.', cLimits: 'Leave out:', lOut: 'Out', lIn: 'Fine', cYes: 'I’m in', cNo: 'Not tonight',
   cShut: 'The Back Room stays shut tonight.', cShutBody: 'No reasons asked. There’s plenty going on at the bar.', cBack: 'Back to the games', cReady: 'Everyone’s in.',
   cReadyBody: 'The deck now respects every limit at this table.', cEnter: 'Go in',
   // added games
@@ -82,7 +82,7 @@ const en = {
   shakes: 'has the dice', smallBig: 'Big or small?', small: 'Small', big: 'Big', smallRange: '4 to 10', bigRange: '11 to 17', shake: 'Roll', total: (n: number) => `${n}`, triple: 'Three of a kind. Everyone raises a glass.',
   bowl: 'has the bowl', pickFor: (n: string) => `${n}, pick one`, sitThis: 'Sit out', lift: 'Lift the bowl', allIn: 'Everyone’s in.', bcMiss: 'Not on the dice.', bcHit: 'Everyone found theirs.', bcNone: 'Nobody picked.',
   sym: { deer: 'Deer', gourd: 'Gourd', rooster: 'Rooster', fish: 'Fish', crab: 'Crab', shrimp: 'Shrimp' },
-  range: (a: number, b: number) => `${a} to ${b}`, bombAsk: 'Name a number. Not the hidden one.', say: (n: number) => `Say ${n}`, less: 'Lower', more: 'Higher', boom: (n: number) => `${n}. That’s the one.`, lastSaid: (w: string, n: number) => `${w} said ${n}`,
+  range: (a: number, b: number) => `${a} to ${b}`, bombAsk: 'Name a number. Not the hidden one.', say: (n: number) => `Say ${n}`, less: 'Lower', more: 'Higher', boom: (n: number) => `${n}. That’s the one.`, boomWord: 'That’s the one', lastSaid: (w: string, n: number) => `${w} said ${n}`,
   showMe: 'Show my card', hidePass: 'Hide it and pass', yourWord: 'The word is', youAre: 'You’re the informant.', youAreBody: (k: string) => `Everyone else has a word. It’s ${k}. Blend in.`,
   kinds: { place: 'a place', food: 'food or drink', thing: 'an object', job: 'a job', animal: 'an animal', occasion: 'an occasion' } as Record<string, string>,
   clues: 'One word each, twice round.', starts: 'starts', accuse: 'Who is it? Tap the name the table picks.', newWord: 'New word', caught: 'Caught.', caughtBody: (n: string) => `${n} gets one guess at the word.`, rightGuess: 'Got it right', wrongGuess: 'Got it wrong',
@@ -94,7 +94,7 @@ const en = {
   bottleTo: (n: string) => `${n}. Truth or dare?`, spinBottle: 'Spin the bottle', spinner: 'spins',
   yes: 'Yes', no: 'No', blank: 'Leave blank', betAsk: 'How many yes votes in all?', betNote: 'The house adds one vote of its own.', noBet: 'No guess', drop: 'Drop it in the box', yesCount: (n: number) => (n === 1 ? '1 yes.' : `${n} yes.`), outOf: (n: number) => `Out of ${n} votes. One of them is the house’s.`, allSame: 'Every guess was as good as the next. Nobody pays.',
   bossIs: 'is the boss', bossAsk: 'Pick an order.', number: (n: number) => `Number ${n}`, reshuffle: 'Three others', bossOrders: 'The boss says', whoAre: (a: string, b: string) => `${a} and ${b}`,
-  bothYes: 'We’re both in', rollThree: 'Roll all three', reroll: 'Roll again', askFirst: (n: string) => `Ask ${n} first.`,
+  bothYes: 'We’re both in', rollThree: 'Roll all three', diceAsk: ['What', 'Where', 'Who'], reroll: 'Roll again', askFirst: (n: string) => `Ask ${n} first.`,
 };
 
 const vi: typeof en = {
@@ -157,7 +157,7 @@ const vi: typeof en = {
   vice: { truth: 'Thật', dare: 'Thách', toast: 'Nâng ly', water: 'Nước lọc', free: 'Thoát' }, spin: 'Quay',
   viceWater: 'Nước lọc cho bạn. Cứ từ từ.', viceFree: 'Bạn thoát rồi. Không phải làm gì, không phải uống gì.', did: 'Xong',
   cTitle: 'Trước khi vào Phòng trong', cPass: (n) => `Đưa máy cho ${n}`, cPrivate: 'Màn hình kế tiếp chỉ mình bạn xem.', cIam: (n) => `Tôi là ${n}`,
-  cAsk: 'Bạn vào chứ?', cWild: 'Câu hỏi và thử thách táo bạo. Lúc nào cũng bỏ qua được.', cLimits: 'Bỏ ra những thứ này:', cYes: 'Tôi vào', cNo: 'Tối nay thì không',
+  cAsk: 'Bạn vào chứ?', cWild: 'Câu hỏi và thử thách táo bạo. Lúc nào cũng bỏ qua được.', cLimits: 'Bỏ ra những thứ này:', lOut: 'Bỏ ra', lIn: 'Được', cYes: 'Tôi vào', cNo: 'Tối nay thì không',
   cShut: 'Phòng trong đóng cửa tối nay.', cShutBody: 'Không ai hỏi lý do. Quầy bar vẫn còn nhiều trò.', cBack: 'Về danh sách trò', cReady: 'Cả bàn đều vào.',
   cReadyBody: 'Bộ bài đã bỏ ra mọi thứ mà bàn này không muốn.', cEnter: 'Vào phòng',
   reads: 'đọc', neverLead: 'Tôi chưa từng', neverAsk: 'Ai đã từng? Chạm tên.', likelyLead: 'Ai dễ', likelyAsk: 'Ai bị chỉ nhiều nhất?',
@@ -165,7 +165,7 @@ const vi: typeof en = {
   shakes: 'cầm xí ngầu', smallBig: 'Tài hay xỉu?', small: 'Xỉu', big: 'Tài', smallRange: '4 đến 10', bigRange: '11 đến 17', shake: 'Lắc', total: (n) => `${n} điểm`, triple: 'Ba viên giống nhau. Cả bàn nâng ly.',
   bowl: 'cầm bát', pickFor: (n) => `${n}, chọn một ô`, sitThis: 'Đứng ngoài', lift: 'Mở bát', allIn: 'Ai cũng chọn rồi.', bcMiss: 'Trật rồi.', bcHit: 'Ai cũng trúng.', bcNone: 'Không ai chọn.',
   sym: { deer: 'Nai', gourd: 'Bầu', rooster: 'Gà', fish: 'Cá', crab: 'Cua', shrimp: 'Tôm' },
-  range: (a, b) => `${a} đến ${b}`, bombAsk: 'Nói một số. Đừng trúng số bị giấu.', say: (n) => `Nói ${n}`, less: 'Nhỏ hơn', more: 'Lớn hơn', boom: (n) => `${n}. Trúng rồi.`, lastSaid: (w, n) => `${w} vừa nói ${n}`,
+  range: (a, b) => `${a} đến ${b}`, bombAsk: 'Nói một số. Đừng trúng số bị giấu.', say: (n) => `Nói ${n}`, less: 'Nhỏ hơn', more: 'Lớn hơn', boom: (n) => `${n}. Trúng rồi.`, boomWord: 'Trúng rồi', lastSaid: (w, n) => `${w} vừa nói ${n}`,
   showMe: 'Xem thẻ của tôi', hidePass: 'Che lại rồi chuyền', yourWord: 'Từ khóa là', youAre: 'Bạn là kẻ mạo danh.', youAreBody: (k) => `Mọi người đều có từ khóa. Đó là ${k}. Hòa vào mà diễn.`,
   kinds: { place: 'một nơi', food: 'đồ ăn hoặc thức uống', thing: 'một món đồ', job: 'một nghề', animal: 'một con vật', occasion: 'một dịp' },
   clues: 'Mỗi người gợi ý một chữ, đi hai vòng.', starts: 'nói trước', accuse: 'Là ai? Chạm tên cả bàn chọn.', newWord: 'Từ khác', caught: 'Bắt được rồi.', caughtBody: (n) => `${n} được đoán từ khóa một lần.`, rightGuess: 'Đoán đúng', wrongGuess: 'Đoán sai',
@@ -175,7 +175,7 @@ const vi: typeof en = {
   bottleTo: (n) => `${n}. Thật hay thách?`, spinBottle: 'Xoay chai', spinner: 'xoay chai',
   yes: 'Có', no: 'Không', blank: 'Bỏ trống', betAsk: 'Tổng cộng bao nhiêu phiếu “có”?', betNote: 'Nhà cái cũng bỏ thêm một phiếu.', noBet: 'Không đoán', drop: 'Bỏ vào thùng phiếu', yesCount: (n) => `${n} phiếu “có”.`, outOf: (n) => `Trong ${n} phiếu. Một phiếu là của nhà cái.`, allSame: 'Ai cũng đoán lệch như nhau. Không ai trả.',
   bossIs: 'là ông trùm', bossAsk: 'Chọn một lệnh.', number: (n) => `Số ${n}`, reshuffle: 'Ba lệnh khác', bossOrders: 'Ông trùm ra lệnh', whoAre: (a, b) => `${a} và ${b}`,
-  bothYes: 'Cả hai đồng ý', rollThree: 'Đổ cả ba viên', reroll: 'Đổ lại', askFirst: (n) => `Hỏi ${n} trước đã.`,
+  bothYes: 'Cả hai đồng ý', rollThree: 'Đổ cả ba viên', diceAsk: ['Làm gì', 'Ở đâu', 'Với ai'], reroll: 'Đổ lại', askFirst: (n) => `Hỏi ${n} trước đã.`,
 };
 
 export type UI = typeof en;

@@ -57,7 +57,7 @@ export function TableSheet(props: {
   const edit = (id: string, patch: Partial<Player>) => props.setPlayers(players.map((p) => (p.id === id ? { ...p, ...patch } : p)));
 
   return (
-    <dialog ref={ref} class="sheet" aria-labelledby="sheet-title" onClose={props.onClose} onClick={(e) => e.target === ref.current && props.onClose()}>
+    <dialog ref={ref} class="sheet" data-paper="cream" aria-labelledby="sheet-title" onClose={props.onClose} onClick={(e) => e.target === ref.current && props.onClose()}>
       <div class="sheet-in">
         <header>
           <h2 id="sheet-title">{game.name[settings.lang]}</h2>

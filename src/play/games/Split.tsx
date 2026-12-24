@@ -1,6 +1,7 @@
 import { decks } from '../../data/decks';
 import { callers, type Split } from '../../engine/split';
-import { Btn, Card, PayList, nameOf } from '../parts';
+import { Title } from '../../posters/type';
+import { Bill, Btn, PayList, Who, nameOf } from '../parts';
 import { Die } from './ShipCrew';
 import type { View, ViewProps } from './view';
 
@@ -14,11 +15,11 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
     return {
       say: dice ? t.smallBig : `${t.a}: ${q?.[lang]}. ${t.b}: ${q?.or?.[lang]}`,
       body: (
-        <Card key={s.promptId ?? s.turn} class="dealt">
-          <p class={dice ? 'who' : 'who drawn-by'}><b>{nameOf(ctx.players, s.turn)}</b> <span>{dice ? t.shakes : t.reads}</span></p>
+        <Bill key={s.promptId ?? s.turn}>
+          <Who name={nameOf(ctx.players, s.turn)} does={dice ? t.shakes : t.reads} />
           {dice ? (
             <>
-              <h1 class="prompt">{t.smallBig}</h1>
+              <Title class="title" size="hero">{t.smallBig}</Title>
               <p class="help">{t.small}: {t.smallRange}. {t.big}: {t.bigRange}.</p>
             </>
           ) : (
@@ -29,14 +30,14 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
               <li key={p.id}>
                 <span class="nm">{p.name}</span>
                 {(['a', 'b'] as const).map((side) => (
-                  <button key={side} type="button" class="call black" aria-pressed={s.calls[p.id] === side} aria-label={`${p.name}: ${label[side]}`} onClick={() => send({ type: 'call', player: p.id, side })}>
+                  <button key={side} type="button" class="call" data-side={side} aria-pressed={s.calls[p.id] === side} aria-label={`${p.name}: ${label[side]}`} onClick={() => send({ type: 'call', player: p.id, side })}>
                     {label[side]}
                   </button>
                 ))}
               </li>
             ))}
           </ul>
-        </Card>
+        </Bill>
       ),
       actions: (
         <>
@@ -54,12 +55,21 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
   return {
     say: `${title}. ${line}`,
     body: (
-      <Card class="dealt">
-        <h1 class="title">{title}</h1>
-        {dice && <div class="felt"><div class="loose three-dice">{s.dice!.map((v, i) => <Die key={i} v={v} tumble i={i} />)}</div></div>}
+      <Bill key="result">
+        {dice ? (
+          <>
+            <Title class="title" size="result">{triple ? t.total(sum) : s.outcome === 'a' ? t.small : t.big}</Title>
+            <div class="rolled">{s.dice!.map((v, i) => <Die key={i} v={v} tumble i={i} />)}{!triple && <b class="big">{t.total(sum)}</b>}</div>
+          </>
+        ) : (
+          <>
+            {(s.outcome === 'a' || s.outcome === 'b') && <p class="side-big" aria-hidden="true">{s.outcome === 'a' ? t.a : t.b}</p>}
+            <Title class="title">{title}</Title>
+          </>
+        )}
         {line && <p class="line">{line}</p>}
         {s.payers.length > 0 && !triple ? <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /> : <p class="fine">{triple ? t.payNote : dice ? t.nobody : ''}</p>}
-      </Card>
+      </Bill>
     ),
     actions: s.payers.length ? (
       <>

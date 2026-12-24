@@ -1,0 +1,6 @@
+/* A printed sheet. The svg holds only ink, so wherever the wear mask lets go, the paper shows. */
+.poster { position: relative; display: block; overflow: hidden; background: var(--sheet); contain: paint; }
+.poster svg { display: block; width: 100%; height: auto; -webkit-mask: url(../assets/paper/wear.webp) 0 0 / 460px; mask: url(../assets/paper/wear.webp) 0 0 / 460px; }
+.poster::after { content: ''; position: absolute; inset: 0; background: var(--grain); pointer-events: none; }
+.p-big { font-family: var(--big); font-weight: 900; }
+.p-slab { font-family: var(--slab); }

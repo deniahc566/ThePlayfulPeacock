@@ -1,20 +1,23 @@
-import { Minus, Plus } from 'lucide-preact';
 import { useEffect, useState } from 'preact/hooks';
+import wallEn from '../assets/art/wall-en.webp?url';
+import wallVi from '../assets/art/wall-vi.webp?url';
+import wallTallEn from '../assets/art/wall-tall-en.webp?url';
+import wallTallVi from '../assets/art/wall-tall-vi.webp?url';
 import { everything, gameById, games, rulebook, type GameInfo, type Kit, type Room } from '../data';
 import type { GameId, Lang } from '../engine/types';
 import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
 import { loadPlayers, loadRound } from '../play/store';
-import { Coaster, Facts, Frame } from './bits';
-import { Night } from './Night';
-import { Sign } from './Sign';
+import { Poster } from '../posters/Poster';
+import { Title } from '../posters/type';
+import { Frame, Hung } from './bits';
 import { nav, playUrl, url } from './nav';
 
 /** Levels 1-3 that fit the table. The Back Room is never dealt by chance. */
 export const dealable = (n: number, not?: string): GameInfo[] => games.filter((g) => g.spice <= 3 && n >= g.minPlayers && n <= g.maxPlayers && g.slug !== not);
 
-/** The lit card on the table: say how many you are, get a game. */
-function DealCard({ lang }: { lang: Lang }) {
+/** Say how many you are, get a poster pulled off the wall. */
+function Deal({ lang }: { lang: Lang }) {
   const s = site[lang];
   const [n, setN] = useState(5);
   const [g, setG] = useState<GameInfo>();
@@ -31,28 +34,20 @@ function DealCard({ lang }: { lang: Lang }) {
     setG(undefined);
   };
   return (
-    <div class="deal">
-      <div class="card-shadow">
-        <section class={`card ${g ? 'dealt' : ''}`} key={g?.slug ?? 'ask'} aria-live="polite">
-          <div class="card-in">
-            {g ? (
-              <div class="dealt-game">
-                <Coaster g={g} d={92} />
-                <div><h2 class="title">{g.name[lang]}</h2><p class="line">{g.hook[lang]}</p></div>
-                <Facts g={g} lang={lang} />
-              </div>
-            ) : (
-              <>
-                <h2 class="title">{s.howMany}</h2>
-                <div class="counter">
-                  <button type="button" aria-label={s.fewer} disabled={n <= 2} onClick={() => count(n - 1)}><Minus aria-hidden="true" /></button>
-                  <output>{n}</output>
-                  <button type="button" aria-label={s.moreP} disabled={n >= 12} onClick={() => count(n + 1)}><Plus aria-hidden="true" /></button>
-                </div>
-              </>
-            )}
+    <div class="deal" data-paper="cream">
+      <div class="counter">
+        <p>{s.howMany}</p>
+        <button type="button" aria-label={s.fewer} disabled={n <= 2} onClick={() => count(n - 1)}>−</button>
+        <output>{n}</output>
+        <button type="button" aria-label={s.moreP} disabled={n >= 12} onClick={() => count(n + 1)}>+</button>
+      </div>
+      <div class="dealt-game" aria-live="polite">
+        {g && (
+          <div class="paper stamped" key={g.slug}>
+            <Poster g={g} lang={lang} />
+            <div><h2 class="title">{g.name[lang]}</h2><p>{g.hook[lang]}</p></div>
           </div>
-        </section>
+        )}
       </div>
       <div class="deal-actions">
         {g ? (
@@ -68,15 +63,9 @@ function DealCard({ lang }: { lang: Lang }) {
   );
 }
 
-function Shelf({ list, lang }: { list: GameInfo[]; lang: Lang }) {
-  return (
-    <ul class="shelf">
-      {list.map((g) => (
-        <li key={g.slug}><a href={url(lang, 'games', g.slug)}><Coaster g={g} d={124} /><b>{g.name[lang]}</b><span>{g.hook[lang]}</span></a></li>
-      ))}
-    </ul>
-  );
-}
+const HOW = ['amber', 'sage', 'red'] as const;
+/** What each row of the props index is printed on when somebody points at it. */
+const KIT_PAPER: Record<Exclude<Kit, 'phone'>, string> = { cards: 'red', dice: 'amber', cups: 'teal', hands: 'rose' };
 
 export default function Home({ lang }: { lang: Lang }) {
   const s = site[lang];
@@ -90,74 +79,66 @@ export default function Home({ lang }: { lang: Lang }) {
   const inRoom = (r: Room) => games.filter((g) => g.room === r);
   const Head = ({ r }: { r: Room }) => (
     <header>
-      <h2>{s.rooms[r].name} <small>{s.rooms[r].plain}</small></h2>
+      <Title as="h2">{s.rooms[r].name}</Title>
       <p>{s.rooms[r].line}</p>
     </header>
   );
   const forTwo = everything.filter((g) => g.minPlayers <= 2);
-  const table: Kit[] = ['cards', 'dice', 'cups', 'hands'];
+  const table: Exclude<Kit, 'phone'>[] = ['cards', 'dice', 'cups', 'hands'];
+  const [wide, tall] = lang === 'vi' ? [wallVi, wallTallVi] : [wallEn, wallTallEn];
 
   return (
     <Frame lang={lang} path={[]} class="home">
       <section class="hero">
-        <Night />
-        <Sign label={s.sign} />
-        <div class="wall">
-          <div class="hero-words">
-            <h1>{s.h1}</h1>
-            <p>{s.sub(everything.length)}</p>
-          </div>
-          <DealCard lang={lang} />
+        <picture class="wall">
+          <source media="(min-width: 620px)" srcset={wide} width="1920" height="1200" />
+          <img src={tall} width="780" height="860" alt={s.sign} fetchpriority="high" />
+        </picture>
+        <div class="hero-words paper" data-paper="cream">
+          <Title size="hero">{s.h1}</Title>
+          <p>{s.sub(everything.length)}</p>
         </div>
+        <Deal lang={lang} />
       </section>
 
       {left && (
-        <section class="left-running">
+        <section class="left-running" data-paper="amber">
           <p>{s.resume}</p>
           <button type="button" class="btn main" onClick={() => nav.go(`${url(lang, 'play')}?resume=1`)}>{s.resumeGo(left.name[lang])}</button>
         </section>
       )}
 
-      <section class="how">
-        <h2>{s.howH}</h2>
-        <ol>{s.how.map(([what, more]) => <li key={what}><h3>{what}</h3><p>{more}</p></li>)}</ol>
+      <section class="how" aria-labelledby="how">
+        <h2 id="how" class="sr">{s.howH}</h2>
+        <ol>{s.how.map(([what, more], i) => <li key={what} class="paper" data-paper={HOW[i]}><Title as="h3" size="sub">{what!}</Title><p>{more}</p></li>)}</ol>
       </section>
 
-      <section class="room-row" data-room="bar"><Head r="bar" /><Shelf list={inRoom('bar')} lang={lang} /></section>
-      <section class="room-row" data-room="card-room"><Head r="card-room" /><Shelf list={inRoom('card-room')} lang={lang} /></section>
+      {(['bar', 'card-room'] as const).map((r) => (
+        <section key={r} class="room-row" data-room={r}>
+          <Head r={r} />
+          <ul class="wall-grid">{inRoom(r).map((g) => <li key={g.slug}><Hung g={g} lang={lang} as="h3" /></li>)}</ul>
+        </section>
+      ))}
 
-      <section class="back" data-room="back-room">
-        <div class="doorway" aria-hidden="true"><span class="leaf" /><span class="light" /></div>
-        <div>
-          <Head r="back-room" />
-          <div class="face-down" aria-hidden="true">{inRoom('back-room').map((g) => <Coaster key={g.slug} g={g} shut d={62} />)}</div>
-          <a class="btn plain" href={`${url(lang, 'games')}?room=back-room`}>{s.backGo(inRoom('back-room').length)}</a>
-        </div>
+      <section class="back paper" data-paper="plum">
+        <Head r="back-room" />
+        <ul class="face-down" aria-hidden="true">{inRoom('back-room').map((g, i) => <li key={g.slug} data-paper={i % 3 === 1 ? 'red' : i % 3 === 2 ? 'night' : 'rose'}>18+</li>)}</ul>
+        <p><a class="btn main" href={`${url(lang, 'games')}?room=back-room`}>{s.backGo(inRoom('back-room').length)}</a></p>
       </section>
 
       <section class="on-table">
-        <h2>{s.kitAsk}</h2>
-        <p>{s.kitLine}</p>
+        <header><Title as="h2">{s.kitAsk}</Title><p>{s.kitLine}</p></header>
         <ul>
-          {table.map((k) => {
-            const list = rulebook.filter((g) => g.kit === k);
-            return (
-              <li key={k}>
-                <a href={`${url(lang, 'games')}?kit=${k}`}>
-                  <span class="fan">{list.slice(0, 3).map((g) => <Coaster key={g.slug} g={g} d={74} />)}</span>
-                  <b>{s.kit[k]}</b>
-                  <span>{s.count(list.length)}</span>
-                </a>
-              </li>
-            );
-          })}
+          {table.map((k) => (
+            <li key={k} data-paper={KIT_PAPER[k]}><a href={`${url(lang, 'games')}?kit=${k}`}><b>{s.kit[k]}</b><span>{s.count(rulebook.filter((g) => g.kit === k).length)}</span></a></li>
+          ))}
         </ul>
       </section>
 
-      <section class="house" id="house-rules">
+      <section class="house paper" data-paper="cream" id="house-rules">
         <div>
-          <h2>{t.houseRules}</h2>
-          <ul>{t.hr.map((r) => <li key={r}>{r}</li>)}</ul>
+          <Title as="h2">{t.houseRules}</Title>
+          <ul class="law">{t.hr.map((r) => <li key={r}>{r}</li>)}</ul>
         </div>
         <figure>
           <figcaption>{s.rulesLine}</figcaption>
@@ -170,7 +151,7 @@ export default function Home({ lang }: { lang: Lang }) {
       </section>
 
       <section class="faq">
-        <h2>{s.faqH}</h2>
+        <Title as="h2">{s.faqH}</Title>
         <div>
           {s.faq(everything.length, games.length).map(([q, a]) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}
           <div>

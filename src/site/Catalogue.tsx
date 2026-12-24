@@ -1,10 +1,10 @@
-import { Minus, Plus, Search, SlidersHorizontal, X } from 'lucide-preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { everything, games } from '../data';
 import type { Lang } from '../engine/types';
 import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
-import { Coaster, Facts, Frame } from './bits';
+import { Title } from '../posters/type';
+import { Frame, Hung } from './bits';
 import { KITS, NONE, TIMES, parse, parts, search, serialize, type Filters } from './filter';
 import { nav, url } from './nav';
 
@@ -21,9 +21,9 @@ function Panel({ f, set, lang }: { f: Filters; set: (f: Filters) => void; lang: 
       <fieldset>
         <legend>{s.fPlayers}</legend>
         <div class="counter">
-          <button type="button" aria-label={s.fewer} disabled={!f.n} onClick={() => set({ ...f, n: f.n && f.n > 2 ? f.n - 1 : undefined })}><Minus aria-hidden="true" /></button>
+          <button type="button" aria-label={s.fewer} disabled={!f.n} onClick={() => set({ ...f, n: f.n && f.n > 2 ? f.n - 1 : undefined })}>−</button>
           <output aria-live="polite">{f.n ?? s.any}</output>
-          <button type="button" aria-label={s.moreP} disabled={f.n === 20} onClick={() => set({ ...f, n: f.n ? f.n + 1 : 4 })}><Plus aria-hidden="true" /></button>
+          <button type="button" aria-label={s.moreP} disabled={f.n === 20} onClick={() => set({ ...f, n: f.n ? f.n + 1 : 4 })}>+</button>
         </div>
       </fieldset>
       <fieldset>
@@ -84,38 +84,21 @@ export default function Catalogue({ lang }: { lang: Lang }) {
 
   return (
     <Frame lang={lang} path={['games']} class="catalogue">
-      <h1>{s.catTitle}</h1>
-      <p class="lead">{s.catLead(everything.length, games.length)} {s.noAlcohol}</p>
-      <div class="cat">
-        <aside aria-label={s.filters}><Panel f={f} set={set} lang={lang} /></aside>
-        <div>
+      <div class="cat-head"><Title size="hero">{s.catTitle}</Title><p class="lead">{s.catLead(everything.length, games.length)} {s.noAlcohol}</p></div>
           <div class="finder">
-            <label class="search"><Search size={20} aria-hidden="true" /><span class="sr">{s.search}</span>
+            <label class="search"><span class="sr">{s.search}</span>
               <input type="search" value={f.q} placeholder={s.searchPh} autocomplete="off" enterkeyhint="search" onInput={(e) => set({ ...f, q: e.currentTarget.value })} />
             </label>
-            <button type="button" class="filter-btn" onClick={() => setOpen(true)}><SlidersHorizontal size={20} aria-hidden="true" />{s.filters}{active.filter((a) => a.key !== 'q').length > 0 && <b>{active.filter((a) => a.key !== 'q').length}</b>}</button>
+            <div class="quick" role="group" aria-label={s.fKit}>{KITS.map((k) => <button key={k} type="button" aria-pressed={f.kit.includes(k)} onClick={() => set({ ...f, kit: flip(f.kit, k) })}>{s.kitShort[k]}</button>)}</div>
+            <button type="button" class="filter-btn" onClick={() => setOpen(true)}>{s.filters}{active.filter((a) => a.key !== 'q').length > 0 && <b>{active.filter((a) => a.key !== 'q').length}</b>}</button>
           </div>
           <div class="active">
             <p role="status">{s.count(list.length)}</p>
-            {active.map((a) => <button key={a.key} type="button" aria-label={s.drop(name(a.key))} onClick={() => set(a.without)}>{name(a.key)}<X size={16} aria-hidden="true" /></button>)}
+            {active.map((a) => <button key={a.key} type="button" aria-label={s.drop(name(a.key))} onClick={() => set(a.without)}>{name(a.key)}<span aria-hidden="true"> ×</span></button>)}
             {active.length > 1 && <button type="button" class="all" onClick={() => set(NONE)}>{s.clear}</button>}
           </div>
           {list.length ? (
-            <ul class="games">
-              {list.map((g) => (
-                <li key={g.slug}>
-                  <a href={url(lang, 'games', g.slug)}>
-                    <Coaster g={g} />
-                    <span class="words">
-                      <b>{g.name[lang]}</b>
-                      <span>{g.hook[lang]}</span>
-                      <Facts g={g} lang={lang} />
-                      <span class="kit" data-phone={g.kit === 'phone' ? '' : undefined}>{g.kit === 'phone' ? s.phone : s.kit[g.kit]}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <ul class="games wall-grid">{list.map((g) => <li key={g.slug}><Hung g={g} lang={lang} line /></li>)}</ul>
           ) : (
             <div class="empty">
               <h2>{s.none}</h2>
@@ -127,9 +110,7 @@ export default function Catalogue({ lang }: { lang: Lang }) {
               </p>
             </div>
           )}
-        </div>
-      </div>
-      <dialog ref={dialog} class="sheet filter-sheet" aria-label={s.filters} onClose={() => setOpen(false)} onClick={(e) => e.target === dialog.current && setOpen(false)}>
+      <dialog ref={dialog} class="sheet filter-sheet" data-paper="cream" aria-label={s.filters} onClose={() => setOpen(false)} onClick={(e) => e.target === dialog.current && setOpen(false)}>
         <div class="sheet-in">
           <header><h2>{s.filters}</h2><button type="button" class="chip" onClick={() => set({ ...NONE, q: f.q })}>{s.clear}</button></header>
           <Panel f={f} set={set} lang={lang} />
