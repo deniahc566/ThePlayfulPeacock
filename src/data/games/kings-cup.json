@@ -39,82 +39,86 @@
   "table": [
     {
       "on": "A",
-      "en": "Everyone raises a glass",
-      "vi": "Cả bàn nâng ly"
+      "en": "Everyone raises a glass, one sip each",
+      "vi": "Cả bàn nâng ly, mỗi người một ngụm"
     },
     {
       "on": "2",
-      "en": "You pick someone",
-      "vi": "Chỉ một người"
+      "en": "Pick someone. They pay",
+      "vi": "Chọn một người. Người đó trả"
     },
     {
       "on": "3",
-      "en": "You",
-      "vi": "Chính mình"
+      "en": "You pay",
+      "vi": "Bạn trả"
     },
     {
       "on": "4",
-      "en": "Last to touch the floor",
-      "vi": "Ai chạm sàn chậm nhất"
+      "en": "Everybody touches the floor. The last one pays",
+      "vi": "Cả bàn chạm tay xuống sàn. Ai chậm nhất trả"
     },
     {
       "on": "5",
-      "en": "Thumb master",
-      "vi": "Vua ngón cái"
+      "en": "Thumb master: put your thumb on the table whenever you like. Last to copy you pays",
+      "vi": "Vua ngón cái: đặt ngón cái lên bàn lúc nào tùy bạn. Ai làm theo sau cùng thì trả"
     },
     {
       "on": "6",
-      "en": "Up to the table",
-      "vi": "Bàn tự đặt"
+      "en": "Your table’s own rule. Haven’t got one? The person on your left pays",
+      "vi": "Luật riêng của bàn. Chưa có thì người bên trái bạn trả"
     },
     {
       "on": "7",
-      "en": "Last to point at the sky",
-      "vi": "Ai chỉ trời chậm nhất"
+      "en": "Everybody points at the sky. The last one pays",
+      "vi": "Cả bàn chỉ tay lên trời. Ai chậm nhất trả"
     },
     {
       "on": "8",
-      "en": "Choose a mate who sips when you do",
-      "vi": "Chọn bạn uống cùng"
+      "en": "Choose a mate. Whenever one of you pays, so does the other",
+      "vi": "Chọn một người kết đôi. Bạn trả thì người đó cũng trả, và ngược lại"
     },
     {
       "on": "9",
-      "en": "Rhymes",
-      "vi": "Bắt vần"
+      "en": "Say a word. Round the table, everyone rhymes with it. Stall or repeat and you pay",
+      "vi": "Nói một từ. Cả bàn lần lượt bắt vần. Ai bí hoặc nói trùng thì trả"
     },
     {
       "on": "10",
-      "en": "Categories",
-      "vi": "Chủ đề"
+      "en": "Name a category. Round the table, everyone adds one. Stall or repeat and you pay",
+      "vi": "Ra một chủ đề. Cả bàn lần lượt kể tên. Ai bí hoặc nói trùng thì trả"
     },
     {
       "on": "J",
-      "en": "Make a rule",
-      "vi": "Đặt luật"
+      "en": "Make a rule for the table. Whoever breaks it pays",
+      "vi": "Đặt một luật cho cả bàn. Ai phạm thì trả"
     },
     {
       "on": "Q",
-      "en": "Question master",
-      "vi": "Vua câu hỏi"
+      "en": "Question master: whoever answers a question from you pays",
+      "vi": "Vua câu hỏi: ai lỡ trả lời câu hỏi của bạn thì trả"
     },
     {
       "on": "K",
-      "en": "The fourth one: a last toast",
-      "vi": "Lá thứ tư: nâng ly lần cuối"
+      "en": "The first three: make a toast, nobody pays. The fourth: everyone raises a glass and the game is over",
+      "vi": "Ba lá đầu: nói một lời chúc, không ai trả. Lá thứ tư: cả bàn nâng ly, hết ván"
     }
   ],
   "rules": [
     {
-      "en": "Agree on the card list first. There is no official one, and most tables have their own.",
-      "vi": "Thống nhất luật từng lá trước. Không có bản chính thức nào, mỗi bàn một kiểu."
+      "en": "Paying is one sip of anything, and water counts.",
+      "vi": "Trả là một ngụm, uống gì cũng được, nước lọc cũng tính."
+    },
+    {
+      "en": "No list is official and most tables have their own. This one works as it stands, so change what you like before you start.",
+      "vi": "Không có bản nào chính thức, mỗi bàn một kiểu. Bản này chơi được ngay, muốn đổi lá nào thì đổi trước khi bắt đầu."
     },
     {
       "en": "6 is up to the table. Older lists tie 5 and 6 to men and women; many groups have dropped that.",
       "vi": "Lá 6 do cả bàn tự đặt. Bản cũ gán 5 và 6 cho nam và nữ, nhiều nhóm nay đã bỏ."
     },
     {
-      "en": "Thumb master, mate and question master last until the same card comes up again.",
-      "vi": "Vua ngón cái, bạn uống và vua câu hỏi giữ vai tới khi có người rút lá cùng số."
+      "en": "Thumb master, mate, the Jack’s rule and question master last until the same card comes up again.",
+      "vi": "Vua ngón cái, người kết đôi, luật của lá Bồi và vua câu hỏi giữ nguyên tới khi có người rút lá cùng số."
     }
   ],
   "variants": [
@@ -132,8 +136,8 @@
     }
   ],
   "changed": {
-    "en": "No centre cup and no waterfall. The original has one person empty a shared cup; here the last King is a toast.",
-    "vi": "Bỏ ly giữa bàn và màn uống nối đuôi. Bản gốc bắt một người uống hết ly chung, ở đây lá Già cuối chỉ là nâng ly."
+    "en": "No centre cup and no waterfall. The original has one person empty a shared cup; here the last King is a toast. The first three Kings are toasts too, because they filled that cup.",
+    "vi": "Bỏ ly giữa bàn và màn uống nối đuôi. Bản gốc bắt một người uống hết ly chung, ở đây lá Già cuối chỉ là nâng ly. Ba lá Già đầu cũng thành lời chúc, vì bản gốc dùng chúng để rót vào ly đó."
   },
   "sources": [
     "https://blog.xdares.com/drinking-game-rules-compendium/",

@@ -1,22 +1,36 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Lang, Player } from '../engine/types';
 import { pages } from '../i18n/pages';
-import { loadPlayers } from '../play/store';
+import { loadNight, loadPlayers } from '../play/store';
 import { Title } from '../posters/type';
 import { Frame } from './bits';
 import { url } from './nav';
 
-type Way = 'car' | 'with' | 'walk' | 'stay' | 'drive';
+type Way = 'gone' | 'car' | 'with' | 'walk' | 'stay' | 'drive';
 
 /** Who goes home how. Kept on screen only, never saved. */
 export default function LastCall({ lang }: { lang: Lang }) {
   const t = pages[lang].lastCall;
   const [people, setPeople] = useState<Player[]>([]);
   const [way, setWay] = useState<Record<string, Way>>({});
-  useEffect(() => setPeople((loadPlayers() ?? []).filter((p) => p.name.trim())), []);
-  const driver = people.some((p) => way[p.id] === 'drive' || p.role === 'driver');
-  // Only someone who was marked as driving or off alcohol all night is offered the keys.
-  const ways = (p: Player): Way[] => [...(p.role === 'drinks' ? [] : ['drive' as const]), 'car', ...(driver && p.role !== 'driver' ? ['with' as const] : []), 'walk', 'stay'];
+  const [drank, setDrank] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    setPeople((loadPlayers() ?? []).filter((p) => p.name.trim()));
+    setDrank(new Set(loadNight().ledger.filter((x) => x.kind === 'sip').map((x) => x.playerId)));
+  }, []);
+  // Only someone marked as driving or off alcohol is offered the keys, and only if no game handed them a drink tonight.
+  const sober = (p: Player) => p.role !== 'drinks' && !drank.has(p.id);
+  const drives = (p: Player, w = way) => w[p.id] === 'drive' || (!w[p.id] && !p.away && p.role === 'driver' && sober(p));
+  const ways = (p: Player): Way[] => [
+    ...(p.away ? ['gone' as const] : []), ...(sober(p) ? ['drive' as const] : []), 'car',
+    ...(people.some((x) => x.id !== p.id && drives(x)) ? ['with' as const] : []), 'walk', 'stay',
+  ];
+  const choose = (p: Player, w: Way) => {
+    const next = { ...way, [p.id]: w };
+    // The driver found another way home, so whoever was riding along needs one too.
+    if (!people.some((x) => drives(x, next))) for (const x of people) if (next[x.id] === 'with') delete next[x.id];
+    setWay(next);
+  };
   const left = people.filter((p) => !way[p.id]).length;
   return (
     <Frame lang={lang} path={['last-call']} class="plain-page last-call" paper="teal">
@@ -33,7 +47,8 @@ export default function LastCall({ lang }: { lang: Lang }) {
             {people.map((p) => (
               <fieldset key={p.id}>
                 <legend>{p.name}</legend>
-                <div class="picks">{ways(p).map((w) => <button type="button" key={w} class="pick-chip" aria-pressed={way[p.id] === w} onClick={() => setWay({ ...way, [p.id]: w })}>{t.ways[w]}</button>)}</div>
+                <div class="picks">{ways(p).map((w) => <button type="button" key={w} class="pick-chip" aria-pressed={way[p.id] === w} onClick={() => choose(p, w)}>{t.ways[w]}</button>)}</div>
+                {p.role !== 'drinks' && drank.has(p.id) && <p class="had">{t.had}</p>}
               </fieldset>
             ))}
             <p class="tally" role="status">{left ? t.left(left) : t.done}</p>

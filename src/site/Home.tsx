@@ -22,7 +22,7 @@ function Deal({ lang }: { lang: Lang }) {
   const [n, setN] = useState(5);
   const [g, setG] = useState<GameInfo>();
   useEffect(() => {
-    const here = loadPlayers()?.length;
+    const here = loadPlayers()?.filter((p) => !p.away).length;
     if (here) setN(here);
   }, []);
   const deal = () => {

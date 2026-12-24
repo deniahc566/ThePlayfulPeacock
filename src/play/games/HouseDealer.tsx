@@ -2,7 +2,7 @@ import { decks, find } from '../../data/decks';
 import { payersOf, type Dealer } from '../../engine/dealer';
 import { present } from '../../engine/house';
 import { Title } from '../../posters/type';
-import { Bill, Btn, CardFace, NamePicker, PayList, Say, Who, nameOf } from '../parts';
+import { Bill, Btn, CardFace, NamePicker, Names, PayList, Say, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
 const D = decks.dealer;
@@ -43,6 +43,25 @@ export function houseDealerView({ s, ctx, ledger, t, lang, send, onExit, onResta
     </dl>
   );
 
+  if (s.phase === 'foul') {
+    return {
+      say: t.foulAsk,
+      body: (
+        <Bill key="foul">
+          <Title class="title">{t.foulAsk}</Title>
+          {standing}
+          <NamePicker ask={t.whoPays} people={present(ctx.players)} on={payersOf(s, ctx)} ledger={ledger} t={t} onTap={(player) => send({ type: 'payer', player })} />
+        </Bill>
+      ),
+      actions: (
+        <>
+          <Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn>
+          <Btn kind="main" onClick={() => send({ type: 'settle' })}>{t.took}</Btn>
+        </>
+      ),
+    };
+  }
+
   if (s.phase === 'back') {
     const line = find(D.lines, s.lineId)?.[lang] ?? '';
     return {
@@ -54,6 +73,7 @@ export function houseDealerView({ s, ctx, ledger, t, lang, send, onExit, onResta
           <Deck left={s.deck.length} />
           <p class="big">{s.deck.length} {t.drawn}</p>
           {standing}
+          {(s.rule || s.asker) && <button type="button" class="text" onClick={() => send({ type: 'foul' })}>{t.foul}</button>}
         </Bill>
       ),
       actions: (
@@ -94,13 +114,7 @@ export function houseDealerView({ s, ctx, ledger, t, lang, send, onExit, onResta
           </div>
         )}
         {rank === 8 && (
-          <div class="chips" role="group" aria-label={title}>
-            {people.filter((p) => p.id !== s.turn).map((p) => (
-              <button key={p.id} type="button" aria-pressed={!!s.pair?.includes(p.id) && s.pair.includes(s.turn)} onClick={() => send({ type: 'partner', player: p.id })}>
-                {p.name}
-              </button>
-            ))}
-          </div>
+          <Names ask={title} people={people.filter((p) => p.id !== s.turn)} on={s.pair?.includes(s.turn) ? s.pair : []} onTap={(player) => send({ type: 'partner', player })} />
         )}
         {chips && <NamePicker ask={t.whoPays} people={people} on={paying} ledger={ledger} t={t} onTap={(player) => send({ type: 'payer', player })} />}
         {rank === 3 && <PayList ids={paying} players={ctx.players} ledger={ledger} t={t} />}

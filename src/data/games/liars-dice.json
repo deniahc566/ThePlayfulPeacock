@@ -42,8 +42,12 @@
   ],
   "rules": [
     {
-      "en": "Raise the number of dice, or keep the number and raise the face.",
-      "vi": "Tăng số viên, hoặc giữ số viên và tăng mặt."
+      "en": "Everyone rolls one die and the highest bids first. Go round clockwise.",
+      "vi": "Mỗi người đổ một viên, ai cao nhất nói trước. Đi theo chiều kim đồng hồ."
+    },
+    {
+      "en": "Raise the number of dice and name any face, or keep the number and raise the face.",
+      "vi": "Tăng số viên thì được gọi mặt nào cũng được. Giữ số viên thì phải tăng mặt."
     },
     {
       "en": "Ones are wild and count as any face.",

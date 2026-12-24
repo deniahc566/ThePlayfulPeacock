@@ -1,7 +1,7 @@
 [
   {"id": "bo01", "en": "{a} serenades {b} for ten seconds.", "vi": "{a} hát tặng {b} mười giây.", "tags": ["perform"]},
   {"id": "bo02", "en": "{a} and {b} slow dance until the table gets bored.", "vi": "{a} và {b} nhảy chậm tới khi cả bàn chán.", "tags": ["touch", "perform"]},
-  {"id": "bo03", "en": "{a} proposes to {b}. {b} must answer with a counter-offer.", "vi": "{a} cầu hôn {b}. {b} phải trả giá.", "tags": ["perform"]},
+  {"id": "bo03", "en": "{a} proposes to {b}. {b} must answer with a counter-offer.", "vi": "{a} cầu hôn {b}. {b} phải mặc cả lại.", "tags": ["flirt", "perform"]},
   {"id": "bo04", "en": "{a} whispers a secret to {b}. {b} may only raise an eyebrow.", "vi": "{a} nói thầm một bí mật với {b}. {b} chỉ được nhướn mày."},
   {"id": "bo05", "en": "{a} and {b} hold eye contact. First to look away owes the other a compliment.", "vi": "{a} và {b} nhìn vào mắt nhau. Ai quay đi trước phải khen người kia một câu.", "tags": ["flirt"]},
   {"id": "bo06", "en": "{a} gives {b} a shoulder rub while the boss counts to ten.", "vi": "{a} bóp vai cho {b} trong lúc ông trùm đếm tới mười.", "tags": ["touch"]},
@@ -16,7 +16,7 @@
   {"id": "bo15", "en": "{a} plays {b}’s bodyguard until the next order.", "vi": "{a} làm vệ sĩ cho {b} tới lệnh kế tiếp."},
   {"id": "bo16", "en": "{a} feeds {b} one bite of whatever is on the table.", "vi": "{a} đút cho {b} một miếng đồ ăn trên bàn.", "tags": ["touch", "flirt"]},
   {"id": "bo17", "en": "{a} apologises to {b} for something that never happened.", "vi": "{a} xin lỗi {b} vì một chuyện chưa từng xảy ra.", "tags": ["perform"]},
-  {"id": "bo18", "en": "{a} and {b} act out a break-up in fifteen seconds.", "vi": "{a} và {b} diễn cảnh chia tay trong mười lăm giây.", "tags": ["perform"]},
+  {"id": "bo18", "en": "{a} and {b} act out a break-up in fifteen seconds.", "vi": "{a} và {b} diễn cảnh chia tay trong mười lăm giây.", "tags": ["ex", "perform"]},
   {"id": "bo19", "en": "{a} writes a word on {b}’s back with a finger. {b} guesses it.", "vi": "{a} viết một chữ lên lưng {b} bằng ngón tay. {b} đoán xem chữ gì.", "tags": ["touch"]},
   {"id": "bo20", "en": "{a} gives {b} their most dangerous look. The table votes if it worked.", "vi": "{a} nhìn {b} bằng ánh mắt nguy hiểm nhất. Cả bàn bỏ phiếu xem có hiệu quả không.", "tags": ["flirt"]},
   {"id": "bo21", "en": "{a} tells the table one good thing about {b} that nobody here knows.", "vi": "{a} kể cho cả bàn một điều hay về {b} mà chưa ai biết."},

@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { payKind } from '../engine/house';
 import { gameById } from '../data';
 import type { Card as PlayingCard, GameId, Lang, Payment, PayKind, Player, Suit } from '../engine/types';
@@ -8,21 +8,36 @@ import { paperOf, type Paper } from '../posters/ink';
 import { Poster } from '../posters/Poster';
 import { SYMBOL } from '../posters/symbols';
 import { sayAt } from '../posters/type';
+import { briefAt } from './names';
 
 export const reducedMotion = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
 export const initial = (name: string) => [...(name.trim().split(/\s+/).pop() ?? '?')][0]!.toLocaleUpperCase();
 
-/** One sheet of paper, edge to edge. The game's own poster hangs beside it where there is room. */
-export function Stage(props: { slug: string; paper?: Paper; dark?: boolean; top: ComponentChildren; children: ComponentChildren; actions: ComponentChildren; lang: Lang }) {
+/** Long enough to outlast a double tap, short enough that nobody notices. */
+export const HOLD_MS = 500;
+
+/**
+ * One sheet of paper, edge to edge. The game's own poster hangs beside it where there is room.
+ * When `hold` changes, taps on the sheet and its buttons are ignored for a moment: the second half of a
+ * double tap must not turn over the next person's card, or answer for them.
+ */
+export function Stage(props: { slug: string; paper?: Paper; dark?: boolean; top: ComponentChildren; children: ComponentChildren; actions: ComponentChildren; lang: Lang; hold?: string; holdMs?: number }) {
   const paper = props.paper ?? paperOf(props.slug);
+  const { hold } = props;
+  const since = useMemo(() => (hold === undefined ? 0 : Date.now()), [hold]);
+  const still = (e: Event) => {
+    if (Date.now() - since >= (props.holdMs ?? HOLD_MS)) return;
+    e.stopPropagation();
+    e.preventDefault();
+  };
   return (
     <main class="stage" data-paper={paper} data-dark={props.dark ? '' : undefined}>
       <aside class="hung" aria-hidden="true"><Poster g={gameById(props.slug as GameId)} lang={props.lang} /></aside>
       <div class="desk">
         <header class="top">{props.top}</header>
-        <div class="play">{props.children}</div>
-        <div class="actions">{props.actions}</div>
+        <div class="play" onClickCapture={still}>{props.children}</div>
+        <div class="actions" onClickCapture={still}>{props.actions}</div>
       </div>
     </main>
   );
@@ -58,6 +73,12 @@ export function Btn(props: { kind?: 'main' | 'plain'; onClick: () => void; child
 
 export const nameOf = (players: Player[], id?: string) => players.find((p) => p.id === id)?.name ?? '';
 
+/** A name where there may not be room for all of it. Wide screens show it whole. */
+export function Name({ of, among, max = 14 }: { of: string; among: Player[]; max?: number }) {
+  const short = briefAt(of, among.map((p) => p.name), max);
+  return short === of ? <>{of}</> : <><span class="nm-short">{short}</span><span class="nm-full">{of}</span></>;
+}
+
 /** What is in this person's glass if they pay now, in words. */
 export function payText(id: string, players: Player[], ledger: Payment[], t: UI): { kind: PayKind; text: string } {
   const p = players.find((x) => x.id === id)!;
@@ -74,7 +95,7 @@ export function PayList({ ids, players, ledger, t }: { ids: string[]; players: P
           const { kind, text } = payText(id, players, ledger, t);
           return (
             <li key={id} data-kind={kind}>
-              <strong>{nameOf(players, id)}</strong>
+              <strong><Name of={nameOf(players, id)} among={players} /></strong>
               <span>{text}</span>
             </li>
           );
@@ -85,18 +106,32 @@ export function PayList({ ids, players, ledger, t }: { ids: string[]; players: P
   );
 }
 
-/** Tap whoever pays. What's in each glass shows underneath, once there's someone to show. */
+/** The names round the table, to tap. A pressed one may say something underneath without moving the others. */
+export function Names(props: { ask: string; people: Player[]; on?: string[]; under?: (id: string) => string; onTap: (id: string) => void }) {
+  const { people, on } = props;
+  const max = people.length > 6 ? 10 : 14;
+  return (
+    <div class="chips" role="group" aria-label={props.ask}>
+      {people.map((p) => {
+        const under = on?.includes(p.id) && props.under?.(p.id);
+        return (
+          <button key={p.id} type="button" aria-label={under ? `${p.name}, ${under}` : p.name} aria-pressed={on ? on.includes(p.id) : undefined} onClick={() => props.onTap(p.id)}>
+            <Name of={p.name} among={people} max={max} />{under && <small>{under}</small>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Tap whoever pays. What is in each glass shows on the name itself, so nothing on the screen shifts. */
 export function NamePicker(props: { ask: string; people: Player[]; on: string[]; ledger: Payment[]; t: UI; onTap: (id: string) => void }) {
   const { people, on, ledger, t } = props;
   return (
     <>
       <p class="ask">{props.ask}</p>
-      <div class="chips" role="group" aria-label={props.ask}>
-        {people.map((p) => <button key={p.id} type="button" aria-pressed={on.includes(p.id)} onClick={() => props.onTap(p.id)}>{p.name}</button>)}
-      </div>
-      <p class="fine">
-        {on.length === 0 ? t.payNote : on.map((id) => <span key={id} class="glass"><b>{nameOf(people, id)}</b>: {payText(id, people, ledger, t).text}</span>)}
-      </p>
+      <Names ask={props.ask} people={people} on={on} under={(id) => t.glass(payText(id, people, ledger, t).kind)} onTap={props.onTap} />
+      <p class="fine">{t.payNote}</p>
     </>
   );
 }

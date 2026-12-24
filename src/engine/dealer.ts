@@ -16,7 +16,8 @@ export interface Dealer {
   id: 'house-dealer';
   seed: number;
   turn: string;
-  phase: 'back' | 'card' | 'end';
+  /** foul: somebody broke a standing rule between two cards. */
+  phase: 'back' | 'card' | 'foul' | 'end';
   deck: Card[];
   card?: Card;
   /** Prompt drawn from a side deck for this card (category, rhyme, question, speech). */
@@ -33,6 +34,7 @@ export interface Dealer {
 }
 export type DealerMove =
   | { type: 'draw' }
+  | { type: 'foul' }
   | { type: 'payer'; player: string }
   | { type: 'rule'; ruleId: string }
   | { type: 'partner'; player: string }
@@ -91,8 +93,10 @@ export function move(s: Dealer, m: DealerMove, ctx: Ctx, decks: DealerDecks): Ou
       next.seed = rng.seed;
       return { state: next };
     }
+    case 'foul':
+      return s.phase === 'back' && (s.rule || s.asker) ? { state: { ...s, phase: 'foul', payers: [] } } : { state: s };
     case 'payer': {
-      if (s.phase !== 'card') return { state: s };
+      if (s.phase !== 'card' && s.phase !== 'foul') return { state: s };
       const on = s.payers.includes(m.player);
       return { state: { ...s, payers: on ? s.payers.filter((id) => id !== m.player) : [...s.payers, m.player] } };
     }
@@ -101,8 +105,10 @@ export function move(s: Dealer, m: DealerMove, ctx: Ctx, decks: DealerDecks): Ou
     case 'partner':
       return { state: { ...s, pair: m.player === s.turn ? s.pair : [s.turn, m.player] } };
     case 'settle':
+      if (s.phase === 'foul') return { state: { ...s, phase: 'back', payers: [] }, paid: payersOf(s, ctx) };
       return { state: nextTurn(s, ctx, decks), paid: payersOf(s, ctx), between: true };
     case 'skip':
+      if (s.phase === 'foul') return { state: { ...s, phase: 'back', payers: [] } };
       return { state: nextTurn(s, ctx, decks), between: true };
   }
 }

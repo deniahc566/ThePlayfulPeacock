@@ -7,10 +7,13 @@ import type { Round } from '../engine/session';
 import type { GameId, Lang, Player } from '../engine/types';
 import { ui } from '../i18n/ui';
 import { nav, playUrl, url } from '../site/nav';
-import { CoatCheck, blank } from './Setup';
+import { present } from '../engine/house';
+import { tidy } from './names';
+import { CoatCheck } from './Setup';
 import { enableSound } from './sound';
-import { loadPlayers, loadRound, loadSettings, savePlayers, saveRound, saveSettings, seatedTonight, takeSeats, type Settings } from './store';
+import { loadPlayers, loadRound, loadSettings, saveDoor, savePlayers, saveRound, saveSettings, seatedTonight, takeSeats, type Settings } from './store';
 import { Table } from './Table';
+import { blank } from './TableSheet';
 
 /** What the address asked for: a game, how many people, or the round that was left running. */
 function ask() {
@@ -26,14 +29,15 @@ export default function App({ lang }: { lang: Lang }) {
   const [settings, setSettings] = useState<Settings>(() => ({ sound: false, slow: false, ...loadSettings(), lang }));
   const [players, setPlayers] = useState<Player[]>(() => {
     const known = loadPlayers();
-    const list = known ?? Array.from({ length: want.n ?? 4 }, blank);
+    // On a new night everybody on the list is asked again; tonight, whoever left stays away.
+    const list = known?.map((p) => (seatedTonight() ? p : { ...p, away: false })) ?? Array.from({ length: want.n ?? 4 }, blank);
     // Coming from "5 tonight" with 4 names saved: keep the names, add a chair.
-    while (want.n && !want.saved && list.length < want.n) list.push(blank());
+    while (want.n && !want.saved && present(list).length < want.n) list.push(blank());
     return list;
   });
-  const enough = (g: GameId) => players.filter((p) => !p.away).length >= gameById(g).minPlayers;
-  // Who drives and who drinks is asked once a night, not once a game.
-  const [seated, setSeated] = useState(() => !!want.id && (!!want.saved || (seatedTonight() && players.every((p) => p.name) && enough(want.id))));
+  const fits = (g: GameId) => present(players).length >= gameById(g).minPlayers && present(players).length <= gameById(g).maxPlayers;
+  // Who drives and who drinks is asked once a night, not once a game. A round left over from last night asks again too, then goes on.
+  const [seated, setSeated] = useState(() => !!want.id && seatedTonight() && players.every((p) => p.name) && (!!want.saved || fits(want.id)));
   const [saved] = useState<Round | undefined>(() => (want.saved && players.some((p) => p.id === want.saved!.game.turn) ? want.saved : undefined));
   const t = ui[settings.lang];
 
@@ -59,10 +63,12 @@ export default function App({ lang }: { lang: Lang }) {
       <CoatCheck
         players={players} setPlayers={setPlayers} t={t} settings={settings} setSettings={setSettings} game={want.id && gameById(want.id)}
         onDone={() => {
-          setPlayers(players.map((p, i) => ({ ...p, name: p.name.trim() || `${t.guest} ${i + 1}`, away: false })));
+          setPlayers(tidy(players, t.guest));
+          // What was agreed last night doesn't count tonight.
+          if (!seatedTonight()) saveDoor({ agreed: {}, limits: [], apart: [] });
           takeSeats();
           if (!want.id) return home();
-          saveRound(undefined);
+          if (!saved) saveRound(undefined);
           setSeated(true);
           scrollTo(0, 0);
         }}

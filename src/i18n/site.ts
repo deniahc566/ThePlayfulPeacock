@@ -39,6 +39,7 @@ const en = {
   faqTwo: 'Which drinking games work for two people?', faqTwoA: (n: number) => `${n} of them:`,
   // catalogue
   catTitle: '39\u00a0posters, 39\u00a0games', catTag: 'All drinking games, by players, props and time', catLead: (n: number, phone: number) => `${n} drinking games. ${phone} play on your phone, the rest come with full rules.`, catDesc: 'Drinking games by number of players, props, time and level. Every one works without alcohol.',
+  sixAnHour: 'No phone is counting here, so count for each other: after six sips in an hour, switch to water.',
   noAlcohol: 'Every game here works without alcohol.',
   search: 'Search', searchPh: 'Game name', filters: 'Filters', show: (n: number) => (n === 0 ? 'Nothing fits' : n === 1 ? 'Show 1 game' : `Show ${n} games`), clear: 'Clear all', any: 'Any', done: 'Done',
   fPlayers: 'People at the table', fKit: 'You have', fTime: 'Time', fLevel: 'How bold', fSips: 'How much is drunk',
@@ -50,7 +51,7 @@ const en = {
   private: 'Everyone answers privately on the phone before this one starts.', more: 'If you like this',
   pageTitle: (g: string, play: boolean) => (play ? `${g} drinking game: play free on one phone` : `${g} rules: how to play the drinking game`),
   // set-up
-  next: 'Next up', need: (n: number, g: string) => `${g} needs at least ${n} people.`, start: 'Take your seats',
+  next: 'Next up', need: (n: number, g: string) => `${g} needs at least ${n} people.`, tooMany: (n: number, g: string) => `${g} takes ${n} people at most. Someone can sit this one out.`, start: 'Take your seats',
 };
 const vi: typeof en = {
   brand: 'The Playful Peacock', home: 'Trang chủ', games: 'Trò chơi', rules: 'Luật nhà', skipTo: 'Tới nội dung chính',
@@ -89,6 +90,7 @@ const vi: typeof en = {
   ],
   faqTwo: 'Hai người thì chơi được trò nào?', faqTwoA: (n) => `Có ${n} trò:`,
   catTitle: '39\u00a0tờ, 39\u00a0luật', catTag: 'Tất cả trò chơi bàn nhậu, lọc theo số người', catLead: (n, phone) => `${n} trò chơi bàn nhậu. ${phone} trò chơi ngay trên máy, còn lại có luật đầy đủ.`, catDesc: 'Trò chơi bàn nhậu lọc theo số người, đồ có sẵn, thời gian và mức độ. Trò nào cũng chơi được không cần cồn.',
+  sixAnHour: 'Trò này máy không đếm giúp, nên mọi người để ý nhau: quá sáu ngụm trong một giờ thì đổi sang nước lọc.',
   noAlcohol: 'Trò nào ở đây cũng chơi được mà không cần cồn.',
   search: 'Tìm', searchPh: 'Tên trò', filters: 'Bộ lọc', show: (n) => (n === 0 ? 'Không có trò nào' : `Xem ${n} trò`), clear: 'Xóa hết', any: 'Tất cả', done: 'Xong',
   fPlayers: 'Số người', fKit: 'Bạn có sẵn', fTime: 'Thời gian', fLevel: 'Độ táo bạo', fSips: 'Mức uống',
@@ -98,7 +100,7 @@ const vi: typeof en = {
   play: 'Chơi ngay', steps: (g) => `Cách chơi ${g}`, rulesH: (g) => `Luật chơi ${g}`, checked: (d) => `Xem lại luật lần cuối ${d}.`, tableH: 'Lá nào luật nấy', differs: 'Mỗi nơi một khác', changed: 'Chúng tôi đã đổi gì', sources: 'Nguồn',
   private: 'Trước khi chơi, mỗi người trả lời riêng trên máy.', more: 'Có thể bạn cũng thích',
   pageTitle: (g, play) => (play ? `${g}: trò chơi bàn nhậu trên một điện thoại` : `${g}: luật chơi trò bàn nhậu và các biến thể`),
-  next: 'Sắp chơi', need: (n, g) => `${g} cần ít nhất ${n} người.`, start: 'Vào bàn',
+  next: 'Sắp chơi', need: (n, g) => `${g} cần ít nhất ${n} người.`, tooMany: (n, g) => `${g} nhiều nhất ${n} người. Ai muốn nghỉ thì tạm rời bàn.`, start: 'Vào bàn',
 };
 export type SiteText = typeof en;
 export const site: Record<Lang, SiteText> = { en, vi };

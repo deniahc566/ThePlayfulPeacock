@@ -41,6 +41,7 @@ export function bossView({ s, ctx, t, lang, send }: ViewProps<Boss>): View {
       <Bill key={s.orderId}>
         <p class="line">{t.bossOrders}</p>
         <Say>{text}</Say>
+        <p class="line">{t.askBoth}</p>
       </Bill>
     ),
     actions: (

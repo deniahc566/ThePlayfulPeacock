@@ -24,11 +24,11 @@
     },
     {
       "en": "Go round twice: each person gives a one-word clue.",
-      "vi": "Đi hai vòng: mỗi người gợi ý một chữ."
+      "vi": "Đi hai vòng: mỗi người gợi ý một từ."
     },
     {
-      "en": "Accuse someone together, then tap the name.",
-      "vi": "Cả bàn cùng chỉ mặt một người rồi chạm tên."
+      "en": "Agree on a name together, tap it, then accuse.",
+      "vi": "Cả bàn thống nhất một cái tên, chạm tên đó rồi tố cáo."
     }
   ],
   "rules": [

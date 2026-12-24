@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { gameById } from '../data';
-import { present } from '../engine/house';
+import { anyPair, present } from '../engine/house';
 import { newSeed } from '../engine/rng';
-import { play, reseat, start, waterServed, type Move, type Round } from '../engine/session';
-import type { Ctx, GameId, LimitTag, Player } from '../engine/types';
+import { play, reseat, sealed, start, waterServed, type Move, type Round } from '../engine/session';
+import type { Ctx, GameId, Player } from '../engine/types';
 import { ui } from '../i18n/ui';
-import { Consent } from './Consent';
+import { Consent, SecondThoughts, Shut, type Wishes } from './Consent';
 import { bauCuaView } from './games/BauCua';
 import { BallotVote, ballotView } from './games/SecretBallot';
 import { bossView } from './games/TheBoss';
@@ -26,15 +26,20 @@ import type { View, ViewProps } from './games/view';
 import { Title } from '../posters/type';
 import { Bill, Btn, HoldToExit, Say, Stage } from './parts';
 import { play as sound, type Sound } from './sound';
-import { saveRound, type Settings } from './store';
+import { loadDoor, loadNight, saveDoor, saveNight, saveRound, type Door, type Settings } from './store';
 import { TableSheet } from './TableSheet';
 
 /** Toggles can be tapped fast. Moves that end a screen ignore a double tap. */
-const TOGGLES: Move['type'][] = ['call', 'payer', 'rule', 'partner', 'aim'];
+const TOGGLES: Move['type'][] = ['call', 'payer', 'rule', 'partner', 'aim', 'suspect'];
+/** Moving a dial or a finger is not a step worth taking back. */
+const IDLE: Move['type'][] = ['aim', 'suspect'];
 const GUARD_MS = 320;
 const KEEP_UNDO = 20;
 
 const CUES: Partial<Record<Move['type'], Sound>> = { flip: 'card', draw: 'card', roll: 'dice', open: 'lamp', reveal: 'card', lift: 'dice', guess: 'tick', order: 'bell', 'flip-coin': 'clink', ballot: 'card', close: 'bell', sip: 'clink', spin: 'lamp' };
+
+const MAX = 12;
+const join = (d: Door, w: Wishes): Door => ({ ...d, limits: [...new Set([...d.limits, ...w.limits])], apart: [...d.apart, ...w.apart] });
 
 function useWakeLock() {
   useEffect(() => {
@@ -69,7 +74,7 @@ export function Table(props: {
   gameId: GameId;
   saved?: Round;
   players: Player[];
-  setPlayers: (p: Player[]) => void;
+  setPlayers: (p: Player[] | ((now: Player[]) => Player[])) => void;
   settings: Settings;
   setSettings: (s: Settings) => void;
   onExit: () => void;
@@ -79,25 +84,36 @@ export function Table(props: {
   const info = gameById(props.gameId);
   const bold = info.spice >= 4;
 
-  const [agreed, setAgreed] = useState<string[]>([]);
-  const [limits, setLimits] = useState<LimitTag[]>([]);
-  const [round, setRound] = useState<Round | undefined>(props.saved);
+  const [door, setDoor] = useState<Door>(loadDoor);
+  /** Somebody opened the private sheet from the Table menu, or has just closed the room from it. */
+  const [aside, setAside] = useState<'mind' | 'shut'>();
+  // The sips of the night belong to the people, not to one game or one round.
+  const [round, setRound] = useState<Round | undefined>(() => props.saved && { ...props.saved, ...loadNight() });
   const [past, setPast] = useState<Round[]>([]);
   const [sheet, setSheet] = useState(false);
   const lastMove = useRef(0);
   const visible = useVisible();
   useWakeLock();
 
-  const ctx: Ctx = useMemo(() => ({ players, limits }), [players, limits]);
-  const asking = bold ? present(players).filter((p) => !agreed.includes(p.id)) : [];
+  const ctx: Ctx = useMemo(() => (bold ? { players, limits: door.limits, apart: door.apart } : { players, limits: [] }), [players, door, bold]);
+  const asking = bold ? present(players).filter((p) => (door.agreed[p.id] ?? 0) < info.spice) : [];
+  const works = (apart: Door['apart']) => {
+    const c = { ...ctx, apart: [...door.apart, ...apart] };
+    if (props.gameId === 'the-boss') return present(players).some((p) => anyPair(c, p.id));
+    return props.gameId !== 'loaded-dice' || anyPair(c);
+  };
+  const stuck = bold && !round && !asking.length && !works([]);
 
   // Start once the door is open; keep the turn with someone who is here.
   useEffect(() => {
-    if (asking.length) return;
-    setRound((r) => (r ? reseat(r, ctx) : start(props.gameId, ctx, newSeed(), Date.now())));
-  }, [asking.length, ctx]);
+    if (asking.length || stuck) return;
+    const night = loadNight();
+    setRound((r) => (r ? reseat(r, ctx) : start(props.gameId, ctx, newSeed(), Date.now(), night.ledger, night.waterAt)));
+  }, [asking.length, stuck, ctx]);
   useEffect(() => {
-    if (!bold && round) saveRound(round);
+    if (!round) return;
+    saveNight({ ledger: round.ledger, waterAt: round.waterAt });
+    if (!bold) saveRound(round);
   }, [round, bold]);
 
   const send = useCallback(
@@ -110,10 +126,8 @@ export function Table(props: {
       setRound((r) => {
         if (!r) return r;
         const next = play(r, m, ctx, now);
-        if (next !== r && m.type !== 'aim') {
-          // The clock has already run out, so there is nothing to go back to.
-          // The same goes for a secret somebody has already looked at.
-          setPast((h) => (['close', 'seen', 'name', 'ballot'].includes(m.type) ? [] : [...h, r].slice(-KEEP_UNDO)));
+        if (next !== r && !IDLE.includes(m.type)) {
+          setPast((h) => (sealed(r, m) ? [] : [...h, r].slice(-KEEP_UNDO)));
           if (settings.sound && CUES[m.type]) sound(CUES[m.type]!);
         }
         return next;
@@ -129,7 +143,16 @@ export function Table(props: {
   };
   const restart = () => {
     setPast([]);
-    setRound((r) => start(props.gameId, ctx, newSeed(), Date.now(), r?.ledger));
+    setRound((r) => start(props.gameId, ctx, newSeed(), Date.now(), r?.ledger, r?.waterAt));
+  };
+  /** New wishes: the prompt on screen may be one of them, so move on to the next turn without a word. */
+  const settleDoor = (d: Door) => {
+    setDoor(d);
+    saveDoor(d);
+    const next: Ctx = { players, limits: d.limits, apart: d.apart };
+    setRound((r) => r && reseat(play(r, { type: 'skip' }, next, Date.now()), next));
+    setPast([]);
+    setAside(undefined);
   };
   const leave = () => {
     saveRound(undefined);
@@ -154,29 +177,41 @@ export function Table(props: {
   const menu = (
     <TableSheet
       open={sheet} onClose={() => setSheet(false)} onLeave={leave} game={info} players={players} setPlayers={props.setPlayers}
-      settings={settings} setSettings={props.setSettings} t={t}
+      settings={settings} setSettings={props.setSettings} t={t} max={Math.min(MAX, info.maxPlayers)}
+      onJoin={() => bold && setSheet(false)} onMind={bold && !asking.length && round ? () => { setSheet(false); setAside('mind'); } : undefined}
     />
   );
+  const room = { slug: info.slug, t, lang: settings.lang, top };
+
+  if (aside === 'shut' || stuck) return <><Shut {...room} onShut={leave} />{menu}</>;
 
   if (asking.length) {
     return (
       <>
         <Consent
-          key={asking.map((p) => p.id).join()} asking={asking} slug={info.slug} t={t} lang={settings.lang} top={top} onShut={leave}
-          onOpen={(l) => {
-            const all = [...new Set([...limits, ...l])];
-            setLimits(all);
-            // Someone new may have ruled out the prompt on screen, so deal again under the new limits.
-            setRound((r) => r && start(props.gameId, { players, limits: all }, newSeed(), Date.now(), r.ledger));
-            setPast([]);
-            setAgreed((a) => [...a, ...asking.map((p) => p.id)]);
-          }}
+          key={asking.map((p) => p.id).join()} {...room} asking={asking} people={present(players)} known={(id) => (door.agreed[id] ?? 0) >= 4} works={works} onShut={leave}
+          onOpen={(w) => settleDoor({ ...join(door, w), agreed: { ...door.agreed, ...Object.fromEntries(asking.map((p) => [p.id, info.spice])) } })}
         />
         {menu}
       </>
     );
   }
   if (!round || !game) return null;
+  if (aside === 'mind') {
+    return (
+      <>
+        <SecondThoughts
+          {...room} people={present(players)} onClose={() => setAside(undefined)} onChange={(w) => settleDoor(join(door, w))}
+          onStop={(id) => {
+            const d = { ...door, agreed: { ...door.agreed, [id]: 0 } };
+            saveDoor(d);
+            setAside('shut');
+          }}
+        />
+        {menu}
+      </>
+    );
+  }
 
   if (round.water) {
     const served = () => {
@@ -187,7 +222,11 @@ export function Table(props: {
     return (
       <>
         <Stage slug={info.slug} paper="sage" lang={settings.lang} top={top} actions={<><Btn onClick={served}>{t.skip}</Btn><Btn kind="main" onClick={served}>{t.waterDone}</Btn></>}>
-          <Bill key="water"><Title class="title">{t.water}</Title><Say as="p">{t.waterBody}</Say></Bill>
+          <Bill key="water">
+            <Title class="title">{t.water}</Title>
+            <Say as="p">{t.waterBody}</Say>
+            <button type="button" class="text" onClick={() => { saveNight({ ledger: round.ledger, waterAt: Date.now() }); saveRound(undefined); props.onExit(); }}>{t.otherGame}</button>
+          </Bill>
         </Stage>
         {menu}
       </>
@@ -228,7 +267,12 @@ export function Table(props: {
 
   return (
     <>
-      <Stage slug={info.slug} paper={view.paper} lang={settings.lang} dark={view.dark} top={top} actions={view.actions}>
+      <Stage
+        slug={info.slug} paper={view.paper} lang={settings.lang} dark={view.dark} top={top} actions={view.actions}
+        // When the lights come back, a thumb still passing the phone must not press Done.
+        hold={closing?.phase === 'closed' ? `lights-${dark}` : ['the-informant', 'secret-ballot', 'paranoia'].includes(game.id) && 'phase' in game ? game.phase : undefined}
+        holdMs={closing ? 1000 : undefined}
+      >
         {view.body}
       </Stage>
       <p class="sr" role="status">{view.say}</p>

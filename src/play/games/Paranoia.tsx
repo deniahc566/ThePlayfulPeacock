@@ -3,7 +3,7 @@ import { present } from '../../engine/house';
 import type { Paranoia } from '../../engine/paranoia';
 import { Private, type Eyes } from '../Private';
 import { Title } from '../../posters/type';
-import { Bill, Btn, Say, nameOf } from '../parts';
+import { Bill, Btn, Names, Say, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
 export function ParanoiaRead({ s, ...eyes }: { s: Paranoia } & Eyes) {
@@ -13,9 +13,7 @@ export function ParanoiaRead({ s, ...eyes }: { s: Paranoia } & Eyes) {
       <p class="line">{t.onlyEyes}</p>
       <Say>{find(decks.paranoia, s.questionId)?.[lang] ?? ''}</Say>
       <p class="ask">{t.sayName}</p>
-      <div class="chips">
-        {present(eyes.players).filter((p) => p.id !== s.turn).map((p) => <button key={p.id} type="button" onClick={() => send({ type: 'name', player: p.id })}>{p.name}</button>)}
-      </div>
+      <Names ask={t.sayName} people={present(eyes.players).filter((p) => p.id !== s.turn)} onTap={(player) => send({ type: 'name', player })} />
     </Private>
   );
 }

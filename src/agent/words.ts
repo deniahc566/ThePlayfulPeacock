@@ -35,7 +35,7 @@ export function gameMarkdown(g: GameInfo, lang: Lang, abs: Abs, depth = 1): stri
     g.steps.map((x, i) => `${i + 1}. ${x[lang]}`).join('\n'),
     `${at}# ${s.rulesH(g.name[lang])}`,
     ...(g.table ? [`${s.tableH}:\n\n${g.table.map((r) => `- ${r.on}: ${r[lang]}`).join('\n')}`] : []),
-    list(g.rules),
+    list(g.rules) + (g.kit === 'phone' ? '' : `\n- ${s.sixAnHour}`),
     ...(g.variants ? [`${at}# ${s.differs}`, list(g.variants)] : []),
     ...(g.changed ? [`${at}# ${s.changed}`, g.changed[lang]] : []),
     ...(depth === 1 ? [`${at}# ${h.house}`, ui[lang].hr.map((r) => `- ${r}`).join('\n')] : []),

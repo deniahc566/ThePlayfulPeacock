@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { Move } from '../engine/session';
 import type { Ctx, Lang, Player } from '../engine/types';
 import type { UI } from '../i18n/ui';
@@ -17,13 +17,18 @@ export interface Eyes {
   send: (m: Move) => void;
 }
 
-/** The phone goes round. Each sheet stays blank until its owner says it's them. */
+/** The phone goes round. Each sheet stays blank until its owner says it's them, and turns blank again if the screen goes off. */
 export function Private(props: Eyes & { turn: string; actions: ComponentChildren; children: ComponentChildren }) {
   const { t, players, turn } = props;
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const away = () => document.visibilityState === 'hidden' && setOpen(false);
+    document.addEventListener('visibilitychange', away);
+    return () => document.removeEventListener('visibilitychange', away);
+  }, []);
   return (
     <Stage
-      slug={props.slug} lang={props.lang} top={props.top}
+      slug={props.slug} lang={props.lang} top={props.top} hold={open ? 'open' : 'shut'}
       actions={open ? props.actions : <Btn kind="main" onClick={() => setOpen(true)}>{t.showMe}</Btn>}
     >
       {open ? (

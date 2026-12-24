@@ -1,7 +1,7 @@
 import { present } from '../../engine/house';
 import type { RedBlack } from '../../engine/redblack';
 import { Title } from '../../posters/type';
-import { Bill, Btn, CardFace, PayList, Who, nameOf } from '../parts';
+import { Bill, Btn, CardFace, Name, PayList, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
 export function redBlackView({ s, ctx, ledger, t, send }: ViewProps<RedBlack>): View {
@@ -16,7 +16,7 @@ export function redBlackView({ s, ctx, ledger, t, send }: ViewProps<RedBlack>): 
           <ul class="calls">
             {present(ctx.players).filter((p) => p.id !== s.turn).map((p) => (
               <li key={p.id}>
-                <span class="nm">{p.name}</span>
+                <span class="nm"><Name of={p.name} among={ctx.players} /></span>
                 {(['red', 'black'] as const).map((color) => (
                   <button
                     key={color} type="button" class={`call ${color}`} aria-pressed={s.calls[p.id] === color}

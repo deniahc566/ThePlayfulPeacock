@@ -5,8 +5,8 @@ import type { Ctx, Outcome, Prompt } from './types';
 
 /**
  * Everyone answers yes or no in secret and bets on how many said yes.
- * Only the running total is kept, never who said what. The house adds a vote of its own,
- * chosen so the total is never "all" or "none": no result can give anybody away.
+ * Only the running total is kept, never who said what. The house adds two votes of its own, chosen so that
+ * whoever knows their own answer still can't be sure of anybody else's, even when they alone disagreed.
  */
 export interface Ballot {
   id: 'secret-ballot';
@@ -19,7 +19,7 @@ export interface Ballot {
   yes: number;
   votes: number;
   bets: Record<string, number>;
-  /** Yes votes including the house's. */
+  /** Yes votes including the house's two. */
   total?: number;
   payers: string[];
 }
@@ -32,10 +32,11 @@ function open(seed: number, used: string[], turn: string, ctx: Ctx, deck: Prompt
 }
 export const init = (ctx: Ctx, seed: number, deck: Prompt[]): Ballot => open(seed, [], present(ctx.players)[0]!.id, ctx, deck);
 
-export function houseVote(yes: number, votes: number, rng: Rng): 0 | 1 {
-  if (yes === 0) return 1;
-  if (yes === votes) return 0;
-  return rng.next() < 0.5 ? 1 : 0;
+export const HOUSE_VOTES = 2;
+/** How many of the house's votes are a yes. The total stays between 2 and the number of people who voted. */
+export function houseYes(yes: number, votes: number, rng: Rng): number {
+  const fits = [0, 1, 2].filter((h) => yes + h >= Math.min(2, votes) && yes + h <= Math.max(1, votes));
+  return fits[rng.int(fits.length)]!;
 }
 
 export function move(s: Ballot, m: BallotMove, ctx: Ctx, deck: Prompt[]): Outcome<Ballot> {
@@ -49,7 +50,7 @@ export function move(s: Ballot, m: BallotMove, ctx: Ctx, deck: Prompt[]): Outcom
     const waiting = present(ctx.players).some((p) => !voted.includes(p.id));
     if (waiting) return { state: { ...next, turn: after(ctx.players, s.turn, voted) } };
     const rng = new Rng(s.seed);
-    const total = next.yes + houseVote(next.yes, next.votes, rng);
+    const total = next.yes + houseYes(next.yes, next.votes, rng);
     const off = present(ctx.players).filter((p) => p.id in next.bets).map((p) => [p.id, Math.abs(next.bets[p.id]! - total)] as const);
     const worst = Math.max(0, ...off.map(([, d]) => d));
     const far = off.filter(([, d]) => d === worst && d > 0).map(([id]) => id);

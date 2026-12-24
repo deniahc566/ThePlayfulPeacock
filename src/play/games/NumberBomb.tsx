@@ -5,6 +5,13 @@ import type { View, ViewProps } from './view';
 
 export function bombView({ s, ctx, ledger, t, send }: ViewProps<Bomb>): View {
   const name = nameOf(ctx.players, s.turn);
+  if (s.phase === 'boom' && !s.payers.length) {
+    return {
+      say: `${t.dud}. ${t.nobody}`,
+      body: <Bill key="dud"><p class="blast">{s.secret}</p><Title class="title">{t.dud}</Title><p class="line">{t.nobody}</p></Bill>,
+      actions: <Btn kind="main" onClick={() => send({ type: 'settle' })}>{t.nextRound}</Btn>,
+    };
+  }
   if (s.phase === 'boom') {
     return {
       say: t.boom(s.secret),

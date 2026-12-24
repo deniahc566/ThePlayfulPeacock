@@ -14,12 +14,15 @@ export interface Informant {
   used: string[];
   informant: string;
   seen: string[];
+  /** Name the table is looking at, not accused yet. */
+  suspect?: string;
   accused?: string;
   ending?: 'escaped' | 'caught' | 'guessed';
   payers: string[];
 }
 export type InformantMove =
   | { type: 'seen' }
+  | { type: 'suspect'; player: string }
   | { type: 'accuse'; player: string }
   | { type: 'guessed'; right: boolean }
   | { type: 'settle' }
@@ -42,6 +45,8 @@ export function move(s: Informant, m: InformantMove, ctx: Ctx, words: Prompt[]):
       const done = present(ctx.players).every((p) => seen.includes(p.id));
       return { state: { ...s, seen, turn: done ? seen[0]! : after(ctx.players, s.turn, seen), phase: done ? 'talk' : 'deal' } };
     }
+    case 'suspect':
+      return s.phase === 'talk' ? { state: { ...s, suspect: s.suspect === m.player ? undefined : m.player } } : { state: s };
     case 'accuse': {
       if (s.phase !== 'talk') return { state: s };
       if (m.player === s.informant) return { state: { ...s, accused: m.player, phase: 'caught' } };

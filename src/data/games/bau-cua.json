@@ -37,6 +37,10 @@
       "vi": "Sáu ô là bầu, cua, tôm, cá, gà, nai. Nhiều người chọn cùng một ô cũng được."
     },
     {
+      "en": "If two or more people picked and every one of them hit, the person with the bowl takes the sip.",
+      "vi": "Từ hai người chọn trở lên mà ai cũng trúng thì người cầm bát trả một ngụm."
+    },
+    {
       "en": "You may sit a round out for free.",
       "vi": "Được đứng ngoài một ván, không mất gì."
     },
@@ -56,8 +60,8 @@
     }
   ],
   "changed": {
-    "en": "One sip for a miss, whatever the version.",
-    "vi": "Trật thì một ngụm, bản nào cũng vậy."
+    "en": "One sip for a miss, whatever the version. The bowl paying when everybody hits is ours, so nobody just watches.",
+    "vi": "Trật thì một ngụm, bản nào cũng vậy. Cả bàn trúng thì người cầm bát trả là luật của chúng tôi, để không ai chỉ ngồi nhìn."
   },
   "sources": [
     "https://vi.wikipedia.org/wiki/L%E1%BA%AFc_b%E1%BA%A7u_cua",

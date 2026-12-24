@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
 import { decks, find } from '../../data/decks';
+import { present } from '../../engine/house';
 import { SEGMENTS, type Vice, type Wheel } from '../../engine/wheel';
 import type { Paper } from '../../posters/ink';
 import { Title } from '../../posters/type';
-import { Bill, Btn, Say, Who, nameOf, reducedMotion } from '../parts';
+import { Bill, Btn, PayList, Say, Who, nameOf, reducedMotion } from '../parts';
 import type { View, ViewProps } from './view';
 
 export const SPIN_MS = 3200;
@@ -51,7 +52,7 @@ const Dial = ({ s, labels }: { s: Wheel; labels: Record<Vice, string> }) => {
 /** The sheet that follows is printed on the colour the wheel stopped at. */
 const LANDS: Record<Vice, Paper> = { dare: 'red', truth: 'rose', toast: 'amber', water: 'sage', free: 'cream' };
 
-export function wheelView({ s, ctx, t, lang, send }: ViewProps<Wheel>, settled: boolean): View {
+export function wheelView({ s, ctx, ledger, t, lang, send }: ViewProps<Wheel>, settled: boolean): View {
   const name = nameOf(ctx.players, s.turn);
   if (s.phase === 'landed' && settled) {
     const vice = SEGMENTS[s.segment!]!;
@@ -65,7 +66,7 @@ export function wheelView({ s, ctx, t, lang, send }: ViewProps<Wheel>, settled: 
           <Who name={name} />
           <Title class="title" size="result">{t.vice[vice]}</Title>
           <Say as="p">{text}</Say>
-          {vice === 'toast' && <p class="fine">{t.payNote}</p>}
+          {vice === 'toast' && <PayList ids={present(ctx.players).map((p) => p.id)} players={ctx.players} ledger={ledger} t={t} />}
         </Bill>
       ),
       actions: vice === 'free' ? (

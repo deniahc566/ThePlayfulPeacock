@@ -1,11 +1,15 @@
-import { useEffect, useRef } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { GameInfo } from '../data';
 import { present } from '../engine/house';
 import type { Player, Role } from '../engine/types';
 import { site } from '../i18n/site';
 import { roleLabel, type UI } from '../i18n/ui';
 import { url } from '../site/nav';
+import { sameName, tidy } from './names';
 import type { Settings } from './store';
+
+export const NAME_MAX = 32;
+export const blank = (): Player => ({ id: Math.random().toString(36).slice(2, 9), name: '', role: 'drinks' });
 
 export const RolePicker = ({ p, t, onRole }: { p: Player; t: UI; onRole: (r: Role) => void }) => (
   <div class="roles" role="radiogroup" aria-label={p.name}>
@@ -35,26 +39,54 @@ export function SettingsRows({ t, s, set }: { t: UI; s: Settings; set: (s: Setti
   );
 }
 
+/** Keeps what is being typed to itself until it is done, so that a redraw of the table can't wipe it. */
+function NameField({ p, t, onName }: { p: Player; t: UI; onName: (name: string) => string }) {
+  const [typed, setTyped] = useState<string>();
+  return (
+    <input
+      type="text" value={typed ?? p.name} maxLength={NAME_MAX} autocomplete="off" enterkeyhint="done" aria-label={t.rename(p.name)}
+      onInput={(e) => setTyped(e.currentTarget.value)}
+      onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
+      onBlur={(e) => {
+        const name = e.currentTarget.value.trim();
+        if (name && name !== p.name) e.currentTarget.value = onName(name);
+        else e.currentTarget.value = p.name;
+        setTyped(undefined);
+      }}
+    />
+  );
+}
+
 export function TableSheet(props: {
   open: boolean;
   onClose: () => void;
   onLeave: () => void;
   game: GameInfo;
   players: Player[];
-  setPlayers: (p: Player[]) => void;
+  setPlayers: (p: Player[] | ((now: Player[]) => Player[])) => void;
   settings: Settings;
   setSettings: (s: Settings) => void;
   t: UI;
+  /** Most people this game takes. */
+  max: number;
+  /** Somebody sat down in the middle of a game. */
+  onJoin: () => void;
+  /** Back Room only: change your limits, or stop, without telling the table. */
+  onMind?: () => void;
 }) {
   const { t, game, players, settings } = props;
+  const [late, setLate] = useState<Player>();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current!;
     if (props.open && !d.open) d.showModal();
     if (!props.open && d.open) d.close();
   }, [props.open]);
+  const lateName = useRef<HTMLInputElement>(null);
+  useEffect(() => lateName.current?.focus(), [!!late]);
   const few = present(players).length <= 2;
-  const edit = (id: string, patch: Partial<Player>) => props.setPlayers(players.map((p) => (p.id === id ? { ...p, ...patch } : p)));
+  const full = present(players).length >= props.max;
+  const edit = (id: string, patch: Partial<Player>) => props.setPlayers((now) => now.map((p) => (p.id === id ? { ...p, ...patch } : p)));
 
   return (
     <dialog ref={ref} class="sheet" data-paper="cream" aria-labelledby="sheet-title" onClose={props.onClose} onClick={(e) => e.target === ref.current && props.onClose()}>
@@ -74,12 +106,50 @@ export function TableSheet(props: {
           <h3>{t.whoHere}</h3>
           {players.map((p) => (
             <div class="row" key={p.id} data-away={p.away ? '' : undefined}>
-              <span class="nm">{p.name}</span>
-              <button type="button" class="chip" disabled={!p.away && few} onClick={() => edit(p.id, { away: !p.away })}>{p.away ? t.back : t.here}</button>
+              <NameField
+                p={p} t={t}
+                onName={(name) => {
+                  const named = (now: Player[]) => tidy(now.map((x) => (x.id === p.id ? { ...x, name } : x)), t.guest);
+                  props.setPlayers(named);
+                  return named(players).find((x) => x.id === p.id)!.name;
+                }}
+              />
+              <button type="button" class="chip" disabled={p.away ? full : few} onClick={() => edit(p.id, { away: !p.away })}>{p.away ? t.back : t.here}</button>
               {!p.away && <RolePicker p={p} t={t} onRole={(role) => edit(p.id, { role })} />}
             </div>
           ))}
+          {late ? (
+            <form
+              class="row late"
+              onSubmit={(e) => {
+                e.preventDefault();
+                props.setPlayers(tidy([...players, late], t.guest));
+                setLate(undefined);
+                props.onJoin();
+              }}
+            >
+              <input
+                type="text" value={late.name} maxLength={NAME_MAX} autocomplete="off" enterkeyhint="done" placeholder={`${t.guest} ${players.length + 1}`} aria-label={t.namePh} ref={lateName}
+                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }}
+                onInput={(e) => setLate({ ...late, name: e.currentTarget.value })}
+              />
+              <button type="button" class="chip" onClick={() => setLate(undefined)}>{t.remove}</button>
+              <RolePicker p={{ ...late, name: late.name || t.namePh }} t={t} onRole={(role) => setLate({ ...late, role })} />
+              {players.some((p) => sameName(p.name, late.name)) && <p class="fine">{t.twice}</p>}
+              <button type="submit" class="btn main">{t.sitDown}</button>
+            </form>
+          ) : full ? <p class="fine">{t.fullTable(props.max)}</p> : (
+            <button type="button" class="add" onClick={() => setLate(blank())}>{t.addPlayer}</button>
+          )}
         </section>
+
+        {props.onMind && (
+          <section>
+            <h3>{t.backRoom}</h3>
+            <p class="fine">{t.cMindNote}</p>
+            <button type="button" class="btn plain" onClick={props.onMind}>{t.cMind}</button>
+          </section>
+        )}
 
         <section>
           <h3>{t.houseRules}</h3>

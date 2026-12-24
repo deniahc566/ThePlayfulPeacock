@@ -44,7 +44,7 @@ export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
           {g.table && <section><h2>{s.tableH}</h2><dl class="ranks">{g.table.map((r) => <div key={r.on}><dt>{r.on}</dt><dd>{r[lang]}</dd></div>)}</dl></section>}
           <section>
             <h2>{s.rulesH(g.name[lang])}</h2>
-            <ul class="law">{g.rules.map((x, i) => <li key={i}>{x[lang]}</li>)}</ul>
+            <ul class="law">{g.rules.map((x, i) => <li key={i}>{x[lang]}</li>)}{!phone && <li>{s.sixAnHour}</li>}</ul>
           </section>
           {g.variants && <section><h2>{s.differs}</h2><ul class="law">{g.variants.map((x, i) => <li key={i}>{x[lang]}</li>)}</ul></section>}
           {g.changed && <section><h2>{s.changed}</h2><p>{g.changed[lang]}</p></section>}

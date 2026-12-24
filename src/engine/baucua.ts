@@ -15,6 +15,8 @@ export interface BauCua {
   picks: Record<string, Sym | null>;
   dice?: Sym[];
   payers: string[];
+  /** Everyone found theirs, so the bowl pays. */
+  sweep?: boolean;
 }
 export type BauCuaMove = { type: 'pick'; symbol: Sym } | { type: 'pass-pick' } | { type: 'lift' } | { type: 'settle' } | { type: 'skip' };
 
@@ -27,7 +29,7 @@ export function picking(s: BauCua, ctx: Ctx): string | undefined {
   return next === s.turn || next in s.picks ? undefined : next;
 }
 
-const next = (s: BauCua, ctx: Ctx): BauCua => ({ ...s, turn: after(ctx.players, s.turn), phase: 'pick', picks: {}, dice: undefined, payers: [] });
+const next = (s: BauCua, ctx: Ctx): BauCua => ({ ...s, turn: after(ctx.players, s.turn), phase: 'pick', picks: {}, dice: undefined, payers: [], sweep: false });
 
 export function move(s: BauCua, m: BauCuaMove, ctx: Ctx): Outcome<BauCua> {
   switch (m.type) {
@@ -41,8 +43,11 @@ export function move(s: BauCua, m: BauCuaMove, ctx: Ctx): Outcome<BauCua> {
       if (s.phase !== 'pick' || picking(s, ctx)) return { state: s };
       const rng = new Rng(s.seed);
       const dice = [0, 0, 0].map(() => SYMBOLS[rng.int(6)]!);
-      const payers = present(ctx.players).filter((p) => s.picks[p.id] && !dice.includes(s.picks[p.id]!)).map((p) => p.id);
-      return { state: { ...s, seed: rng.seed, phase: 'result', dice, payers } };
+      const picked = present(ctx.players).filter((p) => s.picks[p.id]).map((p) => p.id);
+      const misses = picked.filter((id) => !dice.includes(s.picks[id]!));
+      // The mirror of red or black: with two or more picks and no miss, the bowl pays. One pick is too few to call it a sweep.
+      const sweep = picked.length >= 2 && misses.length === 0;
+      return { state: { ...s, seed: rng.seed, phase: 'result', dice, payers: sweep ? [s.turn] : misses, sweep } };
     }
     case 'settle':
       return { state: next(s, ctx), paid: s.payers, between: true };

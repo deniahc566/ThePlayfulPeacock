@@ -8,14 +8,15 @@ export function tapView({ s, ctx, ledger, t, lang, send }: ViewProps<Tap>): View
   const never = s.id !== 'most-likely-to';
   const deck = { 'never-have-i-ever': decks.never, 'never-after-dark': decks.neverDark, 'most-likely-to': decks.likely }[s.id];
   const p = find(deck, s.promptId)?.[lang] ?? '';
-  const lead = never ? t.neverLead : t.likelyLead;
-  const end = never ? '.' : lang === 'vi' ? ' nhất?' : '?';
+  // "Most likely" cards are whole questions, because Vietnamese puts the last word of the frame in the middle.
+  const text = never ? `${t.neverLead} ${p}.` : p;
   return {
-    say: `${lead} ${p}${end}`,
+    say: text,
     body: (
       <Bill key={s.promptId}>
         <Who name={nameOf(ctx.players, s.turn)} does={t.reads} />
-        <Say>{`${lead} ${p}${end}`}</Say>
+        <Say>{text}</Say>
+        {!never && <p class="line">{t.countPoint}</p>}
         <NamePicker ask={never ? t.neverAsk : t.likelyAsk} people={present(ctx.players)} on={s.payers} ledger={ledger} t={t} onTap={(player) => send({ type: 'payer', player })} />
       </Bill>
     ),

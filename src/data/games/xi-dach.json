@@ -38,6 +38,10 @@
   ],
   "rules": [
     {
+      "en": "Cut the deck for the first deal: highest card is the dealer.",
+      "vi": "Mỗi người rút một lá để chọn nhà cái đầu tiên: lá lớn nhất làm cái."
+    },
+    {
       "en": "Number cards count as printed. J, Q and K are 10. An ace is 1, 10 or 11.",
       "vi": "Lá số tính theo số. J, Q, K là 10. Át là 1, 10 hoặc 11."
     },
@@ -46,12 +50,16 @@
       "vi": "Hai lá Át là xì bàng, thắng tất cả. Át với lá 10 điểm là xì dách, đứng sau. Có thì lật ngay."
     },
     {
-      "en": "Five cards that total under 21 is ngu linh, and wins.",
-      "vi": "Năm lá mà tổng dưới 21 điểm là ngũ linh, thắng luôn."
+      "en": "Five cards that total under 21 is ngu linh, and wins. Five cards that make exactly 21 count as an ordinary 21.",
+      "vi": "Năm lá mà tổng dưới 21 điểm là ngũ linh, thắng luôn. Năm lá đúng 21 điểm thì tính như 21 điểm thường."
     },
     {
-      "en": "Over 21 loses. A tie costs nobody anything. The deal then moves on.",
-      "vi": "Quá 21 là quắc, thua. Hòa thì không ai trả. Hết ván đổi nhà cái."
+      "en": "Over 21 loses. A tie costs nobody anything, and so does going over together with the dealer. The deal then moves on.",
+      "vi": "Quá 21 là quắc, thua. Hòa, hoặc cùng quắc với nhà cái, thì không ai trả. Hết ván đổi nhà cái."
+    },
+    {
+      "en": "The dealer pays one sip a round at most, however many players beat them.",
+      "vi": "Nhà cái trả nhiều nhất một ngụm mỗi ván, dù thua bao nhiêu người."
     },
     {
       "en": "Sips only. This is never played for money here.",
@@ -65,8 +73,8 @@
     }
   ],
   "changed": {
-    "en": "One sip for any loss. The bar version charges two for going over 21.",
-    "vi": "Thua kiểu nào cũng một ngụm. Bản quán bar phạt hai ngụm khi quá 21."
+    "en": "One sip for any loss, and one a round for the dealer. The bar version charges two for going over 21.",
+    "vi": "Thua kiểu nào cũng một ngụm, nhà cái cũng chỉ một ngụm mỗi ván. Bản quán bar phạt hai ngụm khi quá 21."
   },
   "sources": [
     "https://vi.wikipedia.org/wiki/X%C3%AC_d%C3%A1ch",

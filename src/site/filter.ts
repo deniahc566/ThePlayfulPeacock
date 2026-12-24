@@ -52,7 +52,30 @@ export function serialize(f: Filters): string {
 /** Typing "xi ngau" or "tai xiu" should find xí ngầu and tài xỉu. */
 export const plain = (s: string): string => s.toLocaleLowerCase().replaceAll('đ', 'd').normalize('NFD').replace(/\p{M}/gu, '').replace(/[’']/g, '');
 
-const haystack = (g: GameInfo): string => plain([g.name.en, g.name.vi, ...g.aka, g.hook.en, g.hook.vi, ...g.props.flatMap((p) => [p.en, p.vi])].join(' '));
+/** Other words for the same thing, north and south. They widen a search without being printed as names. */
+const ALSO: [string, string][] = [['xí ngầu', 'xúc xắc hột xí ngầu'], ['bộ bài tây', 'tú lơ khơ'], ['ly', 'cốc']];
+/** Asking for a game without alcohol is asking for all of them. */
+const SOFT = ['khong con', 'khong ruou', 'khong uong', 'khong uong ruou', 'khong can con', 'no alcohol', 'non alcoholic', 'alcohol free', 'without alcohol', 'no drinking', 'sober'];
+export const wantsSoft = (q: string): boolean => {
+  const p = plain(q).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  return SOFT.some((x) => x === p || (p.length > 6 && x.startsWith(p)));
+};
+
+interface Word {
+  base: string;
+  marks: string[];
+}
+/** Split into words, each with its accents set aside, so "thuỷ" and "thủy" are the same word but "sâm" is not "sam". */
+const wordsOf = (s: string): Word[] =>
+  s.toLocaleLowerCase().replace(/[’']/g, '').normalize('NFD').split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean)
+    .map((w) => ({ base: plain(w), marks: w.match(/[\p{M}đ]/gu) ?? [] }));
+/** Typed without accents finds everything; typed with them, the accents have to be there. Always from the start of a word. */
+const begins = (word: Word, typed: Word) => word.base.startsWith(typed.base) && typed.marks.every((m) => word.marks.includes(m));
+
+const haystack = (g: GameInfo): Word[] => {
+  const text = [g.name.en, g.name.vi, ...g.aka, g.hook.en, g.hook.vi, ...g.props.flatMap((p) => [p.en, p.vi])].join(' ');
+  return wordsOf([text, ...ALSO.filter(([x]) => new RegExp(`(?<!\\p{L})${x}(?!\\p{L})`, 'iu').test(text)).map(([, y]) => y)].join(' '));
+};
 
 export function matches(g: GameInfo, f: Filters): boolean {
   if (f.n && (f.n < g.minPlayers || f.n > g.maxPlayers)) return false;
@@ -61,10 +84,10 @@ export function matches(g: GameInfo, f: Filters): boolean {
   if (f.lv.length && !f.lv.includes(g.spice)) return false;
   if (f.light && g.drinkLevel > 1) return false;
   if (f.room && g.room !== f.room) return false;
-  const words = plain(f.q).split(/\s+/).filter(Boolean);
-  if (!words.length) return true;
+  const typed = wordsOf(f.q);
+  if (!typed.length || wantsSoft(f.q)) return true;
   const h = haystack(g);
-  return words.every((w) => h.includes(w));
+  return typed.every((w) => h.some((x) => begins(x, w)));
 }
 
 /** Games the phone runs come first, then from easy to wild, then by name. A name match beats everything. */
