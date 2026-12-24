@@ -17,6 +17,8 @@ export interface Liar {
   hands: Record<string, number[]>;
   bid?: Bid;
   by?: string;
+  /** The last bid went all the way round and nobody touched it, so these are new dice. */
+  again?: boolean;
   payers: string[];
 }
 export type LiarMove = { type: 'bid'; n: number; face: number } | { type: 'call-bluff' } | { type: 'settle' } | { type: 'skip' };
@@ -44,7 +46,7 @@ export function move(s: Liar, m: LiarMove, ctx: Ctx): Outcome<Liar> {
   switch (m.type) {
     case 'bid':
       if (s.phase !== 'bid' || !raises(s, m)) return { state: s };
-      return { state: { ...s, bid: { n: m.n, face: m.face }, by: s.turn, turn: next(s, ctx) } };
+      return { state: { ...s, bid: { n: m.n, face: m.face }, by: s.turn, turn: next(s, ctx), again: undefined } };
     case 'call-bluff':
       if (s.phase !== 'bid' || !s.bid) return { state: s };
       return { state: { ...s, phase: 'open', payers: [tally(s, s.bid.face) >= s.bid.n ? s.turn : s.by!] } };
@@ -54,7 +56,7 @@ export function move(s: Liar, m: LiarMove, ctx: Ctx): Outcome<Liar> {
       if (m.type === 'settle') return { state: s };
       const turn = next(s, ctx);
       // Nobody would raise or call, so the bid stands and costs nothing.
-      return turn === s.by ? { state: round(ctx, s.seed, turn), between: true } : { state: { ...s, turn } };
+      return turn === s.by ? { state: { ...round(ctx, s.seed, turn), again: true }, between: true } : { state: { ...s, turn, again: undefined } };
     }
   }
 }

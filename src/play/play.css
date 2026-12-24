@@ -55,6 +55,8 @@
 
 /* The card that was turned */
 .turned { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; } .turned > div { display: grid; gap: 2px; }
+/* No card to show, so the words take its place too. */
+.play .turned.bare { grid-template-columns: minmax(0, 1fr); }
 .face-up { width: 100%; height: auto; color: var(--night); } .face-up[data-suit='heart'], .face-up[data-suit='diamond'] { color: var(--red); } .face-up text { font: 900 124px/1 var(--big); fill: currentColor; }
 .deck { width: 100%; max-width: 300px; height: auto; margin-block: 6px; }
 .standing { margin-top: auto; border-top: 2px solid var(--ink); padding-top: 10px; display: grid; gap: 4px; font-size: 16px; line-height: 1.4; } .standing div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; } .standing dt { font-weight: 600; }

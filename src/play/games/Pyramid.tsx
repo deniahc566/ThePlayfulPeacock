@@ -65,11 +65,13 @@ export function pyramidView({ s, ctx, ledger, t, send, onExit, onRestart }: View
       };
     case 'proof': {
       const title = s.proof ? t.pyHonest(by) : t.pyBluff(by);
+      const line = s.proof ? t.pySpent : s.shown?.[s.by!]?.includes(s.tower[s.at]!.rank) ? t.pyGone(rank) : undefined;
       return {
         say: title,
         body: (
           <Bill key="proof">
             <div class={s.proof ? 'turned' : 'turned bare'}>{s.proof && <CardFace card={s.proof} />}<Title class="title">{title}</Title></div>
+            {line && <p class="line">{line}</p>}
             {s.payers.length > 0 && <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />}
           </Bill>
         ),

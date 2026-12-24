@@ -595,7 +595,10 @@ describe('mia', () => {
     let s = on({ phase: 'face', said: 63, by: 'a', turn: 'b' });
     s = mia.move(s, { type: 'skip' }, s3).state;
     expect(s).toMatchObject({ phase: 'face', turn: 'c', said: 63 });
-    expect(mia.move(s, { type: 'skip' }, s3)).toMatchObject({ state: { phase: 'claim', turn: 'a' }, between: true });
+    const fresh = mia.move(s, { type: 'skip' }, s3);
+    expect(fresh).toMatchObject({ state: { phase: 'claim', turn: 'a', again: true }, between: true });
+    expect(mia.move(fresh.state, { type: 'say', value: 31 }, s3).state.again).toBeUndefined();
+    expect(mia.move(mia.init(s3, 1), { type: 'skip' }, s3).state.again).toBeUndefined();
   });
 });
 
@@ -616,6 +619,14 @@ describe('liar’s dice', () => {
     expect(call(6).payers).toEqual(['b']);
     expect(call(7).payers).toEqual(['a']);
     expect(liar.move(call(7), { type: 'settle' }, s3)).toMatchObject({ paid: ['a'], state: { phase: 'bid', turn: 'a' } });
+  });
+  it('says so when a bid goes all the way round and the dice are shaken again', () => {
+    const s = liar.move(on({ bid: { n: 5, face: 4 } }), { type: 'skip' }, s3).state;
+    expect(s).toMatchObject({ turn: 'c', bid: { n: 5 } });
+    const fresh = liar.move(s, { type: 'skip' }, s3).state;
+    expect(fresh).toMatchObject({ phase: 'bid', turn: 'a', again: true });
+    expect(fresh.bid).toBeUndefined();
+    expect(liar.move(fresh, { type: 'bid', n: 1, face: 2 }, s3).state.again).toBeUndefined();
   });
   it('keeps going round the people who hold dice, and starts over when the bidder leaves', () => {
     const more = table(p('a'), p('b'), p('new'), p('c'));
@@ -702,6 +713,7 @@ describe('pyramid', () => {
     const honest = pyramid.move(claim(true), { type: 'call-bluff' }, s3).state;
     expect(honest).toMatchObject({ payers: ['c'], hands: { b: [] } });
     expect(honest.proof).toBeDefined();
+    expect(honest.shown).toEqual({ b: [honest.tower[0]!.rank] });
     const bluff = pyramid.move(claim(false), { type: 'call-bluff' }, s3).state;
     expect(bluff.payers).toEqual(['b']);
     expect(bluff.proof).toBeUndefined();

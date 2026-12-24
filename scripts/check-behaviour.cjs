@@ -425,7 +425,7 @@ srv.listen(0, async () => {
       await p.locator('.empty button').first().click(); check('catalogue: which leads somewhere', (await rows.count()) > 0);
     }),
     guard('seats', async () => {
-      const p = await open({}, '/play/?game=the-boss&n=3', 3); check('seats: too few people cannot start', await p.locator('.dock .btn').isDisabled()); await p.locator('.add').click(); await p.locator('.dock .btn').click(); await p.locator('.stage').waitFor(); check('seats: a fourth chair opens the game', true);
+      const p = await open({}, '/play/?game=the-boss&n=3', 3); check('seats: too few people cannot start, and the button finds one more', /1 to go/.test(await text(p, '.dock .btn'))); await p.locator('.dock .btn').dblclick(); await p.waitForTimeout(800); check('seats: a quick second tap does not start the game', !(await p.locator('.stage').count()) && (await p.locator('.tickets li').count()) === 4); await p.locator('.dock .btn').click(); await p.locator('.stage').waitFor(); check('seats: a fourth chair opens the game', true);
       await p.goto(base + '/play/?game=bau-cua'); await p.locator('.stage').waitFor(); check('seats: hold for the next game', true);
       await p.evaluate(() => localStorage.setItem('seated.v1', String(Date.now() - 9 * 3600e3))); await p.reload(); await p.locator('.tickets').waitFor(); check('seats: a new night asks again who is driving', (await count(p.locator('.tickets li'), 4)));
     }),

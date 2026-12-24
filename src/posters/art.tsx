@@ -23,6 +23,9 @@ const Suit = ({ k, x, y, s, fill }: { k: 'h' | 's' | 'd' | 'c'; x: number; y: nu
 /** The hat passes from head to head during Three Man, so it also appears without the 3. */
 export const Hat = () => <g transform="translate(470 250) rotate(-9)"><path d="M-330 40C-200 110 200 110 330 40C250 20 214 10 206-10C200-120 190-200 110-200C60-200 40-170 0-170C-40-170-60-200-110-200C-190-200-200-120-206-10C-214 10-250 20-330 40Z" fill={C.red} /><path d="M-206-14C-80 34 80 34 206-14L200-66C80-22-80-22-200-66Z" fill={C.night} /></g>;
 
+/** The Informant's poster while a real word is in play: everybody's word is inked over, and one person never had one. */
+export const Hidden = () => <>{range(18).map((i) => { const x = 48 + (i % 3) * 277; const y = 380 + Math.floor(i / 3) * 142; return i === 10 ? <Line key={i} x={x} y={y} w={250} max={136} fill={C.red}>???</Line> : <rect key={i} x={x} y={y - 96} width="250" height="96" fill={C.sage} />; })}</>;
+
 export const ART: Record<string, Art> = {
   // Thirteen ranks, one ring, nothing in the middle.
   'kings-cup': (l) => (

@@ -46,7 +46,7 @@ button:disabled { cursor: default; }
 /* Capitals with two marks, as in Ấ and Ộ, need the extra room. */
 :is(.t-hero, .t-title, .t-result):lang(vi) { line-height: 1.2; }
 /* Names keep their accents whatever language the table plays in. */
-.stage :is(.t-title, .t-result) { line-height: 1.2; }
+.stage :is(.t-hero, .t-title, .t-result) { line-height: 1.2; }
 .big { font: 800 var(--sub)/1.14 var(--big); text-transform: uppercase; }
 
 /* The main button is filled, the other is outlined. They are always the same size, so skipping is never the lesser choice. */
