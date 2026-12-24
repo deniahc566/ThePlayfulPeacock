@@ -70,6 +70,29 @@ const picture = abs(shareImage(lang, share));
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
+      // While a new version spreads, a page can arrive before its scripts and styles do. Load it again, a few times at most.
+      (() => {
+        let again = false;
+        const retry = () => {
+          if (again || !navigator.onLine) return;
+          try {
+            const [n, at] = JSON.parse(sessionStorage.getItem('retry.v1') || '[0,0]');
+            const tries = Date.now() - at < 60000 ? n : 0;
+            if (tries >= 4) return;
+            sessionStorage.setItem('retry.v1', JSON.stringify([tries + 1, Date.now()]));
+            again = true;
+            setTimeout(() => location.reload(), 500 * 2 ** tries);
+          } catch {}
+        };
+        addEventListener('error', (e) => {
+          const el = e.target;
+          const file = el instanceof HTMLScriptElement ? el.src : el instanceof HTMLLinkElement && el.rel === 'stylesheet' ? el.href : '';
+          if (file.includes('/_astro/')) retry();
+        }, true);
+        addEventListener('astro:hydration-error', retry);
+      })();
+    </script>
+    <script is:inline>
       // Remember the language of the page being read. Opening the app at "/" goes back to it.
       try {
         const lang = document.documentElement.lang;
