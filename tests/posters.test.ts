@@ -46,6 +46,9 @@ describe('sizes', () => {
     expect(phone.text).toBeGreaterThanOrEqual(16);
     expect(phone.btn).toBeGreaterThanOrEqual(48);
     expect(phone.btn).toBeLessThanOrEqual(64);
+    expect(phone['btn-play']).toBeGreaterThanOrEqual(58);
+    expect(phone['btn-play']).toBeLessThanOrEqual(72);
+    expect(phone.small).toBeGreaterThanOrEqual(16);
     expect(phone.tap).toBeGreaterThanOrEqual(48);
   });
 });

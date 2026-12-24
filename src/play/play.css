@@ -9,6 +9,7 @@
 .play { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; display: grid; grid-template-columns: minmax(0, 1fr); }
 .bill { min-width: 0; padding: 14px var(--gut) 10px; display: flex; flex-direction: column; gap: 14px; }
 .actions { padding: 10px var(--gut) max(14px, env(safe-area-inset-bottom)); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.actions .btn { min-height: var(--btn-play); }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .three .btn { padding-inline: 6px; }
 /* Lights out at closing time. */
 .stage[data-dark] { background: #0b080c; } .stage[data-dark] .desk, .stage[data-dark] .hung { opacity: 0; }
@@ -20,7 +21,7 @@
 
 /* ---------- Words ---------- */
 .key { color: var(--key); }
-.prompt { font: 800 var(--say-m)/1.18 var(--big); text-wrap: pretty; } .prompt[data-fit='l'] { font-size: var(--say-l); } .prompt[data-fit='s'] { font-size: var(--say-s); line-height: 1.22; }
+.prompt { font: 800 var(--say-m)/1.25 var(--big); text-wrap: pretty; } .prompt[data-fit='l'] { font-size: var(--say-l); line-height: 1.2; } .prompt[data-fit='s'] { font-size: var(--say-s); line-height: 1.3; }
 .who { font: 500 16px/1.3 var(--body); } .who b { margin-right: 3px; font: 900 24px/1.16 var(--big); text-transform: uppercase; color: var(--key); }
 .line { font-weight: 500; line-height: 1.45; } .help, .fine { font-size: 16px; line-height: 1.45; }
 .ask { margin-top: auto; padding-top: 6px; font-weight: 600; font-size: 16px; }
@@ -36,7 +37,7 @@
 
 /* Names to tap */
 .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .prompt + .chips { margin-top: auto; }
-.chips button { min-height: 50px; padding: 4px 8px; border: 2px solid currentColor; background: none; font: 800 20px/1.1 var(--big); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chips button { min-height: 54px; padding: 4px 8px; border: 2px solid currentColor; background: none; font: 800 20px/1.1 var(--big); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chips:has(button:nth-child(7)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } .chips:has(button:nth-child(7)) button { font-size: 18px; padding-inline: 5px; }
 .chips [aria-pressed='true'], .pick [aria-pressed='true'], .votes [aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
 .pick, .orders { display: grid; } .orders { margin-top: auto; }
@@ -45,7 +46,7 @@
 
 /* One line per person, with their call beside the name */
 .calls { margin-top: auto; } .calls li { min-height: 58px; padding: 5px 0; border-top: 2px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) 78px 78px; gap: 8px; align-items: center; }
-.call { min-height: 48px; padding: 0 4px; border: 2px solid var(--ink); background: none; font: 800 19px/1 var(--big); text-transform: uppercase; }
+.call { min-height: 50px; padding: 0 4px; border: 2px solid var(--ink); background: none; font: 800 19px/1 var(--big); text-transform: uppercase; }
 .call[aria-pressed='true'] { background: var(--ink); color: var(--sheet); } .call.black[aria-pressed='true'] { background: var(--night); border-color: var(--night); color: var(--bright); }
 
 /* The card that was turned */
@@ -134,7 +135,7 @@
 .settings { border-bottom: 2px solid var(--ink); } .settings > * { min-height: 52px; display: flex; align-items: center; justify-content: space-between; border-top: 2px solid var(--ink); font-weight: 500; cursor: pointer; }
 .settings input[role='switch'] { appearance: none; -webkit-appearance: none; width: 56px; height: 30px; margin: 0; box-shadow: inset 0 0 0 2px var(--ink); position: relative; cursor: pointer; }
 .settings input[role='switch']::before { content: ''; position: absolute; inset: 6px auto 6px 6px; width: 20px; background: var(--ink); } .settings input[role='switch']:checked { background: var(--ink); } .settings input[role='switch']:checked::before { background: var(--sheet); inset: 6px 6px 6px auto; }
-.langs { width: fit-content; display: flex; } .langs label span { padding: 0 12px; font: 600 15px/1 var(--body); text-transform: none; } .sheet .langs { margin-bottom: 14px; }
+.langs { width: fit-content; display: flex; } .langs label span { padding: 0 12px; font: 600 16px/1 var(--body); text-transform: none; } .sheet .langs { margin-bottom: 14px; }
 .ends { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
 /* ---------- Coat check ---------- */
@@ -154,7 +155,7 @@
 
 /* Short phones */
 @media (max-height: 700px) {
-  :root { --say-l: 34px; --say-m: 29px; --say-s: 25px; --hero: 34px; --title: 25px; --result: 60px; --btn: 52px; }
+  :root { --say-l: 34px; --say-m: 29px; --say-s: 25px; --hero: 34px; --title: 25px; --result: 60px; --btn: 52px; --btn-play: 58px; }
   .top { height: 48px; } .bill { gap: 10px; padding-block: 8px 6px; } .actions { padding-top: 6px; } .calls li { padding: 3px 0; min-height: 54px; } .pays li { min-height: 46px; } .berths li { min-height: 48px; } .orders button { min-height: 56px; font-size: 19px; } .turned { grid-template-columns: 78px minmax(0, 1fr); } .board { grid-auto-rows: minmax(76px, 1fr); } .dial output { font-size: 68px; } .squeeze > b { font-size: 36px; } .blast, .side-big { font-size: 92px; }
 }
 /* Phone on its side: the sheet on the left, the buttons on the right. */

@@ -55,14 +55,27 @@ Mọi cỡ chữ và cỡ nút lấy từ một thang duy nhất ở đầu `src
 | `--result` | 76 | 116 | Một chữ kết quả: TÀI, ĐỎ, SẤP. Mỗi màn nhiều nhất một chữ |
 | `--label` | 19 | 20 | Chữ trên nút |
 | `--text` | 17 | 18 | Chữ để đọc |
-| `--small` | 15 | 16 | Số người, thời gian, nguồn |
+| `--small` | 16 | 16 | Số người, thời gian, nguồn. Đây là cỡ nhỏ nhất, trừ dòng chân áp phích |
 
 - Tiêu đề dùng `<Title size="hero | title | sub | result">`. Câu đọc khi chơi dùng `<Say>`.
 - Mỗi màn chỉ một thứ lớn. Đang chơi thì đó là câu hỏi hoặc kết quả, còn tên, nút và chú thích đều lùi lại.
 - Không kéo chữ cho đầy bề ngang màn hình. Muốn mạnh thì dùng màu giấy và nét đậm, không dùng cỡ.
 - Dùng dấu cách không ngắt khi hai chữ phải đi cùng nhau, ví dụ "bàn nhậu".
-- In hoa bằng CSS, dữ liệu vẫn viết thường. Tiêu đề tiếng Việt in hoa cần giãn dòng 1,16 để dấu hai tầng không chạm dòng trên. Chỗ nào cắt tên dài thì chừa thêm khoảng phía trên, nếu không dấu của Ấ, Ộ sẽ bị cắt theo.
+- In hoa bằng CSS, dữ liệu vẫn viết thường. Tiêu đề tiếng Việt in hoa cần giãn dòng 1,2 để dấu hai tầng không chạm dòng trên. Chỗ nào cắt tên dài thì chừa thêm khoảng phía trên, nếu không dấu của Ấ, Ộ sẽ bị cắt theo.
 - Câu dài để đọc không in hoa và không dùng Big Shoulders.
+
+Câu đọc khi chơi giãn dòng 1,2 đến 1,3, câu càng dài càng rộng.
+
+### Vì sao là những con số này
+
+Bản đầu của hướng này kéo tiêu đề cho đầy màn hình, có chỗ 190px, nút cao 88px. Chủ dự án thấy chữ và nút nuốt hết màn hình, nên thang trên được chỉnh theo các nguồn sau (đọc ngày 24/12/2026):
+
+- Cỡ lớn nhất mặc định của Material 3 là 57, của iOS là 34, và 60 ở mức phóng to trợ năng cao nhất. Tiêu đề phần của Material, Apple và GOV.UK đều nằm trong khoảng 20 đến 32 trên điện thoại. [Material 3](https://developer.android.com/develop/ui/compose/designsystems/material3), [Apple](https://developer.apple.com/design/human-interface-guidelines/typography), [GOV.UK](https://design-system.service.gov.uk/get-started/new-type-scale/)
+- GOV.UK giữ chữ nhỏ nhất ở 16 trên mọi màn hình.
+- Thử nghiệm bấm bằng ngón cái cho thấy lỗi ngừng giảm ở nút cao khoảng 58 đến 60px, và khoảng 70px là cỡ lớn nhất còn đáng làm. Đây là một nghiên cứu năm 2006 với 20 người tỉnh táo, nên nút khi chơi không xuống dưới 58px. [Parhi, Karlson, Bederson](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/parhi-mobileHCI06.pdf)
+- IBM Carbon dùng bộ chữ nhỏ, cỡ cố định cho chỗ người ta thao tác, và chỉ cho chữ lớn ở trang mở đầu. [Carbon](https://carbondesignsystem.com/elements/typography/style-strategies/)
+
+Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng tối, hay về dấu tiếng Việt chồng tầng. Cỡ câu hỏi khi chơi là phán đoán, cần thử trên bàn thật.
 
 ## 3. Hình khối
 
@@ -72,7 +85,7 @@ Mọi cỡ chữ và cỡ nút lấy từ một thang duy nhất ở đầu `src
 
 ## 4. Nút và ô bấm
 
-- Nút cao 56px, trên máy thấp 52px. Nút nằm trong lề trang, cách nhau 8px.
+- Nút trên các trang cao 56px. Nút khi chơi cao 60px, trên máy thấp 58px. Nút nằm trong lề trang, cách nhau 8px.
 - Nút chính đổ màu, nút còn lại chỉ có viền. "Bỏ qua" luôn to bằng nút chính. Có ba lối ra thì ba nút nằm cạnh nhau, rộng bằng nhau.
 - Hàng nút dưới cùng của màn chơi không quá một phần mười chiều cao màn hình.
 - Ô chọn: viền 2px, chọn rồi thì đổ đầy mực. Không chỉ dựa vào màu, luôn có `aria-pressed` hoặc nút radio thật.

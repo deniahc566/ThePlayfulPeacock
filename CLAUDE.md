@@ -54,7 +54,7 @@ Chủ dự án chỉ thích phần mềm mã nguồn mở. Astro, Preact, TypeSc
 - Chủ dự án đã chê bản chữ và nút chiếm hết màn hình. Cỡ chữ và nút chỉ lấy từ thang ở đầu `src/styles/base.css`, không đặt cỡ riêng cho từng chỗ.
 - Áp phích luôn đi kèm tên trò và số người bằng chữ. Hình gợi luật, chữ nói chắc.
 - Font: Big Shoulders Display, Be Vietnam Pro, Alfa Slab One, Chonburi (chỉ cho tên trang). Tự host.
-- Vùng bấm tối thiểu 48px, nút khi chơi 52 đến 56px. Đạt WCAG 2.2 AA. Có chế độ giảm chuyển động. Âm thanh tắt sẵn.
+- Vùng bấm tối thiểu 48px, nút khi chơi 58 đến 60px. Chữ không dưới 16px. Đạt WCAG 2.2 AA. Có chế độ giảm chuyển động. Âm thanh tắt sẵn.
 
 ## Hỏi chủ dự án trước khi
 

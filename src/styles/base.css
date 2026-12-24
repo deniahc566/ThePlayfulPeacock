@@ -10,9 +10,9 @@
   --brand: 'Chonburi', 'Georgia', serif;
   --body: 'Be Vietnam Pro', system-ui, sans-serif;
   /* Sizes. Everything on the site takes one of these; the posters are the only place that sets its own. */
-  --hero: 38px; --title: 28px; --sub: 21px; --label: 19px; --text: 17px; --small: 15px; --result: 76px;
+  --hero: 38px; --title: 28px; --sub: 21px; --label: 19px; --text: 17px; --small: 16px; --result: 76px;
   --say-l: 40px; --say-m: 35px; --say-s: 30px;
-  --btn: 56px; --tap: 48px; --rule: 3px; --gut: 16px;
+  --btn: 56px; --btn-play: 60px; --tap: 48px; --rule: 3px; --gut: 16px;
   --stamp: cubic-bezier(.2, 1.4, .4, 1); --out: cubic-bezier(.23, 1, .32, 1);
   --grain: url(../assets/paper/grain.webp) 0 0 / 256px;
 }
@@ -44,7 +44,7 @@ button:disabled { cursor: default; }
 .t-hero, .t-title, .t-sub, .t-result { font-family: var(--big); font-weight: 900; line-height: 1.06; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
 .t-hero { font-size: var(--hero); } .t-title { font-size: var(--title); line-height: 1.1; } .t-sub { font-size: var(--sub); line-height: 1.14; } .t-result { font-size: var(--result); line-height: 1; }
 /* Capitals with two marks, as in Ấ and Ộ, need the extra room. */
-:is(.t-hero, .t-title, .t-result):lang(vi) { line-height: 1.16; }
+:is(.t-hero, .t-title, .t-result):lang(vi) { line-height: 1.2; }
 .big { font: 800 var(--sub)/1.14 var(--big); text-transform: uppercase; }
 
 /* The main button is filled, the other is outlined. They are always the same size, so skipping is never the lesser choice. */
