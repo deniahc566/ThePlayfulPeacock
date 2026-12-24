@@ -17,7 +17,7 @@ const graph = (...nodes: Ld[]): Ld => ({ '@context': 'https://schema.org', '@gra
 export const homeLd = (lang: Lang, abs: Abs): Ld =>
   graph(
     house(abs),
-    { '@type': 'WebSite', '@id': abs('/#site'), name: site.en.brand, alternateName: 'Playful Peacock', url: abs('/'), inLanguage: ['en', 'vi'], publisher: { '@id': abs('/#house') } },
+    { '@type': 'WebSite', '@id': abs('/#site'), name: site.en.brand, alternateName: ['Playful Peacock', new URL(abs('/')).hostname], url: abs('/'), inLanguage: ['en', 'vi'], publisher: { '@id': abs('/#house') } },
     {
       '@type': 'WebApplication', name: site.en.brand, url: abs(url(lang)), description: site[lang].sub(everything.length), inLanguage: lang,
       applicationCategory: 'GameApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true,

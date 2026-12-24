@@ -12,6 +12,7 @@ Cập nhật: 24/12/2026.
 | Hình chính | Con công neon sáng trên tường áp phích, chữ trên trang phải rõ ràng |
 | Logo | Con công với đuôi là sáu lá bài |
 | Nơi đặt trang | Cloudflare |
+| Tên miền | theplayfulpeacock.app. Địa chỉ workers.dev cũ tự chuyển sang |
 
 Còn dùng tạm: mức cao nhất là táo bạo, không mô tả tình dục lộ liễu. Web app trên điện thoại, không làm app iOS.
 
