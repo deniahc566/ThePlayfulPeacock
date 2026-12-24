@@ -30,6 +30,8 @@
 .deal { padding: 0 var(--gut) 20px; background: var(--grain), var(--cream); color: var(--night); display: grid; gap: 10px; }
 .counter { display: grid; grid-template-columns: minmax(0, 1fr) 52px 52px 52px; height: 52px; align-items: center; } .counter button { height: 52px; } .counter p { font-weight: 600; font-size: 16px; line-height: 1.3; } .counter output { text-align: center; font: 900 32px/1 var(--big); }
 .deal-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; } .dealt-game:empty { display: none; }
+/* The same button as the one that deals, printed in the plum of the Back Room. */
+.deal .to-back { --go: var(--plum); --go-ink: var(--bright); }
 .dealt-game > div { --sheet: var(--cream); display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; border-block: 2px solid var(--night); padding: 10px 0; } .dealt-game .title { font: 900 var(--sub)/1.16 var(--big); text-transform: uppercase; } .dealt-game p { margin-top: 3px; font-size: 16px; line-height: 1.4; }
 .left-running { padding: 14px var(--edge); background: var(--sheet); color: var(--ink); display: grid; gap: 10px; font-weight: 500; }
 
@@ -95,7 +97,7 @@
   /* The sign takes the right, the words take the left, and the posters run along the bottom. */
   .hero { display: grid; height: clamp(560px, 86svh, 860px); overflow: clip; } .wall { grid-area: 1 / 1; } .wall img { position: absolute; inset: 0; height: 100%; }
   .hero-words { grid-area: 1 / 1; z-index: 1; align-self: start; padding: clamp(104px, 17svh, 170px) 0 0 var(--edge); width: min(46vw, calc(var(--edge) + 520px)); background: none; color: var(--bright); } .home .hero .t-hero { font-size: 52px; } .hero-words p { margin-top: 14px; font-size: 18px; max-width: 30em; }
-  .deal { grid-area: 1 / 1; z-index: 2; align-self: end; justify-self: start; margin: 0 0 32px var(--edge); padding: 12px 12px 12px 20px; grid-template-columns: auto auto; align-items: center; gap: 12px 20px; } .counter { grid-template-columns: auto 52px 56px 52px; column-gap: 0; } .counter p { padding-right: 18px; } .deal-actions .btn { padding-inline: 24px; white-space: nowrap; } .dealt-game { grid-row: 1; grid-column: 1 / -1; } .dealt-game > div { border-top: 0; padding-top: 0; } .dealt-game:empty { display: none; }
+  .deal { grid-area: 1 / 1; z-index: 2; align-self: end; justify-self: start; margin: 0 0 32px var(--edge); padding: 12px 12px 12px 20px; grid-template-columns: auto auto auto; align-items: center; gap: 12px 8px; } .deal .counter { margin-right: 12px; } .counter { grid-template-columns: auto 52px 56px 52px; column-gap: 0; } .counter p { padding-right: 18px; } .deal .btn { padding-inline: 24px; white-space: nowrap; } .dealt-game { grid-row: 1; grid-column: 1 / -1; } .dealt-game > div { border-top: 0; padding-top: 0; } .dealt-game:empty { display: none; }
   .left-running { grid-template-columns: 1fr auto; align-items: center; } .left-running .btn { padding-inline: 24px; }
   .how ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } .how li { padding: 28px var(--gut) 32px; } .how li:first-child { padding-left: var(--edge); } .how li:last-child { padding-right: var(--edge); }
   .room-row, .back, .on-table, .house, .faq, .alike { padding-block: 60px; } .room-row + .room-row { padding-top: 0; }

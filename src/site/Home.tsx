@@ -59,6 +59,7 @@ function Deal({ lang }: { lang: Lang }) {
           <button type="button" class="btn main" onClick={deal}>{s.deal}</button>
         )}
       </div>
+      <a class="btn main to-back" href={`${url(lang, 'games')}?room=back-room`}>{s.backIn}</a>
     </div>
   );
 }
