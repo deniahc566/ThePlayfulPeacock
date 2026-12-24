@@ -68,7 +68,7 @@ Thẻ Phòng trong có ba độ nóng. Máy bắt đầu từ thẻ nhẹ và n�
 | Ma Sói | Máy chia vai và nhắc quản trò gọi ai dậy, quản trò vẫn là người. Có tiên tri từ 8 người chơi, bảo vệ từ 10, bàn đổi được | `src/engine/werewolf.ts` |
 | Phiếu kín | Nhà cái bỏ thêm hai phiếu bí mật, nên không ai suy chắc được người khác bỏ gì | `src/engine/ballot.ts` |
 | Hỏi ai lái xe | Mỗi đêm một lần, sau 8 tiếng hỏi lại | `src/play/store.ts` |
-| Hai lối vào ở trang chủ | "Tối nay nhẹ thôi" bày Số bom, Bầu cua, Ai dễ nhất, rồi tới các trò mức 1 đến 3 khác chơi trên máy. "Dám chơi lớn" chỉ bày tám trò Phòng trong, vào trò vẫn hỏi riêng từng người. "Trò khác" đi hết rồi mới lặp. Đã nhập tên thì chỉ bày trò hợp số người | `behind` trong `src/data/mood.ts` |
+| Hai lối vào ở trang chủ | "Tối nay nhẹ thôi" bày Số bom, Bầu cua, Ai dễ nhất, rồi tới các trò mức 1 đến 3 khác chơi trên máy. "Dám chơi lớn" chỉ bày mười hai trò Phòng trong, vào trò vẫn hỏi riêng từng người. "Trò khác" đi hết rồi mới lặp. Đã nhập tên thì chỉ bày trò hợp số người | `behind` trong `src/data/mood.ts` |
 | Kiểu chơi | Khui chuyện, Hên xui, Nói xạo, Lẹ tay lẹ miệng, Dám chơi lớn. Mỗi trò một kiểu, ghi ở `mood` trong dữ liệu trò. Tên và cách chia là phán đoán, chưa thử với bàn thật | `src/data/games`, thứ tự ở `src/data/mood.ts` |
 | Phòng trong | Một người từ chối là không vào, máy không nói ai từ chối. Đồng ý một lần dùng cho các trò cùng mức hoặc nhẹ hơn, tới khi đóng tab. Giới hạn đổi được giữa chừng | `src/play/Consent.tsx` |
 | Đừng ghép tôi với ai | Mỗi người chọn riêng, máy không ghép hai người đó và không nói ra | `src/engine/house.ts` |
@@ -81,7 +81,7 @@ Con số 6 ngụm, 20 phút và 3 ngụm là lựa chọn thiết kế, không l
 
 ## Cổng xác nhận tuổi
 
-- Nằm trên 88 trang có nội dung về trò chơi. Trang Quyền riêng tư và trang báo không tìm thấy thì để mở, để khách đọc được trang lưu gì trước khi nhập ngày sinh. Trang tải về đã đóng sẵn, chỉ ngày sinh đủ tuổi mới mở được. Tắt JavaScript thì cửa vẫn đóng.
+- Nằm trên 102 trang có nội dung về trò chơi. Trang Quyền riêng tư và trang báo không tìm thấy thì để mở, để khách đọc được trang lưu gì trước khi nhập ngày sinh. Trang tải về đã đóng sẵn, chỉ ngày sinh đủ tuổi mới mở được. Tắt JavaScript thì cửa vẫn đóng.
 - Hỏi ngày, tháng, năm sinh và quốc gia. Quốc gia đoán sẵn theo múi giờ của máy, khách sửa được.
 - Tuổi tối thiểu: 18, hoặc cao hơn nếu nước đó quy định cao hơn. Ví dụ Hàn Quốc và Canada 19, Nhật và Thái Lan 20, Mỹ 21, Ấn Độ 25. Nước nào có nhiều mức thì lấy mức cao nhất. Nguồn: bảng của Wikipedia, đọc ngày 24/12/2026. Cần xem lại trước khi ra mắt.
 - Nước cấm rượu hoàn toàn: tạm đặt 21. Luật sư nên cho ý kiến về các nước này.

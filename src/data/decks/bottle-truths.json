@@ -35,7 +35,7 @@
   {"id": "bt34", "en": "What’s the coldest break-up line you’ve heard or used?", "vi": "Câu chia tay nào phũ nhất mà bạn từng nghe hoặc từng nói?", "tags": ["ex"], "heat": 2},
   {"id": "bt35", "en": "It’s midnight and someone you like says “come with me”. Where do you hope they’re taking you?", "vi": "Nửa đêm, người bạn thích nói “đi với mình”. Bạn mong được đưa đi đâu?", "tags": ["flirt"], "heat": 3},
   {"id": "bt36", "en": "Whose profile do you still look at every week, and why?", "vi": "Tuần nào bạn cũng vào coi trang cá nhân của ai? Vì sao?", "tags": ["ex"], "heat": 2},
-  {"id": "bt37", "en": "What’s the most reckless thing you’ve done on a trip far from home?", "vi": "Đi chơi xa, bạn từng làm chuyện gì liều nhất?", "heat": 3},
+  {"id": "bt37", "en": "Which trip does nobody mention any more? Tell as much as you dare.", "vi": "Chuyến đi nào có chuyện mà tới giờ không ai dám nhắc? Kể tới đâu thì tới.", "heat": 3},
   {"id": "bt38", "en": "Which secret of yours would keep this table up all night?", "vi": "Bí mật nào của bạn mà kể ra là tối nay cả bàn khỏi ngủ?", "heat": 3},
   {"id": "bt39", "en": "Three seconds: who at this table is the most trouble?", "vi": "Trả lời trong ba giây: ai trong bàn rắc rối nhất?", "heat": 1},
   {"id": "bt40", "en": "Which person you dated did your friends dislike most, and why?", "vi": "Người yêu nào của bạn bị bạn bè chê nhiều nhất? Họ chê gì?", "tags": ["ex"], "heat": 2}

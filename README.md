@@ -37,6 +37,8 @@ npm run test:site  # plays the built site in a browser (needs Playwright)
 
 To add a game, add its JSON file, choose its paper in `src/posters/ink.ts` and draw its poster in `src/posters/art.tsx`. Run `npm test` and `npm run build`, then `node scripts/art/share.cjs` for its share pictures. The page, site map and assistant files follow from the data.
 
+`npm run decks` counts the cards in every deck and lists the ones that sound alike. The whole way of adding a game or writing cards is written down in `.claude/skills/them-tro-viet-the` (in Vietnamese).
+
 ## Search engines and AI assistants
 
 Everything is built from the same data as the pages:

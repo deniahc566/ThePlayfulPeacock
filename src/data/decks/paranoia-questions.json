@@ -21,7 +21,7 @@
   {"id": "pq20", "en": "Who here is more romantic than they let on?", "vi": "Ai nhìn vậy thôi chứ thật ra rất sến?", "heat": 1},
   {"id": "pq21", "en": "Who here would be jealous first?", "vi": "Ai ghen dữ nhất?", "heat": 1},
   {"id": "pq22", "en": "Who here could talk you into anything?", "vi": "Ai rủ gì bạn cũng đi?", "heat": 1},
-  {"id": "pq23", "en": "Who here would you swap lives with for a week?", "vi": "Được sống thử đời của một người trong bàn một tuần, bạn chọn ai?", "heat": 1},
+  {"id": "pq23", "en": "Who here would you let pick your clothes for a week?", "vi": "Bạn dám để ai trong bàn chọn đồ cho mình mặc một tuần?", "heat": 1},
   {"id": "pq24", "en": "Who here flirts without noticing?", "vi": "Ai thả thính mà chính mình không biết?", "tags": ["flirt"], "heat": 2},
   {"id": "pq25", "en": "Who here has read an old message from an ex this month?", "vi": "Tháng này ai đã đọc lại tin nhắn cũ với người yêu cũ?", "tags": ["ex"], "heat": 2},
   {"id": "pq26", "en": "Who here would make the best partner in crime?", "vi": "Làm chuyện lén lút, bạn rủ ai theo?", "heat": 1},

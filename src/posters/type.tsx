@@ -5,7 +5,7 @@ import metrics from './metrics.json';
 type Face = 'big' | 'slab';
 const wide = (t: string, f: Face) => [...t].reduce((w, c) => w + ((metrics[f] as Record<string, number>)[c] ?? 0.45), 0);
 /** How far a line rises above its baseline, in ems. Vietnamese capitals carry their marks well above the cap line. */
-const rise = (t: string) => (/[ẤẦẨẪẾỀỂỄỐỒỔỖỚỜỞỠỨỪỬỮẮẰẲẴ]/.test(t) ? 1.05 : /[ÀÁẢÃÈÉẺẼÌÍỈĨÒÓỎÕÙÚỦŨỲÝỶỸÂÊÔĂƠƯ]/.test(t) ? 1.0 : 0.8);
+const rise = (t: string) => (/[ẤẦẨẪẾỀỂỄỐỒỔỖỚỜỞỠỨỪỬỮẮẰẲẴ]/.test(t) ? 1.05 : /[ÀÁẢÃÈÉẺẼÌÍỈĨÒÓỎÕÙÚỦŨỲÝỶỸÂÊÔĂƠƯẬẶỆỘỢỰ]/.test(t) ? 1.0 : 0.8);
 const drop = (t: string) => (/[ẠẶẬẸỆỊỌỘỢỤỰỴ]/.test(t) ? 0.2 : /[gjpqy,]/.test(t) ? 0.2 : 0);
 const n = (x: number) => Math.round(x * 10) / 10;
 

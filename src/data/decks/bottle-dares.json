@@ -1,7 +1,7 @@
 [
   {"id": "bd01", "en": "Take the hand of {p} and read their fortune.", "vi": "Cầm tay {p} rồi coi bói cho họ.", "tags": ["touch"], "heat": 2},
   {"id": "bd02", "en": "Whisper your best line to {p}. They rate it out of ten, aloud.", "vi": "Nói nhỏ câu thả thính hay nhất của bạn với {p}. {p} chấm điểm thật to.", "tags": ["flirt"], "heat": 2},
-  {"id": "bd03", "en": "Dance with {p} until the table says stop.", "vi": "Nhảy với {p} tới khi cả bàn kêu ngừng.", "tags": ["touch", "perform"], "heat": 2},
+  {"id": "bd03", "en": "Make up a dance move and teach it to {p}. Then do it together.", "vi": "Nghĩ ngay một điệu nhảy rồi dạy {p}. Hai bạn nhảy chung cho cả bàn coi.", "tags": ["perform"], "heat": 2},
   {"id": "bd04", "en": "Let {p} ask you three quick questions. Yes or no only.", "vi": "{p} hỏi bạn ba câu thật nhanh. Bạn chỉ được nói có hoặc không.", "heat": 1},
   {"id": "bd05", "en": "Fix the hair of someone who lets you.", "vi": "Xin phép một người rồi sửa tóc cho họ.", "tags": ["touch"], "heat": 1},
   {"id": "bd06", "en": "Look at {p} as if you’ve waited all night for them. Ten seconds.", "vi": "Nhìn {p} mười giây như thể chờ họ cả tối nay.", "tags": ["flirt"], "heat": 2},
@@ -32,7 +32,7 @@
   {"id": "bd31", "en": "{p} picks a song. Lip-sync it as if it were written for them.", "vi": "{p} chọn một bài. Bạn hát nhép như bài đó viết riêng cho {p}.", "tags": ["flirt", "perform"], "heat": 2},
   {"id": "bd32", "en": "Swap seats with {p} and imitate each other until the next spin.", "vi": "Đổi chỗ với {p} rồi hai bạn bắt chước nhau tới lượt xoay sau.", "tags": ["perform"], "heat": 1},
   {"id": "bd33", "en": "Close your eyes. {p} and two volunteers each touch the back of your hand. Guess which was {p}.", "vi": "Nhắm mắt. {p} và hai người chịu chơi lần lượt chạm mu bàn tay bạn. Đoán coi lần nào là {p}.", "tags": ["touch"], "heat": 3},
-  {"id": "bd34", "en": "Whisper to {p} something nobody else here knows. They keep it.", "vi": "Nói nhỏ cho {p} nghe một chuyện chưa ai trong bàn biết. {p} phải giữ kín.", "heat": 3},
+  {"id": "bd34", "en": "Ask {p} the one thing you’ve always wondered about them. They may answer, or just raise an eyebrow.", "vi": "Hỏi {p} điều bạn tò mò về họ lâu nay. {p} trả lời, hoặc chỉ nhướng mày.", "heat": 3},
   {"id": "bd35", "en": "{p} names a place, like a traffic jam. Flirt as if you were both stuck there.", "vi": "{p} chọn một chỗ, ví dụ đang kẹt xe. Bạn thả thính như hai người đang kẹt ở đó.", "tags": ["flirt", "perform"], "heat": 2},
   {"id": "bd36", "en": "The table picks a word. Whenever you hear it before the next spin, stand up and bow.", "vi": "Cả bàn chọn một chữ. Tới lượt xoay sau, hễ nghe chữ đó là bạn đứng dậy cúi chào.", "tags": ["perform"], "heat": 1},
   {"id": "bd37", "en": "{p} invents a dare, here at the table. They have to do it with you.", "vi": "{p} tự nghĩ ra một thử thách ngay tại bàn, và phải làm chung với bạn.", "heat": 3},

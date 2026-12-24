@@ -83,6 +83,6 @@
   {"id": "tr82", "en": "Whose door did you once stand at without daring to ring?", "vi": "Bạn từng đứng trước cửa nhà ai mà không dám bấm chuông?", "tags": ["ex"], "heat": 2},
   {"id": "tr83", "en": "Everyone here asks you one question. Pick just one to answer.", "vi": "Mỗi người trong bàn hỏi bạn một câu. Bạn chọn đúng một câu để trả lời.", "heat": 2},
   {"id": "tr84", "en": "Guess what this table really thinks of your love life. Then ask them.", "vi": "Đoán coi cả bàn nghĩ gì về chuyện tình của bạn. Rồi hỏi lại coi trúng không.", "tags": ["ex"], "heat": 2},
-  {"id": "tr85", "en": "What would you like to try once that you’ve never said out loud?", "vi": "Có chuyện gì bạn muốn thử một lần mà chưa dám nói với ai?", "heat": 3},
+  {"id": "tr85", "en": "What did you promise yourself you wouldn’t do tonight? How’s that going?", "vi": "Trước khi tới đây, bạn tự hứa tối nay sẽ không làm chuyện gì? Còn giữ được không?", "heat": 3},
   {"id": "tr86", "en": "Tell your shortest love story in exactly six words.", "vi": "Kể chuyện tình ngắn nhất của bạn bằng đúng sáu chữ.", "tags": ["ex"], "heat": 1}
 ]
