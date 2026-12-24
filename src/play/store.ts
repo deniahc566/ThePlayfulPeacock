@@ -8,6 +8,8 @@ export interface Settings {
   music: boolean;
   buzz: boolean;
   slow: boolean;
+  /** What somebody picked with the switches. The speaker brings this back, or both when nobody picked. */
+  likes?: { sound: boolean; music: boolean };
 }
 
 // Storage can be blocked (private mode, embedded preview). The game must still run.

@@ -39,12 +39,15 @@ export const Bars = ({ of, n, guess }: { of: number; n: number; guess: number })
   const x = (i: number) => i * 81;
   const top = (i: number) => 570 - i * 62;
   return (
-    <svg class="bars thing tall" viewBox="0 -70 802 712" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
-      {/* All ten are there from the start, or the empty ones would give the number away. */}
-      {Array.from({ length: of }, (_, i) => <rect key={i} x={x(i) + 3} y={top(i) + 3} width="66" height={64 + i * 62} fill="none" stroke={C.night} stroke-width="6" />)}
-      {Array.from({ length: n }, (_, i) => <rect key={i} class="bar" style={{ '--at': `${barAt(i, n)}ms` }} x={x(i)} y={top(i)} width="72" height={70 + i * 62} fill={i === n - 1 ? C.red : C.night} />)}
-      <path d={`M${x(guess - 1) - 2} ${top(guess - 1) - 66}h76l-38 52Z`} fill={C.night} />
-    </svg>
+    <div class="gauge thing tall">
+      <svg class="bars" viewBox="0 -70 802 712" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+        {/* All ten are there from the start, or the empty ones would give the number away. */}
+        {Array.from({ length: of }, (_, i) => <rect key={i} x={x(i) + 3} y={top(i) + 3} width="66" height={64 + i * 62} fill="none" stroke={C.night} stroke-width="6" />)}
+        {Array.from({ length: n }, (_, i) => <rect key={i} class="bar" style={{ '--at': `${barAt(i, n)}ms` }} x={x(i)} y={top(i)} width="72" height={70 + i * 62} fill={i === n - 1 ? C.red : C.night} />)}
+        <path class="mark" d={`M${x(guess - 1) - 2} ${top(guess - 1) - 66}h76l-38 52Z`} fill={C.night} />
+      </svg>
+      <h1 class="side-big">{n}</h1>
+    </div>
   );
 };
 

@@ -30,7 +30,7 @@ const Pointing = ({ names }: { names: string[] }) => {
     <span class="poster motif aim" data-on={names.length ? '' : undefined} aria-hidden="true"><svg viewBox="0 0 900 560">
       {[[30, 70], [250, 0], [650, 0], [870, 70], [880, 330], [790, 550], [110, 550], [20, 320]].map(([x, y], i) => { const [tx, ty] = [450, 280]; const a = (Math.atan2(ty - y!, tx - x!) * 180) / Math.PI; const d = Math.hypot(tx - x!, ty - y!) - 178; return <g key={i} transform={`translate(${x} ${y}) rotate(${a})`} fill={C.night}><g class="finger" style={{ '--i': i }}><rect x="-60" y="-14" width={d + 20} height="28" /><path d={`M${d - 54}-40L${d} 0L${d - 54} 40Z`} /></g></g>; })}
       <circle cx="450" cy="280" r="164" fill={C.red} />
-      <g key={show.join()} class="name">      {show.map((n, i) => <Word key={n} x={450} y={280 + size * 0.36 + (i - (show.length - 1) / 2) * size * 1.15} s={size} a="middle" fill={C.bright}>{n}</Word>)}</g>
+      <g key={show.join()} class="name">{show.map((n, i) => <Word key={n} x={450} y={280 + size * 0.36 + (i - (show.length - 1) / 2) * size * 1.15} s={size} a="middle" fill={C.bright}>{n}</Word>)}</g>
     </svg></span>
   );
 };

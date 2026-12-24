@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { payKind } from '../engine/house';
 import { gameById } from '../data';
 import type { Card as PlayingCard, GameId, Lang, Payment, PayKind, Player, Suit } from '../engine/types';
@@ -48,9 +48,11 @@ export function Stage(props: { slug: string; paper?: Paper; dark?: boolean; /** 
   );
 }
 
-/** What is printed on the sheet right now. A new `key` lands as a new print. */
+/** What is printed on the sheet right now. A new `key` lands as a new print, and is read from the top. */
 export function Bill(props: { children: ComponentChildren; class?: string }) {
-  return <section class={`bill stamped ${props.class ?? ''}`}>{props.children}</section>;
+  const at = useRef<HTMLElement>(null);
+  useLayoutEffect(() => at.current?.closest('.play')?.scrollTo(0, 0), []);
+  return <section ref={at} class={`bill stamped ${props.class ?? ''}`}>{props.children}</section>;
 }
 /** A sentence to read aloud. Short ones are set larger. */
 export const Say = ({ children, as: Tag = 'h1' }: { children: string; as?: 'h1' | 'p' }) => <Tag class="prompt" data-fit={sayAt(children)}>{children}</Tag>;
@@ -100,7 +102,7 @@ export const Glass = () => (
   </svg>
 );
 
-/** Sound is off until somebody asks for it, so the way to ask is always in sight. One tap also silences everything. */
+/** Sound is off until somebody asks for it, so the way to ask is always in sight. One tap brings effects and music, one more silences both. */
 export const SoundChip = ({ t, on, onTap }: { t: UI; on: boolean; onTap: () => void }) => (
   <button type="button" class="chip ear" aria-label={t.ear} aria-pressed={on} onClick={onTap}>
     <svg viewBox="0 0 28 24" aria-hidden="true">

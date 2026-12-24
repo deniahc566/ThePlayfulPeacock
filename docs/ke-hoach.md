@@ -73,8 +73,8 @@ Thẻ Phòng trong có ba độ nóng. Máy bắt đầu từ thẻ nhẹ và n�
 | Phòng trong | Một người từ chối là không vào, máy không nói ai từ chối. Đồng ý một lần dùng cho các trò cùng mức hoặc nhẹ hơn, tới khi đóng tab. Giới hạn đổi được giữa chừng | `src/play/Consent.tsx` |
 | Đừng ghép tôi với ai | Mỗi người chọn riêng, máy không ghép hai người đó và không nói ra | `src/engine/house.ts` |
 | Số ngụm | Tính chung cả đêm, đổi trò không tính lại từ đầu, xóa sau 8 tiếng. Chỉ nằm trên máy | `src/play/store.ts` |
-| Tiếng động, nhạc nền, rung | Ba công tắc riêng, đều tắt sẵn. Nút loa trên màn chơi tắt hoặc bật lại tiếng và nhạc trong một lần chạm. iPhone để im lặng thì trang cũng im | `src/play/sound/engine.ts` |
-| Nhạc nền | Mười bản thu CC0 có sẵn, mỗi kiểu chơi hai bài thay phiên nhau. Chủ dự án không muốn nhạc tự sáng tác (24/12/2026). Mỗi bài chừng 2 MB, chỉ tải khi bật nhạc, nghe rồi thì lần sau không cần mạng | `src/assets/music`, `src/play/sound/band.ts` |
+| Tiếng động, nhạc nền, rung | Ba công tắc riêng, đều tắt sẵn. Nút loa trên màn chơi bật tắt cả tiếng động lẫn nhạc trong một lần chạm. Trước đó nó chỉ bật tiếng động, chủ dự án tưởng trang không có nhạc (24/12/2026). Đã chọn riêng ở bảng Bàn thì giữ theo lựa chọn đó. iPhone để im lặng thì trang cũng im | `src/play/sound/engine.ts` |
+| Nhạc nền | Mười bản thu CC0 có sẵn, mỗi kiểu chơi hai bài thay phiên nhau. Chủ dự án không muốn nhạc tự sáng tác (24/12/2026). Mỗi bài chừng 2 MB, chỉ tải khi bật loa hoặc bật nhạc, nghe rồi thì lần sau không cần mạng | `src/assets/music`, `src/play/sound/band.ts` |
 | Màn chỉ một người xem | Nửa giây đầu không nhận bấm, để bấm đúp không lật bài người sau | `src/play/parts.tsx` |
 
 Con số 6 ngụm, 20 phút và 3 ngụm là lựa chọn thiết kế, không lấy từ khuyến cáo y tế.

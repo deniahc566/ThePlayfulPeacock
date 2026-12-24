@@ -34,11 +34,16 @@ export function SettingsRows({ t, s, set }: { t: UI; s: Settings; set: (s: Setti
   // What this phone can do is only known once the page is running on it.
   const [can, setCan] = useState({ buzz: false, silent: false });
   useEffect(() => setCan({ buzz: 'vibrate' in navigator && matchMedia('(pointer: coarse)').matches, silent: /iP(hone|od|ad)/.test(navigator.userAgent) }), []);
+  const flip = (k: 'sound' | 'music' | 'buzz' | 'slow') => {
+    const next = { ...s, [k]: !s[k] };
+    if (k === 'sound' || k === 'music') next.likes = next.sound || next.music ? { sound: next.sound, music: next.music } : undefined;
+    set(next);
+  };
   const rows = (['sound', 'music', 'buzz', 'slow'] as const).filter((k) => k !== 'buzz' || can.buzz);
   return (
     <>
       <div class="settings">
-        {rows.map((k) => <label key={k}><span>{t[k]}</span><input type="checkbox" role="switch" checked={s[k]} onChange={() => set({ ...s, [k]: !s[k] })} /></label>)}
+        {rows.map((k) => <label key={k}><span>{t[k]}</span><input type="checkbox" role="switch" checked={s[k]} onChange={() => flip(k)} /></label>)}
       </div>
       {can.silent && (s.sound || s.music) && <p class="fine hush">{t.silent}</p>}
     </>

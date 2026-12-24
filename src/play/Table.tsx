@@ -113,7 +113,6 @@ export function Table(props: {
   const [drop, setDrop] = useState<{ thing: Thing; down: boolean }>();
   const held = useRef<Paper | undefined>(undefined);
   const [opening, setOpening] = useState(() => !props.saved && !reducedMotion());
-  const spoke = useRef({ sound: true, music: false });
   const visible = useVisible();
   useWakeLock();
 
@@ -216,8 +215,7 @@ export function Table(props: {
       <button type="button" class="chip" onClick={undo} disabled={!past.length || asking.length > 0}>{t.undo}</button>
       <SoundChip t={t} on={settings.sound || settings.music} onTap={() => {
         const on = settings.sound || settings.music;
-        if (on) spoke.current = { sound: settings.sound, music: settings.music };
-        props.setSettings({ ...settings, ...(on ? { sound: false, music: false } : spoke.current) });
+        props.setSettings({ ...settings, ...(on ? { sound: false, music: false } : settings.likes ?? { sound: true, music: true }) });
       }} />
       <button type="button" class="chip" onClick={() => setSheet(true)}>{t.tableBtn}</button>
     </>
