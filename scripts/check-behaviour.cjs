@@ -486,6 +486,15 @@ srv.listen(0, async () => {
       check('keyboard: Exit opens the menu', (await count(p.locator('.sheet[open]'), 1))); await p.keyboard.press('Escape'); check('keyboard: Escape closes it', (await count(p.locator('.sheet[open]'), 0)));
       const small = await p.evaluate(() => [...document.querySelectorAll('button')].filter((x) => x.offsetParent && x.getBoundingClientRect().height < 48).map((x) => x.textContent)); check('targets: every button is 48px or taller', !small.length, small.join());
     }),
+    guard('sound on an iPhone', async () => {
+      // An iPhone only hands over the speaker to code that asks while the tap itself is being handled.
+      const p = await open(); await p.context().addInitScript(() => {
+        let tap = false; addEventListener('click', () => { tap = true; setTimeout(() => { tap = false; }); }, true); window.heard = 0;
+        const { start } = AudioBufferSourceNode.prototype; AudioBufferSourceNode.prototype.start = function (...a) { window.heard++; return start.apply(this, a); };
+        window.AudioContext = class extends AudioContext { ours = tap; get state() { return this.ours ? super.state : 'suspended'; } resume() { this.ours ||= tap; return this.ours ? super.resume() : new Promise(() => {}); } };
+      });
+      await games(p, 'ct'); await p.locator('.opening').waitFor({ state: 'detached' }); await p.locator('.top .ear').click(); check('sound: asks for the speaker inside the tap, or an iPhone stays silent', await p.waitForFunction(() => window.heard > 0, null, { timeout: 5000 }).then(() => true, () => false)); await p.context().close();
+    }),
   ]);
   for (const [n, f] of calm) await f().catch((e) => bad.push(n + ' threw: ' + e.message.split('\n')[0]));
   console.log(`${ok.length} passed\n` + ok.map((x) => '  ok ' + x).join('\n') + (bad.length ? `\n${bad.length} FAILED\n` + bad.join('\n') : '\nno failures'));

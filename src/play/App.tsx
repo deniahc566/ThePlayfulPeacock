@@ -12,7 +12,7 @@ import { tidy } from './names';
 import { CoatCheck } from './Setup';
 import { encore, setTune } from './sound/band';
 import { stock } from './sound/bank';
-import { doze, play, setSwitches } from './sound/engine';
+import { doze, play, setSwitches, wake } from './sound/engine';
 import { loadPlayers, loadRound, loadSettings, saveDoor, savePlayers, saveRound, saveSettings, seatedTonight, takeSeats, type Settings } from './store';
 import { Table } from './Table';
 import { blank } from './TableSheet';
@@ -60,7 +60,7 @@ export default function App({ lang }: { lang: Lang }) {
   const setSettings = (s: Settings) => {
     // Inside the tap itself, or an iPhone says no. A card says that it works and how loud the phone is.
     listen(s);
-    if (s.sound && !settings.sound) void stock().then(() => play('card'));
+    if (s.sound && !settings.sound) void Promise.all([wake(), stock()]).then(() => play('card'));
     if (s.buzz && !settings.buzz) navigator.vibrate?.(30);
     keepSettings(s);
   };
