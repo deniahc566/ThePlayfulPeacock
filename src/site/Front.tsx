@@ -7,34 +7,23 @@ import { everything, onPhone, type GameInfo } from '../data';
 import { BY_MOOD, FIRST } from '../data/mood';
 import type { Lang } from '../engine/types';
 import { site } from '../i18n/site';
-import { INK as C } from '../posters/ink';
 import { Poster } from '../posters/Poster';
-import { Slot } from '../posters/Slot';
+import { Garnish } from '../posters/Garnish';
 import { Title } from '../posters/type';
 import { playUrl, url } from './nav';
 import './front.css';
 
 const words = {
   vi: {
-    h1: 'Trò chơi bàn\u00a0nhậu, mấy\u00a0người cũng chơi được', warm: 'Khởi động', warmLine: (n: number) => `${n} trò để làm nóng.`, warmGo: 'Vào chơi',
-    brave: 'Dám chơi lớn', braveLine: (n: number) => `${n}\u00a0trò. Cả bàn đồng ý mới vào.`, braveGo: 'Gõ cửa', back: 'Quay lại', all: (n: number) => `Xem cả ${n} trò`, other: 'Trò khác', play: 'Chơi trò này', people: 'người', min: 'phút',
+    h1: 'Trò chơi bàn\u00a0nhậu, mấy\u00a0người cũng chơi được', warm: 'Tối nay nhẹ\u00a0thôi', warmLine: (n: number) => `${n}\u00a0trò, ai chơi cũng được.`, warmGo: 'Vào chơi',
+    brave: 'Dám chơi lớn', braveLine: (n: number) => `${n}\u00a0trò, cả bàn phải đồng ý.`, braveGo: 'Vào chơi', back: 'Quay lại', all: (n: number) => `Xem cả ${n} trò`, other: 'Trò khác', play: 'Chơi trò này', people: 'người', min: 'phút',
   },
   en: {
-    h1: 'Drinking games for whoever’s at the table', warm: 'Warm up', warmLine: (n: number) => `${n} games to get going.`, warmGo: 'Let’s play',
-    brave: 'Feeling brave', braveLine: (n: number) => `${n}\u00a0games. The whole table has to agree.`, braveGo: 'Knock', back: 'Back', all: (n: number) => `See all ${n} games`, other: 'Others', play: 'Play this', people: 'players', min: 'min',
+    h1: 'Drinking games for whoever’s at the table', warm: 'Take it easy tonight', warmLine: (n: number) => `${n}\u00a0games anyone can play.`, warmGo: 'Let’s play',
+    brave: 'Feeling brave', braveLine: (n: number) => `${n}\u00a0games. The whole table has to agree.`, braveGo: 'Let’s play', back: 'Back', all: (n: number) => `See all ${n} games`, other: 'Others', play: 'Play this', people: 'players', min: 'min',
   },
 };
 type Way = 'warm' | 'brave';
-
-const at = (g: (typeof PIPS)[number], i: number) => <circle key={i} cx={g[0]} cy={g[1]} r="17" fill={C.amber} />;
-const PIPS = [[50, 50], [150, 50], [50, 150], [150, 150], [100, 100]] as const;
-/** Two dice on their way down. */
-const Dice = () => (
-  <span class="poster dice" data-paper="amber" aria-hidden="true"><svg viewBox="100 0 740 470">
-    <g transform="translate(150 142) rotate(-14 100 100) scale(1.36)"><rect width="200" height="200" fill={C.night} />{PIPS.map(at)}</g>
-    <g transform="translate(516 40) rotate(12 100 100) scale(1.36)"><rect width="200" height="200" fill={C.night} />{[PIPS[0], PIPS[3]].map(at)}</g>
-  </svg></span>
-);
 
 const people = (g: GameInfo) => (g.minPlayers === g.maxPlayers ? `${g.minPlayers}` : `${g.minPlayers}–${g.maxPlayers}`);
 
@@ -46,10 +35,10 @@ function Inside({ way, lang, onBack }: { way: Way; lang: Lang; onBack: () => voi
   const [lead, ...rest] = list.slice(from, from + 3);
   const facts = (g: GameInfo) => `${people(g)} ${w.people}, ${g.minutes} ${w.min}`;
   return (
-    <section class="inside paper stamped" data-paper={way === 'brave' ? 'plum' : 'cream'} data-way={way}>
+    <section class="inside paper stamped" data-paper={way === 'brave' ? 'plum' : 'amber'} data-way={way}>
       <div class="inside-head">
         <button type="button" class="chip" onClick={onBack}>{w.back}</button>
-        {way === 'brave' && <Slot look="wink" class="gate" />}
+        <Garnish brave={way === 'brave'} />
         <Title as="h2" size="hero">{way === 'brave' ? w.brave : w.warm}</Title>
         {way === 'brave' && <p>{w.braveLine(list.length)}</p>}
       </div>
@@ -76,7 +65,7 @@ export function Front({ lang, look }: { lang: Lang; look: 'a' | 'b' }) {
   const brave = BY_MOOD.brave.length;
   const door = (k: Way) => (
     <button type="button" class="way paper" data-paper={k === 'brave' ? 'plum' : 'amber'} data-way={k} onClick={() => go(k)}>
-      {k === 'brave' ? <Slot class="gate" /> : <Dice />}
+      <Garnish brave={k === 'brave'} />
       <span class="say"><b>{w[k]}</b><span>{k === 'brave' ? w.braveLine(brave) : w.warmLine(everything.length - brave)}</span></span>
       <span class="btn main">{k === 'brave' ? w.braveGo : w.warmGo}</span>
     </button>
