@@ -1,5 +1,5 @@
 import { anyPair, mayPair, present, seated } from './house';
-import { allowed, draw } from './decks';
+import { allowed, draw, heatOf } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Outcome, Prompt } from './types';
 
@@ -16,10 +16,12 @@ export interface Boss {
   /** The two people an order would land on: [a, b]. */
   targets: [string, string];
   orderId?: string;
+  /** Orders carried out, which is what warms the deck up. */
+  played: number;
 }
 export type BossMove = { type: 'order'; id: string } | { type: 'reshuffle' } | { type: 'done' } | { type: 'skip' };
 
-function crown(seed: number, used: string[], turn: string, ctx: Ctx, all: Prompt[]): Boss {
+function crown(seed: number, used: string[], played: number, turn: string, ctx: Ctx, all: Prompt[]): Boss {
   const rng = new Rng(seed);
   const others = rng.shuffle(present(ctx.players).filter((p) => p.id !== turn));
   const numbers = Object.fromEntries(others.map((p, i) => [p.id, i + 1]));
@@ -33,12 +35,12 @@ function crown(seed: number, used: string[], turn: string, ctx: Ctx, all: Prompt
   let seen = used;
   const want = Math.min(3, allowed(deck, ctx.limits).length);
   while (offers.length < want) {
-    const d = draw(deck, [...seen, ...offers], ctx.limits, rng);
+    const d = draw(deck, [...seen, ...offers], ctx.limits, rng, heatOf(played, ctx.players));
     if (offers.includes(d.id)) break;
     offers.push(d.id);
     seen = d.used;
   }
-  return { id: 'the-boss', seed: rng.seed, turn, phase: 'orders', offers, used: seen, numbers, targets };
+  return { id: 'the-boss', seed: rng.seed, turn, phase: 'orders', offers, used: seen, numbers, targets, played };
 }
 /** People who can be the boss and still leave two others who may be paired. */
 const bosses = (ctx: Ctx, not?: string) => {
@@ -46,18 +48,18 @@ const bosses = (ctx: Ctx, not?: string) => {
   const fit = here.filter((p) => anyPair(ctx, p.id));
   return (fit.length ? fit : here).map((p) => p.id);
 };
-export const init = (ctx: Ctx, seed: number, deck: Prompt[]): Boss => crown(seed, [], bosses(ctx)[0]!, ctx, deck);
+export const init = (ctx: Ctx, seed: number, deck: Prompt[]): Boss => crown(seed, [], 0, bosses(ctx)[0]!, ctx, deck);
 
 export function move(s: Boss, m: BossMove, ctx: Ctx, deck: Prompt[]): Outcome<Boss> {
   if (m.type === 'order') return s.phase === 'orders' && s.offers.includes(m.id) ? { state: { ...s, phase: 'reveal', orderId: m.id } } : { state: s };
-  if (m.type === 'reshuffle') return s.phase === 'orders' ? { state: crown(s.seed, s.used, s.turn, ctx, deck) } : { state: s };
+  if (m.type === 'reshuffle') return s.phase === 'orders' ? { state: crown(s.seed, s.used, s.played, s.turn, ctx, deck) } : { state: s };
   const rng = new Rng(s.seed);
   const others = bosses(ctx, s.turn);
-  return { state: crown(rng.seed, s.used, others[rng.int(others.length)]!, ctx, deck), between: true };
+  return { state: crown(rng.seed, s.used, s.played + (m.type === 'done' ? 1 : 0), others[rng.int(others.length)]!, ctx, deck), between: true };
 }
 
 export const reseat = (s: Boss, ctx: Ctx, deck: Prompt[]): Boss => {
   const here = present(ctx.players).map((p) => p.id);
   const same = here.length === Object.keys(s.numbers).length + 1 && here.every((id) => id === s.turn || id in s.numbers);
-  return same ? s : crown(s.seed, s.used, seated(ctx.players, s.turn), ctx, deck);
+  return same ? s : crown(s.seed, s.used, s.played, seated(ctx.players, s.turn), ctx, deck);
 };

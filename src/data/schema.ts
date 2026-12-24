@@ -55,6 +55,8 @@ export const deckSchema = z
         short: text.optional(),
         kind: z.enum(['place', 'food', 'thing', 'job', 'animal', 'occasion']).optional(),
         tags: z.array(z.enum(['touch', 'flirt', 'ex', 'perform', 'phone'])).optional(),
+        heat: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+        picks: z.tuple([text, text]).optional(),
       })
       .strict(),
   )

@@ -1,5 +1,5 @@
 import { mayPair, present, seated } from './house';
-import { draw } from './decks';
+import { draw, heatOf } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Outcome, Prompt } from './types';
 
@@ -19,10 +19,12 @@ export interface Bottle {
   /** How many sat round the bottle when it was spun. */
   seats?: number;
   used: Record<string, string[]>;
+  /** Cards played and not skipped, which is what warms the deck up. */
+  played: number;
 }
 export type BottleMove = { type: 'spin' } | { type: 'choose'; kind: BottleKind } | { type: 'done' } | { type: 'skip' };
 
-export const init = (ctx: Ctx, seed: number): Bottle => ({ id: 'spin-the-bottle', seed, turn: present(ctx.players)[0]!.id, phase: 'idle', angle: 0, used: {} });
+export const init = (ctx: Ctx, seed: number): Bottle => ({ id: 'spin-the-bottle', seed, turn: present(ctx.players)[0]!.id, phase: 'idle', angle: 0, used: {}, played: 0 });
 
 export function move(s: Bottle, m: BottleMove, ctx: Ctx, decks: BottleDecks): Outcome<Bottle> {
   const people = present(ctx.players);
@@ -41,10 +43,10 @@ export function move(s: Bottle, m: BottleMove, ctx: Ctx, decks: BottleDecks): Ou
     const rng = new Rng(s.seed);
     // Some dares are about whoever spun. If one of the two asked not to be paired, those stay in the box.
     const pair = !s.target || mayPair(ctx, s.turn, s.target);
-    const d = draw(pair ? decks[m.kind] : decks[m.kind].filter((x) => !x.en.includes('{p}')), s.used[m.kind] ?? [], ctx.limits, rng);
+    const d = draw(pair ? decks[m.kind] : decks[m.kind].filter((x) => !x.en.includes('{p}')), s.used[m.kind] ?? [], ctx.limits, rng, heatOf(s.played, ctx.players));
     return { state: { ...s, seed: rng.seed, phase: 'card', kind: m.kind, promptId: d.id, used: { ...s.used, [m.kind]: d.used } } };
   }
-  return { state: { ...s, turn: seated(ctx.players, s.target ?? s.turn), phase: 'idle', target: undefined, kind: undefined, promptId: undefined }, between: true };
+  return { state: { ...s, played: s.played + (m.type === 'done' ? 1 : 0), turn: seated(ctx.players, s.target ?? s.turn), phase: 'idle', target: undefined, kind: undefined, promptId: undefined }, between: true };
 }
 
 export const reseat = (s: Bottle, ctx: Ctx): Bottle => {

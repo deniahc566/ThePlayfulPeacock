@@ -1,5 +1,5 @@
 import { after, present, seated } from './house';
-import { draw } from './decks';
+import { draw, heatOf } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Outcome, Prompt } from './types';
 
@@ -22,13 +22,15 @@ export interface Wheel {
   segment?: number;
   promptId?: string;
   used: Record<string, string[]>;
+  /** Spins played and not skipped, which is what warms the decks up. */
+  played: number;
 }
 export type WheelMove = { type: 'spin' } | { type: 'done' } | { type: 'skip' };
 
 const DECK: Partial<Record<Vice, keyof WheelDecks>> = { truth: 'truths', dare: 'dares', toast: 'toasts' };
 
 export const init = (ctx: Ctx, seed: number): Wheel => ({
-  id: 'wheel-of-vice', seed, turn: present(ctx.players)[0]!.id, phase: 'idle', angle: 0, used: {},
+  id: 'wheel-of-vice', seed, turn: present(ctx.players)[0]!.id, phase: 'idle', angle: 0, used: {}, played: 0,
 });
 
 export function move(s: Wheel, m: WheelMove, ctx: Ctx, decks: WheelDecks): Outcome<Wheel> {
@@ -43,7 +45,7 @@ export function move(s: Wheel, m: WheelMove, ctx: Ctx, decks: WheelDecks): Outco
     const deck = DECK[SEGMENTS[segment]!];
     const next: Wheel = { ...s, phase: 'landed', segment, angle, promptId: undefined, used: { ...s.used } };
     if (deck) {
-      const d = draw(decks[deck], s.used[deck] ?? [], ctx.limits, rng);
+      const d = draw(decks[deck], s.used[deck] ?? [], ctx.limits, rng, heatOf(s.played, ctx.players));
       next.promptId = d.id;
       next.used[deck] = d.used;
     }
@@ -52,7 +54,7 @@ export function move(s: Wheel, m: WheelMove, ctx: Ctx, decks: WheelDecks): Outco
   }
   const toast = m.type === 'done' && s.phase === 'landed' && SEGMENTS[s.segment!] === 'toast';
   return {
-    state: { ...s, phase: 'idle', segment: undefined, promptId: undefined, turn: after(ctx.players, s.turn) },
+    state: { ...s, played: s.played + (m.type === 'done' ? 1 : 0), phase: 'idle', segment: undefined, promptId: undefined, turn: after(ctx.players, s.turn) },
     paid: toast ? present(ctx.players).map((p) => p.id) : [],
     between: true,
   };

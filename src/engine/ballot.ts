@@ -1,5 +1,5 @@
 import { after, present, seated } from './house';
-import { draw } from './decks';
+import { draw, heatOf } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Outcome, Prompt } from './types';
 
@@ -22,15 +22,17 @@ export interface Ballot {
   /** Yes votes including the house's two. */
   total?: number;
   payers: string[];
+  /** Questions counted and not skipped, which is what warms the deck up. */
+  played: number;
 }
 export type BallotMove = { type: 'ballot'; yes: boolean | null; bet: number | null } | { type: 'settle' } | { type: 'skip' };
 
-function open(seed: number, used: string[], turn: string, ctx: Ctx, deck: Prompt[]): Ballot {
+function open(seed: number, used: string[], played: number, turn: string, ctx: Ctx, deck: Prompt[]): Ballot {
   const rng = new Rng(seed);
-  const q = draw(deck, used, ctx.limits, rng);
-  return { id: 'secret-ballot', seed: rng.seed, turn, phase: 'vote', questionId: q.id, used: q.used, voted: [], yes: 0, votes: 0, bets: {}, payers: [] };
+  const q = draw(deck, used, ctx.limits, rng, heatOf(played, ctx.players));
+  return { id: 'secret-ballot', seed: rng.seed, turn, phase: 'vote', questionId: q.id, used: q.used, voted: [], yes: 0, votes: 0, bets: {}, payers: [], played };
 }
-export const init = (ctx: Ctx, seed: number, deck: Prompt[]): Ballot => open(seed, [], present(ctx.players)[0]!.id, ctx, deck);
+export const init = (ctx: Ctx, seed: number, deck: Prompt[]): Ballot => open(seed, [], 0, present(ctx.players)[0]!.id, ctx, deck);
 
 export const HOUSE_VOTES = 2;
 /** How many of the house's votes are a yes. The total stays between 2 and the number of people who voted. */
@@ -56,7 +58,7 @@ export function move(s: Ballot, m: BallotMove, ctx: Ctx, deck: Prompt[]): Outcom
     const far = off.filter(([, d]) => d === worst && d > 0).map(([id]) => id);
     return { state: { ...next, seed: rng.seed, turn: voted[0]!, phase: 'result', total, payers: far.length === off.length ? [] : far } };
   }
-  return { state: open(s.seed, s.used, after(ctx.players, seated(ctx.players, s.voted[0] ?? s.turn)), ctx, deck), paid: m.type === 'settle' ? s.payers : [], between: true };
+  return { state: open(s.seed, s.used, s.played + (s.phase === 'result' ? 1 : 0), after(ctx.players, seated(ctx.players, s.voted[0] ?? s.turn)), ctx, deck), paid: m.type === 'settle' ? s.payers : [], between: true };
 }
 
 /** If the table changes mid-vote the count no longer means anything, so start a fresh question. */
@@ -64,5 +66,5 @@ export const reseat = (s: Ballot, ctx: Ctx, deck: Prompt[]): Ballot => {
   const here = present(ctx.players).map((p) => p.id);
   if (s.phase === 'result') return { ...s, turn: seated(ctx.players, s.turn), payers: s.payers.filter((x) => here.includes(x)) };
   if (here.includes(s.turn) && s.voted.every((x) => here.includes(x))) return s;
-  return open(s.seed, s.used, seated(ctx.players, s.turn), ctx, deck);
+  return open(s.seed, s.used, s.played, seated(ctx.players, s.turn), ctx, deck);
 };

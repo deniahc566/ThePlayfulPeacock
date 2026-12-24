@@ -385,7 +385,7 @@ describe('loaded dice', () => {
     let s = loaded.init(ctx, 4);
     for (let i = 0; i < 200; i++) {
       s = loaded.move(s, { type: 'reroll' }, ctx, decks.dice).state;
-      expect(decks.dice.deeds.find((d) => d.id === s.deed)?.tags).toBeUndefined();
+      expect(decks.dice.deeds.find((d) => d.id === s.deed)?.tags?.some((t) => ctx.limits.includes(t)) ?? false).toBe(false);
       expect(s.whom).not.toBe(s.turn);
     }
   });

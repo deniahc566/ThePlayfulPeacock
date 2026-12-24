@@ -1,10 +1,18 @@
 [
-  {"id": "dd01", "en": "Kiss {p} on the {s}", "vi": "Hôn lên {s} của {p}", "tags": ["touch", "flirt"], "short": {"en": "Kiss", "vi": "Hôn"}},
-  {"id": "dd02", "en": "Run one finger slowly along {p}’s {s}", "vi": "Lướt một ngón tay thật chậm trên {s} của {p}", "tags": ["touch", "flirt"], "short": {"en": "Trace", "vi": "Lướt"}},
-  {"id": "dd03", "en": "Rub {p}’s {s} for ten seconds", "vi": "Xoa {s} cho {p} mười giây", "tags": ["touch"], "short": {"en": "Rub", "vi": "Xoa"}},
-  {"id": "dd04", "en": "Blow softly on {p}’s {s}", "vi": "Thổi nhẹ lên {s} của {p}", "tags": ["touch", "flirt"], "short": {"en": "Blow", "vi": "Thổi"}},
-  {"id": "dd05", "en": "Praise {p}’s {s} like a poet", "vi": "Khen {s} của {p} như đang làm thơ", "tags": ["flirt"], "short": {"en": "Praise", "vi": "Khen"}},
-  {"id": "dd06", "en": "Describe {p}’s {s} like a detective at the scene", "vi": "Tả {s} của {p} như bình luận viên bóng đá", "short": {"en": "Describe", "vi": "Tả"}},
-  {"id": "dd07", "en": "Tell {p}’s fortune from their {s}", "vi": "Coi bói cho {p} dựa trên {s}", "short": {"en": "Read", "vi": "Bói"}},
-  {"id": "dd08", "en": "Sell {p}’s {s} to the table in one sentence", "vi": "Rao bán {s} của {p} cho cả bàn bằng một câu", "short": {"en": "Sell", "vi": "Rao bán"}}
+  {"id": "dd01", "en": "Kiss {p} on the {s}", "vi": "Hôn lên {s} của {p}", "tags": ["touch", "flirt"], "short": {"en": "Kiss", "vi": "Hôn"}, "heat": 3},
+  {"id": "dd02", "en": "Run one finger slowly along {p}’s {s}", "vi": "Lướt một ngón tay thật chậm trên {s} của {p}", "tags": ["touch", "flirt"], "short": {"en": "Trace", "vi": "Lướt"}, "heat": 3},
+  {"id": "dd03", "en": "Rub {p}’s {s} for ten seconds", "vi": "Xoa {s} cho {p} mười giây", "tags": ["touch"], "short": {"en": "Rub", "vi": "Xoa"}, "heat": 2},
+  {"id": "dd04", "en": "Blow softly on {p}’s {s}", "vi": "Thổi nhẹ lên {s} của {p}", "tags": ["touch", "flirt"], "short": {"en": "Blow", "vi": "Thổi"}, "heat": 3},
+  {"id": "dd05", "en": "Praise {p}’s {s} like a poet", "vi": "Khen {s} của {p} như đang làm thơ", "tags": ["flirt"], "short": {"en": "Praise", "vi": "Khen"}, "heat": 1},
+  {"id": "dd06", "en": "Describe {p}’s {s} like a detective at the scene", "vi": "Tả {s} của {p} như bình luận viên bóng đá", "short": {"en": "Describe", "vi": "Tả"}, "heat": 1},
+  {"id": "dd07", "en": "Tell {p}’s fortune from their {s}", "vi": "Coi bói cho {p} dựa trên {s}", "short": {"en": "Read", "vi": "Bói"}, "heat": 1},
+  {"id": "dd08", "en": "Sell {p}’s {s} to the table in one sentence", "vi": "Rao bán {s} của {p} cho cả bàn bằng một câu", "short": {"en": "Sell", "vi": "Rao bán"}, "heat": 1},
+  {"id": "dd09", "en": "Draw a heart on {p}’s {s} with one finger", "vi": "Vẽ một trái tim lên {s} của {p} bằng ngón tay", "short": {"en": "Draw", "vi": "Vẽ"}, "tags": ["touch", "flirt"], "heat": 2},
+  {"id": "dd10", "en": "Rest your hand on {p}’s {s} for five seconds", "vi": "Đặt tay lên {s} của {p}, giữ yên năm giây", "short": {"en": "Rest", "vi": "Đặt tay"}, "tags": ["touch"], "heat": 2},
+  {"id": "dd11", "en": "Sing one line to {p}’s {s}", "vi": "Hát một câu tặng {s} của {p}", "short": {"en": "Sing", "vi": "Hát"}, "tags": ["perform"], "heat": 1},
+  {"id": "dd12", "en": "Whisper to {p} what you think of their {s}", "vi": "Nói nhỏ cho {p} nghe bạn nghĩ gì về {s} của họ", "short": {"en": "Whisper", "vi": "Nói nhỏ"}, "tags": ["flirt"], "heat": 2},
+  {"id": "dd13", "en": "Look at {p}’s {s} for five seconds, smile, and don’t explain", "vi": "Nhìn {s} của {p} năm giây rồi cười, không giải thích", "short": {"en": "Look", "vi": "Nhìn"}, "tags": ["flirt"], "heat": 2},
+  {"id": "dd14", "en": "Ask {p}’s {s} for permission, very politely, then tap it once", "vi": "Xin phép {s} của {p} thật lịch sự, rồi chạm nhẹ một cái", "short": {"en": "Ask", "vi": "Xin phép"}, "tags": ["touch"], "heat": 2},
+  {"id": "dd15", "en": "Blow a kiss at {p}’s {s} from where you’re sitting", "vi": "Hôn gió một cái về phía {s} của {p}", "short": {"en": "Air kiss", "vi": "Hôn gió"}, "tags": ["flirt"], "heat": 1},
+  {"id": "dd16", "en": "Give {p}’s {s} a name of its own", "vi": "Đặt tên riêng cho {s} của {p}", "short": {"en": "Name", "vi": "Đặt tên"}, "heat": 1}
 ]

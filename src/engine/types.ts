@@ -51,6 +51,9 @@ export type GameId =
   | 'the-boss'
   | 'loaded-dice';
 
+/** The Back Room warms up as it goes. */
+export type Heat = 1 | 2 | 3;
+
 export type LimitTag = 'touch' | 'flirt' | 'ex' | 'perform' | 'phone';
 
 export interface Prompt {
@@ -64,6 +67,10 @@ export interface Prompt {
   short?: { en: string; vi: string };
   /** What the informant is told instead of the word. */
   kind?: string;
+  /** How bold a Back Room card is: 1 breaks the ice, 3 is for once everybody has warmed up. */
+  heat?: Heat;
+  /** The two answers to a question somebody else has to guess, or what the two ends of a scale mean. */
+  picks?: [Text, Text];
 }
 
 export type Suit = 'spade' | 'heart' | 'diamond' | 'club';
