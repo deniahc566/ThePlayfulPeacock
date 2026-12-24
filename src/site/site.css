@@ -34,7 +34,8 @@
 .left-running { padding: 14px var(--edge); background: var(--sheet); color: var(--ink); display: grid; gap: 10px; font-weight: 500; }
 
 .how ol { display: grid; } .how li { padding: 20px var(--gut) 22px; } .how li p { margin-top: 5px; font-size: 16px; line-height: 1.5; max-width: 44ch; }
-.house, .faq, .alike { padding: 38px var(--edge); }
+.back, .house, .faq, .alike { padding: 38px var(--edge); }
+.back header p { margin: 5px 0 18px; font-size: 16px; line-height: 1.5; max-width: 56ch; } .back .t-title { color: var(--key); } .back .btn { width: fit-content; padding-inline: 22px; }
 
 .house { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
 .law { margin-top: 10px; border-bottom: 2px solid var(--ink); } .law li { padding: 10px 0; border-top: 2px solid var(--ink); line-height: 1.5; }
@@ -92,7 +93,7 @@
   .deal { grid-area: 1 / 1; z-index: 2; align-self: end; justify-self: start; margin: 0 0 32px var(--edge); padding: 12px 12px 12px 20px; grid-template-columns: auto auto auto; align-items: center; gap: 12px 8px; } .deal .counter { margin-right: 12px; } .counter { grid-template-columns: auto 52px 56px 52px; column-gap: 0; } .counter p { padding-right: 18px; } .deal .btn { padding-inline: clamp(14px, 7.2vw - 55px, 24px); white-space: nowrap; } 
   .left-running { grid-template-columns: 1fr auto; align-items: center; } .left-running .btn { padding-inline: 24px; }
   .how ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } .how li { padding: 28px var(--gut) 32px; } .how li:first-child { padding-left: var(--edge); } .how li:last-child { padding-right: var(--edge); }
-  .house, .faq, .alike { padding-block: 60px; }
+  .back, .house, .faq, .alike { padding-block: 60px; }
 
   .house { grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; } .faq > div { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; } .faq h3 { font-size: 18px; }
   .last { grid-template-columns: 1fr 1fr; gap: 56px; padding-block: 48px 36px; } .last-call .last { grid-template-columns: minmax(0, 1fr); }
@@ -118,3 +119,8 @@
   .shelf { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 12px 40px; border-top: 2px solid var(--cream); padding: 26px 0; } .shelf header { grid-column: 1; } .shelf ul { grid-column: 2; grid-row: 1 / 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .shelf .row { grid-template-columns: 96px minmax(0, 1fr); align-items: start; border: 0; padding: 0; } .shelf .btn { width: fit-content; align-self: start; padding-inline: 22px; margin: 0; }
 }
 @media (min-width: 960px) and (max-width: 1120px) { .hero { height: 760px; } }
+/* The way into the Back Room: the same button as the one that plays, printed in plum. */
+.go { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .deal .go .btn { padding: 0 6px; white-space: normal; } .go .to-back { --go: var(--plum); --go-ink: var(--bright); }
+.crop svg { width: 100%; height: 100%; }
+.peek { margin: 0 calc(var(--edge) * -1) 20px; padding: 16px var(--edge); background: var(--night); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .peek .crop { aspect-ratio: 3 / 4; }
+@media (min-width: 900px) { .peek { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; } }

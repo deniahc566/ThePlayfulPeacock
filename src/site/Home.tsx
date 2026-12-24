@@ -8,6 +8,7 @@ import type { GameId, Lang } from '../engine/types';
 import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
 import { loadPlayers, loadRound } from '../play/store';
+import { Crop } from '../posters/Crop';
 import { Poster } from '../posters/Poster';
 import { Title } from '../posters/type';
 import { Frame } from './bits';
@@ -70,7 +71,10 @@ function Deal({ lang }: { lang: Lang }) {
         <div class="lead-game stamped" key={lead.slug}>
           <a href={url(lang, 'games', lead.slug)}><Poster g={lead} lang={lang} />
             <span><b class="title">{lead.name[lang]}</b><span>{lead.hook[lang]}</span><em>{m.round(lead.minutes)}{needs(lead)}</em></span></a>
-          {onPhone(lead) ? <a class="btn main" href={playUrl(lang, lead.slug, n)}>{s.playThis}</a> : <a class="btn main" href={url(lang, 'games', lead.slug)}>{m.seeRules}</a>}
+          <div class="go">
+            {onPhone(lead) ? <a class="btn main" href={playUrl(lang, lead.slug, n)}>{s.playThis}</a> : <a class="btn main" href={url(lang, 'games', lead.slug)}>{m.seeRules}</a>}
+            <a class="btn main to-back" href={`${url(lang, 'games')}?room=back-room`}>{s.backIn}</a>
+          </div>
         </div>
       )}
       {rest.length > 0 && <ul class="others">{rest.map((g) => <li key={g.slug}><Row g={g} lang={lang} real={using.length > 0} /></li>)}</ul>}
@@ -93,6 +97,7 @@ export default function Home({ lang }: { lang: Lang }) {
     if (r) setLeft(gameById(r.game.id as GameId));
   }, []);
 
+  const inside = games.filter((g) => g.room === 'back-room');
   const forTwo = everything.filter((g) => g.minPlayers <= 2);
   const [wide, tall] = lang === 'vi' ? [wallVi, wallTallVi] : [wallEn, wallTallEn];
 
@@ -120,6 +125,12 @@ export default function Home({ lang }: { lang: Lang }) {
       <section class="how" aria-labelledby="how">
         <h2 id="how" class="sr">{s.howH}</h2>
         <ol>{s.how.map(([what, more], i) => <li key={what} class="paper" data-paper={HOW[i]}><Title as="h3" size="sub">{what!}</Title><p>{more}</p></li>)}</ol>
+      </section>
+
+      <section class="back paper" data-paper="plum">
+        <header><Title as="h2">{s.rooms['back-room'].name}</Title><p>{s.rooms['back-room'].line}</p></header>
+        <ul class="peek" aria-hidden="true">{inside.map((g) => <li key={g.slug}><Crop slug={g.slug} lang={lang} box="0 0 900 1200" /></li>)}</ul>
+        <p><a class="btn main" href={`${url(lang, 'games')}?room=back-room`}>{s.backGo(inside.length)}</a></p>
       </section>
 
       <section class="house paper" data-paper="cream" id="house-rules">
