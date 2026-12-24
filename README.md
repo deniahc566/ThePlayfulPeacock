@@ -43,7 +43,7 @@ Everything is built from the same data as the pages:
 - `/SKILL.md`, for assistants that load skills
 - Browser tools (WebMCP) to find a game, read its rules and open it
 
-These need the site's address. It is the `SITE` constant in `astro.config.mjs`. While it is empty, every page asks search engines to leave it out.
+These need the site's address. It is the `SITE` constant in `astro.config.mjs`. If it is ever empty, every page asks search engines to leave it out.
 
 ## Put it online
 
