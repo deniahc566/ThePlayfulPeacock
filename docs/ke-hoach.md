@@ -18,12 +18,12 @@ Còn dùng tạm: mức cao nhất là táo bạo, không mô tả tình dục l
 
 ## 2. Danh sách trò
 
-39 trò có nội dung hai thứ tiếng: 19 trò chơi được trên máy (✦) và 20 trò chỉ có luật. Nguồn từng trò ghi trong `src/data/games`.
+39 trò có nội dung hai thứ tiếng: 22 trò chơi được trên máy (✦) và 17 trò chỉ có luật. Trò bài và xí ngầu có ✦ thì chơi trên máy hay bằng đồ thật đều được. Nguồn từng trò ghi trong `src/data/games`.
 
 | Mức | Trò |
 |---|---|
 | 1 Nhẹ nhàng (9) | Số bom ✦, Chọn một trong hai ✦, Đỏ hay đen ✦, Tài xỉu ✦, Hai thật một giả, 3-6-9, Đếm số bỏ bảy, Đếm đến 21, Nối từ |
-| 2 Khởi động (12) | Tôi chưa từng ✦, Ai dễ nhất ✦, Bầu cua ✦, Nhà cái ✦, Ship Captain Crew ✦, Kings Cup, Đua ngựa, Người số ba, Xì dách, 5-10-15, Năm ngón tay, Medusa |
+| 2 Khởi động (12) | Tôi chưa từng ✦, Ai dễ nhất ✦, Bầu cua ✦, Nhà cái ✦, Ship Captain Crew ✦, Kings Cup ✦, Đua ngựa ✦, Người số ba ✦, Xì dách, 5-10-15, Năm ngón tay, Medusa |
 | 3 Ganh đua (10) | Kẻ mạo danh ✦, Giờ đóng cửa ✦, Lên xe buýt, Kim tự tháp, Mia, Xí ngầu nói dối, Beer pong, Lật ly, Nảy đồng xu, Ma Sói |
 | 4 Táo bạo (5) | Thật hay uống ✦, Hoang tưởng ✦, Tôi chưa từng bản khuya ✦, Xoay chai ✦, Phiếu kín ✦ |
 | 5 Thác loạn (3) | Vòng quay thói hư ✦, Ông trùm ✦, Xí ngầu bạo ✦ |
@@ -51,6 +51,9 @@ Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Ph
 | Ship Captain Crew | Ít hàng nhất trả. Wikipedia ghi mọi người trừ người thắng đều uống | `src/engine/ship.ts` |
 | Bầu cua | Từ hai người chọn trở lên mà ai cũng trúng thì người cầm bát trả | `src/engine/baucua.ts` |
 | Số bom | Khoảng mở ra ngẫu nhiên, còn một số thì hết ván, không ai bị ép chọn trúng bom | `src/engine/bomb.ts` |
+| Đua ngựa | Mỗi giây tự lật một lá, bấm Dừng để lật tay. Chế độ chậm thì lật tay từ đầu | `src/play/games/HorseRace.tsx` |
+| Người số ba | Tổng 7 là người ngồi sau trong danh sách, 11 là người ngồi trước. Mũ đổi ba lần thì hết ván | `src/engine/threeman.ts` |
+| Kings Cup | Luật giữ nguyên tới lá cùng số tiếp theo, máy nhắc ai đang giữ. Lá Già thứ tư là hết | `src/engine/kings.ts` |
 | Phiếu kín | Nhà cái bỏ thêm hai phiếu bí mật, nên không ai suy chắc được người khác bỏ gì | `src/engine/ballot.ts` |
 | Hỏi ai lái xe | Mỗi đêm một lần, sau 8 tiếng hỏi lại | `src/play/store.ts` |
 | Nút "Chọn giúp một trò" | Chỉ chọn trò mức 1 đến 3, không bao giờ tự đưa vào Phòng trong | `src/site/Home.tsx` |
@@ -84,7 +87,7 @@ Bốn việc trước khi tan cuộc, rồi chọn cho từng người về bằ
 
 ## Chưa kiểm được
 
-- Đã chơi thử cả 19 trò bằng trợ lý AI đóng vai người chơi, không phải người thật.
+- 19 trò đầu đã chơi thử bằng trợ lý AI đóng vai người chơi, không phải người thật. Các trò bài và xí ngầu thêm sau mới chỉ có kiểm thử tự động.
 - Chưa thử trên điện thoại thật, chưa thử trong phòng tối với 4 đến 6 người.
 - Âm thanh đã nối vào nhưng chưa ai nghe thử.
 - Chưa thử trên Safari, mới chạy bằng Chromium.

@@ -10,6 +10,7 @@ export const gameSchema = z
     hook: text,
     minPlayers: z.number().int().min(1),
     maxPlayers: z.number().int().max(20),
+    /** What the real thing is played with. Card and dice games may run on the phone as well, see `play`. */
     kit: z.enum(['phone', 'cards', 'dice', 'cups', 'hands']),
     aka: z.array(z.string()),
     props: z.array(text),
@@ -36,7 +37,7 @@ export const gameSchema = z
   })
   .strict()
   .refine((g) => g.minPlayers <= g.maxPlayers, 'minPlayers is above maxPlayers')
-  .refine((g) => (g.play === 'one-phone') === (g.kit === 'phone'), 'phone games, and only those, have the phone as their kit')
+  .refine((g) => g.kit !== 'phone' || g.play === 'one-phone', 'a game whose only kit is the phone has to run on it')
   .refine((g) => g.alcoholFree, 'every game needs an alcohol-free way to play')
   .refine((g) => (g.room === 'back-room') === g.spice >= 4, 'levels 4-5, and only those, belong in the back room');
 

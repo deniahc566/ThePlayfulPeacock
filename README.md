@@ -1,6 +1,6 @@
 # The Playful Peacock
 
-Drinking games for whoever's at the table, in English and Vietnamese. 39 games: 19 run on one phone that goes round the table, 20 come with full rules for cards, dice, cups or bare hands. Every game works without alcohol, and nothing here rewards drinking more.
+Drinking games for whoever's at the table, in English and Vietnamese. 39 games: 22 run on one phone that goes round the table, card and dice games included, and every one comes with full rules for playing with the real thing. Every game works without alcohol, and nothing here rewards drinking more.
 
 A static site: Astro and Preact, no server code, no accounts, no tracking. After the first visit the games work offline.
 

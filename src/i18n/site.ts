@@ -1,4 +1,4 @@
-import type { GameInfo, Kit, Room } from '../data';
+import { onPhone, type GameInfo, type Kit, type Room } from '../data';
 import type { Lang } from '../engine/types';
 
 const en = {
@@ -17,7 +17,7 @@ const en = {
   } as Record<Room, { name: string; plain: string; line: string }>,
   backIn: 'Spicier games',
   backGo: (n: number) => `See the ${n} games inside`,
-  kitAsk: 'What’s on the table?', kitLine: 'Rules for games you play with your hands, not the phone.',
+  kitAsk: 'What’s on the table?', kitLine: 'Pick what you have. Card and dice games play on the phone too.',
   kit: { phone: 'Just a phone', cards: 'Cards', dice: 'Dice', cups: 'Cups', hands: 'Bare hands' } as Record<Kit, string>,
   kitShort: { phone: 'On the phone', cards: 'Cards', dice: 'Dice', cups: 'Cups', hands: 'Bare hands' } as Record<Kit, string>,
   count: (n: number) => (n === 1 ? '1 game' : `${n} games`),
@@ -32,7 +32,7 @@ const en = {
   ],
   faqH: 'Good to know',
   faq: (n: number, phone: number) => [
-    ['What is The Playful Peacock?', `The Playful Peacock is a free website with ${n} drinking games for adults. ${phone} of them run on a single phone that goes round the table. The other ${n - phone} come with full rules and need cards, dice, cups or nothing at all.`],
+    ['What is The Playful Peacock?', `The Playful Peacock is a free website with ${n} drinking games for adults. ${phone} of them run on a single phone that goes round the table. The other ${n - phone} come with full rules and need cards, dice, cups or nothing at all. Got a real deck or real dice? Every game that uses them has its rules written out as well.`],
     ['Can you play without drinking?', 'Yes, every game. Water counts as a sip, skipping is free, and anyone marked as driving or off alcohol is only ever given something alcohol-free.'],
     ['Do we have to install anything?', 'No. It opens in the browser and there is no account. After the first visit the games keep working without a signal.'],
     ['What does the site keep about us?', 'Names and settings stay on your phone. The site has no accounts, ads or tracking. Answers in the Back Room games are never saved.'],
@@ -41,12 +41,13 @@ const en = {
   // catalogue
   catTitle: '39\u00a0posters, 39\u00a0games', catTag: 'All drinking games, by players, props and time', catLead: (n: number, phone: number) => `${n} drinking games. ${phone} play on your phone, the rest come with full rules.`, catDesc: 'Drinking games by number of players, props, time and level. Every one works without alcohol.',
   sixAnHour: 'No phone is counting here, so count for each other: after six sips in an hour, switch to water.',
+  sixReal: 'With a real deck or real dice, no phone is counting. Count for each other: after six sips in an hour, switch to water.',
   noAlcohol: 'Every game here works without alcohol.',
   search: 'Search', searchPh: 'Game name', filters: 'Filters', show: (n: number) => (n === 0 ? 'Nothing fits' : n === 1 ? 'Show 1 game' : `Show ${n} games`), clear: 'Clear all', any: 'Any', done: 'Done',
   fPlayers: 'People at the table', fKit: 'You have', fTime: 'Time', fLevel: 'How bold', fSips: 'How much is drunk',
   upTo: (m: number) => `${m} min or less`, light: 'Hardly any', people: (n: number) => `${n} people`,
   drop: (x: string) => `Remove filter: ${x}`, none: 'Nothing fits all of that.', loosen: 'Drop one of these:',
-  phone: 'Plays on your phone',
+  phone: 'Plays on your phone', phoneOr: { cards: 'On your phone, or with cards', dice: 'On your phone, or with dice', cups: 'On your phone, or with cups', hands: 'On your phone, or without' } as Record<Exclude<Kit, 'phone'>, string>,
   // game page
   play: 'Play now', steps: (g: string) => `How to play ${g}`, rulesH: (g: string) => `${g} rules`, checked: (d: string) => `Rules last checked ${d}.`, tableH: 'What each card means', differs: 'Where tables differ', changed: 'What we changed', sources: 'Sources',
   private: 'Everyone answers privately on the phone before this one starts.', more: 'If you like this',
@@ -70,7 +71,7 @@ const vi: typeof en = {
   },
   backIn: 'Trò táo bạo hơn',
   backGo: (n) => `Xem ${n} trò bên trong`,
-  kitAsk: 'Trên bàn có gì?', kitLine: 'Luật các trò chơi bằng tay, không cần máy.',
+  kitAsk: 'Trên bàn có gì?', kitLine: 'Chọn thứ bàn đang có. Thiếu bài hay xí ngầu thì chơi trên máy.',
   kit: { phone: 'Chỉ có điện thoại', cards: 'Bộ bài', dice: 'Xí ngầu', cups: 'Ly', hands: 'Tay không' },
   kitShort: { phone: 'Trên máy', cards: 'Bộ bài', dice: 'Xí ngầu', cups: 'Ly', hands: 'Tay không' },
   count: (n) => `${n} trò`,
@@ -85,7 +86,7 @@ const vi: typeof en = {
   ],
   faqH: 'Nên biết trước khi chơi',
   faq: (n, phone) => [
-    ['The Playful Peacock là gì?', `The Playful Peacock là trang web miễn phí với ${n} trò chơi bàn nhậu cho người lớn. ${phone} trò chơi được ngay trên một chiếc điện thoại chuyền quanh bàn. ${n - phone} trò còn lại có luật đầy đủ, dùng bộ bài, xí ngầu, ly hoặc không cần gì.`],
+    ['The Playful Peacock là gì?', `The Playful Peacock là trang web miễn phí với ${n} trò chơi bàn nhậu cho người lớn. ${phone} trò chơi được ngay trên một chiếc điện thoại chuyền quanh bàn. ${n - phone} trò còn lại có luật đầy đủ, dùng bộ bài, xí ngầu, ly hoặc không cần gì. Bàn có sẵn bộ bài hay xí ngầu thật thì cứ đọc luật rồi chơi.`],
     ['Không uống thì có chơi được không?', 'Được, trò nào cũng vậy. Nước lọc tính là một ngụm, bỏ qua là miễn phí, còn người lái xe và người không uống thì chỉ được giao đồ không cồn.'],
     ['Có phải cài đặt gì không?', 'Không. Trang mở ngay trên trình duyệt, không cần tài khoản. Sau lần mở đầu tiên, mất mạng vẫn chơi tiếp được.'],
     ['Trang này lưu gì về chúng tôi?', 'Tên và cài đặt nằm lại trên điện thoại của bạn. Trang không có tài khoản, quảng cáo hay công cụ theo dõi. Câu trả lời trong Phòng trong không bao giờ được lưu.'],
@@ -93,12 +94,13 @@ const vi: typeof en = {
   faqTwo: 'Hai người thì chơi được trò nào?', faqTwoA: (n) => `Có ${n} trò:`,
   catTitle: '39\u00a0tờ, 39\u00a0luật', catTag: 'Tất cả trò chơi bàn nhậu, lọc theo số người', catLead: (n, phone) => `${n} trò chơi bàn nhậu. ${phone} trò chơi ngay trên máy, còn lại có luật đầy đủ.`, catDesc: 'Trò chơi bàn nhậu lọc theo số người, đồ có sẵn, thời gian và mức độ. Trò nào cũng chơi được không cần cồn.',
   sixAnHour: 'Trò này máy không đếm giúp, nên mọi người để ý nhau: quá sáu ngụm trong một giờ thì đổi sang nước lọc.',
+  sixReal: 'Chơi bằng bài hay xí ngầu thật thì máy không đếm giúp. Mọi người để ý nhau: quá sáu ngụm trong một giờ thì đổi sang nước lọc.',
   noAlcohol: 'Trò nào ở đây cũng chơi được mà không cần cồn.',
   search: 'Tìm', searchPh: 'Tên trò', filters: 'Bộ lọc', show: (n) => (n === 0 ? 'Không có trò nào' : `Xem ${n} trò`), clear: 'Xóa hết', any: 'Tất cả', done: 'Xong',
   fPlayers: 'Số người', fKit: 'Bạn có sẵn', fTime: 'Thời gian', fLevel: 'Độ táo bạo', fSips: 'Mức uống',
   upTo: (m) => `Tối đa ${m} phút`, light: 'Rất ít', people: (n) => `${n} người`,
   drop: (x) => `Bỏ lọc: ${x}`, none: 'Không có trò nào hợp hết các điều kiện.', loosen: 'Thử bỏ một điều kiện:',
-  phone: 'Chơi trên máy',
+  phone: 'Chơi trên máy', phoneOr: { cards: 'Trên máy hoặc bộ bài', dice: 'Trên máy hoặc xí ngầu', cups: 'Trên máy hoặc ly', hands: 'Trên máy hoặc tay không' },
   play: 'Chơi ngay', steps: (g) => `Cách chơi ${g}`, rulesH: (g) => `Luật chơi ${g}`, checked: (d) => `Xem lại luật lần cuối ${d}.`, tableH: 'Lá nào luật nấy', differs: 'Mỗi nơi một khác', changed: 'Chúng tôi đã đổi gì', sources: 'Nguồn',
   private: 'Trước khi chơi, mỗi người trả lời riêng trên máy.', more: 'Có thể bạn cũng thích',
   pageTitle: (g, play) => (play ? `${g}: trò chơi bàn nhậu trên một điện thoại` : `${g}: luật chơi trò bàn nhậu và các biến thể`),
@@ -115,13 +117,13 @@ export function summary(g: GameInfo, lang: Lang): string {
   if (lang === 'vi')
     return [
       `${n} là trò chơi bàn nhậu cho ${either(g.minPlayers, g.maxPlayers, 'đến')} người, mỗi ván khoảng ${g.minutes} phút.`,
-      g.kit === 'phone' ? 'Cả bàn chơi chung một chiếc điện thoại.' : props ? `Cần chuẩn bị ${props}.` : 'Không cần chuẩn bị gì.',
+      g.kit === 'phone' ? 'Cả bàn chơi chung một chiếc điện thoại.' : onPhone(g) ? `Cả bàn chơi chung một chiếc điện thoại, hoặc dùng ${props}.` : props ? `Cần chuẩn bị ${props}.` : 'Không cần chuẩn bị gì.',
       g.aka.length ? `Tên khác hoặc trò gần giống: ${g.aka.join(', ')}.` : '',
       'Không uống rượu bia vẫn chơi được.',
     ].filter(Boolean).join(' ');
   return [
     `${n} is a drinking game for ${either(g.minPlayers, g.maxPlayers, 'to')} people that takes about ${g.minutes} minutes.`,
-    g.kit === 'phone' ? 'The whole table shares one phone.' : props ? `You need ${props}.` : 'You need nothing at all.',
+    g.kit === 'phone' ? 'The whole table shares one phone.' : onPhone(g) ? `The whole table shares one phone, or you can use ${props}.` : props ? `You need ${props}.` : 'You need nothing at all.',
     g.aka.length ? `Other names and close relatives: ${g.aka.join(', ')}.` : '',
     'It works just as well without alcohol.',
   ].filter(Boolean).join(' ');

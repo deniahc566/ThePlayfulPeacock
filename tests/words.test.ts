@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { gameMarkdown, llms, skill } from '../src/agent/words';
-import { everything } from '../src/data';
+import { everything, onPhone } from '../src/data';
 import { site, summary } from '../src/i18n/site';
 import { pages } from '../src/i18n/pages';
 
@@ -19,7 +19,7 @@ describe('words about the games', () => {
     expect(summary(everything.find((g) => g.slug === 'five-ten-fifteen')!, 'en')).toContain('for 2 people');
   });
   it('keep titles short enough for a search result', () => {
-    for (const g of everything) for (const lang of ['en', 'vi'] as const) expect(site[lang].pageTitle(g.name[lang], g.kit === 'phone').length).toBeLessThanOrEqual(75);
+    for (const g of everything) for (const lang of ['en', 'vi'] as const) expect(site[lang].pageTitle(g.name[lang], onPhone(g)).length).toBeLessThanOrEqual(75);
   });
   it('give assistants the same rules as the page', () => {
     for (const g of everything) {

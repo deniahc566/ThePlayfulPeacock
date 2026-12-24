@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { decks } from '../src/data/decks';
 import * as closing from '../src/engine/closing';
 import * as dealer from '../src/engine/dealer';
-import { allowed } from '../src/engine/decks';
+import { SUITS, allowed } from '../src/engine/decks';
 import { SIPS_PER_HOUR, after, payKind, settle, waterDue, WATER_EVERY_MS } from '../src/engine/house';
 import { SYMBOLS } from '../src/engine/baucua';
 import * as baucua from '../src/engine/baucua';
@@ -10,7 +10,9 @@ import * as bomb from '../src/engine/bomb';
 import * as ballot from '../src/engine/ballot';
 import * as boss from '../src/engine/boss';
 import * as bottle from '../src/engine/bottle';
+import * as horse from '../src/engine/horse';
 import * as informant from '../src/engine/informant';
+import * as kings from '../src/engine/kings';
 import * as loaded from '../src/engine/loaded';
 import { Rng } from '../src/engine/rng';
 import { fill } from '../src/play/games/TheBoss';
@@ -19,6 +21,7 @@ import * as redblack from '../src/engine/redblack';
 import { play, reseat, sealed, start, waterServed, type Move, type Round } from '../src/engine/session';
 import * as ship from '../src/engine/ship';
 import * as split from '../src/engine/split';
+import * as threeman from '../src/engine/threeman';
 import type { Ctx, GameId, LimitTag, Player } from '../src/engine/types';
 import * as wheel from '../src/engine/wheel';
 
@@ -418,6 +421,120 @@ describe('people who asked not to be paired', () => {
   });
 });
 
+describe('horse race', () => {
+  const s4 = table(p('a'), p('b'), p('c'), p('d'));
+  const race = (seed: number) => {
+    let s = horse.init(s4, seed);
+    for (const suit of ['heart', 'heart', 'spade'] as const) s = horse.move(s, { type: 'back', suit }, s4).state;
+    s = horse.move(s, { type: 'pass-pick' }, s4).state;
+    s = horse.move(s, { type: 'run', on: true }, s4).state;
+    for (let i = 0; s.phase === 'race'; i++) {
+      expect(i).toBeLessThan(41);
+      s = horse.move(s, { type: 'step' }, s4).state;
+    }
+    return s;
+  };
+  it('always has a winner, and never a horse that could not have won', () => {
+    for (let seed = 1; seed < 400; seed++) {
+      const s = race(seed);
+      expect(horse.fair(s.track)).toBe(true);
+      expect(s.at[s.winner!]).toBe(horse.FINISH);
+      expect([...s.track, ...s.deck].every((c) => c.rank !== 1)).toBe(true);
+    }
+  });
+  it('lets each backer of the winner give one sip, never to themselves', () => {
+    let seed = 1;
+    while (race(seed).winner !== 'heart') seed++;
+    let s = horse.move(race(seed), { type: 'settle' }, s4).state;
+    expect(s.givers).toEqual(['a', 'b']);
+    expect(horse.move(s, { type: 'payer', player: 'a' }, s4).state.payers).toEqual([]);
+    s = horse.move(horse.move(s, { type: 'payer', player: 'c' }, s4).state, { type: 'payer', player: 'd' }, s4).state;
+    const first = horse.move(s, { type: 'settle' }, s4);
+    expect(first.paid).toEqual(['d']);
+    expect(first.state.givers).toEqual(['b']);
+    const last = horse.move(first.state, { type: 'skip' }, s4);
+    expect(last.paid).toEqual([]);
+    expect(last.state).toMatchObject({ phase: 'pick', turn: 'b', bets: {} });
+  });
+});
+
+describe('three man', () => {
+  const s4 = table(p('a'), p('b'), p('c'), p('d'));
+  const on = (x: Partial<threeman.ThreeMan>): threeman.ThreeMan => ({ ...threeman.init(s4, 1), phase: 'result', man: 'c', ...x });
+  it('reads the dice: 3 is the hat, 7 is left, 11 is right, and one roll costs one sip', () => {
+    const who = (...d: number[]) => threeman.read(d, 'a', 'b', s4).map((w) => `${w.id} ${w.for}`);
+    expect(who(3, 5)).toEqual(['b three']);
+    expect(who(1, 2)).toEqual(['b three']);
+    expect(who(5, 2)).toEqual(['b seven']);
+    expect(who(3, 4)).toEqual(['b three', 'b seven']);
+    expect(who(6, 5)).toEqual(['d eleven']);
+    expect(who(4, 4)).toEqual([]);
+    let s = on({ phase: 'roll', turn: 'a', man: 'b' });
+    for (let seed = 1; seed < 500; seed++) {
+      const r = threeman.move({ ...s, seed }, { type: 'roll' }, s4).state;
+      expect(new Set(r.payers).size).toBe(r.payers.length);
+    }
+  });
+  it('hats the first person to roll a three', () => {
+    let s = threeman.init(s4, 9);
+    while (s.phase === 'hat') s = threeman.move(s, { type: 'roll' }, s4).state;
+    expect(s.dice).toEqual([3]);
+    expect(s.man).toBe(s.turn);
+  });
+  it('keeps the dice while a roll does something, and passes them when it does not', () => {
+    expect(threeman.move(on({ dice: [6, 5], why: [{ id: 'd', for: 'eleven' }], payers: ['d'] }), { type: 'settle' }, s4)).toMatchObject({ paid: ['d'], state: { phase: 'roll', turn: 'a' } });
+    expect(threeman.move(on({ dice: [6, 2] }), { type: 'settle' }, s4).state).toMatchObject({ phase: 'roll', turn: 'b' });
+  });
+  it('sends a double on: another double comes back to the sender', () => {
+    const pass = threeman.move(on({ dice: [4, 4] }), { type: 'settle' }, s4).state;
+    expect(pass.phase).toBe('pass');
+    const double = threeman.move(pass, { type: 'hand', player: 'd' }, s4).state;
+    const seen = new Set<string>();
+    for (let seed = 1; seed < 200; seed++) {
+      const s = threeman.move({ ...double, seed }, { type: 'roll' }, s4).state;
+      const again = s.dice[2] === s.dice[3];
+      expect(s.payers).toEqual([again ? 'a' : 'd']);
+      seen.add(s.payers[0]!);
+    }
+    expect(seen.size).toBe(2);
+  });
+  it('moves the hat after three hits or a three of their own, and ends after three heads', () => {
+    expect(threeman.move(on({ dice: [3, 5], hits: 2, payers: ['c'], why: [{ id: 'c', for: 'three' }] }), { type: 'settle' }, s4).state.phase).toBe('roll');
+    expect(threeman.move(on({ dice: [3, 5], hits: 3, payers: ['c'], why: [{ id: 'c', for: 'three' }] }), { type: 'settle' }, s4).state.phase).toBe('hand');
+    let s = threeman.move(on({ turn: 'c', dice: [3, 5], hits: 1, payers: ['c'], why: [{ id: 'c', for: 'three' }] }), { type: 'settle' }, s4).state;
+    expect(s.phase).toBe('hand');
+    expect(threeman.move(s, { type: 'hand', player: 'c' }, s4).state.phase).toBe('hand');
+    expect(threeman.move(s, { type: 'hand', player: 'a' }, s4).state).toMatchObject({ phase: 'roll', man: 'a', hits: 0, moves: 1 });
+    expect(threeman.move({ ...s, moves: 2 }, { type: 'hand', player: 'a' }, s4).state.phase).toBe('end');
+  });
+});
+
+describe('kings cup', () => {
+  const s4 = table(p('a'), p('b'), p('c'), p('d'));
+  const draw = (rank: number, x: Partial<kings.Kings> = {}) => kings.move({ ...kings.init(s4, 1), deck: [{ suit: 'spade', rank }], ...x }, { type: 'draw' }, s4).state;
+  it('has the whole table on an ace and the fourth King, and only the drawer on a three', () => {
+    expect(draw(1).payers).toHaveLength(4);
+    expect(draw(3).payers).toEqual(['a']);
+    expect(draw(13).payers).toEqual([]);
+    const last = draw(13, { kings: 3 });
+    expect(last.payers).toHaveLength(4);
+    expect(kings.move(last, { type: 'settle' }, s4).state.phase).toBe('end');
+  });
+  it('makes mates pay together until the next eight', () => {
+    const s = kings.move(draw(8), { type: 'partner', player: 'c' }, s4).state;
+    expect(kings.payersOf({ ...s, payers: ['c'] }, s4).sort()).toEqual(['a', 'c']);
+    expect(draw(8, { pair: ['a', 'c'] }).pair).toBeUndefined();
+  });
+  it('keeps thumb, rule and questions with whoever drew them last, and lets them cost a sip between cards', () => {
+    expect(draw(5, { thumb: 'c' }).thumb).toBe('a');
+    let s = kings.move(draw(12), { type: 'settle' }, s4).state;
+    expect(s).toMatchObject({ asker: 'a', turn: 'b', phase: 'back' });
+    s = kings.move(kings.move(s, { type: 'foul' }, s4).state, { type: 'payer', player: 'd' }, s4).state;
+    expect(kings.move(s, { type: 'settle' }, s4)).toMatchObject({ paid: ['d'], state: { phase: 'back', turn: 'b' } });
+    expect(kings.move(kings.init(s4, 1), { type: 'foul' }, s4).state.phase).toBe('back');
+  });
+});
+
 describe('undo and secrets', () => {
   it('cannot cross a secret somebody has seen, but can cross an ordinary skip', () => {
     const at = (id: GameId) => start(id, four, 1, 0);
@@ -425,6 +542,7 @@ describe('undo and secrets', () => {
     expect(sealed(at('the-informant'), { type: 'skip' })).toBe(true);
     expect(sealed(at('secret-ballot'), { type: 'skip' })).toBe(true);
     expect(sealed(at('the-boss'), { type: 'order', id: 'bo01' })).toBe(true);
+    expect(sealed(at('horse-race'), { type: 'step' })).toBe(true);
     expect(sealed(at('truth-or-drink'), { type: 'skip' })).toBe(false);
     expect(sealed(at('red-or-black'), { type: 'settle' })).toBe(false);
   });
@@ -479,6 +597,9 @@ describe('a long random night', () => {
     'secret-ballot': ['ballot', 'ballot', 'ballot', 'settle', 'skip'],
     'the-boss': ['order', 'reshuffle', 'done', 'skip'],
     'loaded-dice': ['roll', 'reroll', 'done', 'skip'],
+    'horse-race': ['back', 'back', 'pass-pick', 'run', 'step', 'step', 'step', 'payer', 'settle', 'skip'],
+    'three-man': ['roll', 'roll', 'roll', 'hand', 'settle', 'settle', 'skip'],
+    'kings-cup': ['draw', 'foul', 'payer', 'partner', 'settle', 'skip'],
   };
   /** Fill in whatever a move needs, from the state it is played on. */
   const dress = (r: Round, t: string, ctx: Ctx, rnd: (n: number) => number): Move => {
@@ -486,12 +607,13 @@ describe('a long random night', () => {
     const player = here[rnd(here.length)]!.id;
     const g = r.game;
     const n = g.id === 'number-bomb' ? g.low + rnd(g.high - g.low + 1) : 0;
-    return { type: t, player, side: rnd(2) ? 'a' : 'b', symbol: SYMBOLS[rnd(6)], n, right: rnd(2) === 0, kind: rnd(2) ? 'truths' : 'dares', yes: [true, false, null][rnd(3)], bet: rnd(6), id: g.id === 'the-boss' ? g.offers[rnd(3)] : '' } as unknown as Move;
+    return { type: t, player, side: rnd(2) ? 'a' : 'b', symbol: SYMBOLS[rnd(6)], suit: SUITS[rnd(4)], on: rnd(2) === 0, n, right: rnd(2) === 0, kind: rnd(2) ? 'truths' : 'dares', yes: [true, false, null][rnd(3)], bet: rnd(6), id: g.id === 'the-boss' ? g.offers[rnd(3)] : '' } as unknown as Move;
   };
   const legal = (r: Round, t: string) => {
     const g = r.game;
     if (g.id === 'red-or-black') return t === 'flip' ? g.phase === 'call' : t === 'skip' || g.phase === 'result';
     if (g.id === 'house-dealer') return t === 'draw' ? g.phase === 'back' : t !== 'settle' || g.phase !== 'back';
+    if (g.id === 'horse-race') return t !== 'settle' || g.phase === 'won' || g.phase === 'give';
     if (g.id === 'ship-captain-crew') return t === 'settle' ? g.phase === 'result' : t === 'skip' ? g.phase !== 'done' : true;
     if (g.id === 'closing-time') return t === 'settle' ? g.phase === 'closed' : true;
     if (g.id === 'wheel-of-vice') return t === 'spin' ? g.phase === 'idle' : t === 'skip' || g.phase === 'landed';
@@ -519,7 +641,7 @@ describe('a long random night', () => {
         if (legal(r, t)) r = play(r, dress(r, t, ctx, rnd), ctx, now);
         const turn = ctx.players.find((q) => q.id === r.game.turn);
         expect(turn && !turn.away).toBe(true);
-        if (r.game.id === 'house-dealer' && r.game.phase === 'end') r = start(id, ctx, i, now, r.ledger);
+        if ('phase' in r.game && r.game.phase === 'end') r = start(id, ctx, i, now, r.ledger);
       }
       const end = 250 * 9000;
       expect(r.ledger.filter((y) => ['b', 'c'].includes(y.playerId) && y.kind === 'sip')).toEqual([]);
