@@ -245,7 +245,7 @@
 .bill .scene { flex: 1 1 0; min-height: 0; max-height: 300px; } .bill .scene svg { height: 100%; }
 @media (max-width: 959px) { .bill:has(> .scene) > .who { margin-bottom: 0 !important; } }
 .bill:has(> .orders) .scene { max-height: 110px; margin-top: auto; }
-/* The peacock at the slot, before the Back Room. Edge to edge, like the front door. */
+/* The slot in the Back Room door. Edge to edge, like the front door. */
 .gate { flex: none; margin-inline: calc(var(--gut) * -1); background: none; } .gate::after { display: none; }
 .bill:has(> .gate)::before { margin-top: 0 !important; } .bill > .gate { margin-block: auto 10px; } .bill > .gate.small { margin-block: 0 auto; }
 @media (max-height: 799px) { .gate.small { display: none; } }
@@ -254,6 +254,6 @@
 .bill:has(> .ticket) { padding-bottom: 0; } .bill:has(> .ticket)::after { display: none; } .bill:has(> .ticket) > .who { margin-bottom: 0 !important; }
 .exits .btn { border-color: var(--night); background: var(--night); color: var(--bright); } .exits .btn:first-child { border-color: var(--bright); background: var(--bright); color: var(--night); } .exits .btn:last-child { border-color: var(--amber); background: var(--amber); }
 .exits .btn:last-child { color: var(--night); }
-@media (min-width: 960px) and (min-height: 600px) { .gate { margin-inline: 0; max-height: 220px; } .gate.small { display: none; } .ticket { flex-grow: 0; min-height: 260px; margin-block: auto; padding: 32px; } }
+@media (min-width: 960px) and (min-height: 600px) { .gate { margin-inline: 0; max-width: 42svh; } .gate.small { display: none; } .ticket { flex-grow: 0; min-height: 260px; margin-block: auto; padding: 32px; } }
 /* The three slabs keep their own colours under a mouse, so two never look alike. */
 @media (hover: hover) and (pointer: fine) { .exits .btn:hover:not(:disabled) { outline: var(--rule) solid var(--ink); outline-offset: 2px; } .exits .btn:nth-child(2):hover:not(:disabled) { background: var(--night); border-color: var(--night); color: var(--bright); } .exits .btn:first-child:hover:not(:disabled) { background: var(--bright); border-color: var(--bright); color: var(--night); } .exits .btn:last-child:hover:not(:disabled) { background: var(--amber); border-color: var(--amber); color: var(--night); } }

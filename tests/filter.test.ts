@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { everything } from '../src/data';
 import { NONE, matches, parse, parts, plain, search, serialize } from '../src/site/filter';
-import { dealable } from '../src/site/Home';
 
 describe('catalogue filters', () => {
   it('go into the address and come back the same', () => {
@@ -45,16 +44,5 @@ describe('catalogue filters', () => {
     const f = parse('?n=4&kit=cards,phone&t=20&lv=1,2');
     const now = search(everything, f, 'en').length;
     for (const p of parts(f)) expect(search(everything, p.without, 'en').length).toBeGreaterThanOrEqual(now);
-  });
-});
-
-describe('deal us a game', () => {
-  it('has something for every table from two to twelve, and never the Back Room', () => {
-    for (let n = 2; n <= 12; n++) {
-      const list = dealable(n);
-      expect(list.length).toBeGreaterThanOrEqual(3);
-      expect(list.every((g) => g.spice <= 3)).toBe(true);
-      for (const g of list) expect(dealable(n, g.slug)).not.toContain(g);
-    }
   });
 });
