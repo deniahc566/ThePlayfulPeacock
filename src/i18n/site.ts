@@ -6,7 +6,7 @@ const en = {
   sign: 'A neon peacock in a red bow tie, with six playing cards for a tail, over a wall covered in game posters.',
   title: 'Drinking games to play free on one phone',
   h1: 'Drinking games for whoever’s at the table',
-  sub: (n: number) => `${n} games for one phone, a deck of cards or bare hands. Free, no sign-up, and nobody has to drink.`,
+  sub: (_n: number) => 'Free, no sign-up, nobody has to drink.',
   howMany: 'How many tonight?', fewer: 'One fewer', moreP: 'One more', deal: 'Deal us a game', another: 'Another', playThis: 'Play this',
   resume: 'You left a game running', resumeGo: (g: string) => `Back to ${g}`,
   all: (n: number) => `All ${n}`,
