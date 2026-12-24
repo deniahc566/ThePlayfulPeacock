@@ -57,10 +57,10 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
     body: (
       <Bill key="result">
         {dice ? (
-          <>
+          <div class="throw">
             <Title class="title" size="result">{triple ? t.total(sum) : s.outcome === 'a' ? t.small : t.big}</Title>
             <div class="rolled">{s.dice!.map((v, i) => <Die key={i} v={v} tumble i={i} />)}{!triple && <b class="big">{t.total(sum)}</b>}</div>
-          </>
+          </div>
         ) : (
           <>
             {(s.outcome === 'a' || s.outcome === 'b') && <p class="side-big" aria-hidden="true">{s.outcome === 'a' ? t.a : t.b}</p>}

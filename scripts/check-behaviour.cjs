@@ -179,6 +179,23 @@ srv.listen(0, async () => {
       }
       check('big or small: eight rounds match the dice', wrong === 0, wrong);
     }),
+    guard('full table', async () => {
+      const names = ['Nguyễn Hoàng Bảo Quyên', 'Đặng Ngọc Phương Uyển', 'Phạm Thị Tường Vy', 'Trương Quốc Ổn', 'Lê Ưng Ấu', 'Huỳnh Mẫn Nghi', 'Vũ Đức Thắng', 'Bùi Khánh Ly'];
+      const seats = names.map((name, i) => ({ id: 'p' + i, name, role: i === 1 ? 'driver' : i === 2 ? 'soft' : 'drinks' })); const ids = seats.map((x) => x.id);
+      const all = (l, v) => Object.fromEntries(l.map((x) => [x, v])); const card = { suit: 'heart', rank: 10 };
+      const rounds = {
+        'red or black, calling': { id: 'red-or-black', phase: 'call', deck: [card], calls: {}, payers: [] }, 'red or black, six pay': { id: 'red-or-black', phase: 'result', deck: [card], card, calls: all(ids.slice(1), 'black'), payers: ids.slice(1, 7) },
+        'big or small, calling': { id: 'big-or-small', phase: 'call', used: [], calls: {}, payers: [] }, 'big or small, seven pay': { id: 'big-or-small', phase: 'result', used: [], dice: [6, 5, 4], outcome: 'b', calls: all(ids.slice(1), 'a'), payers: ids.slice(1) },
+        'would you rather, longest question': { id: 'would-you-rather', phase: 'call', used: [], promptId: 'wr05', calls: {}, payers: [] }, 'would you rather, three pay': { id: 'would-you-rather', phase: 'result', used: [], promptId: 'wr05', calls: {}, outcome: 'a', payers: ids.slice(0, 3) },
+      };
+      for (const [n, game] of Object.entries(rounds)) {
+        const c = await b.newContext({ viewport: { width: 360, height: 640 }, reducedMotion: 'reduce' }); const p = await c.newPage(); p.setDefaultTimeout(4000);
+        await p.addInitScript(([t, r]) => { localStorage.setItem('table.v1', t); localStorage.setItem('round.v1', r); }, [JSON.stringify(seats), JSON.stringify({ game: { seed: 1, turn: 'p0', ...game }, ledger: [], waterAt: Date.now(), water: false })]);
+        await p.goto(base + '/vi/play/?resume=1'); await p.locator('.stage').waitFor(); await p.evaluate(() => document.fonts.ready);
+        const m = await p.evaluate(() => { const s = document.querySelector('.play'); const box = (q) => [...document.querySelectorAll(q)].map((x) => x.getBoundingClientRect()); return { over: s.scrollHeight - s.clientHeight, small: box('.stage button').filter((r) => r.height < 48 || r.width < 48).length, low: box('.actions .btn').filter((r) => r.height < 58 || r.height > 60).length }; });
+        check(`full table: eight long names on a small phone, no scrolling: ${n}`, m.over <= 0 && !m.small && !m.low, JSON.stringify(m)); await c.close();
+      }
+    }),
     guard('number bomb', async () => {
       const p = await open(); await games(p, 'bomb'); let n = 0; while (n++ < 12 && !(await p.locator('.pays').count())) await main(p);
       check('number bomb: halving finds it within eight guesses', n <= 8, n);
