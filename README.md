@@ -49,7 +49,7 @@ These need the site's address. It is the `SITE` constant in `astro.config.mjs`. 
 
 ## Put it online
 
-Cloudflare Workers serves `dist/` as static files, set up in `wrangler.jsonc`. With this repository connected in Cloudflare (Workers & Pages, build command `npm run build`, deploy command `npx wrangler deploy`), every push to `main` goes live.
+Cloudflare Workers serves `dist/` as static files, set up in `wrangler.jsonc`. With this repository connected in Cloudflare (Workers & Pages, deploy command `npx wrangler deploy`), every push to `main` goes live. Wrangler builds the site itself before it uploads, so no separate build command is needed.
 
 If you add your own domain, change `SITE` to it, and in Cloudflare check that "Block AI bots" is off for the domain. Otherwise assistants can't read any of the above.
 

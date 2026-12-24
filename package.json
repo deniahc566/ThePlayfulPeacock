@@ -15,7 +15,7 @@
     "test": "vitest run",
     "test:site": "node scripts/check-behaviour.cjs 1/3 & node scripts/check-behaviour.cjs 2/3 & node scripts/check-behaviour.cjs 3/3 & wait",
     "art": "node scripts/art/draw.mjs",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",
