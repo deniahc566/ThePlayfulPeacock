@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Two dice, one cup, no witnesses.",
-    "vi": "Lắc hai viên, nhìn một mình, rồi nói thật hay nói xạo tùy bạn."
+    "vi": "Lắc hai viên rồi nói điểm, nói xạo cũng được."
   },
   "minPlayers": 3,
   "maxPlayers": 8,
@@ -29,52 +29,52 @@
   "steps": [
     {
       "en": "Roll two dice under the cup and peek.",
-      "vi": "Lắc hai viên dưới ly rồi nhìn trộm."
+      "vi": "Úp ly lắc hai viên rồi nhìn trộm."
     },
     {
       "en": "Announce a score, true or not. The next player must beat it or call you a liar.",
-      "vi": "Công bố điểm, thật hay dối tùy bạn. Người kế phải nói cao hơn hoặc bắt bài."
+      "vi": "Nói điểm ra, thật hay xạo cũng được. Người kế tin thì lắc tiếp và phải nói cao hơn, không tin thì mở ly."
     },
     {
       "en": "Lift the cup. Whoever was wrong takes one sip.",
-      "vi": "Mở ly. Ai sai trả một ngụm."
+      "vi": "Mở ly, ai sai thì uống một ngụm."
     }
   ],
   "rules": [
     {
       "en": "The higher die comes first: a 5 and a 3 is 53.",
-      "vi": "Viên lớn đứng trước: 5 và 3 là 53."
+      "vi": "Viên lớn đọc trước: 5 và 3 là 53."
     },
     {
       "en": "21 is Mia and beats everything. Then come the doubles, then 65 down to 31.",
-      "vi": "21 là Mia, thắng tất cả. Kế đó là các đôi, rồi 65 xuống tới 31."
+      "vi": "21 là Mia, lớn nhất. Rồi tới các đôi, rồi 65 xuống tới 31."
     },
     {
       "en": "If the dice match or beat what was announced, the challenger pays.",
-      "vi": "Điểm thật bằng hoặc cao hơn lời công bố thì người bắt bài trả."
+      "vi": "Trong ly bằng hoặc cao hơn điểm đã nói thì người mở uống."
     },
     {
       "en": "Nobody can beat Mia, so the next player either folds for one sip or looks.",
-      "vi": "Không ai vượt được Mia, nên người kế hoặc bỏ và trả một ngụm, hoặc mở ra xem."
+      "vi": "Không điểm nào cao hơn Mia. Gặp Mia thì chịu thua uống một ngụm, hoặc mở ly."
     },
     {
       "en": "Whoever paid rolls first in the next round.",
-      "vi": "Ai vừa trả thì lắc trước ở ván kế."
+      "vi": "Ai vừa uống thì lắc trước ván sau."
     }
   ],
   "variants": [
     {
       "en": "Doubles: many tables rank 66 highest, others rank 11 highest. Decide before you start.",
-      "vi": "Các đôi: nhiều bàn coi 66 lớn nhất, bàn khác coi 11 lớn nhất. Chốt trước khi chơi."
+      "vi": "Đôi lớn nhất có bàn tính 66, có bàn tính 11. Chốt trước khi chơi."
     },
     {
       "en": "The full game gives everyone six lives instead of sips. Losing to a real Mia costs two.",
-      "vi": "Bản đầy đủ cho mỗi người sáu mạng thay vì tính ngụm. Thua trước Mia thật thì mất hai mạng."
+      "vi": "Bản đầy đủ cho mỗi người sáu mạng, không tính ngụm. Thua trước Mia thật thì mất hai mạng."
     }
   ],
   "changed": {
     "en": "One sip each time. Some versions make a real Mia worth a whole drink.",
-    "vi": "Mỗi lần một ngụm. Có bản phạt cả ly khi gặp Mia thật."
+    "vi": "Có bản gặp Mia thật phải uống cả ly. Ở đây lần nào cũng một ngụm."
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Mia_(game)",

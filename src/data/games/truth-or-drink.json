@@ -7,7 +7,7 @@
   "room": "back-room",
   "hook": {
     "en": "One question. Three ways out, all of them fine.",
-    "vi": "Trả lời thật, uống một ngụm hoặc bỏ qua, cách nào cũng được."
+    "vi": "Trả lời thật, uống một ngụm, hoặc bỏ qua."
   },
   "minPlayers": 2,
   "maxPlayers": 12,
@@ -20,7 +20,7 @@
   "steps": [
     {
       "en": "Everyone agrees in private first.",
-      "vi": "Trước hết mỗi người đồng ý riêng trên máy."
+      "vi": "Mỗi người bấm đồng ý riêng trên máy."
     },
     {
       "en": "Read your question aloud.",
@@ -34,19 +34,19 @@
   "rules": [
     {
       "en": "Skipping is free. Nobody asks why.",
-      "vi": "Bỏ qua là miễn phí. Không ai hỏi lý do."
+      "vi": "Bỏ qua thì không phải uống, cũng không ai hỏi vì sao."
     },
     {
       "en": "Questions that touch anyone’s private limits are taken out of the deck for the whole table.",
-      "vi": "Câu hỏi chạm vào giới hạn riêng của bất kỳ ai sẽ bị rút khỏi bộ bài của cả bàn."
+      "vi": "Không muốn đụng tới chuyện gì thì chọn riêng trên máy, máy bỏ mấy câu đó ra."
     },
     {
       "en": "Answers stay at the table. The app records none of them.",
-      "vi": "Nghe rồi thì để ở bàn, đừng đem kể. Máy cũng không ghi lại câu trả lời nào."
+      "vi": "Nghe xong thì thôi, đừng đem kể. Máy cũng không lưu câu trả lời."
     },
     {
       "en": "Leave out the names of people who aren’t here.",
-      "vi": "Đừng nêu tên người không có mặt."
+      "vi": "Đừng nhắc tên người không có mặt."
     }
   ],
   "sources": [

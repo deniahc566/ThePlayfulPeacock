@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "One number between 1 and 100. Don’t say it.",
-    "vi": "Né con số máy đang giấu, càng về sau càng khó né."
+    "vi": "Ai nói trúng số máy giấu thì uống."
   },
   "minPlayers": 2,
   "maxPlayers": 12,
@@ -24,25 +24,21 @@
     },
     {
       "en": "Take turns naming a number. The range closes in.",
-      "vi": "Lần lượt nói một số. Khoảng số hẹp dần."
+      "vi": "Lần lượt nói một số. Trật thì khoảng số hẹp lại."
     },
     {
       "en": "Whoever hits the hidden number takes one sip.",
-      "vi": "Ai nói trúng số bị giấu thì trả một ngụm."
+      "vi": "Ai nói trúng thì uống một ngụm."
     }
   ],
   "rules": [
     {
-      "en": "You can only name a number inside the range on the card.",
-      "vi": "Chỉ được nói số nằm trong khoảng trên thẻ."
-    },
-    {
       "en": "Skipping passes the turn for free. If only the hidden number is left, skipping ends the round and nobody pays.",
-      "vi": "Bỏ qua thì tới lượt người kế. Chỉ còn đúng số bị giấu mà bỏ qua thì hết ván, không ai trả."
+      "vi": "Bỏ qua thì tới người kế. Còn đúng một số mà bỏ qua thì hết ván, không ai uống."
     },
     {
       "en": "Whoever hit it starts the next round.",
-      "vi": "Người vừa nói trúng mở ván kế."
+      "vi": "Ai nói trúng thì đi trước ván sau."
     }
   ],
   "sources": [

@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Have the card, or say you do.",
-    "vi": "Nói mình có lá trùng để giao một ngụm, có thật hay không là chuyện khác."
+    "vi": "Có lá trùng thì mời người khác uống. Nói xạo cũng được."
   },
   "minPlayers": 3,
   "maxPlayers": 8,
@@ -29,17 +29,17 @@
     },
     {
       "en": "Turn cards from the bottom up. Claim a match to hand someone a sip.",
-      "vi": "Lật từ hàng dưới lên. Nói mình có lá trùng để giao một ngụm."
+      "vi": "Lật từ hàng dưới lên. Có lá trùng, hoặc nói là có, thì mời một người uống."
     },
     {
       "en": "They take it, or call your bluff.",
-      "vi": "Người đó nhận, hoặc bắt bài."
+      "vi": "Người đó uống một ngụm, hoặc bắt bài."
     }
   ],
   "rules": [
     {
       "en": "Look at your own cards once, then keep them hidden.",
-      "vi": "Chỉ xem bài của mình một lần rồi giấu đi."
+      "vi": "Chỉ được xem bài của mình một lần."
     },
     {
       "en": "A match is a card of the same rank as the one just turned.",
@@ -47,22 +47,22 @@
     },
     {
       "en": "Called and lying: you pay. Called and honest: they pay. Show the card to prove it, then set it aside.",
-      "vi": "Bị bắt mà nói dối thì bạn trả. Bị bắt mà nói thật thì người bắt trả. Lật lá đó ra để chứng minh, rồi bỏ riêng ra ngoài."
+      "vi": "Bị bắt bài thì lật lá đó ra rồi bỏ riêng. Có thật thì người bắt uống, nói xạo thì bạn uống."
     },
     {
       "en": "The game ends when the top card is turned.",
-      "vi": "Lật xong lá trên đỉnh là hết ván."
+      "vi": "Lật tới lá trên đỉnh là hết ván."
     }
   ],
   "variants": [
     {
       "en": "Wikipedia describes 21 cards in six rows and three cards each.",
-      "vi": "Wikipedia ghi 21 lá, sáu hàng, mỗi người ba lá."
+      "vi": "Có bản 21 lá, sáu hàng, mỗi người ba lá."
     }
   ],
   "changed": {
     "en": "Every claim is one sip. The original grows by one each row and doubles when a bluff is called, up to ten.",
-    "vi": "Mỗi lần chỉ một ngụm. Bản gốc tăng theo hàng và gấp đôi khi bị bắt bài, có thể tới mười."
+    "vi": "Bản gốc càng lên cao càng nhiều ngụm, bắt bài thì gấp đôi, có khi tới mười. Ở đây lần nào cũng một ngụm."
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Pyramid_(drinking_game)",

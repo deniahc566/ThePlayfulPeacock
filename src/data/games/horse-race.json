@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Four aces. One finish line.",
-    "vi": "Chọn một con Át rồi hò cho nó về nhất."
+    "vi": "Mỗi lá Át là một con ngựa. Đoán xem con nào về nhất."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -25,44 +25,40 @@
   "steps": [
     {
       "en": "Line up the four aces. Lay seven cards beside them as the track.",
-      "vi": "Xếp bốn lá Át thành hàng. Đặt bảy lá dọc bên cạnh làm đường đua."
+      "vi": "Xếp bốn lá Át thành hàng ngang. Đặt bảy lá dọc bên cạnh làm đường đua."
     },
     {
       "en": "Everyone backs a suit. Turn the deck: each card moves its suit one step.",
-      "vi": "Mỗi người chọn một chất. Lật bài: ra chất nào, ngựa đó tiến một bước."
+      "vi": "Mỗi người chọn một chất. Lật từng lá, ra chất nào thì ngựa đó tiến một bước."
     },
     {
       "en": "First ace past the last card wins.",
-      "vi": "Lá Át nào qua lá cuối trước thì thắng."
+      "vi": "Con nào qua khỏi lá cuối trước là thắng."
     }
   ],
   "rules": [
     {
-      "en": "One person calls the race and turns the cards.",
-      "vi": "Một người lật bài và bình luận cuộc đua."
-    },
-    {
       "en": "Backers of the winner give one sip to somebody else. Everyone else is safe.",
-      "vi": "Ai chọn đúng ngựa thắng được giao một ngụm cho người khác. Những người còn lại không sao."
+      "vi": "Ai chọn trúng ngựa về nhất thì mời một người khác uống một ngụm."
     },
     {
       "en": "If five or more track cards share a suit, shuffle again: that horse can’t win.",
-      "vi": "Đường đua có từ năm lá cùng chất trở lên thì xáo lại, vì ngựa đó không thể thắng."
+      "vi": "Đường đua có từ năm lá cùng chất thì xáo lại, vì con đó không đủ bài để về đích."
     }
   ],
   "variants": [
     {
       "en": "Face-down track: once every horse has passed a track card, turn it over and the horse of that suit goes back one.",
-      "vi": "Đường đua úp: khi mọi ngựa đã qua một lá thì lật lá đó, ngựa cùng chất lùi một bước."
+      "vi": "Có bản úp bài đường đua. Khi con nào cũng qua một lá rồi thì lật lá đó, con cùng chất lùi một bước."
     },
     {
       "en": "Track length runs from six to twelve cards. In one older version a horse only has to reach the last card.",
-      "vi": "Đường đua dài từ sáu đến mười hai lá. Có bản cũ chỉ cần chạm lá cuối là thắng."
+      "vi": "Đường đua dài từ sáu đến mười hai lá. Có bản chạm lá cuối là thắng."
     }
   ],
   "changed": {
     "en": "A flat one-sip prize. The original has players bet a number of drinks and pay half of it before the race.",
-    "vi": "Giải thưởng cố định một ngụm. Bản gốc cho đặt cược nhiều ngụm và bắt uống trước một nửa."
+    "vi": "Bản gốc cược nhiều ngụm và phải uống trước một nửa. Ở đây chỉ một ngụm."
   },
   "sources": [
     "https://www.pagat.com/race/horse_race.html",

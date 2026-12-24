@@ -7,7 +7,7 @@
   "room": "back-room",
   "hook": {
     "en": "One says what. One says where. One says who.",
-    "vi": "Ba viên xí ngầu ghép thành một việc để làm với một người trong bàn."
+    "vi": "Đổ xí ngầu xem phải làm gì, với ai."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -20,11 +20,11 @@
   "steps": [
     {
       "en": "Roll all three dice.",
-      "vi": "Đổ cả ba viên."
+      "vi": "Đổ ba viên."
     },
     {
       "en": "Read the sentence they make.",
-      "vi": "Đọc câu mà chúng ghép lại."
+      "vi": "Đọc to câu vừa ra."
     },
     {
       "en": "If both of you say yes, do it. If not, roll again or skip.",
@@ -34,20 +34,20 @@
   "rules": [
     {
       "en": "The other person’s yes counts as much as yours. Ask before you move.",
-      "vi": "Phải hỏi người kia trước. Họ gật đầu thì mới làm."
+      "vi": "Hỏi người kia trước, họ gật đầu mới làm."
     },
     {
       "en": "Roll again as often as you like.",
-      "vi": "Đổ lại bao nhiêu lần cũng được."
+      "vi": "Đổ lại mấy lần cũng được."
     },
     {
       "en": "If anyone here ruled out touching or flirting, those faces come off the dice.",
-      "vi": "Nếu có người không muốn đụng chạm hoặc tán tỉnh, các mặt đó bị bỏ khỏi xí ngầu."
+      "vi": "Có người không muốn đụng chạm hay tán tỉnh thì máy bỏ mấy mặt đó ra."
     }
   ],
   "changed": {
     "en": "Nobody drinks for saying no.",
-    "vi": "Từ chối không phải uống."
+    "vi": "Từ chối thì không phải uống."
   },
   "sources": [
     "https://wongmaingiap.com/drinking-games/"

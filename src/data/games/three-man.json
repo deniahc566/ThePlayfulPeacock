@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Somebody wears the hat. Threes are their problem.",
-    "vi": "Ai làm Người số ba thì cứ thấy mặt ba là phải trả."
+    "vi": "Cứ ra mặt 3 là Người số ba uống."
   },
   "minPlayers": 3,
   "maxPlayers": 8,
@@ -29,37 +29,37 @@
   "steps": [
     {
       "en": "Take turns rolling one die. The first 3 makes you Three Man.",
-      "vi": "Lần lượt đổ một viên. Ai ra 3 đầu tiên là Người số ba."
+      "vi": "Lần lượt đổ một viên. Ai ra 3 đầu tiên thì làm Người số ba."
     },
     {
       "en": "Now roll two dice in turn. Totals decide who sips.",
-      "vi": "Giờ lần lượt đổ hai viên. Tổng điểm quyết định ai trả."
+      "vi": "Sau đó lần lượt đổ hai viên, xem điểm để biết ai uống."
     },
     {
       "en": "Keep rolling while your roll does something. Pass when it doesn’t.",
-      "vi": "Ra điểm có luật thì đổ tiếp. Không có gì thì chuyền."
+      "vi": "Trúng luật nào thì đổ tiếp, không trúng thì chuyền."
     }
   ],
   "rules": [
     {
       "en": "A 3 on either die, or a total of 3: Three Man pays.",
-      "vi": "Có mặt 3, hoặc tổng bằng 3: Người số ba trả."
+      "vi": "Có mặt 3, hoặc tổng bằng 3: Người số ba uống."
     },
     {
       "en": "Total of 7: the person on one side of you. Total of 11: the person on the other side. Agree which is which.",
-      "vi": "Tổng 7: người ngồi một bên bạn. Tổng 11: người ngồi bên kia. Thống nhất trước bên nào."
+      "vi": "Tổng 7: người ngồi một bên bạn uống. Tổng 11: người bên kia uống. Bên nào là 7 thì chốt trước."
     },
     {
       "en": "Doubles: hand the dice to someone. They roll: another double and you pay, anything else and they pay.",
-      "vi": "Đổ đôi: đưa xí ngầu cho một người đổ lại. Nếu lại ra đôi thì bạn trả, không thì họ trả."
+      "vi": "Ra đôi: đưa xí ngầu cho một người đổ lại. Lại ra đôi thì bạn uống, không thì người đó uống."
     },
     {
       "en": "If a roll fits two rules, both count, but nobody pays more than one sip for one roll.",
-      "vi": "Một lần đổ trúng hai luật thì tính cả hai, nhưng mỗi người chỉ trả nhiều nhất một ngụm cho một lần đổ."
+      "vi": "Một lần đổ trúng hai luật thì tính cả hai, nhưng mỗi người chỉ uống một ngụm."
     },
     {
       "en": "Three Man passes the hat on after rolling a 3 themselves, or after paying three times.",
-      "vi": "Người số ba được chuyển mũ khi tự đổ ra 3, hoặc khi đã trả ba lần."
+      "vi": "Người số ba tự đổ ra 3, hoặc uống đủ ba lần, thì đưa mũ cho người khác."
     },
     {
       "en": "The game is over once the hat has changed heads three times.",
@@ -69,16 +69,16 @@
   "variants": [
     {
       "en": "7 is left and 11 is right on Wikipedia and Xdares. GameRules has them the other way round.",
-      "vi": "Wikipedia và Xdares ghi 7 là bên trái, 11 là bên phải. GameRules ghi ngược lại."
+      "vi": "7 là bên trái hay bên phải thì mỗi nơi một kiểu."
     },
     {
       "en": "A roll for the whole table: 10 in one version, 9 in another.",
-      "vi": "Điểm khiến cả bàn cùng uống: có bản là 10, có bản là 9."
+      "vi": "Có bản ra 10 thì cả bàn uống, có bản ra 9."
     }
   ],
   "changed": {
     "en": "One sip a time, and the hat moves on after three. The original counts the total on the dice when doubles are handed over, up to twelve, and one unlucky person can wear the hat all night.",
-    "vi": "Mỗi lần một ngụm, và trả ba lần thì được chuyển mũ. Bản gốc phạt theo tổng xí ngầu khi đổ đôi, có thể tới mười hai, và một người xui có thể đội mũ cả buổi."
+    "vi": "Bản gốc ra đôi thì uống theo tổng, có khi tới mười hai ngụm, và có người phải đội mũ cả buổi. Ở đây mỗi lần một ngụm, uống ba lần thì đưa mũ."
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Three_man",

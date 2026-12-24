@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Three rolls to crew the ship and fill the hold.",
-    "vi": "Có ba lần đổ để tìm đủ tàu, thuyền trưởng và thủy thủ."
+    "vi": "Đổ ba lần, tìm cho đủ 6, 5 và 4."
   },
   "minPlayers": 2,
   "maxPlayers": 10,
@@ -20,33 +20,33 @@
   "steps": [
     {
       "en": "Roll five dice, three times at most.",
-      "vi": "Đổ năm viên xí ngầu, tối đa ba lần."
+      "vi": "Đổ năm viên, tối đa ba lần."
     },
     {
       "en": "Find a 6, then a 5, then a 4, in that order. They lock themselves.",
-      "vi": "Tìm 6, rồi 5, rồi 4, đúng thứ tự. Máy tự giữ lại."
+      "vi": "Tìm 6 trước, rồi 5, rồi 4. Máy giữ lại giúp."
     },
     {
       "en": "The last two dice are cargo. Lowest cargo pays one sip.",
-      "vi": "Hai viên còn lại là hàng. Ít hàng nhất trả một ngụm."
+      "vi": "Hai viên còn lại là hàng. Ai ít hàng nhất thì uống một ngụm."
     }
   ],
   "rules": [
     {
       "en": "6 is the ship, 5 the captain, 4 the crew. A 5 can’t board before a 6, and a 4 can’t board before a 5. All three may come from one roll.",
-      "vi": "6 là tàu, 5 là thuyền trưởng, 4 là thủy thủ. Chưa có 6 thì 5 chưa lên được, chưa có 5 thì 4 chưa lên được. Một lần đổ có thể đủ cả ba."
+      "vi": "6 là tàu, 5 là thuyền trưởng, 4 là thủy thủ. Chưa có 6 thì 5 chưa tính, chưa có 5 thì 4 chưa tính. Đổ một lần ra đủ cả ba cũng được."
     },
     {
       "en": "With a full crew you may stop, or roll both cargo dice again. The new roll replaces the old one.",
-      "vi": "Đủ người rồi thì được dừng, hoặc đổ lại cả hai viên hàng. Kết quả mới thay kết quả cũ."
+      "vi": "Đủ 6, 5, 4 rồi thì dừng, hoặc đổ lại cả hai viên hàng. Đổ lại thì lấy số mới."
     },
     {
       "en": "No full crew after three rolls scores zero.",
-      "vi": "Sau ba lần mà chưa đủ người thì được không điểm."
+      "vi": "Ba lần vẫn chưa đủ thì không có điểm."
     },
     {
       "en": "Tied for lowest: each of them pays. If the whole table ties, nobody does.",
-      "vi": "Nhiều người cùng thấp nhất thì cùng trả. Cả bàn bằng nhau thì không ai trả."
+      "vi": "Mấy người cùng thấp nhất thì cùng uống. Cả bàn bằng nhau thì không ai uống."
     }
   ],
   "sources": [

@@ -168,7 +168,7 @@ export const ART: Record<string, Art> = {
     <>
       <Head h={190} fill={C.cream}>{l('HOUSE DEALER', 'NHÀ CÁI')}</Head>
       {range(52).map((i) => { const [c, r] = [i % 13, Math.floor(i / 13)]; const king = c === 12; const last = king && r === 3; return <rect key={i} x={48 + c * 62} y={300 + r * 140} width="54" height="126" rx="5" fill={last ? C.red : king ? C.amber : C.sage} opacity={king ? 1 : 0.92 - r * 0.2} />; })}
-      <Line x={48} y={980} w={804} max={118} fill={C.amber}>{l('FOUR KINGS', 'ĐỦ BỐN GIÀ')}</Line><Line x={48} y={1080} w={804} max={96} fill={C.cream}>{l('AND THE HOUSE CLOSES', 'LÀ ĐÓNG CỬA')}</Line>
+      <Line x={48} y={980} w={804} max={118} fill={C.amber}>{l('FOUR KINGS', 'ĐỦ BỐN GIÀ')}</Line><Line x={48} y={1080} w={804} max={96} fill={C.cream}>{l('AND THE HOUSE CLOSES', 'LÀ HẾT VÁN')}</Line>
     </>
   ),
   // Everybody's dice are on the table. Only the bottom row is yours.
@@ -230,7 +230,7 @@ export const ART: Record<string, Art> = {
     <>
       <Head h={190} fill={C.plum}>{l('PARANOIA', 'HOANG TƯỞNG')}</Head>
       {([[330, 48, 470], [330, 544, 308], [466, 48, 250], [738, 48, 390], [738, 464, 388], [874, 48, 620], [1010, 48, 340]] as const).map(([y, x, w], i) => <rect key={i} x={x} y={y} width={w} height="100" fill={C.night} />)}
-      <Block lines={[l('YOUR NAME', 'TÊN BẠN')]} x={326} w={526} y={452} h={130} fill={C.red} /><Line x={48} y={690} w={804} max={92} fill={C.plum}>{l('is all you get to hear', 'là tất cả những gì bạn nghe được')}</Line>
+      <Block lines={[l('YOUR NAME', 'TÊN BẠN')]} x={326} w={526} y={452} h={130} fill={C.red} /><Line x={48} y={690} w={804} max={92} fill={C.plum}>{l('is all you get to hear', 'chỉ nghe được có vậy thôi')}</Line>
       <Word x={420} y={1098} s={116} fill={C.night}>?</Word>
     </>
   ),
@@ -287,7 +287,7 @@ export const ART: Record<string, Art> = {
     <>
       <Word x={450} y={1000} s={940} a="middle" fill={C.night}>3</Word>
       <Hat />
-      <Line x={48} y={1090} w={804} max={96} fill={C.red}>{l('THREES ARE THEIR PROBLEM', 'CỨ RA BA LÀ PHẦN HỌ')}</Line>
+      <Line x={48} y={1090} w={804} max={96} fill={C.red}>{l('THREES ARE THEIR PROBLEM', 'CỨ RA BA LÀ UỐNG')}</Line>
     </>
   ),
   // Three ways out, all the same size.
@@ -319,7 +319,7 @@ export const ART: Record<string, Art> = {
   'would-you-rather': (l) => (
     <>
       <rect x="0" y="0" width="900" height="790" fill={C.plum} /><Word x={48} y={650} s={740} fill={C.rose}>A</Word>{range(5).map((i) => <circle key={i} cx={560 + (i % 2) * 150 + (i === 4 ? 75 : 0)} cy={250 + Math.floor(i / 2) * 150} r="56" fill={C.rose} />)}
-      <Word x={48} y={1052} s={290} fill={C.red}>B</Word>{[0, 1].map((i) => <circle key={i} cx={300 + i * 150} cy={950} r="56" fill={C.red} />)}<Word x={852} y={1046} s={62} a="end" fill={C.red}>{l('PAYS', 'TRẢ')}</Word>
+      <Word x={48} y={1052} s={290} fill={C.red}>B</Word>{[0, 1].map((i) => <circle key={i} cx={300 + i * 150} cy={950} r="56" fill={C.red} />)}<Word x={852} y={1046} s={62} a="end" fill={C.red}>{l('PAYS', 'UỐNG')}</Word>
     </>
   ),
   'xi-dach': (l) => (

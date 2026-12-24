@@ -20,35 +20,35 @@
   "steps": [
     {
       "en": "Someone says a word to start.",
-      "vi": "Một người nói từ đầu tiên."
+      "vi": "Một người nói một từ hai chữ, ví dụ “bàn nhậu”."
     },
     {
       "en": "In Vietnamese, begin a two-syllable word with the last syllable you heard. In English, begin with the last letter.",
-      "vi": "Người kế nói một từ hai âm tiết, bắt đầu bằng âm tiết cuối của từ trước."
+      "vi": "Người kế lấy chữ cuối đặt lên đầu từ mới, ví dụ “nhậu nhẹt”."
     },
     {
       "en": "Stuck, repeated or made up: one sip.",
-      "vi": "Bí, lặp lại hoặc bịa từ thì trả một ngụm."
+      "vi": "Bí, nói trùng hoặc bịa từ thì uống một ngụm."
     }
   ],
   "rules": [
     {
       "en": "Agree on the time limit first. Five seconds is brisk, ten is friendly.",
-      "vi": "Thống nhất thời gian trước. Năm giây là gấp, mười giây là dễ chịu."
+      "vi": "Nói trước mỗi lượt mấy giây. Năm giây là gấp, mười giây thì thong thả."
     },
     {
       "en": "If there’s an argument about a word, the table votes.",
-      "vi": "Cãi nhau về một từ thì cả bàn biểu quyết."
+      "vi": "Cãi nhau về một từ thì cả bàn giơ tay quyết."
     },
     {
       "en": "Tones must match exactly in Vietnamese, unless you agree otherwise.",
-      "vi": "Dấu phải giống hệt, trừ khi cả bàn thống nhất bỏ qua dấu."
+      "vi": "Dấu phải giống y, trừ khi cả bàn chịu bỏ dấu."
     }
   ],
   "variants": [
     {
       "en": "Winevn describes a memory version: repeat the whole chain, then add one word.",
-      "vi": "Winevn mô tả một bản nhớ: đọc lại cả chuỗi rồi thêm một từ."
+      "vi": "Có bản chơi trí nhớ: đọc lại cả chuỗi rồi thêm một từ."
     }
   ],
   "sources": [

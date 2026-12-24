@@ -126,3 +126,11 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 5. Chạy `npm run build` rồi `node scripts/art/share.cjs` để có ảnh chia sẻ.
 
 Cảnh đêm ở trang chủ dựng bằng Blender, cách làm lại ghi ở đầu `scripts/art/wall/wall.py`. Ảnh cho điện thoại cắt ghép từ ảnh rộng bằng `scripts/art/wall/tall.py`.
+
+## Lời hướng dẫn tiếng Việt
+
+- Viết như đang chỉ bạn mình chơi. Chỉ nói phải làm gì, không thêm vế khéo miệng ở cuối câu.
+- Việc máy tự lo thì không dặn. Một ý chỉ nói một lần trên mỗi trang.
+- Nói "uống một ngụm", "mời một người uống". Không nói "trả một ngụm", "giao một ngụm".
+- Câu dưới tên trò không nhắc lại ba bước chơi. Đừng để câu nào cũng kết bằng "thì uống".
+- Quyền bỏ qua, người lái xe, giới hạn sáu ngụm và phần cấp cứu luôn phải còn trên trang.

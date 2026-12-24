@@ -7,7 +7,7 @@
   "room": "back-room",
   "hook": {
     "en": "Orders go to numbers. Only the phone knows whose.",
-    "vi": "Ông trùm ra lệnh cho hai con số mà không biết đó là ai."
+    "vi": "Ông trùm ra lệnh cho hai con số mà không biết là ai."
   },
   "minPlayers": 4,
   "maxPlayers": 10,
@@ -20,7 +20,7 @@
   "steps": [
     {
       "en": "The phone names the boss and gives everyone else a secret number.",
-      "vi": "Máy chọn ông trùm và phát số bí mật cho những người còn lại."
+      "vi": "Máy chọn ông trùm rồi phát số kín cho mấy người còn lại."
     },
     {
       "en": "The boss picks one of three orders for two numbers.",
@@ -28,36 +28,36 @@
     },
     {
       "en": "The phone reveals who they are. They do it, or skip it.",
-      "vi": "Máy lộ ra đó là ai. Họ làm, hoặc bỏ qua."
+      "vi": "Máy cho biết hai người đó là ai. Họ làm, hoặc bỏ qua."
     }
   ],
   "rules": [
     {
       "en": "Either of the two can refuse for free, and that settles it. Anyone can also ask the phone in private not to be paired with somebody.",
-      "vi": "Một trong hai người không muốn thì bỏ qua lệnh đó. Ai cũng có thể dặn riêng máy đừng ghép mình với một người nào đó."
+      "vi": "Một người không muốn thì bỏ lệnh đó. Không muốn bị ghép với ai thì chọn riêng trên máy."
     },
     {
       "en": "Don’t like the three orders? Ask for three more.",
-      "vi": "Không ưng ba lệnh thì đổi ba lệnh khác."
+      "vi": "Không thích cả ba lệnh thì đổi ba lệnh khác."
     },
     {
       "en": "Orders that touch anyone’s private limits never come up.",
-      "vi": "Lệnh chạm vào giới hạn riêng của bất kỳ ai sẽ không xuất hiện."
+      "vi": "Không muốn đụng tới chuyện gì thì chọn riêng trên máy, máy bỏ mấy lệnh đó ra."
     },
     {
       "en": "“Until the next order” means until the next round ends.",
-      "vi": "“Tới lệnh kế tiếp” nghĩa là tới khi xong ván sau."
+      "vi": "“Tới lệnh kế tiếp” là tới khi xong ván sau."
     }
   ],
   "variants": [
     {
       "en": "With paper slips: write one number each and one King, then let the King call out any order. Agree on what’s off limits first.",
-      "vi": "Chơi bằng thăm giấy: mỗi người một số, một thăm là Vua, Vua tự nghĩ ra lệnh. Nhớ thống nhất trước những gì không được làm."
+      "vi": "Chơi bằng giấy: mỗi người bốc một số, ai bốc trúng thăm Vua thì tự nghĩ ra lệnh. Nói trước với nhau chuyện gì không được làm."
     }
   ],
   "changed": {
     "en": "Orders come from a fixed set, and refusing never costs a drink.",
-    "vi": "Lệnh nằm trong bộ có sẵn, và từ chối không bao giờ phải uống."
+    "vi": "Lệnh có sẵn trong máy. Từ chối thì không phải uống."
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Konpa",

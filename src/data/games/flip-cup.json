@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "A relay for steady hands.",
-    "vi": "Hai đội chạy tiếp sức, hất úp được ly thì người kế mới tới lượt."
+    "vi": "Hai đội thi hất ly, úp được thì tới người sau."
   },
   "minPlayers": 6,
   "maxPlayers": 20,
@@ -29,34 +29,34 @@
   "steps": [
     {
       "en": "Two equal teams line up facing each other, an empty cup each.",
-      "vi": "Hai đội đều người đứng đối diện, mỗi người một ly rỗng."
+      "vi": "Hai đội đứng hai bên bàn, số người bằng nhau, mỗi người một ly rỗng."
     },
     {
       "en": "Set your cup on the table edge and flick it so it lands upside down.",
-      "vi": "Đặt ly ở mép bàn rồi hất cho ly úp xuống."
+      "vi": "Để ly ở mép bàn rồi hất cho nó úp xuống."
     },
     {
       "en": "Once it lands, the next teammate goes. First team done wins.",
-      "vi": "Ly úp rồi thì người kế mới được hất. Đội xong trước thắng."
+      "vi": "Ly úp rồi thì người kế mới được hất. Đội nào xong trước là thắng."
     }
   ],
   "rules": [
     {
       "en": "One hand only. Try as often as you need.",
-      "vi": "Chỉ dùng một tay. Hất lại bao nhiêu lần cũng được."
+      "vi": "Chỉ được dùng một tay. Hất tới khi nào úp thì thôi."
     },
     {
       "en": "Going early means starting your cup again.",
-      "vi": "Hất trước lượt thì phải làm lại."
+      "vi": "Hất trước lượt thì làm lại."
     },
     {
       "en": "The losing team takes one sip each, after the race.",
-      "vi": "Đua xong, mỗi người đội thua trả một ngụm."
+      "vi": "Đội thua mỗi người uống một ngụm."
     }
   ],
   "changed": {
     "en": "Cups are empty. The original has everyone drink at speed before flipping, so we took that part out.",
-    "vi": "Ly để rỗng. Bản gốc bắt uống thật nhanh rồi mới lật, phần đó đã bỏ."
+    "vi": "Bản gốc phải uống thật nhanh rồi mới hất. Ở đây bỏ phần đó, ly để rỗng."
   },
   "sources": [
     "https://gamerules.com/rules/flip-cup-drinking-game/",

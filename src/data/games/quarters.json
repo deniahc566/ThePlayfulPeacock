@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Bounce a coin into a glass.",
-    "vi": "Nảy đồng xu xuống bàn cho nhảy vào ly."
+    "vi": "Nảy đồng xu xuống bàn cho rơi vào ly."
   },
   "minPlayers": 3,
   "maxPlayers": 10,
@@ -33,31 +33,31 @@
     },
     {
       "en": "Bounce the coin off the table and into the glass.",
-      "vi": "Nảy đồng xu trên mặt bàn cho rơi vào ly."
+      "vi": "Nảy đồng xu xuống mặt bàn, cho nó bật vào ly."
     },
     {
       "en": "In: give someone a sip and shoot again. Out: pass the coin.",
-      "vi": "Vào thì giao một ngụm rồi nảy tiếp. Trượt thì chuyền xu."
+      "vi": "Vào thì mời một người uống một ngụm rồi nảy tiếp. Trượt thì chuyền xu."
     }
   ],
   "rules": [
     {
       "en": "Three in a row lets you make a house rule.",
-      "vi": "Vào ba lần liền thì được đặt một luật nhà."
+      "vi": "Vào ba lần liền thì được đặt một luật."
     },
     {
       "en": "Call “chance” after a miss for one more try. Miss again and you pay.",
-      "vi": "Trượt thì được xin thêm một lần. Trượt nữa thì bạn trả."
+      "vi": "Trượt thì được xin nảy lại một lần. Trượt nữa thì bạn uống."
     },
     {
       "en": "Keep coins out of glasses people drink from.",
-      "vi": "Không nảy xu vào ly đang uống."
+      "vi": "Đừng nảy xu vào ly đang uống."
     }
   ],
   "variants": [
     {
       "en": "In some versions every miss costs the shooter a sip.",
-      "vi": "Có bản cứ trượt là người nảy phải uống."
+      "vi": "Có bản cứ trượt là uống."
     }
   ],
   "sources": [

@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "By night they choose. By day you accuse.",
-    "vi": "Ban đêm sói chọn người, ban ngày cả làng cãi nhau tìm sói."
+    "vi": "Ban đêm sói chọn người, ban ngày cả làng tìm sói."
   },
   "minPlayers": 7,
   "maxPlayers": 18,
@@ -25,43 +25,43 @@
   "steps": [
     {
       "en": "One person runs the game and has no role. Deal secret roles to the rest: one to three wolves, everyone else a villager.",
-      "vi": "Một người làm quản trò, không có vai. Chia vai kín cho những người còn lại: một đến ba sói, ai còn lại là dân làng."
+      "vi": "Một người làm quản trò, không có vai. Mấy người còn lại chia vai kín: một đến ba sói, còn lại là dân làng."
     },
     {
       "en": "Night: everyone shuts their eyes. The wolves open theirs and point at a victim.",
-      "vi": "Đêm: tất cả nhắm mắt. Sói mở mắt và chỉ một nạn nhân."
+      "vi": "Đêm: ai cũng nhắm mắt. Sói mở mắt, chỉ một người."
     },
     {
       "en": "Day: talk it over, then vote someone out. Repeat.",
-      "vi": "Ngày: cả làng bàn bạc rồi bỏ phiếu loại một người. Lặp lại."
+      "vi": "Ngày: cả làng bàn rồi bỏ phiếu loại một người. Cứ vậy tới khi một phe thắng."
     }
   ],
   "rules": [
     {
       "en": "Not counting whoever runs the game: one wolf for 6 to 8 players, two for 9 to 14, three from 15. An ace can mark a wolf.",
-      "vi": "Không tính quản trò: 6 đến 8 người chơi thì một sói, 9 đến 14 người thì hai sói, từ 15 người thì ba sói. Dùng lá Át làm sói cũng được."
+      "vi": "Không tính quản trò, 6 đến 8 người thì một sói, 9 đến 14 người thì hai sói, từ 15 người thì ba sói. Chơi bằng bài thì lấy lá Át làm sói."
     },
     {
       "en": "Whoever is out, by night or by vote, shows their role, takes one sip and says nothing more.",
-      "vi": "Ai bị loại, dù ban đêm hay do bỏ phiếu, thì lật vai, trả một ngụm rồi im lặng tới hết ván."
+      "vi": "Ai bị loại thì lật vai, uống một ngụm rồi im lặng tới hết ván."
     },
     {
       "en": "A tied vote sends nobody out. Night falls again.",
-      "vi": "Hòa phiếu thì không ai bị loại, trời lại tối."
+      "vi": "Hòa phiếu thì không ai bị loại."
     },
     {
       "en": "The village wins when every wolf is out. The wolves win once they equal the villagers.",
-      "vi": "Dân làng thắng khi hết sói. Sói thắng khi số sói bằng số dân."
+      "vi": "Hết sói thì dân làng thắng. Số sói bằng số dân thì sói thắng."
     },
     {
       "en": "Bigger groups can add a seer, who checks one person each night, and a healer, who saves one.",
-      "vi": "Đông người thì thêm tiên tri, mỗi đêm soi một người, và bảo vệ, mỗi đêm cứu một người."
+      "vi": "Đông người thì thêm tiên tri và bảo vệ. Mỗi đêm tiên tri được biết một người có phải sói không, bảo vệ cứu một người."
     }
   ],
   "variants": [
     {
       "en": "Some tables keep the role of whoever is out hidden, or vote again between the two who tied.",
-      "vi": "Có nơi không cho lộ vai người bị loại, hoặc bỏ phiếu lại giữa hai người hòa nhau."
+      "vi": "Có nơi không cho lộ vai người bị loại, hoặc hòa phiếu thì bỏ phiếu lại giữa hai người đó."
     }
   ],
   "sources": [

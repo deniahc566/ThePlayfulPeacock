@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Seven is bad luck tonight.",
-    "vi": "Đếm vòng quanh bàn, gặp số bảy thì vỗ tay thay vì nói."
+    "vi": "Tới 7, 14, 17 thì vỗ tay, đừng nói."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -20,31 +20,31 @@
   "steps": [
     {
       "en": "Count round the table from 1.",
-      "vi": "Lần lượt đếm từ 1 quanh bàn."
+      "vi": "Lần lượt đếm từ 1."
     },
     {
       "en": "Clap for any number with a 7 in it, or that 7 divides.",
-      "vi": "Số có chữ số 7 hoặc chia hết cho 7 thì vỗ tay."
+      "vi": "Số có chữ số 7 hoặc chia hết cho 7 thì vỗ tay, đừng nói."
     },
     {
       "en": "Slip up and you take one sip. Start again.",
-      "vi": "Sai thì trả một ngụm. Đếm lại từ đầu."
+      "vi": "Sai thì uống một ngụm, đếm lại từ đầu."
     }
   ],
   "rules": [
     {
       "en": "The awkward ones are 14, 21, 28, 35 and 42.",
-      "vi": "Những số dễ quên là 14, 21, 28, 35 và 42."
+      "vi": "Hay quên nhất là 14, 21, 28, 35 và 42."
     }
   ],
   "variants": [
     {
       "en": "In English this is often called Buzz: say “buzz” instead of clapping.",
-      "vi": "Bản tiếng Anh hay gọi là Buzz: nói “buzz” thay vì vỗ tay."
+      "vi": "Bản tiếng Anh nói “buzz” thay vì vỗ tay."
     },
     {
       "en": "Add “fizz” for multiples of 5 once the table is used to it.",
-      "vi": "Quen rồi thì thêm “fizz” cho số chia hết cho 5."
+      "vi": "Quen rồi thì thêm: số chia hết cho 5 phải nói “fizz”."
     }
   ],
   "sources": [

@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Three stories. One is invented.",
-    "vi": "Kể ba chuyện về mình, trong đó có một chuyện bịa."
+    "vi": "Kể ba chuyện về mình, cả bàn đoán chuyện nào bịa."
   },
   "minPlayers": 3,
   "maxPlayers": 10,
@@ -20,29 +20,29 @@
   "steps": [
     {
       "en": "Say three things about yourself. One is a lie.",
-      "vi": "Kể ba điều về mình. Một điều là bịa."
+      "vi": "Kể ba chuyện về mình, trong đó có một chuyện bịa."
     },
     {
       "en": "On three, everybody holds up one, two or three fingers for the lie.",
-      "vi": "Đếm tới ba, cả bàn giơ một, hai hoặc ba ngón để đoán câu bịa."
+      "vi": "Đếm tới ba, cả bàn giơ một, hai hoặc ba ngón để đoán."
     },
     {
       "en": "Wrong guesses take one sip.",
-      "vi": "Ai đoán sai trả một ngụm."
+      "vi": "Đoán sai thì uống một ngụm."
     }
   ],
   "rules": [
     {
       "en": "If everybody guesses right, the storyteller pays.",
-      "vi": "Cả bàn đoán đúng thì người kể trả."
+      "vi": "Cả bàn đoán đúng thì người kể uống."
     },
     {
       "en": "If everybody is fooled, the storyteller picks one person to pay.",
-      "vi": "Cả bàn bị lừa thì người kể chọn một người trả."
+      "vi": "Cả bàn đoán sai thì người kể chọn một người uống."
     },
     {
       "en": "Go round until everyone has had a turn.",
-      "vi": "Đi hết một vòng là xong ván."
+      "vi": "Ai cũng kể xong là hết ván."
     }
   ],
   "sources": [

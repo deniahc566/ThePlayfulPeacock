@@ -7,7 +7,7 @@
   "room": "card-room",
   "hook": {
     "en": "Count everyone’s dice. You can only see yours.",
-    "vi": "Đoán xí ngầu cả bàn trong khi bạn chỉ thấy năm viên của mình."
+    "vi": "Đoán xem cả bàn có mấy con xí ngầu cùng mặt."
   },
   "minPlayers": 2,
   "maxPlayers": 8,
@@ -29,52 +29,52 @@
   "steps": [
     {
       "en": "Everyone shakes five dice under a cup and peeks.",
-      "vi": "Mỗi người lắc năm viên dưới ly rồi nhìn trộm."
+      "vi": "Mỗi người úp ly lắc năm viên rồi nhìn trộm."
     },
     {
       "en": "Bid on the whole table: “five fours” means at least five.",
-      "vi": "Đoán cho cả bàn: “năm con bốn” nghĩa là có ít nhất năm."
+      "vi": "Đoán cho cả bàn. “Năm con bốn” nghĩa là cả bàn có ít nhất năm viên mặt bốn."
     },
     {
       "en": "Raise the bid or call it. Loser of the call takes one sip.",
-      "vi": "Nói cao hơn hoặc bắt bài. Ai thua trả một ngụm."
+      "vi": "Người kế nói cao hơn, hoặc bắt bài. Ai thua thì uống một ngụm."
     }
   ],
   "rules": [
     {
       "en": "Everyone rolls one die and the highest bids first. Go round clockwise.",
-      "vi": "Mỗi người đổ một viên, ai cao nhất nói trước. Đi theo chiều kim đồng hồ."
+      "vi": "Mỗi người đổ một viên, ai cao nhất thì nói trước. Đi theo chiều kim đồng hồ."
     },
     {
       "en": "Raise the number of dice and name any face, or keep the number and raise the face.",
-      "vi": "Tăng số viên thì được gọi mặt nào cũng được. Giữ số viên thì phải tăng mặt."
+      "vi": "Nói cao hơn là nhiều viên hơn, mặt nào cũng được, hoặc cùng số viên mà mặt lớn hơn."
     },
     {
       "en": "Ones are wild and count as any face.",
-      "vi": "Mặt 1 là quân tự do, tính là mặt nào cũng được."
+      "vi": "Mặt 1 tính là mặt nào cũng được."
     },
     {
       "en": "On a call, all cups lift. Enough dice: the caller pays. Too few: the bidder pays.",
-      "vi": "Bắt bài thì cả bàn mở ly. Đủ số thì người bắt trả. Thiếu thì người đoán trả."
+      "vi": "Bắt bài thì cả bàn mở ly. Đủ số thì người bắt uống, thiếu thì người đoán uống."
     },
     {
       "en": "The loser starts the next round.",
-      "vi": "Người thua mở ván kế."
+      "vi": "Ai thua thì nói trước ván sau."
     }
   ],
   "variants": [
     {
       "en": "At many Asian tables, once someone bids on ones they stop being wild for that round.",
-      "vi": "Ở nhiều bàn châu Á, khi có người gọi mặt 1 thì ván đó mặt 1 hết làm quân tự do."
+      "vi": "Nhiều bàn ở châu Á: có người gọi mặt 1 rồi thì ván đó mặt 1 chỉ là 1."
     },
     {
       "en": "Longer version: the loser also gives up a die, and the last player with dice wins.",
-      "vi": "Bản dài: người thua mất thêm một viên, ai còn xí ngầu cuối cùng thì thắng."
+      "vi": "Bản dài: thua thì mất một viên. Ai còn xí ngầu sau cùng là thắng."
     }
   ],
   "changed": {
     "en": "One sip a round. GameRules gives three.",
-    "vi": "Mỗi ván một ngụm. GameRules ghi ba ngụm."
+    "vi": "Có bản phạt ba ngụm. Ở đây một ngụm."
   },
   "sources": [
     "https://gamerules.com/rules/liars-dice-drinking-game/",

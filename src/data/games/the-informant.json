@@ -7,7 +7,7 @@
   "room": "bar",
   "hook": {
     "en": "Everybody knows the word. Except one.",
-    "vi": "Ai cũng biết từ khóa, trừ một người đang giả bộ biết."
+    "vi": "Một người không biết từ khóa. Tìm ra người đó."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
@@ -20,39 +20,39 @@
   "steps": [
     {
       "en": "Pass the phone. Everyone sees the word except one person.",
-      "vi": "Chuyền máy. Ai cũng thấy từ khóa, trừ một người."
+      "vi": "Chuyền máy cho từng người xem từ khóa. Có một người không thấy."
     },
     {
       "en": "Go round twice: each person gives a one-word clue.",
-      "vi": "Đi hai vòng: mỗi người gợi ý một từ."
+      "vi": "Mỗi người gợi ý một từ, đi hai vòng."
     },
     {
       "en": "Agree on a name together, tap it, then accuse.",
-      "vi": "Cả bàn thống nhất một cái tên, chạm tên đó rồi tố cáo."
+      "vi": "Cả bàn chọn một người, chạm tên rồi bấm Tố cáo."
     }
   ],
   "rules": [
     {
       "en": "The informant only sees the kind of thing it is, such as a place or a food.",
-      "vi": "Kẻ mạo danh chỉ thấy loại từ, ví dụ nơi chốn hoặc món ăn."
+      "vi": "Kẻ mạo danh chỉ biết đó là loại gì, ví dụ một nơi hay một món ăn."
     },
     {
       "en": "Never say the word itself, or part of it.",
-      "vi": "Không nói thẳng từ khóa hoặc một phần của nó."
+      "vi": "Không được nói thẳng từ khóa hay một phần của nó."
     },
     {
       "en": "Caught? The informant gets one guess at the word. Right means nobody pays, wrong means one sip.",
-      "vi": "Bị bắt thì kẻ mạo danh được đoán từ khóa một lần. Đúng thì không ai trả, sai thì trả một ngụm."
+      "vi": "Kẻ mạo danh bị bắt thì được đoán từ khóa một lần. Đúng thì không ai uống, sai thì uống một ngụm."
     },
     {
       "en": "Accused the wrong person? Everyone but the informant takes one sip.",
-      "vi": "Chỉ nhầm người thì cả bàn trả một ngụm, trừ kẻ mạo danh."
+      "vi": "Bắt nhầm người thì cả bàn uống một ngụm, trừ kẻ mạo danh."
     }
   ],
   "variants": [
     {
       "en": "In a common variant the odd one out gets a similar word and doesn’t know it.",
-      "vi": "Biến thể hay gặp: người lạc lõng nhận một từ gần giống và không biết mình khác."
+      "vi": "Có bản đưa cho một người từ gần giống, người đó không biết mình khác."
     }
   ],
   "sources": [
