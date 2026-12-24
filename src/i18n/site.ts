@@ -13,7 +13,7 @@ const en = {
   rooms: {
     bar: { name: 'The Bar', plain: 'quick games', line: 'Short ones, while people are still arriving.' },
     'card-room': { name: 'Card Room', plain: 'cards and dice', line: 'The phone deals, rolls and keeps score.' },
-    'back-room': { name: 'Back Room', plain: '18+', line: 'Everyone agrees in private before the door opens. One “not tonight” keeps it shut, and nobody finds out whose it was.' },
+    'back-room': { name: 'Back Room', plain: 'bold games', line: 'Everyone agrees in private before the door opens. One “not tonight” keeps it shut, and nobody finds out whose it was.' },
   } as Record<Room, { name: string; plain: string; line: string }>,
   kitAsk: 'What’s on the table?',
   kit: { phone: 'Just a phone', cards: 'Cards', dice: 'Dice', cups: 'Cups', hands: 'Bare hands' } as Record<Kit, string>,
@@ -65,7 +65,7 @@ const vi: typeof en = {
   rooms: {
     bar: { name: 'Quầy bar', plain: 'trò nhanh', line: 'Trò nhanh, ván nào cũng ngắn.' },
     'card-room': { name: 'Phòng bài', plain: 'bài và xí ngầu', line: 'Không có bài hay xí ngầu thì chơi trên máy.' },
-    'back-room': { name: 'Phòng trong', plain: '18+', line: 'Cả bàn đồng ý mới vào. Có người không chịu thì máy không nói là ai.' },
+    'back-room': { name: 'Phòng trong', plain: 'trò táo bạo', line: 'Cả bàn đồng ý mới vào. Có người không chịu thì máy không nói là ai.' },
   },
   kitAsk: 'Trên bàn có gì?',
   kit: { phone: 'Chỉ có điện thoại', cards: 'Bộ bài', dice: 'Xí ngầu', cups: 'Ly', hands: 'Tay không' },

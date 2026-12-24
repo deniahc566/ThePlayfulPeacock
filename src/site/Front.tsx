@@ -17,11 +17,11 @@ import './front.css';
 const words = {
   vi: {
     h1: 'Trò chơi bàn\u00a0nhậu, mấy\u00a0người cũng chơi được', warm: 'Khởi động', warmLine: (n: number) => `${n} trò để làm nóng.`, warmGo: 'Vào chơi',
-    brave: 'Dám chơi lớn', braveLine: (n: number) => `${n}\u00a0trò 18+. Cả bàn đồng ý mới vào.`, braveGo: 'Gõ cửa', back: 'Quay lại', all: (n: number) => `Xem cả ${n} trò`, other: 'Trò khác', play: 'Chơi trò này', people: 'người', min: 'phút',
+    brave: 'Dám chơi lớn', braveLine: (n: number) => `${n}\u00a0trò. Cả bàn đồng ý mới vào.`, braveGo: 'Gõ cửa', back: 'Quay lại', all: (n: number) => `Xem cả ${n} trò`, other: 'Trò khác', play: 'Chơi trò này', people: 'người', min: 'phút',
   },
   en: {
     h1: 'Drinking games for whoever’s at the table', warm: 'Warm up', warmLine: (n: number) => `${n} games to get going.`, warmGo: 'Let’s play',
-    brave: 'Feeling brave', braveLine: (n: number) => `${n}\u00a0games, 18+. The whole table has to agree.`, braveGo: 'Knock', back: 'Back', all: (n: number) => `See all ${n} games`, other: 'Others', play: 'Play this', people: 'players', min: 'min',
+    brave: 'Feeling brave', braveLine: (n: number) => `${n}\u00a0games. The whole table has to agree.`, braveGo: 'Knock', back: 'Back', all: (n: number) => `See all ${n} games`, other: 'Others', play: 'Play this', people: 'players', min: 'min',
   },
 };
 type Way = 'warm' | 'brave';
