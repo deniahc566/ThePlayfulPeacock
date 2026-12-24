@@ -10,6 +10,8 @@ const PART: Record<string, string> = {
   'the-boss': '150 32 600 236',
   mia: '48 604 804 300',
   'liars-dice': '48 288 804 624',
+  pyramid: '48 44 804 860',
+  'xi-dach': '30 330 850 780',
   'three-man': '110 30 720 330',
 };
 /** Phones have no room for the poster beside the game, so its picture fills whatever the words leave empty. */

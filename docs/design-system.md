@@ -102,17 +102,18 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 - Trang luật trên điện thoại: áp phích thu nhỏ cạnh tên trò, để số người, nút chơi và các bước nằm ngay màn đầu.
 - Trang luật: các bước chơi in ngược màu giấy, tràn hết bề ngang, vì đó là phần cả bàn cần đọc trước. Luật chi tiết ở dưới là danh sách kẻ nét như cũ.
 - Màn chơi trên điện thoại không có chỗ treo áp phích, nên một mảnh của áp phích lấp khoảng trống mà chữ chừa lại (`Scene.tsx`, `.motif`). Mảnh này nhường chỗ cho chữ và nút, máy thấp hoặc bàn đông thì tự thu lại. Trên máy tính thì ẩn, vì áp phích đã treo bên trái.
-- Ô cửa có con công nhìn ra (`Slot.tsx`) chỉ dùng ở chỗ hỏi ai được vào: cửa xác nhận tuổi và lúc hỏi riêng từng người trước Phòng trong. Công nháy mắt khi cả bàn đều vào, ô cửa đóng khi có người không chịu.
+- Ô cửa có đôi mắt người nhìn ra (`Slot.tsx`) chỉ dùng ở chỗ hỏi ai được vào: cửa xác nhận tuổi và lúc hỏi riêng từng người trước Phòng trong. Mắt nháy khi cả bàn đều vào, ô cửa đóng khi có người không chịu.
 - Gạch đỏ trên chữ "chưa" ở Tôi chưa từng chỉ hiện khi đã có người nhận là từng.
 - "Uống nước lọc cũng được" chỉ hiện khi có người phải trả.
 - Máy tính: nội dung nằm trong 1200px, cột chữ không quá 640px. Áp phích treo bên trái, việc cần làm bên phải, cùng một loại giấy.
 - Danh mục: áp phích xếp lưới đều. Dưới mỗi tờ luôn có tên, câu tóm tắt, số người, thời gian. Hình gợi luật, chữ nói chắc.
+- Con công trên bảng hiệu là logo phóng to: thân tôn sơn, đeo nơ đỏ, sáu lá bài làm đuôi, viền ống neon. Ánh sáng nào trong cảnh cũng phải có đèn thật chiếu ra, không có vệt sáng lơ lửng.
 - Bảng hiệu neon chỉ là cảnh. Trên máy tính, chữ của trang nằm ở phần tường tối bên trái, không đè lên đèn. Trên điện thoại, chữ neon hiện trọn vẹn và luôn có một hàng áp phích ngay dưới bảng hiệu.
 
 ## 6. Chuyển động
 
 - Tờ mới đóng xuống như con dấu: 0,18 giây, từ 103,5% về 100%. Không trượt, không mờ dần từ dưới lên.
-- Cửa xác nhận tuổi: tờ áp phích bị giật khỏi tường.
+- Ô cửa: tấm chắn kéo ra, đôi mắt chớp hai cái rồi đứng yên. Đủ tuổi thì tấm chắn đóng sập và cả cánh cửa mở vào trong, hết 1,15 giây.
 - Xí ngầu, bánh xe, chai xoay có chuyển động riêng vì đó là trò chơi.
 - Máy bật chế độ giảm chuyển động thì bỏ hết, kết quả hiện ngay.
 

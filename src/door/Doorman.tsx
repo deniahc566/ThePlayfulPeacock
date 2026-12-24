@@ -70,7 +70,7 @@ export default function Doorman({ lang, onOpen }: { lang: Lang; onOpen?: () => v
       inside?.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
       setState('open');
       onOpen?.();
-    }, still ? 0 : 900);
+    }, still ? 0 : 1150);
   };
   const submit = (e: Event) => {
     e.preventDefault();
@@ -97,6 +97,7 @@ export default function Doorman({ lang, onOpen }: { lang: Lang; onOpen?: () => v
       <div class="porch"><p class="mark"><Lockup /></p><button type="button" class="chip tongue" lang={other} onClick={() => nav.go(otherLanguage(nav.path(), other) + nav.query())}>{other === 'vi' ? 'Tiếng Việt' : 'English'}</button></div>
       {state === 'refused' ? (
         <div class="step">
+          <Slot class="slot" look="shut" />
           <Title as="h2" id="door-title" class="title">{w.no}</Title>
           <div class="ask-in">
             <p class="line">{w.noBody}</p>

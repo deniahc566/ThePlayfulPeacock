@@ -1,7 +1,8 @@
-"""The night wall on the home page: a neon peacock over a street wall of posters, path-traced in Blender.
+"""The night wall on the home page: a neon peacock holding a hand of cards, over a street wall of posters, path-traced in Blender.
 
     pip install bpy svgpathtools
     node scripts/art/wall/posters.cjs          # prints every poster to a texture, from the built site
+    python scripts/art/wall/sign.py            # only after changing the sign itself
     python scripts/art/wall/wall.py home vi    # also: home en
 
 Each picture takes a few minutes on a four-core machine. Save it as WebP in src/assets/art: wall-<lang>.webp at 1920x1200,
@@ -14,7 +15,7 @@ from svgpathtools import parse_path
 
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 which, LG = sys.argv[1], sys.argv[2]
-spp, k = 72, 1.3334
+spp, k = (int(sys.argv[3]), float(sys.argv[4])) if len(sys.argv) > 4 else (72, 1.3334)  # a quick look: wall.py home vi 16 .5
 
 GAS={'T':(0.05,.92,.74),'B':(.12,.38,1.0),'A':(1.0,.42,.06),'R':(1.0,.07,.035),'P':(1.0,.13,.28),'W':(1.0,.72,.42),'V':(.5,.16,1.0)}
 def reset(engine='CYCLES',w=1440,h=900,spp=96):
@@ -118,17 +119,25 @@ def rrect(cx,cz,w,h,r,y,d,m):
     me=bpy.data.meshes.new('r'); me.from_pydata(v,[],f); me.materials.append(m); o=bpy.data.objects.new('r',me); bpy.context.collection.objects.link(o)
     b=o.modifiers.new('b','BEVEL'); b.width=.006; b.segments=2; return o
 
-def peacock(ox,oz,s,y=-.09,strength=13,tube=1.0,back=True):
-    """ox, oz: where the middle of the 1380 x 990 sign goes. s: metres per drawing unit"""
-    D=_j.load(open(HERE + 'peacock.json')); black=principled('rubber',(.012,.012,.014),.55); clear=principled('stand',(.75,.8,.8),.08,0,Transmission_Weight=.9)
-    W=lambda p:(ox+(p.real-830)*s, y, oz-(p.imag-525)*s)
-    for t in D['bird']:
-        tr=_re.search(r'translate\(([-\d.]+) ([-\d.]+)\)',t['tf']); ro=_re.search(r'rotate\(([-\d.]+)\)',t['tf']); sc=_re.search(r'scale\(([-\d.]+)\)',t['tf'])
-        m=_c.rect(float(sc.group(1)) if sc else 1, math.radians(float(ro.group(1))) if ro else 0); o=complex(float(tr.group(1)),float(tr.group(2))) if tr else 0
-        k=float(sc.group(1)) if sc else 1
-        for pts,closed in sample(t['d'],3.0):
-            pts=soften(pts,closed,2); P=[W(p*m+o+complex(D['ox'],D['oy'])) for p in pts]; curve(P,closed,t['w']*k*s*.52*tube,gas_mat(t['g'],strength),4)
-            A=P[len(P)//2]; curve([A,(A[0],0,A[2])],False,s*2.2,clear,2)
+PAINT={'cream':(.80,.72,.56),'night':(.016,.011,.02),'red':(.50,.055,.022),'teal':(.008,.135,.125),'amber':(.80,.36,.045)}
+def place(tf):
+    """SVG translate, rotate and scale, as one function on complex numbers"""
+    x,y=map(float,_re.search(r'translate\(([-\d.]+) ([-\d.]+)\)',tf).groups()); a=float(_re.search(r'rotate\(([-\d.]+)\)',tf).group(1)); k=float(_re.search(r'scale\(([-\d.]+)\)',tf).group(1))
+    m=_c.rect(k,math.radians(a)); return lambda p: p*m+complex(x,y)
+
+def sign(ox,oz,s,y=-.09,strength=13,tube=1.0,back=True):
+    """ox, oz: where the middle of the 1380 x 990 sign goes. s: metres per drawing unit. Parts come from sign.py"""
+    D=_j.load(open(HERE + 'sign.json'))
+    W=lambda p,at=0:(ox+(p.real-830)*s, y-at, oz-(p.imag-525)*s)
+    for n in D['panels']:
+        f=place(n['tf']); cu=bpy.data.curves.new('tin','CURVE'); cu.dimensions='2D'; cu.fill_mode='BOTH'; cu.extrude=.0035; cu.bevel_depth=.0015
+        for pts,_ in sample(n['d'],2.0):
+            sp=cu.splines.new('POLY'); sp.points.add(len(pts)-1); sp.use_cyclic_u=True
+            for i,p in enumerate(pts): q=W(f(p)); sp.points[i].co=(q[0],q[2],0,1)
+        o=bpy.data.objects.new('tin',cu); o.rotation_euler=(math.pi/2,0,0); o.location=(0,y-n['at'],0); bpy.context.collection.objects.link(o); cu.materials.append(principled('tin-'+n['ink'],PAINT[n['ink']],.42,0,Coat_Weight=.35,Coat_Roughness=.2))
+    for t in D['tubes']:
+        f=place(t['tf'])
+        for pts,closed in sample(t['d'],2.0): pts=soften(pts,closed,3); curve([W(f(p),t['at']+.012) for p in pts],closed,t['w']*s*.5*tube,gas_mat(t['g'],strength),4)
     for w in D['words']:
         subs=[]
         for pts,closed in sample(w['d'],2.2/w['s'] if w['s']>1 else 2.6):
@@ -158,8 +167,15 @@ def wet(m,nt,N,L):
     b=N['Principled BSDF']; b.inputs['Base Color'].default_value=(.018,.017,.021,1); tc=N.new('ShaderNodeTexCoord'); n=N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=1.4; n.inputs['Detail'].default_value=6; L.new(tc.outputs['Object'],n.inputs['Vector']); r=N.new('ShaderNodeMapRange'); r.inputs[1].default_value=.44; r.inputs[2].default_value=.60; r.inputs[3].default_value=.02; r.inputs[4].default_value=.42; L.new(n.outputs[0],r.inputs[0]); L.new(r.outputs[0],b.inputs['Roughness']); g=N.new('ShaderNodeTexNoise'); g.inputs['Scale'].default_value=120; g.inputs['Detail'].default_value=4; L.new(tc.outputs['Object'],g.inputs['Vector']); bp=N.new('ShaderNodeBump'); bp.inputs['Distance'].default_value=.004; L.new(r.outputs[0],bp.inputs['Strength']); L.new(g.outputs[0],bp.inputs['Height']); L.new(bp.outputs[0],b.inputs['Normal'])
 plane('road',16,8,(0,-4,0),(0,0,0),mat('wet',wet))
 rrect(0,.05,14,.10,.02,-.20,.20,principled('kerb',(.05,.048,.055),.35))
-area((-3.4,-.95,2.62),(-3.2,.0,.5),2.6,30,(.06,.95,.74),.35); area((1.6,-.95,2.62),(1.6,0,.5),3.6,46,(1,.38,.07),.35); area((0,-5,3.2),(0,0,1.6),3.0,26,(1,.85,.74)); area((4.6,-.95,2.62),(4.6,0,.5),1.4,14,(1,.12,.22),.3)
+area((0,-5,3.2),(0,0,1.6),3.0,26,(1,.85,.74)); area((1.5,-4.2,3.2),(1.5,0,4.0),1.2,34,(1,.86,.70),gl=False)
+# Real lamps over the posters, so every light in the picture has something it comes from.
+iron=principled('iron',(.03,.028,.034),.4,.6)
+for x in (-4.2,-2.4,-.6,1.2,3.0,4.8):
+    curve([(x,-.02,2.66),(x,-.30,2.76),(x,-.52,2.74),(x,-.60,2.66)],False,.012,iron)
+    bpy.ops.mesh.primitive_cone_add(vertices=48,radius1=.15,radius2=.035,depth=.15,end_fill_type='NOTHING',location=(x,-.60,2.60)); c=bpy.context.object; c.data.materials.append(principled('shade',(.42,.045,.02),.35,0,Coat_Weight=.5))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.04,location=(x,-.60,2.56)); bpy.context.object.data.materials.append(gas_mat('W',9))
+    l=bpy.data.lights.new('lamp','SPOT'); l.energy=95; l.color=(1,.74,.46); l.spot_size=math.radians(112); l.spot_blend=.8; l.shadow_soft_size=.05; o=bpy.data.objects.new('lamp',l); o.location=(x,-.60,2.50); o.rotation_euler=(Vector((x,-.02,1.0))-Vector(o.location)).to_track_quat('-Z','Y').to_euler(); bpy.context.collection.objects.link(o)
 
 b=plane('up',16,8,(0,.12,6.0),(math.pi/2,0,0),brick_mat(col=(.10,.05,.065),wet=.3,scale=1.5)); rrect(0,2.60,14,.10,.02,-.10,.16,principled('ledge',(.05,.045,.05),.35))
-peacock(1.62,3.98,.00246,y=-.16,strength=11); cam((.0,-8.9,2.66),(0,0,2.87),37,s)
+sign(1.62,3.86,.0026,y=-.16,strength=4); cam((.0,-8.9,2.66),(0,0,2.87),37,s)
 t=time.time(); render(s,HERE+f'print/wall-{which}-{LG}.png'); print('sec',which,time.time()-t)

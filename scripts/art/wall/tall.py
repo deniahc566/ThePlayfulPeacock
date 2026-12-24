@@ -11,9 +11,9 @@ import numpy as np
 from PIL import Image
 
 ART = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../src/assets/art/')
-LEFT, RIGHT = 752, 1920      # the sign is centred on 1336
+LEFT, RIGHT = 752, 1920      # the sign is centred near 1320
 COURSES = 48                 # two rows of brick, added on top to leave room for the menu
-SIGN_END, POSTERS = 568, 750 # the bare wall between these rows is taken out
+SIGN_END, POSTERS = 598, 738 # the bare wall between these rows is taken out
 FADE = 28                    # rows over which the two halves blend
 BOTTOM = 980                 # the foot of the first row of posters
 

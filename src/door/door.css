@@ -1,4 +1,4 @@
-/* The first poster on the street asks for a date. Once it checks out, the sheet is torn off the wall. */
+/* The door asks for a date through its slot. Once it checks out, the shutter snaps back and the door swings open on the street. */
 html:not(.let-in) { overflow: hidden; }
 html.let-in #door { display: none; }
 #door { position: fixed; inset: 0; z-index: 20; overflow: hidden auto; overscroll-behavior: contain; display: flex; flex-direction: column; transform-origin: 0 0; }
@@ -16,14 +16,16 @@ html.let-in #door { display: none; }
 #door .problem { padding: 10px 14px; background: var(--night); color: var(--bright); font-weight: 500; line-height: 1.4; font-size: 16px; } #door .problem:empty { display: none; }
 #door .btn { width: 100%; } #door .btn:disabled { opacity: 1; }
 #door a { color: inherit; text-underline-offset: 4px; }
-#door[data-state='opening'] { pointer-events: none; animation: tear .8s cubic-bezier(.7, 0, .84, 0) forwards; }
-@keyframes tear { 0% { transform: none; } 22% { transform: rotate(1.6deg) translateY(4px); } 100% { transform: rotate(9deg) translate(6%, 128%); } }
+#door[data-state='opening'] { pointer-events: none; transform-origin: 0 50%; animation: swing .85s cubic-bezier(.5, 0, .3, 1) .3s both; }
+#door[data-state='opening'] .shutter { transform: translateX(-660px); animation: bolt .22s cubic-bezier(.6, 0, .9, .4) backwards; }
+#door[data-state='opening']::after { content: ''; position: fixed; inset: 0; background: var(--night); opacity: 0; animation: shade .85s ease-in .3s both; }
+@keyframes swing { from { transform: perspective(1500px) rotateY(0); } to { transform: perspective(1500px) rotateY(89.5deg); } } @keyframes shade { to { opacity: .75; } }
 @media (max-height: 700px) { #door .step { padding-block: 8px 14px; gap: 14px; } #door .ask-in { gap: 12px; } #door .date input, #door .date select { height: 56px; } }
 @media (min-width: 900px) { #door .porch { padding: 14px 30px 0 var(--gut); } #door .step { max-width: 520px; margin-block: auto; padding-bottom: 72px; } }
 
 #door .slot { margin-inline: calc(var(--gut) * -1); }
 @media (max-width: 899px) { #door .step { padding-top: 10px; min-height: calc(100dvh - 60px); grid-template-rows: auto auto auto 1fr; } #door .btn { align-self: end; } }
 @media (min-width: 900px) { #door .step { max-width: 1120px; grid-template-columns: 1.35fr 1fr; column-gap: 64px; align-items: center; } #door .slot { grid-row: 1 / 4; margin: 0; } }
-#door .slot { aspect-ratio: 900 / 446; min-height: max-content; }
+#door .slot { aspect-ratio: 900 / 430; min-height: max-content; }
 
 @media (min-width: 900px) { #door .step { position: static; } #door .slot { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 50vw; } #door .step > :not(.slot) { grid-column: 2; } }

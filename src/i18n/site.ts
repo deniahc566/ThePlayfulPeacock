@@ -3,7 +3,7 @@ import type { Lang } from '../engine/types';
 
 const en = {
   brand: 'The Playful Peacock', home: 'Home', games: 'Games', rules: 'House rules', skipTo: 'Skip to content',
-  sign: 'A neon peacock with a long tail, glowing over a street wall covered in game posters.',
+  sign: 'A neon peacock in a red bow tie, with six playing cards for a tail, over a wall covered in game posters.',
   title: 'Drinking games to play free on one phone',
   h1: 'Drinking games for whoever’s at the table',
   sub: (n: number) => `${n} games for one phone, a deck of cards or bare hands. Free, no sign-up, and nobody has to drink.`,
@@ -57,7 +57,7 @@ const en = {
 };
 const vi: typeof en = {
   brand: 'The Playful Peacock', home: 'Trang chủ', games: 'Trò chơi', rules: 'Luật nhà', skipTo: 'Tới nội dung chính',
-  sign: 'Con công neon đuôi dài sáng trên một bức tường phố dán kín áp phích các trò chơi.',
+  sign: 'Con công neon đeo nơ đỏ, xòe sáu lá bài làm đuôi, sáng trên bức tường dán kín áp phích các trò chơi.',
   title: 'Trò chơi bàn nhậu miễn phí trên điện thoại',
   h1: 'Trò chơi bàn\u00a0nhậu, mấy\u00a0người cũng chơi được',
   sub: (n) => `${n} trò chơi bằng điện thoại, bộ bài hay tay không. Miễn phí, khỏi đăng ký, không ép uống.`,
