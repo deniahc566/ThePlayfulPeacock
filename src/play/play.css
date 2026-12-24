@@ -275,7 +275,7 @@
 /* Finger of Fate */
 .trail { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px; } .trail svg { display: block; width: 100%; max-width: 420px; height: auto; margin-left: auto; }
 /* The Informant */
-.badge { position: relative; align-self: start; max-width: 100%; padding: 8px 18px; background: var(--red); color: var(--bright); font: 900 var(--result)/1.16 var(--big); text-transform: uppercase; white-space: nowrap; } .badge[data-long] { font-size: var(--hero); } .badge b { font-weight: inherit; }
+.badge { position: relative; align-self: start; max-width: 100%; padding: 8px 18px; background: var(--red); color: var(--bright); font: 900 var(--result)/1.16 var(--big); text-transform: uppercase; white-space: nowrap; } .badge[data-long], .bill:has(> .pays > li:nth-child(5)) .badge { font-size: var(--hero); } .badge b { font-weight: inherit; }
 .badge i { position: absolute; inset: -5px -7px; display: grid; place-items: center; background: var(--cream); color: var(--night); font-style: normal; transform-origin: 0 0; opacity: 0; }
 /* Would You Rather */
 .camps { border-top: 4px solid var(--ink); padding-bottom: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .camps span { min-height: 116px; padding: 8px 12px 12px; display: grid; align-content: space-between; gap: 8px; }

@@ -21,15 +21,15 @@
   "steps": [
     {
       "en": "Someone says a word to start.",
-      "vi": "Một người nói một từ hai chữ, ví dụ “bàn nhậu”."
+      "vi": "Một người nói một từ hai chữ, ví dụ “con cá”."
     },
     {
       "en": "In English, your word starts with the last letter of the one before. In Vietnamese, say a two-syllable word that starts with the last syllable you heard.",
-      "vi": "Người kế lấy chữ cuối đặt lên đầu từ mới, ví dụ “nhậu nhẹt”."
+      "vi": "Người kế lấy chữ cuối đặt lên đầu từ mới, ví dụ “cá heo”."
     },
     {
-      "en": "You take one sip if you get stuck, repeat a word or make one up.",
-      "vi": "Bí, nói trùng hoặc bịa từ thì uống một ngụm."
+      "en": "Get stuck, repeat a word or make one up and you take one sip, then start again with a new word.",
+      "vi": "Ai bí, nói trùng hoặc bịa từ thì uống một ngụm, rồi nói một từ mới để chơi tiếp."
     }
   ],
   "rules": [

@@ -29,12 +29,12 @@
   "play": "rules-only",
   "steps": [
     {
-      "en": "Two equal teams line up facing each other, an empty cup each.",
-      "vi": "Hai đội đứng hai bên bàn, số người bằng nhau, mỗi người một ly rỗng."
+      "en": "Two equal teams line up facing each other, an empty plastic cup each.",
+      "vi": "Hai đội đứng hai bên bàn, số người bằng nhau, mỗi người một ly nhựa rỗng."
     },
     {
-      "en": "Set your cup on the table edge and flick it so it lands upside down.",
-      "vi": "Để ly ở mép bàn rồi hất cho nó úp xuống."
+      "en": "Stand your cup so it sticks out over the table edge, then flick it from below so it lands upside down.",
+      "vi": "Để ly ló ra mép bàn một chút, lấy ngón tay hất đáy ly cho nó lật úp xuống bàn."
     },
     {
       "en": "Once it lands, the next teammate goes. First team done wins.",

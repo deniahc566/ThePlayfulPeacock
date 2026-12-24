@@ -20,22 +20,22 @@
   "play": "rules-only",
   "steps": [
     {
-      "en": "Count towards 21 together. On your turn, say one, two or three numbers.",
-      "vi": "Tới lượt thì đếm tiếp một, hai hoặc ba số."
+      "en": "Count towards 21 together. On your turn, say one, two or three numbers, like “6, 7, 8”.",
+      "vi": "Tới lượt thì đếm tiếp một, hai hoặc ba số, ví dụ “6, 7, 8”."
     },
     {
       "en": "Whoever has to say 21 takes one sip.",
       "vi": "Ai phải nói 21 thì uống một ngụm."
     },
     {
-      "en": "They add a rule for the next round.",
-      "vi": "Người đó đặt thêm một luật cho ván sau."
+      "en": "They add a rule, then start again from 1.",
+      "vi": "Người đó đặt thêm một luật rồi đếm lại từ 1."
     }
   ],
   "rules": [
     {
-      "en": "Each added rule changes what you do on one number, like saying a word instead of 5, clapping on 10 or switching direction on 15.",
-      "vi": "Luật thường đặt theo số, ví dụ tới 10 thì vỗ tay, tới 15 thì đổi chiều."
+      "en": "Each added rule changes what you do on one number, like clapping instead of saying 10, or switching direction on 15.",
+      "vi": "Luật thường đặt theo số, ví dụ tới 10 thì vỗ tay chứ không nói, tới 15 thì đổi chiều."
     },
     {
       "en": "Break an added rule and you pay, then start again from 1.",

@@ -37,8 +37,8 @@
       "vi": "Chia hai đội. Mỗi đầu bàn xếp mười ly thành tam giác, đổ nước lọc."
     },
     {
-      "en": "Take turns throwing. If the ball lands in a cup, that cup comes off the table.",
-      "vi": "Thay phiên ném. Trúng ly nào thì bỏ ly đó ra."
+      "en": "Two people from a team throw, one ball each, then it’s the other team’s turn. A cup that gets hit comes off the table.",
+      "vi": "Mỗi lượt hai người trong đội ném, mỗi người một trái, rồi tới đội kia. Trúng ly nào thì bỏ ly đó ra."
     },
     {
       "en": "Clear the other side’s cups to win.",
@@ -51,16 +51,16 @@
       "vi": "Đội nào bị trúng ly thì một người trong đội uống một ngụm, uống bằng ly riêng của mình."
     },
     {
-      "en": "Elbows stay behind the edge of the table.",
-      "vi": "Cùi chỏ không được qua khỏi mép bàn."
+      "en": "If your elbow goes past the edge of the table, the throw doesn’t count.",
+      "vi": "Cùi chỏ qua khỏi mép bàn thì trái đó không tính."
     },
     {
-      "en": "If the ball bounces, the other side can swat it away. If it still goes in, two cups come off.",
-      "vi": "Bóng nảy trên bàn thì được gạt. Gạt không kịp mà bóng vào ly thì bỏ hai ly."
+      "en": "If the ball bounces, the other side can swat it away. If it still goes in, that cup comes off and the throwers pick one more.",
+      "vi": "Bóng nảy trên bàn thì được gạt. Gạt không kịp mà bóng vào ly thì bỏ ly đó và thêm một ly nữa, đội ném chọn."
     },
     {
-      "en": "Two people from the team throw each turn, one ball each. If both go in, they throw again.",
-      "vi": "Hai người cùng đội đều ném trúng thì được ném thêm lượt nữa."
+      "en": "If both balls go in, the same team throws again.",
+      "vi": "Cả hai trái đều vào thì đội đó ném thêm lượt nữa."
     }
   ],
   "variants": [
