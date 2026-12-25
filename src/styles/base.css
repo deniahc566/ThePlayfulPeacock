@@ -85,6 +85,13 @@ button:disabled { cursor: default; }
 .sheet h2 { font: 900 24px/1.16 var(--big); text-transform: uppercase; }
 .sheet h3 { font: 900 var(--sub)/1.14 var(--big); text-transform: uppercase; margin-bottom: 8px; }
 
+/* The code to pass a game on. Dark on light whatever the paper, or cameras can't read it. */
+.code { display: block; width: min(100%, 300px, 36dvh); height: auto; background: var(--bright); fill: var(--night); }
+.pass { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } .address { font-size: var(--small); font-weight: 600; line-height: 1.4; user-select: all; -webkit-user-select: all; }
+.address span { white-space: nowrap; }
+.sends { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; } .told { font-size: var(--small); }
+.share-sheet .sheet-in { gap: 14px; } .sheet.share-sheet h2 { margin: 0; font-size: 24px; } .share-sheet p { justify-self: center; text-align: center; text-wrap: balance; } .sheet section > .share { width: 100%; margin-top: 14px; } .share-sheet .code { justify-self: center; }
+
 .trouble { border: 2px solid currentColor; padding: 0 14px; }
 .trouble summary { min-height: var(--tap); display: flex; align-items: center; font-weight: 600; cursor: pointer; list-style: none; }
 .trouble summary::-webkit-details-marker { display: none; }

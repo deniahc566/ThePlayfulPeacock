@@ -81,6 +81,7 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 
 - Không bo góc, không đổ bóng, không viền mảnh trang trí. Ngăn cách bằng nét 2 đến 3px hoặc bằng đổi màu giấy.
 - Hình tròn chỉ có khi chính vật đó tròn: mặt chai xoay, bánh xe, quả bom.
+- Mã QR luôn là mực đêm trên nền sáng, chừa viền trống bốn ô, dù tờ giấy màu gì. Không chèn logo vào giữa, kẻo phòng tối khó quét. Tờ chia sẻ dùng đúng loại giấy của trò, địa chỉ viết bằng chữ ngay dưới mã.
 - Biểu tượng tự vẽ, một nét dày, nằm ở `src/posters/symbols.ts`. Không dùng bộ biểu tượng có sẵn, không dùng emoji.
 
 ## 4. Nút và ô bấm
