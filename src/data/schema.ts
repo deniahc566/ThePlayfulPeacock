@@ -61,3 +61,10 @@ export const deckSchema = z
       .strict(),
   )
   .refine((d) => new Set(d.map((p) => p.id)).size === d.length, 'duplicate prompt id');
+
+const band = z.number().int().min(0).max(3);
+/** What the home page needs to put the easy games in order. See order.ts. */
+export const orderSchema = z.record(
+  z.string(),
+  z.object({ easy: band, best: z.tuple([z.number().int(), z.number().int()]).refine(([a, b]) => a <= b), known: z.object({ VN: band, KR: band, JP: band, CN: band, EN: band, DE: band }).strict(), tet: z.literal(true).optional() }).strict(),
+);

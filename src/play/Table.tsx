@@ -44,7 +44,7 @@ import { Opening } from './Opening';
 import { Bill, Btn, Glass, HoldToExit, Say, SoundChip, Stage, reducedMotion } from './parts';
 import { cues, throws } from './sound/cues';
 import { blackout, hush, perform } from './sound/engine';
-import { loadDoor, loadNight, saveDoor, saveNight, saveRound, type Door, type Settings } from './store';
+import { loadDoor, loadNight, saveDoor, saveNight, savePlayed, saveRound, type Door, type Settings } from './store';
 import { TableSheet } from './TableSheet';
 
 /** Toggles can be tapped fast. Moves that end a screen ignore a double tap. */
@@ -131,6 +131,7 @@ export function Table(props: {
     const night = loadNight();
     setRound((r) => (r ? reseat(r, ctx) : start(props.gameId, ctx, newSeed(), Date.now(), night.ledger, night.waterAt)));
   }, [asking.length, stuck, ctx]);
+  useEffect(() => { if (!bold) savePlayed(props.gameId); }, []);
   useEffect(() => {
     if (!round) return;
     saveNight({ ledger: round.ledger, waterAt: round.waterAt });
