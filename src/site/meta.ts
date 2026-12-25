@@ -1,5 +1,6 @@
 import { everything, onPhone, type GameInfo } from '../data';
 import type { Lang } from '../engine/types';
+import { pages } from '../i18n/pages';
 import { site, summary } from '../i18n/site';
 import { playUrl, url } from './nav';
 
@@ -33,6 +34,20 @@ export const catalogueLd = (lang: Lang, abs: Abs): Ld =>
     },
     crumbs(abs, [[site[lang].home, url(lang)], [site[lang].games, url(lang, 'games')]]),
   );
+
+export const vietnamLd = (lang: Lang, abs: Abs): Ld => {
+  const t = pages[lang].vietnam;
+  const here = url(lang, 'vietnamese-drinking-games');
+  const five = Object.entries(t.five);
+  return graph(
+    {
+      '@type': 'CollectionPage', name: t.h1, url: abs(here), description: t.desc, inLanguage: lang, publisher: { '@id': abs('/#house') },
+      mainEntity: { '@type': 'ItemList', numberOfItems: five.length, itemListElement: five.map(([slug, [name]], i) => ({ '@type': 'ListItem', position: i + 1, name, url: abs(url(lang, 'games', slug)) })) },
+    },
+    house(abs),
+    crumbs(abs, [[site[lang].home, url(lang)], [t.h1, here]]),
+  );
+};
 
 export const gameLd = (g: GameInfo, lang: Lang, abs: Abs): Ld =>
   graph(

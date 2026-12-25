@@ -7,6 +7,8 @@ export type Mood = 'talk' | 'luck' | 'bluff' | 'quick' | 'brave';
 export interface GameInfo {
   slug: string;
   name: Text;
+  /** The other name people look it up by. */
+  called?: Partial<Text>;
   room: Room;
   mood: Mood;
   hook: Text;
@@ -25,6 +27,9 @@ export interface GameInfo {
   /** One rule per card, for games that are a list. */
   table?: (Text & { on: string })[];
   rules: Text[];
+  /** One round told from start to finish. */
+  example?: Text;
+  odds?: Text[];
   variants?: Text[];
   changed?: Text;
   sources: string[];

@@ -49,7 +49,8 @@ const en = {
   // game page
   play: 'Play now', steps: (g: string) => `How to play ${g}`, rulesH: (g: string) => `${g} rules`, checked: (d: string) => `Rules last checked ${d}.`, tableH: 'What each card means', differs: 'Other ways to play it', changed: 'What we changed', sources: 'Sources',
   private: 'Before this one starts, everyone tells the phone in private whether they’re in. If anyone isn’t, the game doesn’t start.', more: 'If you like this',
-  pageTitle: (g: string, play: boolean) => (play ? `${g} drinking game: play free on one phone` : `${g} rules: how to play the drinking game`),
+  exampleH: 'A round, for example', oddsH: 'What are the odds?', called: (x: string) => `Also called ${x}`, vietnam: 'Vietnamese games',
+  pageTitle: (g: string, play: boolean, called?: string) => (play ? `${g}${called ? ` (${called})` : ''} drinking game: play free on one phone` : `${g}${called ? ` (${called})` : ''} rules: how to play the drinking game`),
   // set-up
   next: 'Next up', need: (n: number, g: string) => `${g} needs at least ${n} people.`, tooMany: (n: number, g: string) => `${g} takes ${n} people at most. Someone can sit this one out.`, start: 'Take your seats',
 };
@@ -99,7 +100,8 @@ const vi: typeof en = {
   phone: 'Chơi trên máy', phoneOr: { cards: 'Chơi trên máy hoặc bằng bài', dice: 'Chơi trên máy hoặc bằng xí ngầu', cups: 'Chơi trên máy hoặc bằng ly', hands: 'Có máy hay không cũng chơi được' },
   play: 'Chơi ngay', steps: (g) => `Cách chơi ${g}`, rulesH: (g) => `Luật chơi ${g}`, checked: (d) => `Lần cuối coi lại luật: ${d}.`, tableH: 'Lá nào luật nấy', differs: 'Mỗi nơi chơi một kiểu', changed: 'Khác bản gốc chỗ nào', sources: 'Nguồn',
   private: 'Trước khi chơi, chuyền máy cho từng người tự bấm chơi hay không, người khác không thấy. Có người không chịu thì thôi trò này.', more: 'Có thể bạn cũng thích',
-  pageTitle: (g, play) => (play ? `${g}: trò chơi bàn nhậu trên điện thoại` : `${g}: cách chơi và luật chơi trên bàn nhậu`),
+  exampleH: 'Ví dụ một ván', oddsH: 'Dễ trúng không?', called: (x) => `Còn gọi là ${x}`, vietnam: 'Trò chơi Việt Nam',
+  pageTitle: (g, play, called) => (play ? `${g}${called ? ` (${called})` : ''}: trò chơi bàn nhậu trên điện thoại` : `${g}${called ? ` (${called})` : ''}: cách chơi và luật chơi trên bàn nhậu`),
   next: 'Sắp chơi', need: (n, g) => `${g} cần ít nhất ${n} người.`, tooMany: (n, g) => `${g} nhiều nhất ${n} người. Ai muốn nghỉ thì tạm rời bàn.`, start: 'Vào bàn',
 };
 export type SiteText = typeof en;

@@ -4,6 +4,9 @@
     "en": "The Informant",
     "vi": "Kẻ mạo danh"
   },
+  "called": {
+    "vi": "Ai là gián điệp"
+  },
   "room": "bar",
   "mood": "bluff",
   "hook": {
@@ -64,6 +67,7 @@
   "verified": true,
   "note": "Catalogue #109. Ý tưởng The Informant trong BRIEF. Từ khóa tự chọn. Luật đoán từ cuối là tùy chọn trong nguồn.",
   "aka": [
+    "Ai là gián điệp",
     "Impostor",
     "Imposter",
     "Undercover",

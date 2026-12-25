@@ -4,6 +4,9 @@
     "en": "Ludo",
     "vi": "Cá ngựa"
   },
+  "called": {
+    "en": "cờ cá ngựa"
+  },
   "room": "bar",
   "mood": "luck",
   "hook": {

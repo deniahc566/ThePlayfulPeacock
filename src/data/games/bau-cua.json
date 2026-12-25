@@ -4,6 +4,9 @@
     "en": "Bau Cua",
     "vi": "Bầu cua"
   },
+  "called": {
+    "en": "bầu cua cá cọp"
+  },
   "room": "card-room",
   "mood": "luck",
   "hook": {
@@ -52,6 +55,24 @@
     {
       "en": "We only play for sips here, never money.",
       "vi": "Không chơi ăn tiền."
+    }
+  ],
+  "example": {
+    "en": "An has the bowl. Linh picks crab. Minh and Tom both pick fish. The dice come up crab, crab, rooster, so Linh is safe, and Minh and Tom take one sip each.",
+    "vi": "An lắc. Linh chọn cua, Minh với Tú cùng chọn cá. Khui ra cua, cua, gà. Linh trúng, Minh với Tú mỗi người uống một ngụm."
+  },
+  "odds": [
+    {
+      "en": "Your symbol turns up in 42% of rounds, so you’ll be drinking a bit more often than not.",
+      "vi": "Mỗi ván, con mình chọn có 42% là ra. Chơi bảy ván chắc uống chừng bốn ngụm."
+    },
+    {
+      "en": "It doesn’t matter which symbol you pick. They all have the same chance.",
+      "vi": "Chọn con nào cũng như nhau, không có con nào dễ ra hơn."
+    },
+    {
+      "en": "Whoever has the bowl drinks if everybody else gets it right. With two of you picking, that happens 42% of the time if you both pick the same symbol, and only 14% if you don’t.",
+      "vi": "Muốn người lắc uống thì hai người rủ nhau chọn chung một con, 42% số ván là trúng. Chọn hai con khác nhau thì chỉ còn 14%."
     }
   ],
   "variants": [

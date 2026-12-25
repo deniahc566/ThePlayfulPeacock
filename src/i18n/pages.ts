@@ -28,6 +28,25 @@ const en = {
     ],
     agentsH: 'For AI assistants', agentsP: 'Every rule page has a plain Markdown copy, and the whole catalogue is one JSON file. Start here:',
   },
+  vietnam: {
+    tag: 'Vietnamese drinking games: bầu cua, tài xỉu, lô tô', desc: 'How to play bầu cua, tài xỉu, lô tô, xì dách and cá ngựa, five games from Vietnam. They’re free to play on one phone, and nobody plays for money.',
+    h1: 'Vietnamese drinking games', lead: 'If you’ve been at a Vietnamese family’s house over Tết, the Lunar New Year, you’ve probably seen at least one of these. People usually play them for small change. Here you take a sip when you lose, and water is fine.',
+    rules: 'Rules',
+    five: {
+      'bau-cua': ['Bầu cua', 'The name means “gourd, crab”, two of the six pictures on the dice. Everyone picks a picture, somebody shakes three dice under a bowl, and you hope yours is there when the bowl comes up. If it isn’t, you take a sip. It takes about ten seconds to learn, so start with this one.'],
+      'big-or-small': ['Tài xỉu', 'You might know it as sic bo. Three dice, and you guess whether they add up to a big number (11 to 17) or a small one (4 to 10). Three of a kind doesn’t count as either.'],
+      loto: ['Lô tô', 'Vietnamese bingo. The caller sings or recites a rhyme for each number, and the number is the last word. In the south there are travelling lô tô shows, and a lot of the performers are gay men and trans women. When your row is full you shout “Kinh!”.'],
+      'xi-dach': ['Xì dách', 'If you know blackjack, you nearly know this already. You can’t stop until you’ve got at least 16, though. Two aces beat everything, and five cards that add up to less than 21 beat almost everything else.'],
+      ludo: ['Cá ngựa', 'It’s ludo, but with horses. (“Cá ngựa” actually means seahorse.) Land on someone’s horse and you can kick it back to its yard, but here the one who does the kicking takes a sip.'],
+    } as Record<string, [string, string]>,
+    moreH: 'What else people play', more: 'Lists of drinking games in Vietnamese are full of ones you’ll already know, like Never Have I Ever and flip cup. These come up a lot too:',
+    others: { 'word-chain': 'Somebody says a two-syllable word, and the next person needs one that starts with its last syllable.', 'three-six-nine': 'Count round the table, but clap instead of speaking if your number has a 3, 6 or 9 in it.', 'count-to-21': 'Count to 21 together, saying one, two or three numbers each turn. Whoever has to say 21 loses.' } as Record<string, string>,
+    parts: [
+      ['Một, hai, ba, dô!', ['That’s “one, two, three, cheers”, and you’ll hear it every few minutes. Sitting around with food and beer like this is called nhậu. There’s always food.', 'It’s fine to say you’ve had enough, or that you’re driving. In Vietnam it’s illegal to drive or ride a motorbike with any alcohol in your blood at all.']],
+      ['Why there’s no money', ['Gambling at home is against the law in Vietnam, even for small amounts and even at Tết. People do it anyway. We’d rather not get into that, so everything here is for sips or points.']],
+      ['Where our rules come from', ['The games are old, and each page lists where we got the rules. The drinking rules are often our own. We couldn’t find anyone who’d written down how to play lô tô or cá ngựa for drinks, so we made that bit up.']],
+    ] as [string, string[]][],
+  },
   privacy: {
     tag: 'Privacy: what stays on your phone', desc: 'The Playful Peacock has no accounts, ads or tracking. What it remembers stays on your phone, and this page lists all of it.',
     h1: 'What this site keeps', lead: 'No accounts, no ads, no tracking. What the site remembers stays on your phone and is never sent to us.',
@@ -74,6 +93,25 @@ const vi: typeof en = {
       ['Trang làm bằng gì', ['Trang làm hoàn toàn bằng phần mềm mã nguồn mở: Astro và Preact, chữ Big Shoulders, Be Vietnam Pro, Alfa Slab One và Chonburi. 49 tờ áp phích vẽ riêng cho trang này. Tiếng động lấy của Kenney và trên Freesound, loại ai xài cũng được, thêm vài tiếng tự làm. Nhạc nền là jazz, bossa và funk của Kevin MacLeod, Bryan Teoh và Maarten Schellekens, cũng là loại ai xài cũng được.']],
     ],
     agentsH: 'Dành cho trợ lý AI', agentsP: 'Trang luật nào cũng có một bản Markdown, và toàn bộ danh mục nằm trong một file JSON. Bắt đầu ở đây:',
+  },
+  vietnam: {
+    tag: 'Trò chơi Việt Nam trên bàn nhậu: bầu cua, tài xỉu, lô tô', desc: 'Chỉ cách chơi bầu cua, tài xỉu, lô tô, xì dách, cá ngựa trên bàn nhậu. Mở điện thoại lên là chơi, thua uống một ngụm, không ăn tiền.',
+    h1: 'Trò chơi Việt Nam trên bàn nhậu', lead: 'Mấy trò cứ Tết là thấy, giờ chơi chung trên một chiếc điện thoại. Ai thua thì uống, nước lọc cũng được.',
+    rules: 'Luật chơi',
+    five: {
+      'bau-cua': ['Bầu cua', 'Chọn một trong sáu con rồi chờ khui. Trò này dễ nhất, gần như ai cũng biết chơi rồi.'],
+      'big-or-small': ['Tài xỉu', 'Ba viên xí ngầu, 11 tới 17 điểm là tài, 4 tới 10 là xỉu. Một ván chưa tới một phút.'],
+      loto: ['Lô tô', 'Một người đọc câu rao, cả bàn đoán con số cuối câu. Ai đủ một hàng trước thì hô “Kinh!”.'],
+      'xi-dach': ['Xì dách', 'Máy chia bài, khỏi cần đem bộ bài theo. Luật như chơi ngày Tết: 16 điểm mới được dằn, hai lá Át là lớn nhất.'],
+      ludo: ['Cá ngựa', 'Mỗi người hai con ngựa, một con về đích là thắng. Đá ngựa người ta thì mình uống một ngụm, người bị đá khỏi uống.'],
+    },
+    moreH: 'Mấy trò khác', more: 'Không cần máy, ngồi đâu chơi cũng được:',
+    others: { 'word-chain': 'Lấy chữ cuối của người trước làm chữ đầu của mình.', 'three-six-nine': 'Đếm vòng quanh bàn, tới số nào có 3, 6, 9 như 13, 26 thì vỗ tay, đừng nói.', 'count-to-21': 'Cả bàn đếm tới 21, mỗi lượt nói một, hai hoặc ba số. Ai phải nói 21 là thua.' },
+    parts: [
+      ['Trước khi nâng ly', ['Ai lái xe thì đánh dấu lúc nhập tên, máy sẽ không kêu người đó uống bia rượu. Lỡ uống rồi, dù chỉ một ngụm, thì gọi xe về.']],
+      ['Sao không chơi ăn tiền', ['Đánh bài ăn tiền ở nhà là phạm luật, chơi nhỏ hay chơi ngày Tết cũng vậy. Ở đây chỉ tính ngụm hoặc điểm.']],
+      ['Luật lấy ở đâu', ['Trang của từng trò có ghi nguồn. Luật uống thì nhiều chỗ là tự đặt ra, vì chưa thấy ai viết luật uống cho lô tô hay cá ngựa.']],
+    ],
   },
   privacy: {
     tag: 'Quyền riêng tư: những gì nằm trên máy bạn', desc: 'The Playful Peacock không có tài khoản, quảng cáo hay công cụ theo dõi. Những gì trang nhớ đều nằm trên điện thoại của bạn, và trang này liệt kê hết.',

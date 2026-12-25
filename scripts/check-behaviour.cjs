@@ -107,7 +107,7 @@ srv.listen(0, async () => {
     }),
     guard('door: every way in', async () => {
       const html = fs.readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html')); const open = html.filter((f) => { const h = fs.readFileSync(path.join(dist, f), 'utf8'); return !/id="door"/.test(h) || !/<div id="inside" inert>/.test(h); }).sort();
-      check('door: closed on all 108 pages about games, open only for privacy and not found', html.length === 112 && open.join() === '404.html,privacy/index.html,vi/404.html,vi/privacy/index.html', html.length + ' ' + open.join());
+      check('door: closed on all 110 pages about games, open only for privacy and not found', html.length === 114 && open.join() === '404.html,privacy/index.html,vi/404.html,vi/privacy/index.html', html.length + ' ' + open.join());
       for (const u of ['/', '/games/?room=back-room', '/games/the-boss/', '/play/?game=the-boss&n=4', '/vi/play/?resume=1']) { const p = await street({}, u); const top = await p.evaluate(() => [[195, 20], [195, 420], [195, 800], [20, 300]].every(([x, y]) => document.elementFromPoint(x, y)?.closest('#door'))); check(`door: covers ${u}`, top && (await p.locator('#inside[inert]').count()) === 1); await p.context().close(); }
       const p = await street({ javaScriptEnabled: false }, '/play/?game=loaded-dice'); check('door: stays shut without JavaScript, and says why', (await p.locator('#door').isVisible()) && (await p.locator('#door .btn').isDisabled()) && (await p.locator('#door noscript').count()) === 1);
     }),

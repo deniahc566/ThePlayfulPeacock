@@ -30,6 +30,7 @@ export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
             <div class="name">
             <p class="crumb"><a href={url(lang, 'games')}>{s.games}</a></p>
             <Title size="hero">{g.name[lang]}</Title>
+            {g.called?.[lang] && <p class="called">{s.called(g.called[lang]!)}</p>}
             <p class="hook">{g.hook[lang]}</p>
             </div>
             <Facts g={g} lang={lang} />
@@ -45,6 +46,8 @@ export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
             <h2>{s.rulesH(g.name[lang])}</h2>
             <ul class="law">{g.rules.map((x, i) => <li key={i}>{x[lang]}</li>)}{g.kit !== 'phone' && <li>{phone ? s.sixReal : s.sixAnHour}</li>}</ul>
           </section>
+          {g.example && <section><h2>{s.exampleH}</h2><p>{g.example[lang]}</p></section>}
+          {g.odds && <section><h2>{s.oddsH}</h2><ul class="law">{g.odds.map((x, i) => <li key={i}>{x[lang]}</li>)}</ul></section>}
           {g.variants && <section><h2>{s.differs}</h2><ul class="law">{g.variants.map((x, i) => <li key={i}>{x[lang]}</li>)}</ul></section>}
           {g.changed && <section><h2>{s.changed}</h2><p>{g.changed[lang]}</p></section>}
           <section class="small">

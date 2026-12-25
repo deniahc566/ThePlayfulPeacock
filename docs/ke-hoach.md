@@ -85,7 +85,7 @@ Con số 6 ngụm, 20 phút và 3 ngụm là lựa chọn thiết kế, không l
 
 ## Cổng xác nhận tuổi
 
-- Nằm trên 108 trang có nội dung về trò chơi. Trang Quyền riêng tư và trang báo không tìm thấy thì để mở, để khách đọc được trang lưu gì trước khi nhập ngày sinh. Trang tải về đã đóng sẵn, chỉ ngày sinh đủ tuổi mới mở được. Tắt JavaScript thì cửa vẫn đóng.
+- Nằm trên 110 trang có nội dung về trò chơi. Trang Quyền riêng tư và trang báo không tìm thấy thì để mở, để khách đọc được trang lưu gì trước khi nhập ngày sinh. Trang tải về đã đóng sẵn, chỉ ngày sinh đủ tuổi mới mở được. Tắt JavaScript thì cửa vẫn đóng.
 - Hỏi ngày, tháng, năm sinh và quốc gia. Quốc gia đoán sẵn theo múi giờ của máy, khách sửa được.
 - Tuổi tối thiểu: 18, hoặc cao hơn nếu nước đó quy định cao hơn. Ví dụ Hàn Quốc và Canada 19, Nhật và Thái Lan 20, Mỹ 21, Ấn Độ 25. Nước nào có nhiều mức thì lấy mức cao nhất. Nguồn: bảng của Wikipedia, đọc ngày 24/12/2026. Cần xem lại trước khi ra mắt.
 - Nước cấm rượu hoàn toàn: tạm đặt 21. Luật sư nên cho ý kiến về các nước này.
@@ -100,6 +100,8 @@ Bốn việc trước khi tan cuộc, rồi chọn cho từng người về bằ
 ## Cho Google và trợ lý AI
 
 - Mỗi trang có địa chỉ chuẩn, liên kết hai ngôn ngữ, ảnh chia sẻ riêng và dữ liệu có cấu trúc. Có `sitemap.xml` và `robots.txt`.
+- Trang “Vietnamese drinking games” (`/vietnamese-drinking-games/`, có bản tiếng Việt) gom bầu cua, tài xỉu, lô tô, xì dách, cá ngựa cho người tìm bằng tiếng Anh. Chữ ở mục `vietnam` trong `src/i18n/pages.ts`.
+- Trò nào người ta hay tìm bằng tên khác thì ghi ở `called` trong dữ liệu, tên đó hiện dưới tên trò và trong tiêu đề trang. Bầu cua, tài xỉu, lô tô có thêm `example` và `odds`; đổi luật thì sửa cả hai, `tests/odds.test.ts` đếm lại xác suất.
 - Trợ lý AI đọc được `llms.txt`, bản Markdown của từng trang luật, `api/games.json`, `openapi.json` và `SKILL.md`.
 - Trình duyệt có trợ lý AI dùng được ba công cụ: tìm trò, đọc luật, mở trò. Viết theo bản nháp WebMCP tháng 12/2026. Bản nháp này còn đổi, phần đăng ký nằm gọn trong `src/agent/tools.ts`.
 - Mọi bot đều được đọc trang, kể cả bot thu thập dữ liệu để huấn luyện AI. Muốn chặn loại này thì sửa `src/pages/robots.txt.ts`.
