@@ -35,7 +35,6 @@ export function Privacy({ lang }: { lang: Lang }) {
         <section><h2>{t.onH}</h2><dl>{t.on.map(([what, more]) => <div key={what}><dt>{what}</dt><dd>{more}</dd></div>)}</dl></section>
         <section><h2>{t.neverH}</h2><ul>{t.never.map((x) => <li key={x}>{x}</li>)}</ul></section>
         <section><h2>{t.clearH}</h2><p>{t.clear}</p></section>
-        <section><h2>{t.countH}</h2>{t.count.map((x) => <p key={x}>{x}</p>)}</section>
         <section><h2>{t.hostH}</h2><p>{t.host}</p></section>
       </article>
     </Frame>

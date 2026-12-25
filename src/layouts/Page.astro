@@ -8,7 +8,6 @@ import bigFont from '../assets/fonts/big-shoulders-display-latin-wght-normal.wof
 import bigFontVi from '../assets/fonts/big-shoulders-display-vietnamese-wght-normal.woff2?url';
 import Doorman from '../door/Doorman';
 import { site } from '../i18n/site';
-import { COUNT_TOKEN } from '../site/count';
 import { shareImage } from '../site/meta';
 import { url } from '../site/nav';
 interface Props {
@@ -160,17 +159,5 @@ const picture = abs(shareImage(lang, share));
       offerTools();
       if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('/sw.js');
     </script>
-    {/* Added here and not by Cloudflare’s automatic setup, so what runs on the page can be read in this repo. Only the live site counts, not previews or tests. */}
-    {COUNT_TOKEN && Astro.site && (
-      <script is:inline define:vars={{ host: Astro.site.hostname, token: COUNT_TOKEN }}>
-        if ((location.hostname === host || location.hostname === `www.${host}`) && navigator.onLine) {
-          const s = document.createElement('script');
-          s.type = 'module';
-          s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-          s.dataset.cfBeacon = JSON.stringify({ token });
-          document.body.append(s);
-        }
-      </script>
-    )}
   </body>
 </html>

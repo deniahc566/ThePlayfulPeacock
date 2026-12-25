@@ -33,7 +33,7 @@ const en = {
     ['What is The Playful Peacock?', `The Playful Peacock is a free website with ${n} drinking games for adults. You can play ${phone} of them on one phone that goes round the table. The other ${n - phone} come with full rules, and you play them with cards, dice, cups or just your hands. If you’ve got real cards or dice, there are written rules for using those too.`],
     ['Can you play without drinking?', 'Yes, every game. Water counts as a sip, skipping is free, and anyone marked as driving or off alcohol is only ever given something alcohol-free.'],
     ['Do we have to install anything?', 'No. It opens in the browser and there is no account. After the first visit the games keep working without a signal.'],
-    ['What does the site keep about us?', 'Names and settings stay on your phone. The site has no accounts, ads or cookies. We count visits, without knowing who you are. Answers in the bold games are never saved.'],
+    ['What does the site keep about us?', 'Names and settings stay on your phone. The site has no accounts, ads or tracking. Answers in the bold games are never saved.'],
   ],
   faqTwo: 'Which drinking games work for two people?', faqTwoA: (n: number) => `${n} of them:`,
   // catalogue
@@ -85,7 +85,7 @@ const vi: typeof en = {
     ['The Playful Peacock là gì?', `The Playful Peacock là trang web miễn phí với ${n} trò chơi bàn nhậu cho người lớn. ${phone} trò chơi được trên một chiếc điện thoại, chuyền quanh bàn. ${n - phone} trò còn lại có sẵn luật để chơi bằng bài, xí ngầu, ly hoặc tay không.`],
     ['Không uống thì có chơi được không?', 'Được. Uống nước lọc hoặc bấm bỏ qua đều được. Người lái xe và người không uống thì chỉ có đồ không cồn.'],
     ['Có phải cài đặt gì không?', 'Không. Mở trang là chơi, không cần tài khoản. Mở một lần rồi thì mất mạng vẫn chơi được.'],
-    ['Trang có lưu gì không?', 'Tên và cài đặt chỉ nằm trên điện thoại của bạn. Trang không có quảng cáo hay cookie, chỉ đếm lượt vào mà không biết bạn là ai. Câu trả lời ở mấy trò táo bạo thì không lưu.'],
+    ['Trang có lưu gì không?', 'Tên và cài đặt chỉ nằm trên điện thoại của bạn. Trang không có quảng cáo hay công cụ theo dõi. Câu trả lời ở mấy trò táo bạo thì không lưu.'],
   ],
   faqTwo: 'Hai người thì chơi được trò nào?', faqTwoA: (n) => `Có ${n} trò:`,
   catTitle: 'Tất\u00a0cả 49\u00a0trò', catTag: 'Tất cả trò chơi bàn nhậu, lọc theo số người', catLead: (n, phone) => `Có ${n} trò chơi bàn nhậu. ${phone} trò mở máy lên là chơi, ${n - phone} trò còn lại có sẵn luật, chơi bằng bài, xí ngầu, ly hoặc tay không.`, catDesc: 'Kiếm trò chơi bàn nhậu hợp với bàn mình: mấy người, có sẵn đồ gì, chơi bao lâu, nhẹ hay bạo. Không uống rượu bia cũng chơi được hết.',

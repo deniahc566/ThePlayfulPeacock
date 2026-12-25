@@ -29,8 +29,8 @@ const en = {
     agentsH: 'For AI assistants', agentsP: 'Every rule page has a plain Markdown copy, and the whole catalogue is one JSON file. Start here:',
   },
   privacy: {
-    tag: 'Privacy: what stays on your phone', desc: 'The Playful Peacock has no accounts, ads or cookies. What it remembers stays on your phone, and this page lists all of it, along with what we count.',
-    h1: 'What this site keeps', lead: 'No accounts, no ads, no cookies. What the site remembers stays on your phone and is never sent to us. We do count visits, without knowing who you are.',
+    tag: 'Privacy: what stays on your phone', desc: 'The Playful Peacock has no accounts, ads or tracking. What it remembers stays on your phone, and this page lists all of it.',
+    h1: 'What this site keeps', lead: 'No accounts, no ads, no tracking. What the site remembers stays on your phone and is never sent to us.',
     onH: 'On your phone', on: [
       ['Names at the table', 'and whether each person is drinking, off alcohol or driving, so you don’t type them again.'],
       ['When you last sat down', 'so that next time the phone can check again who’s driving.'],
@@ -42,10 +42,9 @@ const en = {
       ['Whether you were let in', 'so you don’t have to give your age every time. If you weren’t let in, that’s only kept until you close the tab.'],
       ['How many times a page had to reload', 'because part of it was missing, so it doesn’t keep trying forever. That’s gone when you close the tab.'],
     ],
-    neverH: 'Never kept', never: ['Your date of birth, your age, or the country you pick at the door. The phone checks them and forgets them. The home page also guesses the country from your phone’s clock to pick which games to show first, then forgets it.', 'Answers, dares, votes, or who said “not tonight”.'],
+    neverH: 'Never kept', never: ['Your date of birth, age or country. The phone checks them and forgets them. The home page also guesses the country from your phone’s clock to pick which games to show first, then forgets it.', 'Answers, dares, votes, or who said “not tonight”.'],
     clearH: 'Wiping it', clear: 'Clear this site’s data in your browser settings and all of it is gone.',
-    countH: 'What we count', count: ['How many visits each page gets, so we know what’s worth working on. Cloudflare Web Analytics does the counting. It gets the page you opened, the page you came from, how fast it loaded, your country, and what kind of phone and browser you have. If you open a game’s rules, that counts as a visit to that page.', 'It doesn’t use cookies, and Cloudflare says it doesn’t store your IP address. Names, sips and answers are never sent.'],
-    hostH: 'Who hosts the site', host: 'The site is hosted by Cloudflare. Like any host, it handles your IP address and browser details to send you the pages and keep the service running.',
+    hostH: 'Who hosts the site', host: 'The site is hosted by Cloudflare. Like any host, it handles your IP address and browser details to send you the pages and keep the service running. We don’t add any analytics of our own.',
   },
   missing: { tag: 'Page not found', h1: 'There’s no page here', lead: 'The address may be mistyped, or the page has moved.', games: 'See all the games', home: 'Go to the home page' },
 };
@@ -77,8 +76,8 @@ const vi: typeof en = {
     agentsH: 'Dành cho trợ lý AI', agentsP: 'Trang luật nào cũng có một bản Markdown, và toàn bộ danh mục nằm trong một file JSON. Bắt đầu ở đây:',
   },
   privacy: {
-    tag: 'Quyền riêng tư: những gì nằm trên máy bạn', desc: 'The Playful Peacock không có tài khoản, quảng cáo hay cookie. Những gì trang nhớ đều nằm trên điện thoại của bạn. Ở đây liệt kê hết, kể cả những gì chúng tôi đếm.',
-    h1: 'Trang này lưu những gì', lead: 'Không tài khoản, không quảng cáo, không cookie. Những gì trang nhớ đều nằm trên điện thoại của bạn và không gửi về cho chúng tôi. Chúng tôi chỉ đếm lượt vào, không biết bạn là ai.',
+    tag: 'Quyền riêng tư: những gì nằm trên máy bạn', desc: 'The Playful Peacock không có tài khoản, quảng cáo hay công cụ theo dõi. Những gì trang nhớ đều nằm trên điện thoại của bạn, và trang này liệt kê hết.',
+    h1: 'Trang này lưu những gì', lead: 'Không tài khoản, không quảng cáo, không theo dõi. Những gì trang nhớ đều nằm trên điện thoại của bạn và không gửi về cho chúng tôi.',
     onH: 'Trên điện thoại của bạn', on: [
       ['Tên những người trong bàn', 'và ai uống, ai không, ai lái xe, để lần sau khỏi nhập lại.'],
       ['Lần gần nhất bạn vào bàn', 'để tối khác máy hỏi lại ai lái xe.'],
@@ -90,10 +89,9 @@ const vi: typeof en = {
       ['Bạn đã được vào hay chưa', 'để lần sau khỏi hỏi lại ngày sinh. Nếu không được vào thì máy chỉ nhớ tới khi bạn đóng tab.'],
       ['Số lần trang phải tự tải lại', 'khi có phần tải chưa xong, để trang khỏi tải lại hoài. Đóng tab là mất.'],
     ],
-    neverH: 'Không bao giờ lưu', never: ['Ngày sinh, tuổi và quốc gia bạn chọn ở cửa. Máy kiểm tra rồi quên ngay. Trang chủ cũng đoán bạn ở nước nào theo giờ của máy để chọn trò bày trước, rồi quên luôn.', 'Câu trả lời, thử thách, phiếu bầu, hay ai đã bấm “Tôi không vào”.'],
+    neverH: 'Không bao giờ lưu', never: ['Ngày sinh, tuổi và quốc gia của bạn. Máy kiểm tra rồi quên ngay. Trang chủ cũng đoán bạn ở nước nào theo giờ của máy để chọn trò bày trước, rồi quên luôn.', 'Câu trả lời, thử thách, phiếu bầu, hay ai đã bấm “Tôi không vào”.'],
     clearH: 'Muốn xóa hết', clear: 'Vào cài đặt trình duyệt, xóa dữ liệu của trang này là sạch.',
-    countH: 'Chúng tôi đếm gì', count: ['Mỗi trang có bao nhiêu lượt vào, để biết nên làm thêm chỗ nào. Việc đếm do Cloudflare Web Analytics lo. Công cụ này nhận được: bạn mở trang nào, từ trang nào tới, trang tải nhanh hay chậm, bạn ở nước nào, dùng loại điện thoại và trình duyệt gì. Mở trang luật của một trò cũng tính là một lượt vào trang đó.', 'Công cụ này không dùng cookie, và Cloudflare cho biết họ không lưu địa chỉ IP của bạn. Tên, số ngụm và câu trả lời thì không bao giờ gửi đi.'],
-    hostH: 'Trang đặt ở đâu', host: 'Trang đặt trên Cloudflare. Chỗ cho thuê máy chủ nào cũng vậy, họ phải biết địa chỉ IP và thông tin trình duyệt của bạn thì mới gửi trang tới và giữ cho trang chạy được.',
+    hostH: 'Trang đặt ở đâu', host: 'Trang đặt trên Cloudflare. Chỗ cho thuê máy chủ nào cũng vậy, họ phải biết địa chỉ IP và thông tin trình duyệt của bạn thì mới gửi trang tới và giữ cho trang chạy được. Chúng tôi không gắn thêm công cụ thống kê nào.',
   },
   missing: { tag: 'Không tìm thấy trang', h1: 'Ở đây không có trang nào', lead: 'Có thể địa chỉ gõ nhầm, hoặc trang đã chuyển chỗ.', games: 'Xem tất cả trò chơi', home: 'Về trang chủ' },
 };
