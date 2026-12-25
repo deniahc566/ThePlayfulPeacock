@@ -28,18 +28,18 @@
       "vi": "Nói to tên người bạn chọn rồi chạm tên đó."
     },
     {
-      "en": "If it’s your name, you can flip a coin to find out why.",
-      "vi": "Người bị gọi tên tung xu để biết câu hỏi."
+      "en": "If it’s your name, you can flip a coin. Heads, the whole table hears the question.",
+      "vi": "Bị gọi tên thì được tung xu. Ngửa thì cả bàn cùng biết câu hỏi."
     }
   ],
   "rules": [
     {
-      "en": "Heads: the question is shown to everybody. Tails: it stays secret for good.",
-      "vi": "Ngửa thì cả bàn được xem câu hỏi. Sấp thì không ai được biết."
+      "en": "Tails, and it stays secret for good.",
+      "vi": "Sấp thì câu đó giữ kín luôn, không ai được biết."
     },
     {
-      "en": "If you’d rather not know, that’s fine. You don’t have to drink for it.",
-      "vi": "Không muốn biết thì khỏi tung."
+      "en": "If you’d rather not know, that’s fine. Nobody has to drink in this one.",
+      "vi": "Không muốn biết thì khỏi tung. Trò này không ai phải uống."
     },
     {
       "en": "You can swap a question you’d rather not answer.",

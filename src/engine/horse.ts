@@ -30,7 +30,8 @@ export type HorseMove =
   | { type: 'back'; suit: Suit }
   | { type: 'pass-pick' }
   | { type: 'run'; on: boolean }
-  | { type: 'step' }
+  /** auto: the clock turned the card, not a finger. */
+  | { type: 'step'; auto?: boolean }
   | { type: 'payer'; player: string }
   | { type: 'settle' }
   | { type: 'skip' };

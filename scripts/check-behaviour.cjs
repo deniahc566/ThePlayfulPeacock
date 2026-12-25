@@ -41,7 +41,8 @@ srv.listen(0, async () => {
   const at = async (p, path) => { try { await p.waitForURL('**' + path); return true; } catch { return false; } };
   // Whatever was thrown has to come down before the next move counts.
   const landed = async (p) => { if (await p.locator('.stage[data-air]').count()) { await p.locator('.stage[data-air]').waitFor({ state: 'detached' }).catch(() => {}); await p.waitForTimeout(70); } await p.locator('.opening').waitFor({ state: 'detached' }); };
-  const main = async (p) => { await p.waitForTimeout(335); await landed(p); await p.locator('.actions .btn.main').click(); };
+  // The House Dealer’s 5 waits for a rule to be picked first.
+  const main = async (p) => { await p.waitForTimeout(335); await landed(p); const go = p.locator('.actions .btn.main'); const rule = p.locator('.pick button').first(); if ((await rule.count()) && (await go.isDisabled())) await rule.click(); await go.click(); };
   // Private sheets ignore taps for half a second, so that a double tap can't show or answer the next one.
   const slow = async (p) => { await p.waitForTimeout(540); await landed(p); await p.locator('.actions .btn.main').click(); };
   // A new sheet settles over its first moments. Measure it once it lies still.
@@ -61,7 +62,8 @@ srv.listen(0, async () => {
   // Checks that listen, or watch something while it moves, wait until the crowd is gone, then go one at a time. A busy machine drops the very frames they look at.
   const calm = []; const alone = (n, f) => guard(n, async () => { calm.push([n, f]); });
 
-  const now = new Date(); const born = (years, days = 0) => { const d = new Date(now.getFullYear() - years, now.getMonth(), now.getDate() + days); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(String); };
+  // Today in Vietnam, where these visitors are: from 17:00 UTC it is already tomorrow there.
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' })); const born = (years, days = 0) => { const d = new Date(now.getFullYear() - years, now.getMonth(), now.getDate() + days); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(String); };
   const street = async (o = {}, url = '/') => { const c = await fresh({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Ho_Chi_Minh', ...o }); const p = await c.newPage(); p.setDefaultTimeout(WAIT); p.on('pageerror', broke); await p.goto(base + url); if (o.javaScriptEnabled !== false) await p.locator('#door .btn:enabled, #door[data-state=refused]').first().waitFor(); return p; };
   const say = async (p, [d, m, y], country) => { await p.locator('[name=d]').fill(d); await p.locator('[name=m]').selectOption(m); await p.locator('[name=y]').fill(y); if (country) await p.locator('[name=country]').selectOption(country); await p.locator('#door .btn').click(); };
   const inside = (p) => p.locator('#door').waitFor({ state: 'detached' }).then(async () => (await p.locator('#inside[inert]').count()) === 0, () => false);
@@ -73,7 +75,7 @@ srv.listen(0, async () => {
       const heard = (band = false) => p.evaluate((band) => window.heard.filter((x) => x[3] === band), band); const till = (n, band = false) => p.waitForFunction(([n, band]) => window.heard.filter((x) => x[3] === band).length >= n, [n, band]).then(() => true, () => false);
       await games(p, 'wheel'); await agree(p); const ear = p.locator('.top .ear');
       check('sound: off until asked for, and silent until then', (await ear.getAttribute('aria-pressed')) === 'false' && (await p.evaluate(() => window.heard.length)) === 0 && (await p.evaluate(() => performance.getEntriesByType('resource').filter((x) => /mp3/.test(x.name)).length)) === 0);
-      await ear.click(); const first = [await till(1), await ear.getAttribute('aria-pressed'), (await heard())[0]?.[2]]; check('sound: says so when it comes on', first.join() === 'true,true,running', first.join()); check('sound: the band has its own switch', (await heard(true)).length === 0 && (await p.evaluate(() => JSON.parse(localStorage.getItem('settings.v1')))).music === false);
+      await ear.click(); const first = [await till(1), await ear.getAttribute('aria-pressed'), (await heard())[0]?.[2]]; check('sound: says so when it comes on', first.join() === 'true,true,running', first.join()); check('sound: the speaker brings the band along', (await till(1, true)) && (await p.evaluate(() => JSON.parse(localStorage.getItem('settings.v1')))).music === true);
       const n = (await heard()).length; await main(p); check('sound: the wheel clicks until it stops', (await till(n + 20)) && (await heard()).slice(n).at(-1)[1] > 3 && (await heard()).slice(n).at(-1)[1] < 3.6, JSON.stringify((await heard()).slice(-2)));
       await p.reload(); await p.locator('.stage').waitFor(); await p.waitForTimeout(500); await main(p); check('sound: still on after a reload, from the first tap', await till(1)); await p.locator('.top .ear').click(); const quiet = (await heard()).length; await p.waitForTimeout(300); await p.waitForFunction(() => document.querySelector('.actions .btn:enabled'), null, { timeout: 6000 }); await p.locator('.actions .btn').first().click(); await p.waitForTimeout(300); check('sound: off means off', (await heard()).length === quiet, `${quiet} ${(await heard()).length}`); await p.context().close();
     }),
@@ -82,6 +84,7 @@ srv.listen(0, async () => {
       await games(p, 'ct'); await p.locator('.opening').waitFor({ state: 'detached' }); await p.locator('.top .chip').last().click(); const sw = (name) => p.locator('.sheet .settings label', { hasText: name }).locator('input');
       check('music: three switches at most, all off', (await p.locator('.sheet .settings input:checked').count()) === 0 && (await sw('Background music').count()) === 1 && (await sw('Sound effects').count()) === 1);
       await sw('Background music').check(); const plays = (n) => p.waitForFunction((n) => window.tunes.length >= n, n).then(() => true, () => false); check('music: a tune plays, and the effects stay off', (await plays(1)) && !(await sw('Sound effects').isChecked())); check('music: when it ends the other one follows', (await plays(2)) && (await p.evaluate(() => window.tunes[0] !== window.tunes[1])));
+      await p.keyboard.press('Escape'); const ear = p.locator('.top .ear'); const set = (want) => p.waitForFunction((want) => { const s = JSON.parse(localStorage.getItem('settings.v1')); return [s.sound, s.music].join() === want; }, want, { timeout: 2000 }).then(() => true, () => false); await ear.click(); const hushed = await set('false,false'); await ear.click(); check('music: the speaker brings back only what was picked', hushed && (await set('false,true'))); await p.locator('.top .chip').last().click();
       await sw('Background music').uncheck(); const n = await p.evaluate(() => window.tunes.length); await p.waitForTimeout(3000); check('music: and stops when told to', (await p.evaluate(() => window.tunes.length)) === n); const got = await p.evaluate(() => performance.getEntriesByType('resource').filter((x) => /mp3/.test(x.name)).map((x) => /_astro\/([\w-]+)/.exec(x.name)[1])); check('music: only tunes for this kind of game are fetched', got.length > 0 && got.every((x) => /^quick-/.test(x)), got.join()); await p.context().close();
     }),
     alone('motion', async () => {
@@ -149,6 +152,7 @@ srv.listen(0, async () => {
       await main(p); const drawn = await text(p, '.title'); await p.locator('.top .chip').nth(1).click();
       check('undo: back to the face-down card', (await count(p.locator('.deck'), 1)));
       await main(p); check('undo: the same card comes back', (await text(p, '.title')) === drawn, drawn);
+      if (await p.locator('.pick button').count()) await p.locator('.pick button').first().click();
       const m = await p.locator('.actions .btn.main').boundingBox(); await p.waitForTimeout(400);
       await p.mouse.dblclick(m.x + 20, m.y + 20); await p.waitForTimeout(50); check('double tap moves one step only', (await count(p.locator('.deck'), 1)));
       const e = await x.boundingBox(); await p.mouse.move(e.x + 20, e.y + 20); await p.mouse.down(); await p.waitForTimeout(950); await p.mouse.up();
@@ -202,7 +206,7 @@ srv.listen(0, async () => {
     }),
     guard('full deck', async () => {
       const p = await open({}, '/vi/play/'); await games(p, 'hd'); let n = 0;
-      while (n++ < 130 && !/Hết ván/.test(await text(p, '.bill'))) await main(p);
+      while (n++ < 130 && !/^Hết ván/.test(await text(p, '.bill .title'))) { if (await p.locator('.pick button').count()) check('dealer: a new rule has to be picked before going on', await p.locator('.actions .btn.main').isDisabled()); await main(p); }
       check('dealer: fourth King ends the deck', n < 130, n); await main(p); check('dealer: new deck starts', (await count(p.locator('.deck'), 1)));
     }),
     guard('informant', async () => {
@@ -261,7 +265,7 @@ srv.listen(0, async () => {
       const p = await open(); await p.clock.install(); await games(p, 'horse'); await p.clock.pauseAt(await p.evaluate(() => Date.now() + 1000)); const tap = async (l) => { await p.clock.runFor(400); await l.click(); };
       for (let i = 0; i < 4; i++) await tap(p.locator('.board button').nth(i)); check('horse race: every horse has its backer', await count(p.locator('.board small i'), 4)); await tap(p.locator('.actions .btn.main'));
       await p.clock.runFor(3100); const place = () => p.locator('.lanes').getAttribute('aria-label'); const three = await place(); check('horse race: a card turns by itself every second', three.match(/\d(?=\/)/g).reduce((a, b) => a + Number(b), 0) === 3, three);
-      check('horse race: undo cannot take a card back', await p.locator('.top .chip').nth(1).isDisabled()); await tap(p.getByRole('button', { name: 'Pause' })); await p.clock.runFor(5000); check('horse race: stops when told to', (await place()) === three);
+      check('horse race: undo cannot take a card back', await p.locator('.top .chip').nth(1).isDisabled()); await p.clock.runFor(920); await p.getByRole('button', { name: 'Pause' }).click(); const four = await place(); await p.clock.runFor(5000); check('horse race: stops when told to, even right after a card', (await place()) === four && four !== three, four);
       await tap(p.getByRole('button', { name: 'Go on' })); await p.clock.runFor(1100); await p.locator('.top .chip').last().click(); const held = await place(); await p.clock.runFor(5000); check('horse race: and while the menu is open', (await place()) === held); await p.locator('.sheet header .chip').click();
       await p.clock.runFor(45000); check('horse race: somebody wins', /win$/.test(await text(p, '.title')) && /8\/8/.test(await place()), await text(p, '.title')); await tap(p.locator('.actions .btn.main')); const giver = await text(p, '.who b'); check('horse race: the backer gives to anyone but themselves', (await count(p.locator('.chips button'), 3)) && !(await text(p, '.chips')).includes(giver));
     }),
@@ -269,10 +273,10 @@ srv.listen(0, async () => {
       const p = await open({ reducedMotion: 'reduce' }); await games(p, 'three'); let n = 0, wrong = 0, rolls = 0;
       while (n++ < 400 && !/That’s the game/.test(await text(p, '.play'))) {
         const bill = await text(p, '.play'); const dice = await p.locator('.die').evaluateAll((d) => d.map((x) => Number(x.getAttribute('aria-label'))).filter(Boolean));
-        if (/rolls/.test(bill) && dice.length === 2 && /Three Man: /.test(bill)) { rolls++; const [a, b] = dice; const owed = a === 3 || b === 3 || a + b === 3 || a + b === 7 || a + b === 11; if ((await p.locator('.pays li').count() > 0) !== owed) wrong++; }
+        if (/rolls/.test(bill) && dice.length === 2 && /has the hat/.test(bill)) { rolls++; const [a, b] = dice; const owed = a === 3 || b === 3 || a + b === 3 || a + b === 7 || a + b === 11; if ((await p.locator('.pays li').count() > 0) !== owed) wrong++; }
         if (await p.locator('.chips button').count()) { await p.waitForTimeout(335); await p.locator('.chips button').first().click(); } else await main(p);
       }
-      check('three man: pays on 3, 7 and 11 and on nothing else', rolls > 3 && wrong === 0, `${rolls} ${wrong}`); check('three man: over once the hat has moved three times', n < 400, n);
+      check('three man: pays on 3, 7 and 11 and on nothing else', rolls > 3 && wrong === 0, `${rolls} ${wrong}`); check('three man: over once three people have worn the hat', n < 400, n);
     }),
     guard('kings cup', async () => {
       const p = await open({ viewport: { width: 360, height: 740 } }, '/vi/play/'); await games(p, 'kings'); let n = 0, kings = 0, mute = 0;
@@ -329,8 +333,8 @@ srv.listen(0, async () => {
       while (n++ < 220 && !(await btn('Play again').count())) {
         const title = await text(p, '.title');
         if (/Water round/.test(title)) await main(p);
-        else if (/\?$/.test(title) && !/match for/.test(title)) { q = title; before = await seenAt(); asked++; await p.waitForTimeout(335); await (/suit/.test(q) ? p.locator('.board button').first() : btn(/Red/.test(q) ? 'Red' : /Higher/.test(q) ? 'Higher' : 'Between')).click(); await p.locator('.turned').waitFor(); if (/Higher|between/.test(q)) { const v = high(await p.locator('.turned .face-up text').textContent()); const [a, b] = before.map(high); const right = /Higher/.test(q) ? v > a : v > Math.min(a, b) && v < Math.max(a, b); if (right !== (await text(p, '.title') === 'Right')) wrong++; } }
-        else { if (/lays down/.test(title)) laid++; await main(p); }
+        else if (/\?$/.test(title) ) { q = title; before = await seenAt(); asked++; await p.waitForTimeout(335); await (/suit/.test(q) ? p.locator('.board button').first() : btn(/Red/.test(q) ? 'Red' : /Higher/.test(q) ? 'Higher' : 'Between')).click(); await p.locator('.turned').waitFor(); if (/Higher|between/.test(q)) { const v = high(await p.locator('.turned .face-up text').textContent()); const [a, b] = before.map(high); const right = /Higher/.test(q) ? v > a : v > Math.min(a, b) && v < Math.max(a, b); if (right !== (await text(p, '.title') === 'Right')) wrong++; } }
+        else { if (/ too$/.test(title)) laid++; await main(p); }
       }
       check('ride the bus: the phone marks higher and in between correctly', wrong === 0 && asked >= 17, `${wrong} of ${asked}`); check('ride the bus: goes through the pyramid to the last stop', n < 220, `${n} ${laid}`);
     }),
@@ -338,7 +342,7 @@ srv.listen(0, async () => {
       const c = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await c.newPage(); p.setDefaultTimeout(WAIT); p.on('pageerror', broke); await p.goto(base + '/play/?game=werewolf&n=9'); check('werewolf: nine chairs', await count(p.locator('.tickets li'), 9)); for (let i = 0; i < 9; i++) await p.locator('.tickets input[type=text]').nth(i).fill('ABCDEFGHI'[i] + 'nna');
       await p.locator('.dock .btn').click(); await p.locator('.stage').waitFor(); check('werewolf: nobody is dealt in before there is a narrator', await p.locator('.actions .btn.main').isDisabled()); await p.waitForTimeout(540); await p.locator('.chips button').first().click(); check('werewolf: says what is in the pack', /1 wolf, seer, 6 villagers/.test(await text(p, '.play'))); await main(p);
       const role = {}; for (let i = 0; i < 8; i++) { await slow(p); role[await text(p, '.who b')] = await text(p, '.title'); await slow(p); } const wolf = Object.keys(role).find((x) => role[x] === 'Wolf'); const folk = Object.keys(role).filter((x) => role[x] === 'Villager'); check('werewolf: one wolf, one seer, six villagers, and none for the narrator', folk.length === 6 && !!wolf && !role.Anna && Object.values(role).includes('Seer'));
-      check('werewolf: the night stays covered until every eye is shut', !(await text(p, '.play')).includes(wolf) && /eyes shut/i.test(await text(p, '.play'))); await slow(p); check('werewolf: the narrator sees who to wake', (await text(p, '.play .line')) === wolf); await p.waitForTimeout(540); await p.getByRole('button', { name: folk[0] }).click(); await slow(p); await p.waitForTimeout(540); await p.getByRole('button', { name: wolf }).click(); check('werewolf: the seer’s answer shows on the name', /a wolf/.test(await p.locator('.chips [aria-pressed=true]').textContent())); await slow(p);
+      check('werewolf: the night stays covered until every eye is shut', !(await text(p, '.play')).includes(wolf) && /eyes shut/i.test(await text(p, '.play'))); await slow(p); { const night = await text(p, '.play'); check('werewolf: the narrator reads one line aloud and is told who it is, apart from it', /Read aloud:/.test(night) && !(await text(p, '.play .title')).includes(wolf) && night.includes(`Only you should know: ${wolf}.`), night); } await p.waitForTimeout(540); await p.getByRole('button', { name: folk[0] }).click(); await slow(p); await p.waitForTimeout(540); await p.getByRole('button', { name: wolf }).click(); check('werewolf: the seer’s answer shows on the name', /a wolf/.test(await p.locator('.chips [aria-pressed=true]').textContent())); await slow(p);
       check('werewolf: morning names who is out, and nothing leads back into the night', (await text(p, '.title')).includes(folk[0]) && (await p.locator('.top .chip').nth(1).isDisabled())); await slow(p); await p.waitForTimeout(540); await p.getByRole('button', { name: wolf }).click(); await slow(p); await slow(p); check('werewolf: the last wolf gone, the village wins', (await text(p, '.title')) === 'The village wins'); await c.close();
     }),
     guard('number bomb', async () => {
@@ -423,7 +427,7 @@ srv.listen(0, async () => {
       await p.locator('.empty button').first().click(); check('catalogue: which leads somewhere', (await rows.count()) > 0);
     }),
     guard('seats', async () => {
-      const p = await open({}, '/play/?game=the-boss&n=3', 3); check('seats: too few people cannot start', await p.locator('.dock .btn').isDisabled()); await p.locator('.add').click(); await p.locator('.dock .btn').click(); await p.locator('.stage').waitFor(); check('seats: a fourth chair opens the game', true);
+      const p = await open({}, '/play/?game=the-boss&n=3', 3); check('seats: too few people cannot start, and the button finds one more', /1 to go/.test(await text(p, '.dock .btn'))); await p.locator('.dock .btn').dblclick(); await p.waitForTimeout(800); check('seats: a quick second tap does not start the game', !(await p.locator('.stage').count()) && (await p.locator('.tickets li').count()) === 4); await p.locator('.dock .btn').click(); await p.locator('.stage').waitFor(); check('seats: a fourth chair opens the game', true);
       await p.goto(base + '/play/?game=bau-cua'); await p.locator('.stage').waitFor(); check('seats: hold for the next game', true);
       await p.evaluate(() => localStorage.setItem('seated.v1', String(Date.now() - 9 * 3600e3))); await p.reload(); await p.locator('.tickets').waitFor(); check('seats: a new night asks again who is driving', (await count(p.locator('.tickets li'), 4)));
     }),
@@ -434,8 +438,8 @@ srv.listen(0, async () => {
     }),
     guard('ballot', async () => {
       const p = await open(); await games(p, 'ballot'); await agree(p);
-      for (let i = 0; i < 4; i++) { await slow(p); check(`ballot: voter ${i + 1} sees nothing of the last vote`, (await p.locator('.votes [aria-pressed=true]').textContent()) === 'Leave blank'); await p.waitForTimeout(540); await p.locator('.votes button').first().click(); await main(p); }
-      const total = await text(p, '.huge'); check('ballot: four yes votes show as 4 of 6, so nobody is certain', /^4 yes/.test(total) && /6 votes/.test(await text(p, '.bill')), total);
+      for (let i = 0; i < 4; i++) { await slow(p); check(`ballot: voter ${i + 1} sees nothing of the last vote`, !(await p.locator('.votes [aria-pressed=true]').count()) && (await p.locator('.actions .btn.main').isDisabled())); await p.waitForTimeout(540); await p.locator('.votes button').first().click(); await main(p); }
+      const total = await text(p, '.huge'); check('ballot: four yes votes show as 4 of 6, so nobody is certain', /^4 yes/.test(total) && /6 votes/.test(await text(p, '.bill')) && (await p.locator('.envelopes .lit').count()) === 4, total);
       const kept = await p.evaluate(() => JSON.stringify(localStorage)); check('ballot: nothing kept on the phone', !/secret-ballot|"bq\d\d"|"yes"|"bets"/.test(kept), kept);
     }),
     guard('bottle+dice+paranoia', async () => {
@@ -451,7 +455,7 @@ srv.listen(0, async () => {
       const p = await open(); await games(p, 'read'); await agree(p); const cover = await text(p, '.bill'); await slow(p); const q = await text(p, '.prompt'); check('read me: the question is covered until its reader taps', !cover.includes(q));
       const picks = await p.locator('.orders button').allTextContents(); await p.waitForTimeout(540); await p.locator('.orders button').nth(1).click(); await p.locator('.sides').waitFor(); check('read me: the table sees both answers and not which one', (await text(p, '.sides')).includes(picks[0]) && (await text(p, '.sides')).includes(picks[1]) && !(await p.locator('.calls [aria-pressed=true]').count()));
       const calls = p.locator('.calls li'); check('read me: everybody guesses but the one being read', (await calls.count()) === 3 && !/Anna/.test(await text(p, '.calls'))); await p.waitForTimeout(540); for (const [i, k] of [[0, 1], [1, 0], [2, 1]]) await calls.nth(i).locator('.call').nth(k).click(); await main(p);
-      check('read me: only whoever misread them pays, and the answer can’t be guessed again', (await p.locator('.pays li').count()) === 1 && /Cnna/.test(await text(p, '.pays')) && (await text(p, '.t-title')) === picks[1] && (await p.locator('.top .chip').nth(1).isDisabled()));
+      check('read me: only whoever misread them pays, and the answer can’t be guessed again', (await p.locator('.pays li').count()) === 1 && /Cnna/.test(await text(p, '.pays')) && (await text(p, '.slip span')) === picks[1] && (await p.locator('.top .chip').nth(1).isDisabled()));
       const kept = await p.evaluate(() => JSON.stringify(localStorage)); check('read me: no answer stays on the phone', !/"rm\d\d"|"answer"/.test(kept), kept);
     }),
     guard('straight face', async () => {
@@ -468,10 +472,13 @@ srv.listen(0, async () => {
     }),
     guard('on a scale', async () => {
       const p = await open(); await games(p, 'scale'); await agree(p); await slow(p); const n = Number(await text(p, '.side-big')); check('on a scale: a number from 1 to 10', n >= 1 && n <= 10, n); await slow(p);
-      check('on a scale: the number is off the screen while they guess', (await p.locator('.side-big').count()) === 0); const go = p.locator('.dial button').nth(n > 5 ? 1 : 0); await p.waitForTimeout(540); for (let i = 0; i < Math.abs(n - 5); i++) await go.click(); await main(p); check('on a scale: right on the number, nobody pays', (await text(p, '.side-big')) === String(n) && (await p.locator('.pays li').count()) === 0 && (await p.locator('.top .chip').nth(1).isDisabled()));
+      check('on a scale: the number is off the screen while they guess', (await p.locator('.side-big').count()) === 0); const go = p.locator('.dial button').nth(n > 5 ? 1 : 0); await p.waitForTimeout(540); for (let i = 0; i < Math.abs(n - 5); i++) await go.click();
+      // Read on the spot: on a busy machine the bars have landed by the time a second question gets through.
+      await p.evaluate(() => { window.__air = new Promise((done) => new MutationObserver((_, o) => { const st = document.querySelector('.stage[data-air=bars]'); if (st) { o.disconnect(); done(getComputedStyle(st.querySelector('.gauge h1')).opacity + document.querySelector('[role=status]').textContent.trim()); } }).observe(document.body, { subtree: true, childList: true, attributes: true })); });
+      await p.locator('.actions .btn.main').click(); const air = await p.evaluate(() => window.__air); check('on a scale: the bars say it before the number does', air === '0', air); await landed(p); check('on a scale: right on the number, nobody pays', (await text(p, '.side-big')) === String(n) && (await p.locator('.pays li').count()) === 0 && (await p.locator('.top .chip').nth(1).isDisabled()));
     }),
     guard('letters and fingers', async () => {
-      const p = await open(); await games(p, 'two'); await main(p); check('two letters: two of them, in capitals', /^[A-Z]+ [A-Z]+$/.test(await text(p, '.side-big')), await text(p, '.side-big')); await p.waitForTimeout(540); await p.locator('.chips button').nth(0).click(); await p.locator('.chips button').nth(2).click(); check('two letters: one person was last', await count(p.locator('.chips [aria-pressed=true]'), 1));
+      const p = await open(); await games(p, 'two'); await main(p); check('two letters: two of them, in capitals', /^[A-Z]+ [A-Z]+$/.test((await p.locator('.pair b').allTextContents()).join(' ')), await text(p, '.side-big')); await p.waitForTimeout(540); await p.locator('.chips button').nth(0).click(); await p.locator('.chips button').nth(2).click(); check('two letters: one person was last', await count(p.locator('.chips [aria-pressed=true]'), 1));
       await p.goto(base + '/play/?game=finger-of-fate'); await p.locator('.stage').waitFor(); await main(p); const n = Number(await text(p, '.side-big')); check('finger of fate: a number from 5 to 15, and who to start from', n >= 5 && n <= 15 && (await text(p, '.bill')).includes('Anna'), n);
     }),
     guard('double tap', async () => {

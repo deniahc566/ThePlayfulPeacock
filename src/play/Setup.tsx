@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { GameInfo } from '../data';
 import type { Player } from '../engine/types';
 import { words } from '../door/words';
@@ -22,6 +23,14 @@ export function CoatCheck(props: { players: Player[]; setPlayers: (p: Player[]) 
   const short = game && here < game.minPlayers;
   const full = Math.min(MAX, game?.maxPlayers ?? MAX);
   const over = here > full;
+  const list = useRef<HTMLUListElement>(null);
+  const [added, setAdded] = useState(0);
+  // The button may be far from the row it makes.
+  useEffect(() => { added && list.current?.lastElementChild?.scrollIntoView({ block: 'center' }); }, [added]);
+  const lastAdd = useRef(0);
+  const add = () => { lastAdd.current = Date.now(); setPlayers([...players, blank()]); setAdded(added + 1); };
+  // The same button adds the last person needed and then starts the game, so a quick extra tap must not start it.
+  const start = () => Date.now() - lastAdd.current > 700 && props.onDone();
   const edit = (id: string, patch: Partial<Player>) => setPlayers(players.map((p) => (p.id === id ? { ...p, ...patch } : p)));
   return (
     <main class="page paper" data-paper="sage">
@@ -33,12 +42,12 @@ export function CoatCheck(props: { players: Player[]; setPlayers: (p: Player[]) 
         {game && <p class="next-up"><Poster g={game} lang={lang} bare /><span>{s.next}<b>{game.name[lang]}</b></span></p>}
         {short && <p class="short" role="status">{s.need(game.minPlayers, game.name[lang])}</p>}
         {game && over && <p class="short" role="status">{s.tooMany(full, game.name[lang])}</p>}
-        <div class="coat-head"><Title size="hero">{t.coat}</Title><p class="lead">{t.coatLead} {words[lang].everyone}</p></div>
+        <div class="coat-head"><Title size="hero">{t.coat}</Title><p class="lead">{t.coatLead} {words[lang].everyone} {t.seatOrder}</p></div>
       </div>
       <div class="coat-list">
         {/* Only the button takes the seats. Enter on a phone keyboard comes long before anyone has said who is driving. */}
         <form onSubmit={(e) => e.preventDefault()}>
-          <ul class="tickets">
+          <ul class="tickets" ref={list}>
             {players.map((p, i) => (
               <li key={p.id} data-away={p.away ? '' : undefined}>
                 <span class="no" aria-hidden="true">{i + 1}</span>
@@ -59,8 +68,9 @@ export function CoatCheck(props: { players: Player[]; setPlayers: (p: Player[]) 
               </li>
             ))}
           </ul>
-          {here < full && players.length < 20 && <button type="button" class="add" onClick={() => setPlayers([...players, blank()])}>{t.addPlayer}</button>}
-          <div class="dock"><button type="button" class="btn main" disabled={short || over || here < 2} onClick={props.onDone}>{game ? s.start : t.toGames}</button></div>
+          {here < full && players.length < 20 && !short && <button type="button" class="add" onClick={add}>{t.addPlayer}</button>}
+          {/* While there are too few, the one thing to do is find more people. */}
+          <div class="dock">{short && players.length < 20 ? <button type="button" class="btn main" onClick={add}>{t.addMore(game.minPlayers - here)}</button> : <button type="button" class="btn main" disabled={short || over || here < 2} onClick={start}>{game ? s.start : t.toGames}</button>}</div>
         </form>
         <SettingsRows t={t} s={props.settings} set={props.setSettings} />
       </div>

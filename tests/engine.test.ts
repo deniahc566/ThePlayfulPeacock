@@ -502,6 +502,10 @@ describe('three man', () => {
       expect(new Set(r.payers).size).toBe(r.payers.length);
     }
   });
+  it('counts a skip after a miss as the next person’s', () => {
+    expect(threeman.move({ ...threeman.init(s4, 1), dice: [5] }, { type: 'skip' }, s4).state).toMatchObject({ turn: 'c', dice: [], phase: 'hat' });
+    expect(threeman.move(threeman.init(s4, 1), { type: 'skip' }, s4).state.turn).toBe('b');
+  });
   it('hats the first person to roll a three', () => {
     let s = threeman.init(s4, 9);
     while (s.phase === 'hat') s = threeman.move(s, { type: 'roll' }, s4).state;
@@ -532,7 +536,8 @@ describe('three man', () => {
     expect(s.phase).toBe('hand');
     expect(threeman.move(s, { type: 'hand', player: 'c' }, s4).state.phase).toBe('hand');
     expect(threeman.move(s, { type: 'hand', player: 'a' }, s4).state).toMatchObject({ phase: 'roll', man: 'a', hits: 0, moves: 1 });
-    expect(threeman.move({ ...s, moves: 2 }, { type: 'hand', player: 'a' }, s4).state.phase).toBe('end');
+    // Nobody is asked to give the hat away when there is no turn left to wear it in.
+    expect(threeman.move(on({ turn: 'c', dice: [3, 5], hits: 1, moves: 2, payers: ['c'], why: [{ id: 'c', for: 'three' }] }), { type: 'settle' }, s4).state.phase).toBe('end');
   });
 });
 
@@ -595,7 +600,10 @@ describe('mia', () => {
     let s = on({ phase: 'face', said: 63, by: 'a', turn: 'b' });
     s = mia.move(s, { type: 'skip' }, s3).state;
     expect(s).toMatchObject({ phase: 'face', turn: 'c', said: 63 });
-    expect(mia.move(s, { type: 'skip' }, s3)).toMatchObject({ state: { phase: 'claim', turn: 'a' }, between: true });
+    const fresh = mia.move(s, { type: 'skip' }, s3);
+    expect(fresh).toMatchObject({ state: { phase: 'claim', turn: 'a', again: true }, between: true });
+    expect(mia.move(fresh.state, { type: 'say', value: 31 }, s3).state.again).toBeUndefined();
+    expect(mia.move(mia.init(s3, 1), { type: 'skip' }, s3).state.again).toBeUndefined();
   });
 });
 
@@ -616,6 +624,14 @@ describe('liar’s dice', () => {
     expect(call(6).payers).toEqual(['b']);
     expect(call(7).payers).toEqual(['a']);
     expect(liar.move(call(7), { type: 'settle' }, s3)).toMatchObject({ paid: ['a'], state: { phase: 'bid', turn: 'a' } });
+  });
+  it('says so when a bid goes all the way round and the dice are shaken again', () => {
+    const s = liar.move(on({ bid: { n: 5, face: 4 } }), { type: 'skip' }, s3).state;
+    expect(s).toMatchObject({ turn: 'c', bid: { n: 5 } });
+    const fresh = liar.move(s, { type: 'skip' }, s3).state;
+    expect(fresh).toMatchObject({ phase: 'bid', turn: 'a', again: true });
+    expect(fresh.bid).toBeUndefined();
+    expect(liar.move(fresh, { type: 'bid', n: 1, face: 2 }, s3).state.again).toBeUndefined();
   });
   it('keeps going round the people who hold dice, and starts over when the bidder leaves', () => {
     const more = table(p('a'), p('b'), p('new'), p('c'));
@@ -702,6 +718,7 @@ describe('pyramid', () => {
     const honest = pyramid.move(claim(true), { type: 'call-bluff' }, s3).state;
     expect(honest).toMatchObject({ payers: ['c'], hands: { b: [] } });
     expect(honest.proof).toBeDefined();
+    expect(honest.shown).toEqual({ b: [honest.tower[0]!.rank] });
     const bluff = pyramid.move(claim(false), { type: 'call-bluff' }, s3).state;
     expect(bluff.payers).toEqual(['b']);
     expect(bluff.proof).toBeUndefined();

@@ -20,8 +20,8 @@
   "play": "one-phone",
   "steps": [
     {
-      "en": "The phone names the boss and gives everyone else a secret number.",
-      "vi": "Máy chọn ông trùm rồi phát số kín cho mấy người còn lại."
+      "en": "The phone names the boss and numbers everyone else. Nobody knows which number they are.",
+      "vi": "Máy chọn ông trùm rồi đánh số mấy người còn lại. Không ai biết mình số mấy."
     },
     {
       "en": "The boss picks one of three orders for two numbers.",
@@ -46,8 +46,8 @@
       "vi": "Không muốn đụng tới chuyện gì thì dặn riêng với máy, máy sẽ né mấy lệnh đó."
     },
     {
-      "en": "“Until the next order” means until the next round ends.",
-      "vi": "Lệnh nào ghi “tới lệnh kế tiếp” thì giữ tới hết ván sau."
+      "en": "“Until the next order” means until the next two people have done theirs.",
+      "vi": "Lệnh nào ghi “tới lệnh sau” thì giữ tới khi cặp kế tiếp làm xong lệnh của họ."
     },
     {
       "en": "It starts off tame and gets bolder as you go.",

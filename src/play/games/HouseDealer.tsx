@@ -38,7 +38,7 @@ export function houseDealerView({ s, ctx, ledger, t, lang, send, onExit, onResta
   const standing = (s.rule || s.asker || s.pair) && (
     <dl class="standing">
       {s.rule && <div><dt>{t.ruleNow}</dt><dd>{find(D.rules, s.rule.id)?.[lang]}</dd></div>}
-      {s.asker && <div><dt>{t.askerNow}</dt><dd>{nameOf(ctx.players, s.asker)}</dd></div>}
+      {s.asker && <div><dt>{t.askerNow}</dt><dd>{t.dontAnswer(nameOf(ctx.players, s.asker))}</dd></div>}
       {s.pair && <div><dt>{t.pairNow}</dt><dd>{s.pair.map((id) => nameOf(ctx.players, id)).join(' + ')}</dd></div>}
     </dl>
   );
@@ -72,6 +72,7 @@ export function houseDealerView({ s, ctx, ledger, t, lang, send, onExit, onResta
           <p class="line">{line}</p>
           <Deck left={s.deck.length} />
           <p class="big">{s.deck.length} {t.drawn}</p>
+          {s.kings > 0 && <p class="line">{t.kingsLeft(s.kings)}</p>}
           {standing}
           {(s.rule || s.asker) && <button type="button" class="text" onClick={() => send({ type: 'foul' })}>{t.foul}</button>}
         </Bill>
@@ -92,7 +93,7 @@ export function houseDealerView({ s, ctx, ledger, t, lang, send, onExit, onResta
   const title = t.dTitle[key]!;
   const body = [t.dBody[key], rank === 11 ? '' : prompt].filter(Boolean).join(' ');
   const paying = payersOf(s, ctx);
-  const chips = [2, 4, 6, 7, 9, 11, 12, 13].includes(rank) && !last;
+  const chips = [2, 4, 6, 7, 9, 11, 13].includes(rank) && !last;
   const people = present(ctx.players);
 
   return {
@@ -118,13 +119,14 @@ export function houseDealerView({ s, ctx, ledger, t, lang, send, onExit, onResta
         )}
         {chips && <NamePicker ask={t.whoPays} people={people} on={paying} ledger={ledger} t={t} onTap={(player) => send({ type: 'payer', player })} />}
         {rank === 3 && <PayList ids={paying} players={ctx.players} ledger={ledger} t={t} />}
+        {rank === 12 && <p class="line">{t.askerLater}</p>}
         {(rank === 1 || last) && <p class="fine">{t.payNote}</p>}
       </Bill>
     ),
     actions: (
       <>
         <Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn>
-        <Btn kind="main" onClick={() => send({ type: 'settle' })}>{t.took}</Btn>
+        <Btn kind="main" disabled={rank === 5 && !(s.rule && s.offers.includes(s.rule.id))} onClick={() => send({ type: 'settle' })}>{t.took}</Btn>
       </>
     ),
   };

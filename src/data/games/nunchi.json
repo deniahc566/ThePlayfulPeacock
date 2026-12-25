@@ -28,14 +28,14 @@
       "vi": "Ai dám thì nói số kế tiếp. Mỗi người chỉ nói một số."
     },
     {
-      "en": "Say it at the same moment as somebody else and you both take one sip.",
-      "vi": "Hai người nói cùng một lúc thì cả hai uống một ngụm."
+      "en": "Say it at the same moment as somebody else and you both take one sip. Start again from one.",
+      "vi": "Hai người nói cùng một lúc thì cả hai uống một ngụm, rồi đếm lại từ một."
     }
   ],
   "rules": [
     {
-      "en": "Left with the last number, or said the wrong one? That’s one sip too.",
-      "vi": "Còn lại sau cùng hoặc nói sai số cũng uống một ngụm."
+      "en": "Left with the last number, or said the wrong one? That’s one sip too, and a new count.",
+      "vi": "Còn lại sau cùng hoặc nói sai số cũng uống một ngụm, rồi đếm lại."
     },
     {
       "en": "No signals. Reading each other’s faces is the point.",

@@ -22,6 +22,16 @@ const Suits = ({ t, pick }: { t: UI; pick: (g: Guess) => void }) => (
   </div>
 );
 
+/** What the cards before this one were, lowest first. An ace is high here. */
+const named = (cards: Card[]) => [...cards].sort((a, b) => (a.rank === 1 ? 14 : a.rank) - (b.rank === 1 ? 14 : b.rank)).map((c) => RANK[c.rank]!);
+const helpFor = (t: UI, q: number, cards: Card[]) => {
+  if (q !== 2) return t.busHelp[q];
+  const [a, b] = named(cards);
+  return a === b ? t.busSame : t.busBetween(a!, b!);
+};
+/** Higher, lower and in between only make sense next to the cards they were measured against. */
+const Was = ({ t, q, cards }: { t: UI; q: number; cards: Card[] }) => (q === 1 || q === 2 ? <p class="line">{t.busWas(named(cards.slice(0, q)))}</p> : null);
+
 export function busView({ s, ctx, ledger, t, send, onExit, onRestart }: ViewProps<Bus>): View {
   const name = nameOf(ctx.players, s.turn);
   const others = present(ctx.players).filter((p) => p.id !== s.turn);
@@ -38,7 +48,7 @@ export function busView({ s, ctx, ledger, t, send, onExit, onRestart }: ViewProp
             <Who name={name} does={t.busCard(s.q + 1)} />
             <Title class="title">{t.busAsk[s.q]!}</Title>
             <Hand cards={s.hands[s.turn]!} empty={QUESTIONS - s.hands[s.turn]!.length} />
-            {s.q < 3 ? <p class="line">{t.busHelp[s.q]}</p> : <Suits t={t} pick={pick} />}
+            {s.q < 3 ? <p class="line">{helpFor(t, s.q, s.hands[s.turn]!)}</p> : <Suits t={t} pick={pick} />}
           </Bill>
         ),
         actions: <><Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn>{answers}</>,
@@ -50,7 +60,7 @@ export function busView({ s, ctx, ledger, t, send, onExit, onRestart }: ViewProp
         body: (
           <Bill key={`shown-${s.q}-${s.turn}`}>
             <Who name={name} does={s.right ? t.give : undefined} />
-            <div class={s.right ? 'turned low' : 'turned'}><CardFace card={s.card!} /><Title class="title">{title}</Title></div>
+            <div class={s.right ? 'turned low' : 'turned'}><CardFace card={s.card!} /><div><Title class="title">{title}</Title><Was t={t} q={s.q} cards={s.hands[s.turn]!} /></div></div>
             {s.right ? give : s.payers.length > 0 && <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />}
           </Bill>
         ),
@@ -62,7 +72,7 @@ export function busView({ s, ctx, ledger, t, send, onExit, onRestart }: ViewProp
         say: s.at < 0 ? t.busTower : `${RANK[s.tower[s.at]!.rank]}`,
         body: (
           <Bill key={`tower-${s.at}`}>
-            <Title class="title">{s.at < 0 ? t.busTower : t.busTurned(RANK[s.tower[s.at]!.rank]!)}</Title>
+            <Title class="title">{s.at < 0 ? t.busTower : (s.laid ? t.busDone : t.busTurned)(RANK[s.tower[s.at]!.rank]!)}</Title>
             <Tower s={s} />
             <p class="line">{t.busTowerBody}</p>
             <ul class="held-list">{present(ctx.players).filter((p) => p.id in s.hands).map((p) => <li key={p.id}><b><Name of={p.name} among={ctx.players} max={12} /></b> {t.busHeld(s.hands[p.id]!.length)}</li>)}</ul>
@@ -73,7 +83,7 @@ export function busView({ s, ctx, ledger, t, send, onExit, onRestart }: ViewProp
     case 'lay':
       return {
         say: t.busLay(name, RANK[s.tower[s.at]!.rank]!),
-        body: <Bill key={`lay-${s.at}-${s.givers.length}`}><Title class="title">{t.busLay(name, RANK[s.tower[s.at]!.rank]!)}</Title>{give}</Bill>,
+        body: <Bill key={`lay-${s.at}-${s.givers.length}`}><div class="turned low"><CardFace card={s.tower[s.at]!} /><Title class="title">{t.busLay(name, RANK[s.tower[s.at]!.rank]!)}</Title></div>{give}</Bill>,
         actions: <Settle due t={t} send={send} />,
       };
     case 'stop':
@@ -97,7 +107,7 @@ export function busView({ s, ctx, ledger, t, send, onExit, onRestart }: ViewProp
             <Who name={name} does={t.busMisses(s.misses, MISSES)} />
             <Title class="title">{t.busAsk[s.q]!}</Title>
             <Hand cards={s.run} empty={QUESTIONS - s.run.length} />
-            {s.q < 3 ? <p class="line">{t.busHelp[s.q]}</p> : <Suits t={t} pick={pick} />}
+            {s.q < 3 ? <p class="line">{helpFor(t, s.q, s.run)}</p> : <Suits t={t} pick={pick} />}
           </Bill>
         ),
         actions: <><Btn onClick={() => send({ type: 'skip' })}>{t.busOff}</Btn>{answers}</>,
@@ -109,7 +119,7 @@ export function busView({ s, ctx, ledger, t, send, onExit, onRestart }: ViewProp
         body: (
           <Bill key={`rode-${s.q}-${s.misses}`}>
             <Who name={name} does={t.busMisses(s.misses, MISSES)} />
-            <div class="turned"><CardFace card={s.card!} /><Title class="title">{title}</Title></div>
+            <div class="turned"><CardFace card={s.card!} /><div><Title class="title">{title}</Title><Was t={t} q={s.q} cards={s.run} /></div></div>
             {!s.right && <p class="line">{s.misses >= MISSES ? t.busOver : t.busBack}</p>}
             {s.payers.length > 0 && <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />}
           </Bill>

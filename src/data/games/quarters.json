@@ -43,12 +43,12 @@
   ],
   "rules": [
     {
-      "en": "Three in a row lets you make a house rule.",
-      "vi": "Vào ba lần liền thì được đặt một luật."
+      "en": "Three in a row lets you make a house rule, like no first names.",
+      "vi": "Vào ba lần liền thì được đặt một luật, ví dụ cấm gọi tên nhau."
     },
     {
-      "en": "Call “chance” after a miss for one more try. Miss again and you pay.",
-      "vi": "Hụt thì được xin đập lại một lần. Hụt nữa thì bạn uống."
+      "en": "Before you pass the coin on, you can call “chance” for one more try. Miss again and you take one sip.",
+      "vi": "Chưa chuyền thì được xin đập lại một lần. Hụt nữa thì phải uống một ngụm."
     },
     {
       "en": "Keep coins out of glasses people drink from.",

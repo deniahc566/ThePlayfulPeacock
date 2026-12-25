@@ -5,6 +5,7 @@ import type { Lang, Player } from '../../engine/types';
 import { Scene } from '../../posters/Scene';
 import { Title } from '../../posters/type';
 import { Private, type Eyes } from '../Private';
+import { Hooked } from '../things';
 import { Bill, Btn, Names, PayList, Say, Settle, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -55,11 +56,14 @@ export function missionView({ s, ctx, ledger, t, lang, send }: ViewProps<Mission
   }
   const name = nameOf(ctx.players, s.turn);
   const does = s.found ? t.smCaught : t.smDone;
+  // A long name keeps only the part people call it by, as on the arrows of Most Likely To.
+  const who = s.payers.length > 1 ? String(s.payers.length) : nameOf(ctx.players, s.payers[0]).split(' ').pop()!.toLocaleUpperCase();
   return {
     say: `${name} ${does}. ${jobOf(s, s.turn, ctx.players, lang)}`,
     body: (
       <Bill key="told">
         <Who name={name} does={does} />
+        {who && <Hooked who={who} />}
         <Say>{jobOf(s, s.turn, ctx.players, lang)}</Say>
         <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />
       </Bill>

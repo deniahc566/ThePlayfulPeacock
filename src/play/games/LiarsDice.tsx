@@ -16,10 +16,10 @@ export function LiarBid({ s, ...eyes }: { s: Liar } & Eyes) {
   const [face, setFace] = useState<number | undefined>(s.bid?.face);
   const least = s.bid ? (s.bid.face < 6 ? s.bid.n : Math.min(s.bid.n + 1, most)) : 1;
   const ok = !!face && raises(s, { n, face });
-  const said = s.bid && t.liarSaid(nameOf(players, s.by), t.bidIs(s.bid.n, s.bid.face));
+  const said = s.bid ? t.liarSaid(nameOf(players, s.by), t.bidIs(s.bid.n, s.bid.face)) : undefined;
   return (
     <Private
-      {...eyes} turn={s.turn} show={t.showDice} note={said}
+      {...eyes} turn={s.turn} show={t.showDice} note={said ?? (s.again ? t.diceAgain : undefined)}
       actions={
         <>
           <Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn>
@@ -31,7 +31,7 @@ export function LiarBid({ s, ...eyes }: { s: Liar } & Eyes) {
       <Who name={nameOf(players, s.turn)} does={t.onlyYou} />
       <div class="dice five">{s.hands[s.turn]!.map((v, i) => <Die key={i} v={v} i={i} />)}</div>
       <p class="line">{t.liarWild(most)}</p>
-      {said && <Title class="title">{said}</Title>}
+      {said && <><Title class="title">{said}</Title><p class="line">{t.liarDoubt}</p></>}
       <p class="ask">{s.bid ? t.liarRaise : t.liarAsk}</p>
       <div class="dial small" role="group" aria-label={t.liarHowMany}>
         <button type="button" aria-label={t.fewer} disabled={n <= least} onClick={() => setN(n - 1)}>−</button>
@@ -49,7 +49,8 @@ export function liarView({ s, ctx, ledger, t, send }: ViewProps<Liar>): View {
   const { n, face } = s.bid!;
   const found = tally(s, face);
   const title = t.liarFound(t.bidIs(found, face));
-  const line = t.liarBid(nameOf(ctx.players, s.by), t.bidIs(n, face), found >= n);
+  const ones = face === 1 ? 0 : tally(s, 1);
+  const line = `${ones ? `${t.liarOnes(ones)} ` : ''}${t.liarBid(nameOf(ctx.players, s.by), t.bidIs(n, face), found >= n)}`;
   return {
     say: `${title}. ${line}`,
     body: (

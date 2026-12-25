@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { payKind } from '../engine/house';
 import { gameById } from '../data';
 import type { Card as PlayingCard, GameId, Lang, Payment, PayKind, Player, Suit } from '../engine/types';
@@ -8,7 +8,7 @@ import { paperOf, type Paper } from '../posters/ink';
 import { Poster } from '../posters/Poster';
 import { SYMBOL } from '../posters/symbols';
 import { sayAt } from '../posters/type';
-import { LAND, type Thing } from './motion';
+import { LAND, OPEN, type Thing } from './motion';
 import { briefAt } from './names';
 
 export const reducedMotion = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -28,7 +28,8 @@ const TIMES = Object.fromEntries(Object.entries(LAND).map(([k, ms]) => [`--${k}`
 
 export function Stage(props: { slug: string; paper?: Paper; dark?: boolean; /** A lamp has just come on over this sheet. */ lamp?: boolean; /** What is in the air. Until it is down, the sheet doesn't say what came out. */ air?: Thing; down?: boolean; top: ComponentChildren; children: ComponentChildren; actions: ComponentChildren; lang: Lang; hold?: string; holdMs?: number }) {
   const paper = props.paper ?? paperOf(props.slug);
-  const { hold } = props;
+  const { hold, air } = props;
+  const waits = !!air && !OPEN.includes(air);
   const since = useMemo(() => (hold === undefined ? 0 : Date.now()), [hold]);
   const still = (e: Event) => {
     if (Date.now() - since >= (props.holdMs ?? HOLD_MS)) return;
@@ -36,7 +37,7 @@ export function Stage(props: { slug: string; paper?: Paper; dark?: boolean; /** 
     e.preventDefault();
   };
   return (
-    <main class="stage" data-paper={paper} data-dark={props.dark ? '' : undefined} data-lamp={props.lamp ? '' : undefined} data-air={props.down ? undefined : props.air} data-down={props.down ? props.air : undefined} style={TIMES}>
+    <main class="stage" data-paper={paper} data-dark={props.dark ? '' : undefined} data-lamp={props.lamp ? '' : undefined} data-thing={air} data-air={waits && !props.down ? air : undefined} data-down={waits && props.down ? air : undefined} style={TIMES}>
       <aside class="hung" aria-hidden="true"><Poster g={gameById(props.slug as GameId)} lang={props.lang} /></aside>
       <div class="desk">
         <header class="top">{props.top}</header>
@@ -47,9 +48,11 @@ export function Stage(props: { slug: string; paper?: Paper; dark?: boolean; /** 
   );
 }
 
-/** What is printed on the sheet right now. A new `key` lands as a new print. */
+/** What is printed on the sheet right now. A new `key` lands as a new print, and is read from the top. */
 export function Bill(props: { children: ComponentChildren; class?: string }) {
-  return <section class={`bill stamped ${props.class ?? ''}`}>{props.children}</section>;
+  const at = useRef<HTMLElement>(null);
+  useLayoutEffect(() => at.current?.closest('.play')?.scrollTo(0, 0), []);
+  return <section ref={at} class={`bill stamped ${props.class ?? ''}`}>{props.children}</section>;
 }
 /** A sentence to read aloud. Short ones are set larger. */
 export const Say = ({ children, as: Tag = 'h1' }: { children: string; as?: 'h1' | 'p' }) => <Tag class="prompt" data-fit={sayAt(children)}>{children}</Tag>;
@@ -99,7 +102,7 @@ export const Glass = () => (
   </svg>
 );
 
-/** Sound is off until somebody asks for it, so the way to ask is always in sight. One tap also silences everything. */
+/** Sound is off until somebody asks for it, so the way to ask is always in sight. One tap brings effects and music, one more silences both. */
 export const SoundChip = ({ t, on, onTap }: { t: UI; on: boolean; onTap: () => void }) => (
   <button type="button" class="chip ear" aria-label={t.ear} aria-pressed={on} onClick={onTap}>
     <svg viewBox="0 0 28 24" aria-hidden="true">

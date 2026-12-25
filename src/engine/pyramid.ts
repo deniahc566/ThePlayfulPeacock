@@ -22,6 +22,8 @@ export interface Pyramid {
   at: number;
   /** Cards still hidden in front of each person. Proven ones leave. */
   hands: Record<string, Card[]>;
+  /** Ranks each person has already had to show. */
+  shown?: Record<string, number[]>;
   seen: string[];
   /** Who has already claimed this card. */
   claimed: string[];
@@ -78,7 +80,8 @@ export function move(s: Pyramid, m: PyramidMove, ctx: Ctx): Outcome<Pyramid> {
       const hand = s.hands[s.by!]!;
       const proof = hand.find((c) => c.rank === s.tower[s.at]!.rank);
       const hands = proof ? { ...s.hands, [s.by!]: hand.filter((c) => c !== proof) } : s.hands;
-      return { state: { ...s, phase: 'proof', proof, hands, payers: [proof ? s.to! : s.by!] } };
+      const shown = proof ? { ...s.shown, [s.by!]: [...(s.shown?.[s.by!] ?? []), proof.rank] } : s.shown;
+      return { state: { ...s, phase: 'proof', proof, hands, shown, payers: [proof ? s.to! : s.by!] } };
     }
     case 'next-card':
     case 'settle':

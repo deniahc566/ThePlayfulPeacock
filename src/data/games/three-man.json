@@ -51,8 +51,8 @@
       "vi": "Tổng 7 thì người bên trái bạn uống. Tổng 11 thì người bên phải bạn uống."
     },
     {
-      "en": "Doubles: hand the dice to someone. They roll: another double and you pay, anything else and they pay.",
-      "vi": "Ra đôi: đưa xí ngầu cho một người đổ lại. Lại ra đôi thì bạn uống, không thì người đó uống."
+      "en": "Doubles: hand the dice to someone. They roll: another double and you pay, anything else and they pay. A 3 doesn’t count on that roll.",
+      "vi": "Ra đôi: đưa xí ngầu cho một người đổ lại. Lại ra đôi thì bạn uống, không thì người đó uống. Lần đổ lại này ra 3 không tính."
     },
     {
       "en": "If a roll fits two rules, both count, but nobody pays more than one sip for one roll.",
@@ -63,8 +63,8 @@
       "vi": "Người số ba tự đổ ra 3, hoặc uống đủ ba lần, thì đưa nón cho người khác."
     },
     {
-      "en": "The game is over once the hat has changed heads three times.",
-      "vi": "Nón chuyền đủ ba lần là hết ván."
+      "en": "The game is over once the third person to wear the hat is done with it.",
+      "vi": "Hết lượt của người đội nón thứ ba là hết ván."
     }
   ],
   "variants": [

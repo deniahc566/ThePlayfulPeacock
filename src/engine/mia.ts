@@ -24,6 +24,8 @@ export interface Mia {
   kept?: boolean;
   /** Gave way to a Mia without looking, so the dice stay a secret. */
   folded?: boolean;
+  /** The last claim went all the way round and nobody touched it, so these are new dice. */
+  again?: boolean;
   payers: string[];
 }
 export type MiaMove =
@@ -46,7 +48,7 @@ export function move(s: Mia, m: MiaMove, ctx: Ctx): Outcome<Mia> {
   switch (m.type) {
     case 'say':
       if (s.phase !== 'claim' || !higher(s.said).includes(m.value)) return { state: s };
-      return { state: { ...s, phase: 'face', said: m.value, by: s.turn, turn: after(ctx.players, s.turn) } };
+      return { state: { ...s, phase: 'face', said: m.value, by: s.turn, turn: after(ctx.players, s.turn), again: undefined } };
     case 'trust':
       return s.phase === 'face' && s.said !== MIA ? { state: { ...s, ...shake(s.seed), phase: 'claim', kept: true } } : { state: s };
     case 'doubt':
@@ -59,7 +61,7 @@ export function move(s: Mia, m: MiaMove, ctx: Ctx): Outcome<Mia> {
       if (m.type === 'settle') return { state: s };
       const turn = after(ctx.players, s.turn);
       // The cup has been all the way round and nobody wanted it, or nobody has said a thing: start over.
-      if (turn === s.by || s.said === undefined) return { state: round(s.seed, turn), between: true };
+      if (turn === s.by || s.said === undefined) return { state: { ...round(s.seed, turn), ...(s.said !== undefined && { again: true }) }, between: true };
       // Out while holding the cup: the next person shakes it, and still has the same claim to beat.
       return { state: s.phase === 'claim' ? { ...s, ...shake(s.seed), turn, kept: false } : { ...s, turn } };
     }

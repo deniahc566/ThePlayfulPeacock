@@ -1,6 +1,6 @@
 import type { Move, Round } from '../../engine/session';
 import { SEGMENTS } from '../../engine/wheel';
-import { DARK, LAND, SPIN, passes, type Thing } from '../motion';
+import { DARK, DEAL_EACH, FINGERS, LAND, SPIN, barAt, passes, type Thing } from '../motion';
 
 /** Every effect there is. The files are src/assets/sounds/<name>-<take>.mp3, built by scripts/sound/make.mjs. */
 export const SOUNDS = ['tap', 'page', 'stamp', 'strike', 'marker', 'card', 'fan', 'dice', 'die', 'shake', 'cup', 'bowl', 'coin', 'bottle', 'ratchet', 'hoof', 'tick', 'pour', 'boom', 'dud', 'cut', 'lamp', 'bell', 'right', 'wrong'] as const;
@@ -39,9 +39,21 @@ export function throws(m: Move, now: Round): Thing | 'wheel' | 'bottle' | undefi
     case 'roll': case 'reroll': return 'dice';
     case 'flip-coin': return 'coin';
     case 'spin': return g.id === 'wheel-of-vice' ? 'wheel' : 'bottle';
+    case 'reveal': return g.id === 'read-me' ? 'slip' : g.id === 'would-you-rather' && (g.outcome === 'a' || g.outcome === 'b') ? 'camps' : undefined;
+    case 'report': return 'hook';
+    case 'guess': return g.id === 'on-a-scale' ? 'bars' : undefined;
+    case 'turn-over': return g.id === 'two-letters' ? 'letters' : 'trail';
+    case 'ballot': return 'ballot';
+    case 'accuse': return 'badge';
+    case 'wake-next': return g.id === 'werewolf' && g.phase === 'dawn' ? 'sky' : undefined;
+    case 'answer': case 'sip': case 'done': case 'skip': case 'reshuffle':
+      return g.id === 'truth-or-drink' ? 'ticket' : g.id === 'the-boss' && g.phase === 'orders' ? 'deal' : undefined;
     default: return undefined;
   }
 }
+
+/** Three orders for the boss, one card after another. */
+const dealt = (b: Round['game']): Cue[] => (b.id === 'the-boss' && b.phase === 'orders' ? [0, 1, 2].map((i) => cue('card', i * DEAL_EACH, 1 - i * 0.12)) : [cue('page')]);
 
 function heard(m: Move, was: Round, now: Round): Cue[] {
   const a = was.game;
@@ -64,7 +76,6 @@ function heard(m: Move, was: Round, now: Round): Cue[] {
     case 'answer-card':
       return [cue('card'), cue('right' in b && b.right ? 'right' : 'wrong', LAND.card)];
     case 'next-card': return 'phase' in b && b.phase === 'end' ? [cue('stamp')] : [cue('card')];
-    case 'reshuffle': return [cue('card'), cue('card', 90, 0.7)];
     case 'deal-roles': return [cue('card'), cue('card', 110), cue('card', 220)];
     case 'stand': return b.id === 'xi-dach' && b.phase === 'result' ? [cue('card'), cue('stamp', 120)] : [cue('page')];
 
@@ -77,8 +88,11 @@ function heard(m: Move, was: Round, now: Round): Cue[] {
     case 'trust': return [cue('shake')];
     case 'doubt': return [cue('cup'), cue('stamp', LAND.cup)];
     case 'call-bluff': return b.id === 'pyramid' ? [cue(b.proof ? 'card' : 'cup'), cue('stamp', LAND.card)] : [cue('cup'), cue('die', 90, 0.8), cue('stamp', LAND.cup)];
+    // The next boss is dealt three orders, whatever became of the last one.
+    case 'reshuffle': case 'done': return dealt(b);
     // Drunk or passed, it sounds the same: here the dice go back under the cup, everywhere else a sheet is turned.
     case 'settle': case 'skip':
+      if (b.id === 'the-boss') return dealt(b);
       return [cue((a.id === 'mia' && a.phase === 'open') || (a.id === 'liars-dice' && a.phase === 'open') ? 'shake' : 'page')];
 
     // The wheel, the bottle and the coin
@@ -93,6 +107,7 @@ function heard(m: Move, was: Round, now: Round): Cue[] {
 
     // The number bomb
     case 'guess':
+      if (b.id === 'on-a-scale') return [...Array.from({ length: b.number - 1 }, (_, i) => cue('tap', barAt(i, b.number))), cue('strike', LAND.bars)];
       if (b.id !== 'number-bomb' || b.phase !== 'boom') return [cue('strike')];
       return [cue(b.payers.length ? 'boom' : 'dud')];
 
@@ -106,11 +121,22 @@ function heard(m: Move, was: Round, now: Round): Cue[] {
     case 'close': return [cue('cut'), cue('lamp', DARK)];
 
     // Verdicts everybody has been waiting for
-    case 'accuse': case 'order': case 'reveal': case 'choose': return [cue('strike')];
-    case 'guessed': case 'turn-over': return [cue('stamp')];
+    case 'reveal': {
+      const thing = throws(m, now);
+      return thing === 'slip' ? [cue('card', 120), cue('strike', LAND.slip)] : thing === 'camps' ? [cue('page'), cue('strike', LAND.camps)] : [cue('strike')];
+    }
+    // A slip of paper comes off the name.
+    case 'accuse': return [cue('page'), cue('strike', LAND.badge)];
+    // A reel, winding in, and what was on the hook.
+    case 'report': return [...[0, 55, 110, 165, 220, 275].map((at) => cue('ratchet', at, 0.6)), cue('strike', LAND.hook)];
+    case 'turn-over':
+      return b.id === 'two-letters' ? [cue('card'), cue('stamp', LAND.letters)] : [...Array.from({ length: FINGERS.count }, (_, i) => cue('tap', i * FINGERS.each)), cue('stamp', LAND.trail)];
+    case 'order': case 'choose': return [cue('strike')];
+    case 'guessed': return [cue('stamp')];
     case 'vote-out': return [cue('bell')];
-    case 'wake-next': return b.id === 'werewolf' && b.phase !== 'night' ? [cue('bell')] : [cue('page')];
-    case 'ballot': return b.id === 'secret-ballot' && b.phase === 'result' ? [cue('page'), cue('stamp', 160)] : [cue('page')];
+    case 'wake-next': return b.id === 'werewolf' && b.phase !== 'night' ? [cue('page'), cue('bell', b.phase === 'dawn' ? LAND.sky : 0)] : [cue('page')];
+    // The same envelope for everybody, whatever is in it.
+    case 'ballot': return b.id === 'secret-ballot' && b.phase === 'result' ? [cue('page'), cue('stamp', LAND.ballot)] : [cue('page'), cue('tap', LAND.ballot - 110)];
     case 'stop': return [cue('tap')];
 
     default: return [cue('page')];

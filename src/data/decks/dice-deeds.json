@@ -10,7 +10,7 @@
   {"id": "dd09", "en": "Draw a heart on {p}’s {s} with one finger", "vi": "Lấy ngón tay vẽ trái tim lên {s} của {p}", "short": {"en": "Draw", "vi": "Vẽ"}, "tags": ["touch", "flirt"], "heat": 2},
   {"id": "dd10", "en": "Rest your hand on {p}’s {s} for five seconds", "vi": "Đặt tay lên {s} của {p}, giữ yên năm giây", "short": {"en": "Rest", "vi": "Đặt tay"}, "tags": ["touch"], "heat": 2},
   {"id": "dd11", "en": "Sing a line of a song to {p}’s {s}", "vi": "Hát một câu tặng {s} của {p}", "short": {"en": "Sing", "vi": "Hát"}, "tags": ["perform"], "heat": 1},
-  {"id": "dd12", "en": "Whisper to {p} what you think of their {s}", "vi": "Nói nhỏ cho {p} nghe bạn thấy {s} của người ta ra sao", "short": {"en": "Whisper", "vi": "Nói nhỏ"}, "tags": ["flirt"], "heat": 2},
+  {"id": "dd12", "en": "Whisper to {p} what you think of their {s}", "vi": "Nói nhỏ cho {p} biết bạn thấy {s} của {p} ra sao", "short": {"en": "Whisper", "vi": "Nói nhỏ"}, "tags": ["flirt"], "heat": 2},
   {"id": "dd13", "en": "Stare at {p}’s {s} for five seconds, smile and don’t say why", "vi": "Nhìn {s} của {p} năm giây rồi cười, không giải thích", "short": {"en": "Look", "vi": "Nhìn"}, "tags": ["flirt"], "heat": 2},
   {"id": "dd14", "en": "Ask {p} very politely if you can touch their {s}. If they say yes, give it one little tap", "vi": "Xin phép {p} thật lịch sự. {p} cho thì chạm nhẹ một cái lên {s}", "short": {"en": "Ask", "vi": "Xin phép"}, "tags": ["touch"], "heat": 2},
   {"id": "dd15", "en": "Blow a kiss at {p}’s {s} from where you’re sitting", "vi": "Hôn gió một cái, nhắm ngay {s} của {p}", "short": {"en": "Air kiss", "vi": "Hôn gió"}, "tags": ["flirt"], "heat": 1},

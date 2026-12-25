@@ -87,7 +87,6 @@ export function move(s: Dealer, m: DealerMove, ctx: Ctx, decks: DealerDecks): Ou
         next.used[side] = d.used;
       }
       if (rank === 5) next.offers = rng.shuffle(decks.rules.filter((r) => r.id !== s.rule?.id)).slice(0, 3).map((r) => r.id);
-      if (rank === 12) next.asker = s.turn;
       if (rank === 3) next.payers = [s.turn];
       if (rank === 1 || (rank === 13 && next.kings === 4)) next.payers = present(ctx.players).map((p) => p.id);
       next.seed = rng.seed;
@@ -106,7 +105,7 @@ export function move(s: Dealer, m: DealerMove, ctx: Ctx, decks: DealerDecks): Ou
       return { state: { ...s, pair: m.player === s.turn ? s.pair : [s.turn, m.player] } };
     case 'settle':
       if (s.phase === 'foul') return { state: { ...s, phase: 'back', payers: [] }, paid: payersOf(s, ctx) };
-      return { state: nextTurn(s, ctx, decks), paid: payersOf(s, ctx), between: true };
+      return { state: nextTurn(s.card?.rank === 12 ? { ...s, asker: s.turn } : s, ctx, decks), paid: payersOf(s, ctx), between: true };
     case 'skip':
       if (s.phase === 'foul') return { state: { ...s, phase: 'back', payers: [] } };
       return { state: nextTurn(s, ctx, decks), between: true };

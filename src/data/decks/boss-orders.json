@@ -13,7 +13,7 @@
   {"id": "bo12", "en": "{a} describes {b} for a wanted poster.", "vi": "{a} tả {b} như đang đọc thông báo tìm người lạc.", "heat": 1},
   {"id": "bo13", "en": "{a} sits back to back with {b} until the next order.", "vi": "{a} và {b} ngồi dựa lưng vào nhau tới lệnh sau.", "tags": ["touch"], "heat": 1},
   {"id": "bo14", "en": "{a} asks {b} anything. {b} can answer, or just raise their glass and say nothing.", "vi": "{a} hỏi {b} một câu, hỏi gì cũng được. {b} không trả lời thì nâng ly, nước lọc cũng tính.", "heat": 1},
-  {"id": "bo15", "en": "{a} plays {b}’s bodyguard until the next order.", "vi": "{a} làm vệ sĩ cho {b} tới lệnh kế tiếp.", "heat": 1},
+  {"id": "bo15", "en": "{a} plays {b}’s bodyguard until the next order.", "vi": "{a} làm vệ sĩ cho {b} tới lệnh sau.", "heat": 1},
   {"id": "bo16", "en": "{a} feeds {b} one bite of whatever is on the table.", "vi": "{a} đút cho {b} một miếng đồ ăn trên bàn.", "tags": ["touch", "flirt"], "heat": 2},
   {"id": "bo17", "en": "{a} apologises to {b} for something that never happened.", "vi": "{a} bịa một chuyện có lỗi với {b} rồi xin lỗi đàng hoàng.", "tags": ["perform"], "heat": 1},
   {"id": "bo18", "en": "{a} and {b} act out a break-up in fifteen seconds.", "vi": "{a} và {b} diễn cảnh chia tay trong mười lăm giây.", "tags": ["ex", "perform"], "heat": 1},

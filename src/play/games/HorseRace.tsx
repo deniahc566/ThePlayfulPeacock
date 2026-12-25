@@ -14,7 +14,7 @@ const STEP_MS = 1000;
 function Pace({ on, send }: { on: boolean; send: ViewProps<Horse>['send'] }) {
   useEffect(() => {
     if (!on) return;
-    const i = setInterval(() => send({ type: 'step' }), STEP_MS);
+    const i = setInterval(() => send({ type: 'step', auto: true }), STEP_MS);
     return () => clearInterval(i);
   }, [on, send]);
   return null;

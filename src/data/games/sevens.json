@@ -28,8 +28,8 @@
       "vi": "Số có chữ số 7 hoặc chia hết cho 7 thì vỗ tay, đừng nói."
     },
     {
-      "en": "Slip up and you take one sip. Start again.",
-      "vi": "Sai thì uống một ngụm, đếm lại từ đầu."
+      "en": "Slip up and you take one sip, then start again from 1.",
+      "vi": "Ai sai thì uống một ngụm rồi đếm lại từ 1."
     }
   ],
   "rules": [

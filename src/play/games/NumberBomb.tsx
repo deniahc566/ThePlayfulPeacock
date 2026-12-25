@@ -36,7 +36,7 @@ export function bombView({ s, ctx, ledger, t, send }: ViewProps<Bomb>): View {
     body: (
       <Bill key={s.turn} class="bomb">
         <h1 class="who title"><b>{name}</b></h1>
-        <p class="line">{s.last ? t.lastSaid(nameOf(ctx.players, s.last.by), s.last.n) : t.bombAsk}</p>
+        <p class="line">{s.last ? t.lastSaid(nameOf(ctx.players, s.last.by), s.last.n) : t.bombAsk} {t.bombRisk}</p>
         {/* The two ends squeeze towards the number in the middle, as on the poster. */}
         <div class="squeeze" role="group" aria-label={t.range(s.low, s.high)}>
           <b data-new={s.last && s.last.n < s.secret ? '' : undefined}>{s.low}</b>
@@ -48,6 +48,7 @@ export function bombView({ s, ctx, ledger, t, send }: ViewProps<Bomb>): View {
           <b data-new={s.last && s.last.n > s.secret ? '' : undefined}>{s.high}</b>
         </div>
         {/* Slider for the big jumps, buttons for the last few numbers. */}
+        {s.low < s.high && <p class="fine">{t.bombDrag}</p>}
         <input class="slide" type="range" min={s.low} max={s.high} value={s.aim} aria-label={t.bombAsk} onInput={(e) => aim(Number(e.currentTarget.value))} />
       </Bill>
     ),

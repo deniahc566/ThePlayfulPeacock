@@ -23,6 +23,9 @@ const Suit = ({ k, x, y, s, fill }: { k: 'h' | 's' | 'd' | 'c'; x: number; y: nu
 /** The hat passes from head to head during Three Man, so it also appears without the 3. */
 export const Hat = () => <g transform="translate(470 250) rotate(-9)"><path d="M-330 40C-200 110 200 110 330 40C250 20 214 10 206-10C200-120 190-200 110-200C60-200 40-170 0-170C-40-170-60-200-110-200C-190-200-200-120-206-10C-214 10-250 20-330 40Z" fill={C.red} /><path d="M-206-14C-80 34 80 34 206-14L200-66C80-22-80-22-200-66Z" fill={C.night} /></g>;
 
+/** The Informant's poster while a real word is in play: everybody's word is inked over, and one person never had one. */
+export const Hidden = () => <>{range(18).map((i) => { const x = 48 + (i % 3) * 277; const y = 380 + Math.floor(i / 3) * 142; return i === 10 ? <Line key={i} x={x} y={y} w={250} max={136} fill={C.red}>???</Line> : <rect key={i} x={x} y={y - 96} width="250" height="96" fill={C.sage} />; })}</>;
+
 export const ART: Record<string, Art> = {
   // Thirteen ranks, one ring, nothing in the middle.
   'kings-cup': (l) => (
@@ -206,7 +209,7 @@ export const ART: Record<string, Art> = {
     return (
       <>
         <Head h={170} fill={C.night}>{l('MOST LIKELY TO', 'AI DỄ NHẤT?')}</Head>
-        {[[100, 330], [330, 300], [640, 290], [860, 420], [870, 760], [760, 1010], [480, 1040], [200, 960], [60, 720], [250, 560]].map(([x, y], i) => { const a = (Math.atan2(ty - y!, tx - x!) * 180) / Math.PI; const d = Math.hypot(tx - x!, ty - y!) - 118; return <g key={i} transform={`translate(${x} ${y}) rotate(${a})`} fill={C.night}><rect y="-15" width={d - 40} height="30" /><path d={`M${d - 58}-44L${d} 0L${d - 58} 44Z`} /></g>; })}
+        {[[100, 330], [330, 300], [640, 290], [860, 420], [870, 760], [760, 1010], [480, 1040], [200, 960], [60, 720], [250, 560]].map(([x, y], i) => { const a = (Math.atan2(ty - y!, tx - x!) * 180) / Math.PI; const d = Math.hypot(tx - x!, ty - y!) - 118; return <g key={i} transform={`translate(${x} ${y}) rotate(${a})`} fill={C.night}><g class="finger" style={{ '--i': i }}><rect y="-15" width={d - 40} height="30" /><path d={`M${d - 58}-44L${d} 0L${d - 58} 44Z`} /></g></g>; })}
         <circle cx={tx} cy={ty} r="92" fill={C.red} />
       </>
     );
@@ -215,14 +218,14 @@ export const ART: Record<string, Art> = {
   'never-have-i-ever': (l) => (
     <>
       <Block lines={l('NEVER|HAVE I|EVER', 'TÔI|CHƯA|TỪNG').split('|')} y={48} h={1010} fill={C.night} />
-      <path class="strike" d={l('M24 330L880 130', 'M24 690L880 470')} stroke={C.red} stroke-width="62" />
+      <path class="strike" pathLength="1" d={l('M24 330L880 130', 'M24 690L880 470')} stroke={C.red} stroke-width="62" />
     </>
   ),
   'never-after-dark': (l) => (
     <>
       <path d="M640 90A250 250 0 1 0 850 470A210 210 0 0 1 640 90Z" fill={C.rose} />
       <Block lines={l('NEVER|HAVE I|EVER', 'TÔI|CHƯA|TỪNG').split('|')} y={420} h={560} fill={C.rose} />
-      <path class="strike" d={l('M24 640L880 500', 'M24 790L880 690')} stroke={C.red} stroke-width="44" /><Line x={48} y={1080} w={804} max={86} fill={C.amber}>{l('AFTER DARK', 'BẢN KHUYA')}</Line>
+      <path class="strike" pathLength="1" d={l('M24 640L880 500', 'M24 790L880 690')} stroke={C.red} stroke-width="44" /><Line x={48} y={1080} w={804} max={86} fill={C.amber}>{l('AFTER DARK', 'BẢN KHUYA')}</Line>
     </>
   ),
   // You're allowed to see one word.

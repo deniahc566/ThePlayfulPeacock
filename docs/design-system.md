@@ -119,7 +119,16 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 - Ô cửa: tấm chắn kéo ra rồi đứng yên. Đủ tuổi thì tấm chắn đóng sập và cả cánh cửa mở vào trong, hết 1,15 giây.
 - Đồ vật thì động, giấy thì không. Bài lật, xí ngầu ném, xu tung, bát và ly nhấc lên, bánh xe quay, chai xoay. Bay bao lâu ghi ở `src/play/motion.ts`, cả hình lẫn tiếng đều đọc từ đó nên luôn khớp nhau. Đổi số ở đó rồi chạy lại `scripts/sound/make.mjs` nếu là xu, bánh xe, chai, đèn hoặc con công.
 - Vật chưa đáp thì tờ giấy chưa nói kết quả: chữ, tên người trả, nút và cả màu giấy đều đợi. Đáp rồi thì chữ đóng xuống, tên người trả chạy ra từng hàng.
-- Hoàn tác hoặc mở lại ván đang chơi thì không ném lại, vật nằm sẵn đó.
+- Vật riêng của từng trò lấy từ chính áp phích của trò đó, vẽ ở `src/play/things.tsx`, cách động ở phần "What moves" cuối `play.css`:
+  - Đọc vị: tờ đáp án úp, lật lên. Mặt lạnh: cái miệng thẳng, ai cười thì cong lên.
+  - Nhiệm vụ mật: lưỡi câu kéo lên, treo tên người mắc bẫy. Mức mấy: mũi tên rơi xuống chỗ đoán, các cột mọc dần tới số thật.
+  - Hai chữ cái: hai thẻ úp cùng lật. Chỉ trúng ai: ngón này chỉ ngón kia rồi mới ra số.
+  - Phiếu kín: phiếu rơi vào ô của người vừa bầu, lúc đếm thì hai phiếu của máy rơi theo. Kẻ mạo danh: miếng "???" bong khỏi tên.
+  - Chọn một trong hai: phe ít người rớt khỏi thanh treo. Ma Sói: trăng lặn, mặt trời lên.
+  - Thật hay uống: câu mới kéo lên. Ông trùm: chia ba lệnh. Hai trò này chữ đi cùng vật nên bấm được ngay, không phải đợi.
+  - Ai dễ nhất: các mũi tên lao vào tên bị chỉ. Tôi chưa từng: nét gạch chạy qua chữ "chưa".
+- Khi vật còn đang bay, hình không được làm lộ kết quả. Mức mấy chừa sẵn chỗ cho số hai chữ số, vẽ sẵn đủ mười cột rỗng.
+- Hoàn tác hoặc mở lại ván đang chơi thì không ném lại, vật nằm sẵn đó. Màn kín của một người cũng vậy: xem thẻ xong quay ra thì phiếu không rơi lại.
 - Vào trò: con công xòe sáu lá bài, 0,64 giây. Chạm một cái là qua. Chơi lại ván mới thì không xòe nữa.
 - Số bom trúng thì con số đập xuống, tờ giấy giật một lần. Bom xịt chỉ rơi bẹp.
 - Đóng cửa: đèn cúp, tối 0,9 giây, đèn bắt ở lần thứ hai. Không thứ gì nháy tới ba lần trong một giây.
@@ -132,7 +141,7 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 
 ## 7. Âm thanh
 
-- Tắt sẵn, và tắt thì không mất gì: tiếng nào cũng đi kèm thứ đã hiện trên màn hình. Nút loa luôn nằm ở hàng trên cùng của màn chơi.
+- Tắt sẵn, và tắt thì không mất gì: tiếng nào cũng đi kèm thứ đã hiện trên màn hình. Nút loa luôn nằm ở hàng trên cùng của màn chơi, bấm một cái là có cả tiếng động lẫn nhạc, bấm nữa là im hết. Ai đã chọn riêng một thứ ở bảng Luật & bàn thì nút loa chỉ bật lại đúng thứ đó.
 - Dùng tiếng của đồ thật trên bàn: giấy, bài, xí ngầu, ly, chai, chuông. Không dùng tiếng máy điện tử, tiếng thắng cược hay tiếng reo.
 - "Uống rồi" và "Bỏ qua" kêu giống hệt nhau. Có test giữ luật này.
 - Màn chỉ một người xem không được kêu khác đi theo bài hay vai họ cầm, và không rung. Ban đêm ở Ma Sói, quản trò chỉ ai cũng không có tiếng.

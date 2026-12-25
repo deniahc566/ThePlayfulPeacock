@@ -11,8 +11,26 @@ export const WHEEL: Curve = BOTTLE;
 export const curve = (c: Curve) => `cubic-bezier(${c.join(', ')})`;
 
 /** How long after the tap the table can see what came out. The answer is printed then, not before. */
-export const LAND = { card: 260, dice: 560, bowl: 430, cup: 320, coin: 900 };
+export const LAND = {
+  card: 260, dice: 560, bowl: 430, cup: 320, coin: 900,
+  // The answer slip in Read Me, the two letters, the badge over a name in The Informant.
+  slip: 420, letters: 320, badge: 480,
+  // The hook that comes up with somebody on it, the smaller side falling, the last ballot dropping.
+  hook: 620, camps: 620, ballot: 440,
+  // Bars up to the real number, fingers up to the last one, night into morning.
+  bars: 780, trail: 640, sky: 1000,
+  // Question tickets and the boss's three cards.
+  ticket: 240, deal: 360,
+};
 export type Thing = keyof typeof LAND;
+/** These carry their own words, so there is no answer to hold back while they move. */
+export const OPEN: Thing[] = ['ticket', 'deal'];
+/** Bars come up one after another, always in the same time however many there are. The last one is the answer. */
+export const barAt = (i: number, n: number) => (i === n - 1 ? LAND.bars - 180 : Math.round((i * (LAND.bars - 300)) / Math.max(1, n - 1)));
+/** One finger after another, then the number they lead to. */
+export const FINGERS = { count: 4, each: 120 };
+/** Three cards for the boss, one after another. */
+export const DEAL_EACH = 100;
 
 /** The coin comes down a little before the word is printed. */
 export const COIN = { land: 780, turns: 4 };

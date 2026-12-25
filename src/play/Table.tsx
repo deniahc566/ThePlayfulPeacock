@@ -39,7 +39,7 @@ import { XiDachHand, xiDachView } from './games/XiDach';
 import type { View, ViewProps } from './games/view';
 import { Title } from '../posters/type';
 import { paperOf, type Paper } from '../posters/ink';
-import { DARK, LAND, type Thing } from './motion';
+import { DARK, LAND, OPEN, type Thing } from './motion';
 import { Opening } from './Opening';
 import { Bill, Btn, Glass, HoldToExit, Say, SoundChip, Stage, reducedMotion } from './parts';
 import { cues, throws } from './sound/cues';
@@ -113,7 +113,6 @@ export function Table(props: {
   const [drop, setDrop] = useState<{ thing: Thing; down: boolean }>();
   const held = useRef<Paper | undefined>(undefined);
   const [opening, setOpening] = useState(() => !props.saved && !reducedMotion());
-  const spoke = useRef({ sound: true, music: false });
   const visible = useVisible();
   useWakeLock();
 
@@ -141,7 +140,9 @@ export function Table(props: {
   const send = useCallback(
     (m: Move) => {
       const now = Date.now();
-      if (!TOGGLES.includes(m.type) && m.type !== 'close') {
+      // A card the clock turned must not swallow the tap on Stop that comes right after it.
+      const auto = m.type === 'step' && m.auto;
+      if (!TOGGLES.includes(m.type) && m.type !== 'close' && !auto) {
         if (now < free.current) return;
         free.current = now + GUARD_MS;
       }
@@ -149,11 +150,13 @@ export function Table(props: {
         if (!r) return r;
         const next = play(r, m, ctx, now);
         if (next === r) return next;
+        // The buttons under the thumb have just become other ones.
+        if (auto && next.game.id === 'horse-race' && next.game.phase !== 'race') free.current = now + GUARD_MS;
         if (!IDLE.includes(m.type)) setPast((h) => (sealed(r, m) ? [] : [...h, r].slice(-KEEP_UNDO)));
         const still = reducedMotion();
         const thing = still || next.water ? undefined : throws(m, next);
         const flies = thing && thing in LAND ? (thing as Thing) : undefined;
-        if (flies) free.current = now + LAND[flies] + 60;
+        if (flies && !OPEN.includes(flies)) free.current = now + Math.max(GUARD_MS, LAND[flies] + 60);
         setDrop(flies && { thing: flies, down: false });
         if (m.type === 'close') blackout(DARK);
         perform(cues(m, r, next, still), hidden(r.game));
@@ -216,8 +219,7 @@ export function Table(props: {
       <button type="button" class="chip" onClick={undo} disabled={!past.length || asking.length > 0}>{t.undo}</button>
       <SoundChip t={t} on={settings.sound || settings.music} onTap={() => {
         const on = settings.sound || settings.music;
-        if (on) spoke.current = { sound: settings.sound, music: settings.music };
-        props.setSettings({ ...settings, ...(on ? { sound: false, music: false } : spoke.current) });
+        props.setSettings({ ...settings, ...(on ? { sound: false, music: false } : settings.likes ?? { sound: true, music: true }) });
       }} />
       <button type="button" class="chip" onClick={() => setSheet(true)}>{t.tableBtn}</button>
     </>
@@ -286,7 +288,7 @@ export function Table(props: {
     );
   }
 
-  const eyes = { players, t, lang: settings.lang, top, slug: info.slug, send, ctx };
+  const eyes = { players, t, lang: settings.lang, top, slug: info.slug, send, ctx, drop };
   const secret =
     game.id === 'the-informant' && game.phase === 'deal' ? <InformantDeal key={game.turn + game.wordId} s={game} {...eyes} />
     : game.id === 'paranoia' && game.phase === 'read' ? <ParanoiaRead key={game.turn + game.questionId} s={game} {...eyes} />

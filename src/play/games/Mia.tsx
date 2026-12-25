@@ -15,7 +15,7 @@ export function MiaClaim({ s, ...eyes }: { s: Mia } & Eyes) {
   const [say, setSay] = useState<number>();
   return (
     <Private
-      {...eyes} turn={s.turn} show={t.showDice} title={s.kept ? t.keepPhone(nameOf(players, s.turn)) : undefined} note={s.said && t.miaBeat(nameOf(players, s.by), s.said)}
+      {...eyes} turn={s.turn} show={t.showDice} title={s.kept ? t.keepPhone(nameOf(players, s.turn)) : undefined} note={s.said ? t.miaBeat(nameOf(players, s.by), s.said) : s.again ? t.diceAgain : undefined}
       actions={<><Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn><Btn kind="main" disabled={!say} onClick={() => say && send({ type: 'say', value: say })}>{say ? t.sayIt(say) : t.saying}</Btn></>}
     >
       <Who name={nameOf(players, s.turn)} does={t.onlyYou} />

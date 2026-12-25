@@ -1,6 +1,7 @@
 import { decks } from '../../data/decks';
 import { callers, type Split } from '../../engine/split';
 import { Title } from '../../posters/type';
+import { Camps } from '../things';
 import { Bill, Btn, Name, PayList, Who, nameOf } from '../parts';
 import { Die } from './ShipCrew';
 import type { View, ViewProps } from './view';
@@ -23,11 +24,12 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
           {dice ? (
             <>
               <Title class="title" size="hero">{t.smallBig}</Title>
-              <p class="help">{sides.map((x) => range[x]).join(' ')}</p>
+              <p class="help">{sides.map((x) => range[x]).join(' ')} {t.callHelp}</p>
             </>
           ) : (
             <h1 class="sides"><span><b>A</b>{q?.[lang]}</span><span><b>B</b>{q?.or?.[lang]}</span></h1>
           )}
+          {!dice && <p class="help">{t.splitHelp}</p>}
           <ul class="calls">
             {callers(s, ctx).map((p) => (
               <li key={p.id}>
@@ -67,7 +69,7 @@ export function splitView({ s, ctx, ledger, t, lang, send }: ViewProps<Split>): 
           </div>
         ) : (
           <>
-            {(s.outcome === 'a' || s.outcome === 'b') && <p class="side-big" aria-hidden="true">{s.outcome === 'a' ? t.a : t.b}</p>}
+            {said.length > 0 && <Camps sides={sides.map((side) => ({ side, letter: t[side], n: said.filter((x) => x === side).length }))} few={s.outcome === 'a' || s.outcome === 'b' ? s.outcome : undefined} />}
             <Title class="title">{title}</Title>
           </>
         )}

@@ -1,6 +1,9 @@
 import './poster.css';
 import type { Lang } from '../engine/types';
-import { ART, Hat } from './art';
+import { ART, Hat, Hidden } from './art';
+
+/** Pieces of a poster that can't go on a playing screen as they are: a hat without its 3, words that aren't tonight's word. */
+const OWN: Record<string, () => preact.JSX.Element> = { 'three-man': Hat, 'the-informant': Hidden };
 
 /** Which part of a game's poster comes along to the playing screen. */
 const PART: Record<string, string> = {
@@ -24,11 +27,12 @@ export const Scene = ({ slug, lang }: { slug: string; lang: Lang }) => {
   const part = PART[slug];
   if (!part) return null;
   const [x, y, width, height] = part.split(' ');
+  const Own = OWN[slug];
   return (
     <span class="poster motif scene" aria-hidden="true">
       <svg viewBox={part} preserveAspectRatio="xMinYMid meet">
         {/* The inner frame cuts the art off cleanly when the space is a different shape. */}
-        <svg x={x} y={y} viewBox={part} style={{ width: `${width}px`, height: `${height}px`, mask: 'none', overflow: 'hidden' }}>{slug === 'three-man' ? <Hat /> : ART[slug]?.((en, vi) => (lang === 'vi' ? vi : en), lang)}</svg>
+        <svg x={x} y={y} viewBox={part} style={{ width: `${width}px`, height: `${height}px`, mask: 'none', overflow: 'hidden' }}>{Own ? <Own /> : ART[slug]?.((en, vi) => (lang === 'vi' ? vi : en), lang)}</svg>
       </svg>
     </span>
   );

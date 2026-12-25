@@ -2,6 +2,7 @@ import { decks, find } from '../../data/decks';
 import { TEN, type Scale } from '../../engine/scale';
 import type { Lang } from '../../engine/types';
 import { Private, type Eyes } from '../Private';
+import { Bars } from '../things';
 import { Bill, Btn, PayList, Say, Settle, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -12,13 +13,14 @@ const Ends = ({ id, lang }: { id: string; lang: Lang }) => {
 };
 
 export function ScaleLook({ s, ...eyes }: { s: Scale } & Eyes) {
-  const { t, lang, send } = eyes;
+  const { t, lang, send, players } = eyes;
   return (
     <Private {...eyes} turn={s.turn} actions={<><Btn onClick={() => send({ type: 'skip' })}>{t.skip}</Btn><Btn kind="main" onClick={() => send({ type: 'seen' })}>{t.gotIt}</Btn></>}>
       <p class="line">{t.osYours}</p>
       <h1 class="side-big">{s.number}</h1>
       <Say as="p">{find(decks.scale, s.topicId)?.[lang] ?? ''}</Say>
       <Ends id={s.topicId} lang={lang} />
+      <p class="line">{t.osTell(nameOf(players, s.guesser))}</p>
       <button type="button" class="text" onClick={() => send({ type: 'swap' })}>{t.osSwap}</button>
     </Private>
   );
@@ -53,7 +55,7 @@ export function scaleView({ s, ctx, ledger, t, lang, send }: ViewProps<Scale>): 
     body: (
       <Bill key="was">
         <p class="line">{q}</p>
-        <h1 class="side-big">{s.number}</h1>
+        <Bars of={TEN} n={s.number} guess={s.aim} />
         <p class="line">{t.osOff(b, s.aim, off)}</p>
         {s.payers.length > 0 && <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />}
       </Bill>

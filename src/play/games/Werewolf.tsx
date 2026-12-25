@@ -3,6 +3,7 @@ import { present } from '../../engine/house';
 import type { UI } from '../../i18n/ui';
 import { Title } from '../../posters/type';
 import { Private, type Eyes } from '../Private';
+import { Sky } from '../things';
 import { Bill, Btn, Name, Names, PayList, Settle, Who, nameOf } from '../parts';
 import type { View, ViewProps } from './view';
 
@@ -14,6 +15,7 @@ export function WerewolfRole({ s, ...eyes }: { s: Werewolf } & Eyes) {
       <Who name={nameOf(players, s.turn)} does={t.onlyYou} />
       <Title class="title" size="result">{t.role[role]}</Title>
       <p class="line">{t.roleBody[role]}</p>
+      {role === 'wolf' && having(s, 'wolf').length > 1 && <p class="line">{t.wwPack(having(s, 'wolf').length)}</p>}
     </Private>
   );
 }
@@ -31,8 +33,9 @@ export function WerewolfNight({ s, ...eyes }: { s: Werewolf } & Eyes) {
       actions={<Btn kind="main" onClick={() => send({ type: 'wake-next' })}>{s.step + 1 < up.length ? t.wwNext : t.wwDawn}</Btn>}
     >
       <Who name={t.wwNight(s.night)} does={t.wwHost} />
+      <p class="line">{t.wwAloud}</p>
       <Title class="title">{t.wwWake[role]}</Title>
-      <p class="line">{having(s, role).map((id) => nameOf(players, id)).join(', ')}</p>
+      <p class="line">{t.wwThatIs(having(s, role).map((id) => nameOf(players, id)).join(', '))}</p>
       <p class="ask">{t.wwAsk[role]}</p>
       <Names ask={t.wwAsk[role]} people={people} on={pick ? [pick] : []} under={role === 'seer' ? (id) => (s.roles[id] === 'wolf' ? t.wwIsWolf : t.wwNotWolf) : undefined} onTap={(player) => send({ type: 'point', player })} />
       <p class="fine">{t.wwSleep[role]}</p>
@@ -76,6 +79,7 @@ export function werewolfView({ s, ctx, ledger, t, send, onExit, onRestart }: Vie
         body: (
           <Bill key={`${s.phase}-${s.night}`}>
             <Who name={s.phase === 'dawn' ? t.wwMorning(s.night) : t.wwVoted} />
+            {s.phase === 'dawn' && <Sky />}
             <Title class="title">{title}</Title>
             <p class="line">{s.lost ? t.wwQuiet : t.wwSafeBody}</p>
             {s.payers.length > 0 && <PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} />}
@@ -108,7 +112,7 @@ export function werewolfView({ s, ctx, ledger, t, send, onExit, onRestart }: Vie
       const cards = ctx.players.filter((p) => p.id in s.roles).sort((a, b) => order.indexOf(s.roles[a.id]!) - order.indexOf(s.roles[b.id]!));
       return {
         say: title,
-        body: <Bill key="end"><Title class="title">{title}</Title><ul class="held-list">{cards.map((p) => <li key={p.id}><b><Name of={p.name} among={ctx.players} max={9} /></b> {t.role[s.roles[p.id]!]}</li>)}</ul></Bill>,
+        body: <Bill key="end"><Title class="title">{title}</Title>{s.winner === 'wolves' && <p class="line">{t.wwWhy}</p>}<ul class="held-list">{cards.map((p) => <li key={p.id}><b><Name of={p.name} among={ctx.players} max={9} /></b> {t.role[s.roles[p.id]!]}</li>)}</ul></Bill>,
         actions: <><Btn onClick={onExit}>{t.otherGame}</Btn><Btn kind="main" onClick={onRestart}>{t.playAgain}</Btn></>,
       };
     }

@@ -32,6 +32,8 @@ export interface Bus {
   at: number;
   /** Whoever laid a card on this one and still has a sip to give. One entry per card. */
   givers: string[];
+  /** Somebody had a match for the card that is up. */
+  laid?: boolean;
   /** Drawn by the people who held the most, when that was more than one. */
   tie?: Record<string, Card>;
   /** The cards of this run on the bus. A miss clears it. */
@@ -139,7 +141,7 @@ export function move(s: Bus, m: BusMove, ctx: Ctx): Outcome<Bus> {
       const people = present(ctx.players).filter((p) => p.id in s.hands).map((p) => p.id);
       const givers = people.flatMap((id) => s.hands[id]!.filter((c) => c.rank === rank).map(() => id));
       const hands = Object.fromEntries(Object.entries(s.hands).map(([id, h]) => [id, h.filter((c) => c.rank !== rank)]));
-      return { state: { ...s, at, givers, hands, phase: givers.length ? 'lay' : 'tower', turn: givers[0] ?? s.turn }, between: !givers.length };
+      return { state: { ...s, at, givers, laid: givers.length > 0, hands, phase: givers.length ? 'lay' : 'tower', turn: givers[0] ?? s.turn }, between: !givers.length };
     }
     case 'board':
       return s.phase === 'stop' ? { state: { ...s, phase: 'ride', q: 0, run: [] } } : { state: s };
