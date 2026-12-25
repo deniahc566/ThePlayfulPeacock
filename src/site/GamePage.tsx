@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { CHECKED, everything, onPhone, type GameInfo } from '../data';
 import type { Lang } from '../engine/types';
 import { site, summary } from '../i18n/site';
@@ -16,8 +17,8 @@ const alike = (g: GameInfo): GameInfo[] => {
   return everything.filter((x) => x.slug !== g.slug).sort((a, b) => far(a) - far(b) || a.slug.localeCompare(b.slug)).slice(0, 4);
 };
 
-/** The poster, and beside it the same rule in words, on the same paper. No script needed to read it. */
-export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
+/** The poster, and beside it the same rule in words, on the same paper. No script needed to read it. The share button does need one, so the page hands it in. */
+export function GamePage({ g, lang, children }: { g: GameInfo; lang: Lang; children?: ComponentChildren }) {
   const s = site[lang];
   const phone = onPhone(g);
   return (
@@ -34,7 +35,10 @@ export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
             <p class="hook">{g.hook[lang]}</p>
             </div>
             <Facts g={g} lang={lang} />
-            {phone && <p><a class="btn main" href={playUrl(lang, g.slug)}>{s.play}</a></p>}
+            <div class="go">
+              {phone && <a class="btn main" href={playUrl(lang, g.slug)}>{s.play}</a>}
+              {children}
+            </div>
             {g.spice >= 4 && phone && <p class="private">{s.private}</p>}
           </header>
           <section>

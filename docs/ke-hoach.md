@@ -74,6 +74,7 @@ Thẻ Phòng trong có ba độ nóng. Máy bắt đầu từ thẻ nhẹ và n�
 | Cá ngựa | Hai con ngựa, cả hai ra đường sẵn, một con về là thắng. Hết một vòng còn bốn ô cùng màu, vô đó rồi thì không ai đá được. Đá ngựa người ta thì mình uống, vì bắt người bị đá uống nữa là phạt hai lần | `src/engine/ludo.ts` |
 | Hầm vàng | Ba hầm, hai lá đầu luôn là vàng. Ít vàng nhất không phải uống | `src/engine/mine.ts` |
 | Kiểu chơi | Khui chuyện, Hên xui, Nói xạo, Lẹ tay lẹ miệng, Dám chơi lớn. Mỗi trò một kiểu, ghi ở `mood` trong dữ liệu trò. Tên và cách chia là phán đoán, chưa thử với bàn thật | `src/data/games`, thứ tự ở `src/data/mood.ts` |
+| Chia sẻ | Nút ở trang luật và ở bảng Luật & bàn, mã QR nằm sẵn cuối trang chủ. Mã dẫn tới trang luật, không vào chung ván. Địa chỉ trong mã luôn là tên miền thật, không gắn mã theo dõi. Vẽ mã bằng uqr (MIT) ngay trên máy, mất mạng vẫn hiện | `src/site/Share.tsx` |
 | Phòng trong | Một người từ chối là không vào, máy không nói ai từ chối. Đồng ý một lần dùng cho các trò cùng mức hoặc nhẹ hơn, tới khi đóng tab. Giới hạn đổi được giữa chừng | `src/play/Consent.tsx` |
 | Đừng ghép tôi với ai | Mỗi người chọn riêng, máy không ghép hai người đó và không nói ra | `src/engine/house.ts` |
 | Số ngụm | Tính chung cả đêm, đổi trò không tính lại từ đầu, xóa sau 8 tiếng. Chỉ nằm trên máy | `src/play/store.ts` |

@@ -5,6 +5,7 @@ import type { Player, Role } from '../engine/types';
 import { site } from '../i18n/site';
 import { roleLabel, type UI } from '../i18n/ui';
 import { url } from '../site/nav';
+import { Share } from '../site/Share';
 import { sameName, tidy } from './names';
 import type { Settings } from './store';
 
@@ -111,6 +112,7 @@ export function TableSheet(props: {
           <h3>{t.howTo}</h3>
           <ol class="steps">{game.steps.map((s, i) => <li key={i}>{s[settings.lang]}</li>)}</ol>
           <ul class="rules">{game.rules.map((r, i) => <li key={i}>{r[settings.lang]}</li>)}</ul>
+          <Share lang={settings.lang} slug={game.slug} name={game.name[settings.lang]} playing />
         </section>
 
         <section>

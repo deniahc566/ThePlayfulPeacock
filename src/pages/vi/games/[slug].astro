@@ -5,9 +5,10 @@ import { everything, type GameInfo } from '../../../data';
 import { site } from '../../../i18n/site';
 import { GamePage } from '../../../site/GamePage';
 import { gameLd } from '../../../site/meta';
+import { Share } from '../../../site/Share';
 import '../../../site/site.css';
 
 export const getStaticPaths = () => everything.map((g) => ({ params: { slug: g.slug }, props: { g } }));
 const { g } = Astro.props as { g: GameInfo };
 ---
-<Page lang="vi" title={site.vi.pageTitle(g.name.vi, g.kit === 'phone', g.called?.vi)} description={`${g.hook.vi} ${g.steps.map((x) => x.vi).join(' ')}`} path={['games', g.slug]} ld={(abs) => gameLd(g, 'vi', abs)} share={g.slug} markdown={markdownUrl('vi', g.slug)}><GamePage g={g} lang="vi" /></Page>
+<Page lang="vi" title={site.vi.pageTitle(g.name.vi, g.kit === 'phone', g.called?.vi)} description={`${g.hook.vi} ${g.steps.map((x) => x.vi).join(' ')}`} path={['games', g.slug]} ld={(abs) => gameLd(g, 'vi', abs)} share={g.slug} markdown={markdownUrl('vi', g.slug)}><GamePage g={g} lang="vi"><Share client:load slug={g.slug} name={g.name.vi} lang="vi" /></GamePage></Page>
