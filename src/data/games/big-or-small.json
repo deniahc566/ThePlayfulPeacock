@@ -4,6 +4,9 @@
     "en": "Big or Small",
     "vi": "Tài xỉu"
   },
+  "called": {
+    "en": "Tai Xiu"
+  },
   "room": "card-room",
   "mood": "luck",
   "hook": {
@@ -44,6 +47,24 @@
     {
       "en": "We only play for sips here, never money.",
       "vi": "Không chơi ăn tiền."
+    }
+  ],
+  "example": {
+    "en": "Mai has the phone. Huy says small, Kate says big. The dice are 2, 4 and 5. That makes 11, which is big, so Huy takes one sip.",
+    "vi": "Mai cầm máy. Huy đoán xỉu, Khanh đoán tài. Khui ra 2, 4, 5, cộng lại 11 là tài. Huy uống một ngụm."
+  },
+  "odds": [
+    {
+      "en": "Big and small each come up 48.6% of the time. The other 2.8% is three of a kind, about one round in 36.",
+      "vi": "Tài với xỉu dễ ra như nhau, mỗi bên 48,6%. Còn lại 2,8% là ba viên giống nhau, chừng 36 ván mới gặp một lần."
+    },
+    {
+      "en": "You’ll see 10 and 11 the most. One round in four is one of those two.",
+      "vi": "10 với 11 điểm hay ra nhất, chừng bốn ván là gặp một lần."
+    },
+    {
+      "en": "If you’ve just had five smalls in a row, that doesn’t mean a big is due. The odds are the same as before.",
+      "vi": "Ra xỉu năm ván liền cũng đừng tưởng ván sau dễ ra tài. Hai bên vẫn y như cũ."
     }
   ],
   "variants": [

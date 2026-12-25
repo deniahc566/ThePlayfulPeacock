@@ -37,6 +37,8 @@ export function gameMarkdown(g: GameInfo, lang: Lang, abs: Abs, depth = 1): stri
     `${at}# ${s.rulesH(g.name[lang])}`,
     ...(g.table ? [`${s.tableH}:\n\n${g.table.map((r) => `- ${r.on}: ${r[lang]}`).join('\n')}`] : []),
     list(g.rules) + (g.kit === 'phone' ? '' : `\n- ${onPhone(g) ? s.sixReal : s.sixAnHour}`),
+    ...(g.example ? [`${at}# ${s.exampleH}`, g.example[lang]] : []),
+    ...(g.odds ? [`${at}# ${s.oddsH}`, list(g.odds)] : []),
     ...(g.variants ? [`${at}# ${s.differs}`, list(g.variants)] : []),
     ...(g.changed ? [`${at}# ${s.changed}`, g.changed[lang]] : []),
     ...(depth === 1 ? [`${at}# ${h.house}`, ui[lang].hr.map((r) => `- ${r}`).join('\n')] : []),
@@ -50,7 +52,7 @@ export const gameJson = (g: GameInfo, abs: Abs) => ({
   players: { min: g.minPlayers, max: g.maxPlayers }, minutes: g.minutes,
   boldness: g.spice, needs: g.kit, props: g.props, plays_on_phone: onPhone(g), works_without_alcohol: true,
   consent_first: g.spice >= 4 && onPhone(g),
-  steps: g.steps, table: g.table ?? [], rules: g.rules, variants: g.variants ?? [], changed: g.changed ?? null, sources: g.sources,
+  steps: g.steps, table: g.table ?? [], rules: g.rules, example: g.example ?? null, odds: g.odds ?? [], variants: g.variants ?? [], changed: g.changed ?? null, sources: g.sources,
   url: Object.fromEntries(LANGS.map((l) => [l, abs(url(l, 'games', g.slug))])),
   markdown: Object.fromEntries(LANGS.map((l) => [l, abs(markdownUrl(l, g.slug))])),
   play_url: onPhone(g) ? Object.fromEntries(LANGS.map((l) => [l, abs(playUrl(l, g.slug))])) : null,
@@ -94,6 +96,7 @@ ${everything.filter((g) => !onPhone(g)).sort(byLevel).map((g) => row(g, abs)).jo
 
 ## About
 
+- [Vietnamese drinking games](${abs('/vietnamese-drinking-games/')}): bau cua, tai xiu, lo to, xi dach and ca ngua, and how people play them in Vietnam
 - [About the site and its rules](${abs('/about/')})
 - [Last call: getting everyone home](${abs('/last-call/')})
 - [Privacy](${abs('/privacy/')})
@@ -152,7 +155,7 @@ export const openapi = (abs: Abs) => {
       players: { type: 'object', properties: { min: { type: 'integer' }, max: { type: 'integer' } } }, minutes: { type: 'integer' },
       boldness: { type: 'integer', minimum: 1, maximum: 5, description: '1 easy, 2 warm-up, 3 rivals, 4 bold, 5 wild' }, needs: { type: 'string', enum: ['phone', 'cards', 'dice', 'cups', 'hands'], description: 'What the real thing is played with. Where plays_on_phone is true, a phone can stand in for it' },
       props: { type: 'array', items: both }, plays_on_phone: { type: 'boolean' }, works_without_alcohol: { type: 'boolean' }, consent_first: { type: 'boolean', description: 'Everyone agrees in private on the phone before it starts' },
-      steps: { type: 'array', items: both }, table: { type: 'array', items: { type: 'object', properties: { on: { type: 'string' }, en: { type: 'string' }, vi: { type: 'string' } } }, description: 'One rule per card, for games that are a list' }, rules: { type: 'array', items: both }, variants: { type: 'array', items: both, description: 'Where sources or regions disagree' }, changed: { anyOf: [both, { type: 'null' }], description: 'What this site changed from the usual game, and why' },
+      steps: { type: 'array', items: both }, table: { type: 'array', items: { type: 'object', properties: { on: { type: 'string' }, en: { type: 'string' }, vi: { type: 'string' } } }, description: 'One rule per card, for games that are a list' }, rules: { type: 'array', items: both }, example: { anyOf: [both, { type: 'null' }], description: 'One round told from start to finish' }, odds: { type: 'array', items: both, description: 'How often things happen, worked out from the rules' }, variants: { type: 'array', items: both, description: 'Where sources or regions disagree' }, changed: { anyOf: [both, { type: 'null' }], description: 'What this site changed from the usual game, and why' },
       sources: { type: 'array', items: { type: 'string', format: 'uri' } }, url: both, markdown: both, play_url: { anyOf: [both, { type: 'null' }], description: 'Opens the game. Add &n= for the number of players' },
     },
   };
