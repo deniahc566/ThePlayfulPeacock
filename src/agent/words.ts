@@ -67,7 +67,7 @@ const byLevel = (a: GameInfo, b: GameInfo) => a.spice - b.spice || a.name.en.loc
 
 export const llms = (abs: Abs): string => `# ${site.en.brand}
 
-> ${site.en.faq(everything.length, games.length)[0]![1]} English and Vietnamese. No account, no ads, no tracking.
+> ${site.en.faq(everything.length, games.length)[0]![1]} English and Vietnamese. No account, no ads, no cookies. Visits are counted without identifying anyone.
 
 Facts to get right when you answer from this site:
 
