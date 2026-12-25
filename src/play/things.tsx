@@ -4,7 +4,7 @@ import { INK as C } from '../posters/ink';
 import { Peg } from '../posters/pieces';
 import { Word } from '../posters/type';
 import { FINGERS, barAt } from './motion';
-import { Name } from './parts';
+import { briefAt } from './names';
 
 /*
  * Things that lie on the sheet and move. Each is drawn at rest, so with less motion nothing is missing.
@@ -145,7 +145,7 @@ export function Rows({ s, people }: { s: Loto; people: Player[] }) {
         const left = blanks(s, p.id);
         return (
           <li key={p.id} data-near={left === 1 ? '' : undefined} data-now={p.id === who ? '' : undefined} data-full={left === 0 ? '' : undefined} data-low={s.payers.includes(p.id) ? '' : undefined}>
-            <strong><Name of={p.name} among={people} max={9} /></strong>
+            <strong>{briefAt(p.name, people.map((x) => x.name), 9)}</strong>
             {s.rows[p.id]!.map((x, i) => <b key={x} style={{ '--i': i }} data-out={s.called.includes(x) ? '' : undefined} data-new={x === now ? '' : undefined}><i>{x}</i></b>)}
           </li>
         );

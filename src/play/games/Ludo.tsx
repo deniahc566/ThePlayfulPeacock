@@ -9,7 +9,8 @@ import type { View, ViewProps } from './view';
 /** The board never leaves the screen. Above it stands who rolls and what the last roll did, below it whatever there is to choose. */
 export function ludoView({ s, ctx, ledger, t, send, onExit, onRestart }: ViewProps<Ludo>): View {
   const among = ctx.players.map((p) => p.name);
-  const crew = (colour: number) => s.crews[colour]!.map((id) => briefAt(nameOf(ctx.players, id), among, 10)).join(', ');
+  // A shortened name stays in one piece: N. P. Uyên.
+  const crew = (colour: number) => s.crews[colour]!.map((id) => briefAt(nameOf(ctx.players, id), among, 10).replace(/\. /g, '.\u00a0')).join(', ');
   const name = nameOf(ctx.players, s.turn);
   const told = (l: Last): string => {
     const who = briefAt(nameOf(ctx.players, l.who), among, 14);

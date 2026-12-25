@@ -48,8 +48,8 @@ export function mineView({ s, ctx, ledger, t, send, onExit, onRestart }: ViewPro
       <Bill key={`walk-${s.cave}`}>
         <Cave s={s} t={t} />
         <Title class="title">{t.mineAsk}</Title>
-        {/* How to answer is said until everybody has done it a few times. After that only what could end it. */}
-        <p class="line">{s.cave === 1 && s.path.length < 4 ? `${t.mineShow} ${t.mineRule}` : seen.length ? t.mineWarn(seen) : t.mineShow}</p>
+        {/* What a danger does is told before the first one, and from then on by its name. */}
+        <p class="line" data-long={!seen.length && s.cave === 1 ? '' : undefined}>{seen.length ? t.mineWarn(seen) : s.cave === 1 ? `${t.mineShow} ${t.mineRule}` : t.mineShow}</p>
         <p class="ask">{t.mineTap}</p>
         <Names tight ask={t.mineTap} people={inside} on={s.leaving} under={() => t.mineKeep(s.hand)} onTap={(player) => send({ type: 'leave', player })} />
       </Bill>

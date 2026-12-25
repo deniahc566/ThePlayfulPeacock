@@ -28,7 +28,7 @@
       "vi": "Một người đọc câu rao cho cả bàn đoán số, đoán xong thì lật."
     },
     {
-      "en": "The first full row wins. Whoever has the most numbers still to come in their row takes one sip.",
+      "en": "The first full row wins. Whoever’s furthest off a full row takes one sip.",
       "vi": "Ai đủ một hàng trước thì hô “Kinh!” là thắng. Ai còn nhiều ô trống nhất thì uống một ngụm."
     }
   ],
@@ -42,7 +42,7 @@
       "vi": "Không ai trùng số với ai. Số nào lật ra cũng có người trúng."
     },
     {
-      "en": "If two people tie for the most numbers still to come, they both drink.",
+      "en": "If two people are tied for last, they both take one sip.",
       "vi": "Mấy người trống bằng nhau thì cùng uống."
     },
     {
