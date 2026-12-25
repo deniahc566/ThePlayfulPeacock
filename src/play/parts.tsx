@@ -166,17 +166,17 @@ export function PayList({ ids, players, ledger, t }: { ids: string[]; players: P
   );
 }
 
-/** The names round the table, to tap. A pressed one may say something underneath without moving the others. */
-export function Names(props: { ask: string; people: Player[]; on?: string[]; under?: (id: string) => string; tight?: boolean; onTap: (id: string) => void }) {
+/** The names round the table, to tap. A pressed one may say something underneath without moving the others, and so may the rest (`note`). `off`: nothing for them to do. */
+export function Names(props: { ask: string; people: Player[]; on?: string[]; under?: (id: string) => string; note?: (id: string) => string | undefined; off?: string[]; tight?: boolean; onTap: (id: string) => void }) {
   const { people, on } = props;
   // `tight`: three to a row from the start, because a picture needs the room.
   const max = props.tight || people.length > 6 ? 10 : 14;
   return (
     <div class="chips" data-tight={props.tight ? '' : undefined} role="group" aria-label={props.ask}>
       {people.map((p) => {
-        const under = on?.includes(p.id) && props.under?.(p.id);
+        const under = on?.includes(p.id) ? props.under?.(p.id) : props.note?.(p.id);
         return (
-          <button key={p.id} type="button" aria-label={under ? `${p.name}, ${under}` : p.name} aria-pressed={on ? on.includes(p.id) : undefined} onClick={() => props.onTap(p.id)}>
+          <button key={p.id} type="button" aria-label={under ? `${p.name}, ${under}` : p.name} aria-pressed={on ? on.includes(p.id) : undefined} disabled={props.off?.includes(p.id)} onClick={() => props.onTap(p.id)}>
             <Name of={p.name} among={people} max={max} />{under && <small>{under}</small>}
           </button>
         );

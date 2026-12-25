@@ -45,7 +45,7 @@ export const MOVES: Record<GameId, Move['type'][]> = {
   'on-a-scale': ['swap', 'seen', 'seen', 'aim', 'guess', 'settle', 'skip'],
   'two-letters': ['turn-over', 'payer', 'settle', 'skip'],
   'finger-of-fate': ['turn-over', 'payer', 'settle', 'skip'],
-  loto: ['ball', 'ball', 'settle', 'settle', 'skip'],
+  loto: ['ball', 'ball', 'bonus', 'settle', 'settle', 'skip'],
   ludo: ['roll', 'roll', 'ride', 'ride', 'ride', 'settle', 'skip'],
   'gold-mine': ['leave', 'flip', 'flip', 'flip', 'settle', 'skip'],
 };

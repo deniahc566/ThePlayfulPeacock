@@ -1069,6 +1069,43 @@ describe('loto', () => {
     expect(o.state.bag).toEqual([...s.bag.slice(1), s.bag[0]]);
     expect(o.state.called).toEqual([]);
   });
+  it('gives whoever shouted first one more square, once a clue, and the called number stays on the screen', () => {
+    const s = loto.move(loto.init(s4, 3), { type: 'ball' }, s4).state;
+    const n = s.called.at(-1);
+    const o = loto.move(s, { type: 'bonus', player: 'b' }, s4).state;
+    expect(o.called.at(-1)).toBe(n);
+    expect(loto.blanks(o, 'b')).toBe(loto.blanks(s, 'b') - 1);
+    expect(o.bonus).toEqual({ to: 'b', n: o.called.at(-2) });
+    expect(o.bag).not.toContain(o.bonus!.n);
+    expect(loto.move(o, { type: 'bonus', player: 'c' }, s4).state).toBe(o);
+    expect(loto.move(o, { type: 'settle' }, s4).state).toMatchObject({ phase: 'call', bonus: undefined });
+    // Nothing to give before the number is out.
+    const start = loto.init(s4, 3);
+    expect(loto.move(start, { type: 'bonus', player: 'b' }, s4).state).toBe(start);
+  });
+  it('can be won on that extra square', () => {
+    let s = loto.init(s4, 3);
+    for (let i = 0; s.phase !== 'won'; i++) {
+      expect(i).toBeLessThan(20);
+      s = loto.move(s, { type: 'ball' }, s4).state;
+      s = loto.move(s, { type: 'bonus', player: 'b' }, s4).state;
+      if (s.phase !== 'won') s = loto.move(s, { type: 'settle' }, s4).state;
+    }
+    expect(s.payers).not.toContain(s.winner);
+    expect(loto.blanks(s, s.winner!)).toBe(0);
+  });
+  it('hardly repeats a clue in the first rounds of a night', () => {
+    let s = loto.init(s4, 11);
+    const read: number[] = [];
+    for (let r = 0; r < 3; r++) {
+      while (s.phase !== 'won') {
+        s = loto.move(s, { type: s.phase === 'call' ? 'ball' : 'settle' }, s4).state;
+        if (s.phase !== 'call') read.push(s.called.at(-1)!);
+      }
+      s = loto.move(s, { type: 'settle' }, s4).state;
+    }
+    expect(new Set(read).size).toBe(read.length);
+  });
   it('deals new rows after a win, whether the round was drunk or skipped, and the next one reads', () => {
     const s = round(5);
     const drunk = loto.move(s, { type: 'settle' }, s4);
@@ -1195,6 +1232,10 @@ describe('gold mine', () => {
     expect(next.state).toMatchObject({ phase: 'walk', cave: 2, turn: 'b', bank: { a: held, b: held }, inside: ['a', 'b', 'c', 'd'] });
     expect(mine.move(s, { type: 'skip' }, s4).paid).toEqual([]);
   });
+  it('counts the gold at once when everybody walks out of the last cave', () => {
+    const last = { ...mine.init(s4, 4), cave: mine.CAVES };
+    expect(mine.move(last, { type: 'skip' }, s4).state).toMatchObject({ phase: 'end', bank: { a: last.hand } });
+  });
   it('lets the whole table walk out for free', () => {
     const s = mine.init(s4, 4);
     const all = mine.move(s, { type: 'skip' }, s4);
@@ -1254,14 +1295,16 @@ describe('names', () => {
     expect(tidy([p('Minh'), p(' minh '), p(''), p('Minh 2')], 'Khách').map((x) => x.name)).toEqual(['Minh', 'minh 2', 'Khách 3', 'Minh 2 2']);
   });
   it('shortens from the front, so the name people are called by stays', () => {
-    expect(brief('Nguyễn Hoàng Bảo Quyên', 14)).toBe('N. H. B. Quyên');
-    expect(brief('Nguyễn Hoàng Bảo Quyên', 10)).toBe('B. Quyên');
-    expect(brief('Trần Thị Mỹ Duyên 2', 10)).toBe('M. Duyên 2');
+    expect(brief('Nguyễn Hoàng Bảo Quyên', 14)).toBe('Bảo Quyên');
+    expect(brief('Nguyễn Hoàng Bảo Quyên', 10)).toBe('Bảo Quyên');
+    expect(brief('Lê Thị Phương Uyên', 10)).toBe('P. Uyên');
+    expect(brief('Christopher Johnson', 14)).toBe('C. Johnson');
+    expect(brief('Trần Thị Mỹ Duyên 2', 10)).toBe('Mỹ Duyên 2');
     expect(brief('An', 10)).toBe('An');
     const alike = ['Nguyễn Bảo Quyên', 'Ngô Bảo Quyên', 'Nguyễn Thị Bích Ngọc', 'Nguyễn Thu Bảo Ngọc', 'An'];
     const shown = alike.map((n) => briefAt(n, alike, 10));
     expect(new Set(shown).size).toBe(alike.length);
-    expect(shown[0]).toBe('B. Quyên (1)');
+    expect(shown[0]).toBe('Bảo Quyên (1)');
     expect(shown[1]).toBe('Ngô Quyên');
     expect(shown[4]).toBe('An');
   });

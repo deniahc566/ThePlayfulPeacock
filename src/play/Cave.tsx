@@ -49,7 +49,7 @@ export function Cave({ s, t }: { s: Mine; t: UI }) {
         <text class="p-big" x="314" y="27" font-size="21" font-weight="800" text-anchor="end" fill={C.amber}>{t.mineIn(s.inside.length).toLocaleUpperCase()}</text>
         {!fell && (
           <>
-            <g key={`h${s.path.length}`} class="purse" data-up={s.gain ? '' : undefined}><Gem x={27} y={190} s={22} /><text class="p-big" x="44" y="198" font-size={word(t.mineHand(s.hand), 146, 23)} font-weight="800" fill={C.amber}>{t.mineHand(s.hand).toLocaleUpperCase()}</text></g>
+            <g key={`h${s.path.length}`} class="purse" data-up={s.gain ? '' : undefined}><Gem x={27} y={190} s={22} /><text class="p-big" x="44" y="198" font-size={word(t.mineHand(s.hand, s.inside.length), 146, 23)} font-weight="800" fill={C.amber}>{t.mineHand(s.hand, s.inside.length).toLocaleUpperCase()}</text></g>
             {met(s).map((d, i) => <g key={d} transform={`translate(${308 - i * 32} 190)`}><Peril k={d} s={25} fill={C.rose} cut={C.night} /></g>)}
           </>
         )}

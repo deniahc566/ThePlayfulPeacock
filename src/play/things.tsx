@@ -134,8 +134,8 @@ export const Pouch = ({ n }: { n: number }) => (
     <g class="ball"><g transform="translate(55 55)"><Peg s={104} n={n} /><circle class="blind" r="37" fill={C.amber} /></g></g>
   </svg>
 );
-/** A row for everybody. The number that has just come out is stamped into it, and one that is nearly full lights up. */
-export function Rows({ s, people }: { s: Loto; people: Player[] }) {
+/** A row for everybody. The number that has just come out is stamped into it, and one that is nearly full lights up. With `tap`, a whole row is a button. */
+export function Rows({ s, people, tap }: { s: Loto; people: Player[]; tap?: { say: (name: string) => string; to: (id: string) => void } }) {
   const now = s.called.at(-1);
   const who = holder(s, now);
   const seats = people.filter((p) => s.rows[p.id]);
@@ -146,7 +146,8 @@ export function Rows({ s, people }: { s: Loto; people: Player[] }) {
         return (
           <li key={p.id} data-near={left === 1 ? '' : undefined} data-now={p.id === who ? '' : undefined} data-full={left === 0 ? '' : undefined} data-low={s.payers.includes(p.id) ? '' : undefined}>
             <strong>{briefAt(p.name, people.map((x) => x.name), 9)}</strong>
-            {s.rows[p.id]!.map((x, i) => <b key={x} style={{ '--i': i }} data-out={s.called.includes(x) ? '' : undefined} data-new={x === now ? '' : undefined}><i>{x}</i></b>)}
+            {tap && <button type="button" aria-label={tap.say(p.name)} onClick={() => tap.to(p.id)} />}
+            {s.rows[p.id]!.map((x, i) => <b key={x} style={{ '--i': i }} data-out={s.called.includes(x) ? '' : undefined} data-new={x === now ? '' : undefined} data-bonus={x === s.bonus?.n ? '' : undefined}><i>{x}</i></b>)}
           </li>
         );
       })}

@@ -24,36 +24,38 @@ export function mineView({ s, ctx, ledger, t, send, onExit, onRestart }: ViewPro
       actions: <><Btn onClick={onExit}>{t.otherGame}</Btn><Btn kind="main" onClick={onRestart}>{t.playAgain}</Btn></>,
     };
   }
-  const next = s.cave < CAVES ? t.mineNext : t.mineCount;
   if (s.phase === 'caught') {
     const it = t.perils[s.path.at(-1)!.danger!];
     return {
       say: `${t.mineAgain(it)} ${s.payers.map((id) => nameOf(ctx.players, id)).join(', ')}`,
       body: <Bill key={`caught-${s.cave}`}><Cave s={s} t={t} /><Title class="title">{t.mineAgain(it)}</Title><p class="line">{t.mineLost(s.hand)}</p><PayList ids={s.payers} players={ctx.players} ledger={ledger} t={t} /></Bill>,
-      actions: <Settle due={s.payers.length > 0} t={t} send={send} next={next} />,
+      actions: <Settle due={s.payers.length > 0} t={t} send={send} next={s.cave < CAVES ? t.mineNext : t.mineCount} />,
     };
   }
   if (s.phase === 'out') {
     return {
       say: t.mineOut,
-      body: <Bill key={`out-${s.cave}`}><Title class="title">{t.mineOut}</Title><p class="line">{t.mineSafe}</p>{held}</Bill>,
-      actions: <Btn kind="main" onClick={() => send({ type: 'settle' })}>{next}</Btn>,
+      body: <Bill key={`out-${s.cave}`}><Title class="title">{t.mineOut}</Title><p class="line">{t.mineSafe}</p><p class="ask">{t.mineBank}</p>{held}</Bill>,
+      actions: <Btn kind="main" onClick={() => send({ type: 'settle' })}>{t.mineNext}</Btn>,
     };
   }
   const seen = met(s).map((d) => t.perils[d]);
-  const inside = people.filter((p) => s.inside.includes(p.id));
+  const outside = people.filter((p) => !s.inside.includes(p.id)).map((p) => p.id);
+  const alone = s.inside.length === 1;
+  /** What is safe already, so that everybody knows what they are playing for. */
+  const safe = (id: string) => (outside.includes(id) ? (s.bank[id] ? t.mineGone(s.bank[id]) : t.mineLate) : s.bank[id] ? t.mineHas(s.bank[id]) : undefined);
   return {
-    say: `${t.mineHand(s.hand)}. ${t.mineAsk}`,
+    say: `${t.mineHand(s.hand, s.inside.length)}. ${t.mineAsk}`,
     body: (
       <Bill key={`walk-${s.cave}`}>
         <Cave s={s} t={t} />
         <Title class="title">{t.mineAsk}</Title>
         {/* What a danger does is told before the first one, and from then on by its name. */}
-        <p class="line" data-long={!seen.length && s.cave === 1 ? '' : undefined}>{seen.length ? t.mineWarn(seen) : s.cave === 1 ? `${t.mineShow} ${t.mineRule}` : t.mineShow}</p>
+        <p class="line" data-long={!seen.length && s.cave === 1 ? '' : undefined}>{seen.length ? t.mineWarn(seen) : alone ? t.mineRule : s.cave === 1 ? `${t.mineShow} ${t.mineRule}` : t.mineShow}</p>
         <p class="ask">{t.mineTap}</p>
-        <Names tight ask={t.mineTap} people={inside} on={s.leaving} under={() => t.mineKeep(s.hand)} onTap={(player) => send({ type: 'leave', player })} />
+        <Names tight ask={t.mineTap} people={people} on={s.leaving} off={outside} note={safe} under={() => t.mineKeep(s.hand)} onTap={(player) => send({ type: 'leave', player })} />
       </Bill>
     ),
-    actions: <><Btn onClick={() => send({ type: 'skip' })}>{t.mineAll}</Btn><Btn kind="main" onClick={() => send({ type: 'flip' })}>{s.leaving.length === s.inside.length ? t.mineClose : t.mineFlip}</Btn></>,
+    actions: <><Btn onClick={() => send({ type: 'skip' })}>{t.mineAll(alone)}</Btn><Btn kind="main" onClick={() => send({ type: 'flip' })}>{s.leaving.length === s.inside.length ? t.mineClose : t.mineFlip}</Btn></>,
   };
 }

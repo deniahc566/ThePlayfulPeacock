@@ -24,8 +24,8 @@
       "vi": "Máy chia cho mỗi người một hàng năm số."
     },
     {
-      "en": "One person reads the clue out loud and the rest shout what they think it is. Then show the number.",
-      "vi": "Một người đọc câu rao cho cả bàn đoán số, đoán xong thì lật."
+      "en": "One person reads the clue out loud and everybody shouts a number. Whoever gets it first fills in an extra square.",
+      "vi": "Một người đọc câu rao, cả bàn hô số. Ai hô trúng trước được thêm một ô."
     },
     {
       "en": "The first full row wins. Whoever’s furthest off a full row takes one sip.",
@@ -46,8 +46,8 @@
       "vi": "Mấy người trống bằng nhau thì cùng uống."
     },
     {
-      "en": "One person reads for the whole round, then it moves on to whoever’s next.",
-      "vi": "Một người rao hết ván, ván sau tới người kế bên."
+      "en": "One person reads for the whole round, then it moves on to whoever’s next. Keep the phone flat on the table so everybody can see their row.",
+      "vi": "Một người rao hết ván, ván sau tới người kế bên. Để máy nằm giữa bàn cho ai cũng thấy hàng của mình."
     }
   ],
   "variants": [

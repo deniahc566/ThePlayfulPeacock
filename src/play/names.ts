@@ -16,8 +16,8 @@ export function tidy(players: Player[], guest: string): Player[] {
 }
 
 /**
- * A long name on a small button. The last word stays whole, because in Vietnamese that is what people are called:
- * Nguyễn Hoàng Bảo Quyên becomes N. H. Bảo Quyên, then B. Quyên.
+ * A long name on a small button. The last two words stay whole, because in Vietnamese that is what people are called:
+ * Nguyễn Hoàng Bảo Quyên becomes Bảo Quyên, the same on every screen. Only where that is too long is it B. Quyên.
  */
 export function brief(name: string, max: number): string {
   const words = name.trim().split(/\s+/);
@@ -26,13 +26,12 @@ export function brief(name: string, max: number): string {
   const letter = (w: string) => `${[...w][0]}.`;
   // "Khách 12" and "An Nhiên 2" keep the number with the name before it.
   const keep = /^\d+$/.test(words[words.length - 1]!) ? 2 : 1;
-  for (let i = 1; i <= words.length - keep; i++) {
-    const s = [...words.slice(0, i).map(letter), ...words.slice(i)].join(' ');
-    if (size(s) <= max) return s;
-  }
-  const short = [...words.slice(0, -keep).map(letter), ...words.slice(-keep)];
-  while (short.length > keep && size(short.join(' ')) > max) short.shift();
-  return short.join(' ');
+  const last = words.slice(-keep).join(' ');
+  const before = words[words.length - keep - 1];
+  if (!before) return name;
+  const usual = `${before} ${last}`;
+  if (size(usual) <= max) return usual;
+  return size(`${letter(before)} ${last}`) <= max ? `${letter(before)} ${last}` : last;
 }
 
 /** The same, for a table: when two people would shorten to the same thing, theirs keep more of the name, or get a seat number. */

@@ -48,6 +48,9 @@ function enter(ctx: Ctx, seed: number, turn: string, cave: number, bank: Record<
 }
 export const init = (ctx: Ctx, seed: number): Mine => enter(ctx, seed, present(ctx.players)[0]!.id, 1, {});
 
+/** Nobody left inside. After the last cave the gold is counted there and then. */
+const empty = (s: Mine) => (s.cave === CAVES ? 'end' : 'out');
+
 export function move(s: Mine, m: MineMove, ctx: Ctx): Outcome<Mine> {
   switch (m.type) {
     case 'leave':
@@ -59,7 +62,7 @@ export function move(s: Mine, m: MineMove, ctx: Ctx): Outcome<Mine> {
       for (const id of s.leaving) bank[id] = (bank[id] ?? 0) + s.hand;
       const inside = s.inside.filter((id) => !s.leaving.includes(id));
       const on: Mine = { ...s, bank, inside, leaving: [], gain: 0 };
-      if (!inside.length) return { state: { ...on, phase: 'out' } };
+      if (!inside.length) return { state: { ...on, phase: empty(s) } };
       const [card, ...deck] = s.deck;
       const path = [...s.path, card!];
       if (card!.gold) {
@@ -76,7 +79,7 @@ export function move(s: Mine, m: MineMove, ctx: Ctx): Outcome<Mine> {
         // Everybody has had enough of this cave: they keep what they carry.
         const bank = { ...s.bank };
         for (const id of s.inside) bank[id] = (bank[id] ?? 0) + s.hand;
-        return { state: { ...s, bank, inside: [], leaving: [], gain: 0, phase: 'out' } };
+        return { state: { ...s, bank, inside: [], leaving: [], gain: 0, phase: empty(s) } };
       }
       if (s.phase === 'end') return { state: s };
       const paid = m.type === 'settle' && s.phase === 'caught' ? s.payers : [];
@@ -91,5 +94,5 @@ export function reseat(s: Mine, ctx: Ctx): Mine {
   const here = present(ctx.players).map((p) => p.id);
   const stay = (ids: string[]) => ids.filter((id) => here.includes(id));
   const kept = { ...s, turn: seated(ctx.players, s.turn), inside: stay(s.inside), leaving: stay(s.leaving), payers: stay(s.payers) };
-  return s.phase === 'walk' && !kept.inside.length ? { ...kept, phase: 'out' } : kept;
+  return s.phase === 'walk' && !kept.inside.length ? { ...kept, phase: empty(s) } : kept;
 }

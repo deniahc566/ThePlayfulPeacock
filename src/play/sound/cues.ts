@@ -87,6 +87,7 @@ function heard(m: Move, was: Round, now: Round): Cue[] {
     case 'aim': return [cue('ratchet', 0, 0.5)];
 
     // A piece out of the bag. The last one fills a row.
+    case 'bonus': return [cue('phase' in b && b.phase === 'won' ? 'bell' : 'stamp')];
     case 'ball': return [cue('shake'), cue('die', 470, 0.7), cue('phase' in b && b.phase === 'won' ? 'bell' : 'stamp', LAND.ball)];
     case 'ride':
       if (b.id !== 'ludo') return [cue('page')];
