@@ -2,10 +2,11 @@ import type { ComponentChildren } from 'preact';
 import type { Lang } from '../engine/types';
 import { SYMBOL } from './symbols';
 import { INK as C } from './ink';
+import { Gem, Knight, Peg, Peril } from './pieces';
 import { Block, Head, Line, Word } from './type';
 
 /**
- * Forty-six posters. On each one the drawing is the rule: the range closing in, the word that is a lie, the clap where a number should be.
+ * Forty-nine posters. On each one the drawing is the rule: the range closing in, the word that is a lie, the clap where a number should be.
  * All of them share a 900 x 1200 sheet. The bottom 90 belongs to the footer.
  */
 type Art = (l: (en: string, vi: string) => string, lang: Lang) => ComponentChildren;
@@ -383,6 +384,56 @@ export const ART: Record<string, Art> = {
         <Head h={186} fill={C.rose}>{l('FINGER OF FATE', 'CHỈ TRÚNG AI')}</Head>
         {way.slice(1).map((to, i) => { const [[x, y], [tx, ty]] = [at[way[i]!]!, at[to]!]; const a = (Math.atan2(ty - y, tx - x) * 180) / Math.PI; const d = Math.hypot(tx - x, ty - y) - 74; return <g key={to} transform={`translate(${x} ${y}) rotate(${Math.round(a * 10) / 10})`} fill={C.rose}><rect x="64" y="-11" width={Math.round(d - 104)} height="22" /><path d={`M${Math.round(d - 48)}-34L${Math.round(d)} 0L${Math.round(d - 48)} 34Z`} /></g>; })}
         {at.map(([x, y], i) => { const k = way.indexOf(i); return <g key={i}><circle cx={x} cy={y} r="70" fill={k === 6 ? C.amber : k < 0 ? 'none' : C.rose} stroke={k === 6 ? C.amber : C.rose} stroke-width="10" />{k >= 0 && <Word x={x} y={y + 38} s={108} a="middle" fill={C.plum}>{k + 1}</Word>}</g>; })}
+      </>
+    );
+  },
+  // One row is full. The last piece has just landed on it, and somebody else has four holes.
+  loto: (l) => {
+    const rows = [[7, 23, 38, 51, 84], [12, 29, 46, 63, 70], [4, 35, 42, 68, 89], [16, 21, 57, 74, 90]];
+    const out = ['00000', '11111', '01011', '10000'];
+    return (
+      <>
+        <Head h={226} fill={C.bright}>{l('LOTO', 'LÔ TÔ')}</Head>
+        <rect x="48" y="300" width="804" height="780" fill={C.bright} />
+        {rows.map((row, r) => row.map((n, c) => {
+          const [x, y] = [66 + c * 154, 318 + r * 188]; const hit = (r ? out[r]! : '10101')[c] === '1'; const last = r === 1 && c === 3;
+          return <g key={n}><rect x={x} y={y} width="146" height="180" fill={hit ? (r === 1 ? C.amber : C.night) : C.cream} />{!last && <Word x={x + 73} y={y + 130} s={112} a="middle" fill={hit ? (r === 1 ? C.night : C.bright) : C.night}>{n}</Word>}</g>;
+        }))}
+        <Peg x={601} y={596} s={204} n={63} />
+      </>
+    );
+  },
+  // One horse lands on another, and the other goes back to its yard.
+  ludo: (l) => {
+    const at = (x: number, y: number) => [84 + x * 73.200, 306 + y * 73.200] as const;
+    const track: [number, number][] = []; let q: [number, number][] = [[0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [4, 3], [4, 2], [4, 1], [4, 0], [5, 0]];
+    for (let k = 0; k < 4; k++, q = q.map(([x, y]) => [10 - y, x])) track.push(...q);
+    const four = [C.red, C.teal, C.amber, C.night]; const [hx, hy] = at(6, 6); const [tx, ty] = at(8.500, 1.500);
+    return (
+      <>
+        <Head h={186} fill={C.night}>{l('LUDO', 'CÁ NGỰA')}</Head>
+        {([[0, 0], [7, 0], [7, 7], [0, 7]] as const).map(([x, y], i) => <rect key={i} x={48 + x * 73.100} y={270 + y * 73.100} width="292" height="292" fill={four[i]} />)}
+        {track.map(([x, y], i) => <rect key={i} x={48 + x * 73.100 + 5} y={270 + y * 73.100 + 5} width="63" height="63" fill={i % 10 ? C.bright : four[i / 10]} />)}
+        {([[1, 5, 1, 0], [5, 1, 0, 1], [9, 5, -1, 0], [5, 9, 0, -1]] as const).map(([x, y, dx, dy], c) => range(4).map((i) => <rect key={`${c}${i}`} x={48 + (x + dx * i) * 73.100 + 5} y={270 + (y + dy * i) * 73.100 + 5} width="63" height="63" fill={four[c]} />))}
+        {([[0, 0, 0], [7, 7, 2], [0, 7, 3]] as const).map(([x, y, c]) => range(c ? 2 : 1).map((i) => <Knight key={`${c}${i}`} x={48 + (x + (c ? 1.080 + i * 1.840 : 2)) * 73.100 + (c === 2 ? 14 : 0)} y={270 + (y + (c ? 2.960 - i * 1.920 : 2)) * 73.100} s={c ? 122 : 150} on={c === 2 ? C.night : C.bright} ink={four[c]!} />))}
+        <path d={`M${hx} ${hy - 60}C${hx + 20} ${hy - 330} ${tx - 150} ${ty - 60} ${tx - 30} ${ty - 10}`} fill="none" stroke={C.night} stroke-width="12" stroke-dasharray="4 30" stroke-linecap="round" />
+        <g transform={`translate(${tx} ${ty}) rotate(156)`}><circle r="106" fill={C.bright} /><Knight s={196} on={C.bright} ink={C.teal} /></g>
+        <circle cx={hx} cy={hy} r="122" fill={C.cream} /><Knight x={hx} y={hy} s={230} on={C.red} ink={C.bright} />
+      </>
+    );
+  },
+  // Two of the same, and the roof is on its way. One of you is already out with the gold.
+  'gold-mine': (l) => {
+    const cards = ['7', 'bat', '12', 'snake', '9', 'bat'] as const;
+    return (
+      <>
+        <path d="M0 0H900V330L842 300 792 372 716 318 640 398 566 330 486 410 408 338 330 404 250 326 176 390 104 316 48 360 0 326Z" fill={C.night} />
+        <Head h={206} fill={C.amber}>{l('GOLD MINE', 'HẦM VÀNG')}</Head>
+        {cards.map((c, i) => {
+          const [x, y] = [182 + (i % 3) * 268, 560 + Math.floor(i / 3) * 336]; const k = c === 'bat' || c === 'snake' ? c : undefined;
+          return <g key={i} transform={`translate(${x} ${y}) rotate(${[-4, 3, -2, 3, -3, 6][i]})`}><rect x="-120" y="-152" width="240" height="304" fill={c === 'bat' ? C.red : C.bright} />{k ? <Peril k={k} s={k === 'bat' ? 212 : 150} fill={k === 'bat' ? C.bright : C.night} cut={C.red} /> : <><Gem y={-64} s={142} /><Word x={0} y={126} s={122} a="middle" fill={C.night}>{c}</Word></>}</g>;
+        })}
+        <path d="M0 1110V1062L70 1040 150 1084 236 1052 318 1092 420 1056 508 1088 600 1046 690 1086 776 1050 846 1080 900 1048V1110Z" fill={C.night} />
       </>
     );
   },

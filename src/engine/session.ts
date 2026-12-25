@@ -14,7 +14,10 @@ import * as informant from './informant';
 import * as kings from './kings';
 import * as liar from './liar';
 import * as loaded from './loaded';
+import * as loto from './loto';
+import * as ludo from './ludo';
 import * as mia from './mia';
+import * as mine from './mine';
 import * as mission from './mission';
 import * as paranoia from './paranoia';
 import * as pyramid from './pyramid';
@@ -38,7 +41,8 @@ export type GameState =
   | paranoia.Paranoia | bottle.Bottle | ballot.Ballot | boss.Boss | loaded.Loaded
   | horse.Horse | threeman.ThreeMan | kings.Kings | mia.Mia | liar.Liar
   | xidach.XiDach | pyramid.Pyramid | bus.Bus | werewolf.Werewolf
-  | readme.ReadMe | face.Face | mission.Mission | scale.Scale | call.Call;
+  | readme.ReadMe | face.Face | mission.Mission | scale.Scale | call.Call
+  | loto.Loto | ludo.Ludo | mine.Mine;
 
 /** Everything undo can take back. Players and settings live outside it. */
 export interface Round {
@@ -84,6 +88,9 @@ export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: P
     'on-a-scale': () => scale.init(ctx, seed, decks.scale),
     'two-letters': () => call.init('two-letters', ctx, seed),
     'finger-of-fate': () => call.init('finger-of-fate', ctx, seed),
+    loto: () => loto.init(ctx, seed),
+    ludo: () => ludo.init(ctx, seed),
+    'gold-mine': () => mine.init(ctx, seed),
   } satisfies Record<GameId, () => GameState>;
   return { game: make[id](), ledger, waterAt, water: false };
 }
@@ -118,7 +125,10 @@ export type Move =
   | face.FaceMove
   | mission.MissionMove
   | scale.ScaleMove
-  | call.CallMove;
+  | call.CallMove
+  | loto.LotoMove
+  | ludo.LudoMove
+  | mine.MineMove;
 
 const tapDeck = (id: tap.Tap['id']) => ({ 'most-likely-to': decks.likely, 'never-have-i-ever': decks.never, 'never-after-dark': decks.neverDark })[id];
 
@@ -158,6 +168,9 @@ function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
     case 'on-a-scale': return scale.move(g, m as scale.ScaleMove, ctx, decks.scale);
     case 'two-letters':
     case 'finger-of-fate': return call.move(g, m as call.CallMove, ctx, decks.letters);
+    case 'loto': return loto.move(g, m as loto.LotoMove, ctx);
+    case 'ludo': return ludo.move(g, m as ludo.LudoMove);
+    case 'gold-mine': return mine.move(g, m as mine.MineMove, ctx);
   }
 }
 
@@ -234,5 +247,8 @@ export function reseat(r: Round, ctx: Ctx): Round {
     case 'on-a-scale': return { ...r, game: scale.reseat(g, ctx, decks.scale) };
     case 'two-letters':
     case 'finger-of-fate': return { ...r, game: call.reseat(g, ctx) };
+    case 'loto': return { ...r, game: loto.reseat(g, ctx) };
+    case 'ludo': return { ...r, game: ludo.reseat(g, ctx) };
+    case 'gold-mine': return { ...r, game: mine.reseat(g, ctx) };
   }
 }

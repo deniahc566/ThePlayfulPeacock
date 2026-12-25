@@ -55,7 +55,10 @@ export type GameId =
   | 'secret-mission'
   | 'on-a-scale'
   | 'two-letters'
-  | 'finger-of-fate';
+  | 'finger-of-fate'
+  | 'loto'
+  | 'ludo'
+  | 'gold-mine';
 
 /** The Back Room warms up as it goes. */
 export type Heat = 1 | 2 | 3;

@@ -5,7 +5,7 @@ export const MOODS: Mood[] = ['talk', 'luck', 'bluff', 'quick', 'brave'];
 /** Inside each kind, the easiest way in comes first. A game left out of this list goes last. */
 const EASY = [
   'never-have-i-ever', 'most-likely-to', 'would-you-rather', 'two-truths', 'five-fingers',
-  'big-or-small', 'red-or-black', 'bau-cua', 'number-bomb', 'finger-of-fate', 'horse-race', 'xi-dach', 'ship-captain-crew', 'three-man', 'house-dealer', 'kings-cup', 'ride-the-bus',
+  'big-or-small', 'red-or-black', 'bau-cua', 'loto', 'number-bomb', 'finger-of-fate', 'gold-mine', 'horse-race', 'xi-dach', 'ludo', 'ship-captain-crew', 'three-man', 'house-dealer', 'kings-cup', 'ride-the-bus',
   'the-informant', 'mia', 'liars-dice', 'pyramid', 'werewolf',
   'closing-time', 'two-letters', 'three-six-nine', 'word-chain', 'sevens', 'count-to-21', 'nunchi', 'medusa', 'five-ten-fifteen', 'flip-cup', 'beer-pong', 'quarters',
   'truth-or-drink', 'read-me', 'spin-the-bottle', 'straight-face', 'never-after-dark', 'on-a-scale', 'paranoia', 'secret-mission', 'secret-ballot', 'wheel-of-vice', 'the-boss', 'loaded-dice',
@@ -14,13 +14,11 @@ const place = (slug: string) => (EASY.includes(slug) ? EASY.indexOf(slug) : EASY
 export const BY_MOOD = Object.fromEntries(
   MOODS.map((m) => [m, everything.filter((g) => g.mood === m).map((g) => g.slug).sort((a, b) => place(a) - place(b))]),
 ) as Record<Mood, string[]>;
-/** An easy night starts with these: five different kinds, no preparation, three to twelve people. */
-export const FIRST = ['number-bomb', 'bau-cua', 'most-likely-to', 'the-informant', 'closing-time'];
 /** The two ways in on the home page. An easy night is levels 1-3; the brave way leads to the Back Room, which still asks everybody before a game starts. */
 export type Way = 'easy' | 'brave';
 const phone = (slugs: string[]): GameInfo[] => slugs.flatMap((x) => games.find((g) => g.slug === x) ?? []);
-const BEHIND: Record<Way, GameInfo[]> = { easy: phone([...new Set([...FIRST, ...games.filter((g) => g.spice <= 3).map((g) => g.slug)])]), brave: phone(BY_MOOD.brave) };
-/** What that way in deals, in order: only games that seat `n` people, once somebody has said how many they are. */
+const BEHIND: Record<Way, GameInfo[]> = { easy: games.filter((g) => g.spice <= 3), brave: phone(BY_MOOD.brave) };
+/** What that way in deals: only games that seat `n` people, once somebody has said how many they are. An easy night is then put in order by `order.ts`. */
 export const behind = (way: Way, n?: number): GameInfo[] => BEHIND[way].filter((g) => !n || (n >= g.minPlayers && n <= g.maxPlayers));
 export const moodText = {
   vi: {

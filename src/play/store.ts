@@ -52,6 +52,13 @@ export function loadNight(now = Date.now()): Night {
 }
 export const saveNight = (n: Night) => write('night.v1', n);
 
+/** Which games at levels 1-3 were opened tonight, so that the home page can offer other ones. A Back Room game never gets here. */
+export const loadPlayed = (now = Date.now()): string[] => {
+  const p = read<{ at: number; games: string[] }>('played.v1');
+  return p && now - p.at < NIGHT ? p.games : [];
+};
+export const savePlayed = (slug: string, now = Date.now()) => write('played.v1', { at: now, games: [...loadPlayed(now).filter((x) => x !== slug), slug].slice(-10) });
+
 export const loadSettings = () => read<Settings>('settings.v1');
 export const saveSettings = (s: Settings) => write('settings.v1', s);
 

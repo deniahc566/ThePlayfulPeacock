@@ -77,7 +77,7 @@ describe('sounds', () => {
 
   it('the answer is never heard before the thing has landed', () => {
     for (const id of ids) for (const [was, m, now] of steps(id, 3)) {
-      const thing = throws(m, now);
+      const thing = throws(m, now, was);
       if (!thing || now.water) continue;
       const lands = thing in LAND ? LAND[thing as keyof typeof LAND] : SPIN;
       for (const c of cues(m, was, now)) if (['stamp', 'right', 'wrong', 'bell'].includes(c.sound)) expect(c.at, `${id} ${m.type}`).toBeGreaterThanOrEqual(Math.min(lands, LAND.card));
@@ -85,7 +85,7 @@ describe('sounds', () => {
   });
 
   it('with less motion there is nothing to wait for', () => {
-    for (const id of ids) for (const [was, m, now] of steps(id, 3)) if (throws(m, now) && !now.water) for (const c of cues(m, was, now, true)) expect(c.at).toBeLessThanOrEqual(90);
+    for (const id of ids) for (const [was, m, now] of steps(id, 3)) if (throws(m, now, was) && !now.water) for (const c of cues(m, was, now, true)) expect(c.at).toBeLessThanOrEqual(90);
   });
 
   it('nothing about drinking is felt in the hand', () => {

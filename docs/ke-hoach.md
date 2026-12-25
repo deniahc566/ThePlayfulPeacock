@@ -1,6 +1,6 @@
 # Kế hoạch và quyết định
 
-Cập nhật: 24/12/2026.
+Cập nhật: 25/12/2026.
 
 ## 1. Đã chốt với chủ dự án
 
@@ -18,12 +18,12 @@ Còn dùng tạm: mức cao nhất là táo bạo, không mô tả tình dục l
 
 ## 2. Danh sách trò
 
-46 trò có nội dung hai thứ tiếng: 34 trò chơi được trên máy (✦) và 12 trò chỉ có luật. Trò bài và xí ngầu có ✦ thì chơi trên máy hay bằng đồ thật đều được. Nguồn từng trò ghi trong `src/data/games`.
+49 trò có nội dung hai thứ tiếng: 37 trò chơi được trên máy (✦) và 12 trò chỉ có luật. Trò bài và xí ngầu có ✦ thì chơi trên máy hay bằng đồ thật đều được. Nguồn từng trò ghi trong `src/data/games`.
 
 | Mức | Trò |
 |---|---|
-| 1 Nhẹ nhàng (12) | Số bom ✦, Chọn một trong hai ✦, Đỏ hay đen ✦, Tài xỉu ✦, Hai chữ cái ✦, Chỉ trúng ai ✦, Hai thật một giả, 3-6-9, Đếm số bỏ bảy, Đếm đến 21, Đếm tranh, Nối từ |
-| 2 Khởi động (12) | Tôi chưa từng ✦, Ai dễ nhất ✦, Bầu cua ✦, Nhà cái ✦, Ship Captain Crew ✦, Kings Cup ✦, Đua ngựa ✦, Người số ba ✦, Xì dách ✦, 5-10-15, Năm ngón tay, Medusa |
+| 1 Nhẹ nhàng (14) | Lô tô ✦, Hầm vàng ✦, Số bom ✦, Chọn một trong hai ✦, Đỏ hay đen ✦, Tài xỉu ✦, Hai chữ cái ✦, Chỉ trúng ai ✦, Hai thật một giả, 3-6-9, Đếm số bỏ bảy, Đếm đến 21, Đếm tranh, Nối từ |
+| 2 Khởi động (13) | Cá ngựa ✦, Tôi chưa từng ✦, Ai dễ nhất ✦, Bầu cua ✦, Nhà cái ✦, Ship Captain Crew ✦, Kings Cup ✦, Đua ngựa ✦, Người số ba ✦, Xì dách ✦, 5-10-15, Năm ngón tay, Medusa |
 | 3 Ganh đua (10) | Kẻ mạo danh ✦, Giờ đóng cửa ✦, Lên xe buýt ✦, Kim tự tháp ✦, Mia ✦, Xí ngầu nói dối ✦, Beer pong, Lật ly, Nảy đồng xu, Ma Sói ✦ |
 | 4 Táo bạo (9) | Thật hay uống ✦, Đọc vị ✦, Xoay chai ✦, Mặt lạnh ✦, Tôi chưa từng bản khuya ✦, Mức mấy? ✦, Hoang tưởng ✦, Nhiệm vụ mật ✦, Phiếu kín ✦ |
 | 5 Quậy tưng (3) | Vòng quay thói hư ✦, Ông trùm ✦, Xí ngầu bạo ✦ |
@@ -68,7 +68,11 @@ Thẻ Phòng trong có ba độ nóng. Máy bắt đầu từ thẻ nhẹ và n�
 | Ma Sói | Máy chia vai và nhắc quản trò gọi ai dậy, quản trò vẫn là người. Có tiên tri từ 8 người chơi, bảo vệ từ 10, bàn đổi được | `src/engine/werewolf.ts` |
 | Phiếu kín | Nhà cái bỏ thêm hai phiếu bí mật, nên không ai suy chắc được người khác bỏ gì | `src/engine/ballot.ts` |
 | Hỏi ai lái xe | Mỗi đêm một lần, sau 8 tiếng hỏi lại | `src/play/store.ts` |
-| Hai lối vào ở trang chủ | "Tối nay nhẹ thôi" bày Số bom, Bầu cua, Ai dễ nhất, rồi tới các trò mức 1 đến 3 khác chơi trên máy. "Dám chơi lớn" chỉ bày mười hai trò Phòng trong, vào trò vẫn hỏi riêng từng người. "Trò khác" đi hết rồi mới lặp. Đã nhập tên thì chỉ bày trò hợp số người | `behind` trong `src/data/mood.ts` |
+| Hai lối vào ở trang chủ | "Tối nay nhẹ thôi" bày các trò mức 1 đến 3 chơi trên máy, trò hợp bàn nhất lên trước (dòng dưới). "Dám chơi lớn" chỉ bày mười hai trò Phòng trong, vào trò vẫn hỏi riêng từng người. "Trò khác" đi hết rồi mới lặp. Đã nhập tên thì chỉ bày trò hợp số người | `behind` trong `src/data/mood.ts` |
+| Trò nào lên trước | Chỉ cho lối "Tối nay nhẹ thôi". Tính bốn thứ: học nhanh cỡ nào, ở nước đó quen cỡ nào, hợp mấy người, vừa chơi trò gì. Ba trò một lượt là ba kiểu khác nhau. Trò vừa chơi thì lùi về cuối. Tết ở Việt Nam thì Lô tô, Bầu cua, Cá ngựa, Xì dách lên trước. Nước đoán theo múi giờ của máy, không gửi và không lưu. Điểm quen và dễ của từng trò là phán đoán, chưa đo bằng lượt chơi thật | `src/data/order.ts`, điểm ở `src/data/order.json` |
+| Lô tô | Mỗi người một hàng năm số, không ai trùng ai. Máy chỉ gọi số có trong hàng của bàn, nên ván chừng mười lăm tới hai mươi câu. Ai hô trúng trước được đóng thêm một ô, nên bàn đoán giỏi thì ván ngắn hơn. Câu đã nghe thì để dành cuối, ba ván đầu gần như không lặp | `src/engine/loto.ts` |
+| Cá ngựa | Hai con ngựa, cả hai ra đường sẵn, một con về là thắng. Hết một vòng còn bốn ô cùng màu, vô đó rồi thì không ai đá được. Đá ngựa người ta thì mình uống, vì bắt người bị đá uống nữa là phạt hai lần | `src/engine/ludo.ts` |
+| Hầm vàng | Ba hầm, hai lá đầu luôn là vàng. Ít vàng nhất không phải uống | `src/engine/mine.ts` |
 | Kiểu chơi | Khui chuyện, Hên xui, Nói xạo, Lẹ tay lẹ miệng, Dám chơi lớn. Mỗi trò một kiểu, ghi ở `mood` trong dữ liệu trò. Tên và cách chia là phán đoán, chưa thử với bàn thật | `src/data/games`, thứ tự ở `src/data/mood.ts` |
 | Phòng trong | Một người từ chối là không vào, máy không nói ai từ chối. Đồng ý một lần dùng cho các trò cùng mức hoặc nhẹ hơn, tới khi đóng tab. Giới hạn đổi được giữa chừng | `src/play/Consent.tsx` |
 | Đừng ghép tôi với ai | Mỗi người chọn riêng, máy không ghép hai người đó và không nói ra | `src/engine/house.ts` |
@@ -81,7 +85,7 @@ Con số 6 ngụm, 20 phút và 3 ngụm là lựa chọn thiết kế, không l
 
 ## Cổng xác nhận tuổi
 
-- Nằm trên 102 trang có nội dung về trò chơi. Trang Quyền riêng tư và trang báo không tìm thấy thì để mở, để khách đọc được trang lưu gì trước khi nhập ngày sinh. Trang tải về đã đóng sẵn, chỉ ngày sinh đủ tuổi mới mở được. Tắt JavaScript thì cửa vẫn đóng.
+- Nằm trên 108 trang có nội dung về trò chơi. Trang Quyền riêng tư và trang báo không tìm thấy thì để mở, để khách đọc được trang lưu gì trước khi nhập ngày sinh. Trang tải về đã đóng sẵn, chỉ ngày sinh đủ tuổi mới mở được. Tắt JavaScript thì cửa vẫn đóng.
 - Hỏi ngày, tháng, năm sinh và quốc gia. Quốc gia đoán sẵn theo múi giờ của máy, khách sửa được.
 - Tuổi tối thiểu: 18, hoặc cao hơn nếu nước đó quy định cao hơn. Ví dụ Hàn Quốc và Canada 19, Nhật và Thái Lan 20, Mỹ 21, Ấn Độ 25. Nước nào có nhiều mức thì lấy mức cao nhất. Nguồn: bảng của Wikipedia, đọc ngày 24/12/2026. Cần xem lại trước khi ra mắt.
 - Nước cấm rượu hoàn toàn: tạm đặt 21. Luật sư nên cho ý kiến về các nước này.
@@ -102,7 +106,7 @@ Bốn việc trước khi tan cuộc, rồi chọn cho từng người về bằ
 
 ## Chưa kiểm được
 
-- Cả 46 trò đã được trợ lý AI đóng vai người chơi chơi thử để tìm chỗ khó hiểu (24/12/2026), chưa có bàn người thật nào chơi.
+- Cả 49 trò đã được trợ lý AI đóng vai người chơi chơi thử để tìm chỗ khó hiểu (24 và 25/12/2026), chưa có bàn người thật nào chơi.
 - Chưa thử trên điện thoại thật, chưa thử trong phòng tối với 4 đến 6 người.
 - Tiếng động và rung chủ dự án đã nghe và duyệt ở trang nghe thử, chưa thử lúc chơi trên điện thoại thật. Nhạc nền mới được chọn và cân độ to bằng máy.
 - Chưa thử trên Safari, mới chạy bằng Chromium.
