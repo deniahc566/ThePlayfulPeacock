@@ -8,6 +8,7 @@ import { Title } from '../posters/type';
 import { Frame } from './bits';
 import { Front } from './Front';
 import { nav, url } from './nav';
+import { OtherPhone } from './Share';
 
 const HOW = ['amber', 'sage', 'red'] as const;
 
@@ -63,6 +64,8 @@ export default function Home({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+
+      <OtherPhone lang={lang} />
     </Frame>
   );
 }

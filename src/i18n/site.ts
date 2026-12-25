@@ -50,6 +50,10 @@ const en = {
   play: 'Play now', steps: (g: string) => `How to play ${g}`, rulesH: (g: string) => `${g} rules`, checked: (d: string) => `Rules last checked ${d}.`, tableH: 'What each card means', differs: 'Other ways to play it', changed: 'What we changed', sources: 'Sources',
   private: 'Before this one starts, everyone tells the phone in private whether they’re in. If anyone isn’t, the game doesn’t start.', more: 'If you like this',
   pageTitle: (g: string, play: boolean) => (play ? `${g} drinking game: play free on one phone` : `${g} rules: how to play the drinking game`),
+  // passing it on
+  share: 'Share this game', closeShare: 'Close', scan: 'Scan this to see the rules.', scanPlaying: 'Anyone can scan this to read the rules. You still play on this phone.',
+  sendLink: 'Send link', copyLink: 'Copy link', copied: 'Copied', copyFailed: 'This browser won’t copy it. Press and hold the address above.', codeLabel: (a: string) => `QR code for ${a}`,
+  otherPhone: 'Open it on another phone', otherPhoneLine: 'Scan the code, or drop the link in the group chat.',
   // set-up
   next: 'Next up', need: (n: number, g: string) => `${g} needs at least ${n} people.`, tooMany: (n: number, g: string) => `${g} takes ${n} people at most. Someone can sit this one out.`, start: 'Take your seats',
 };
@@ -100,6 +104,9 @@ const vi: typeof en = {
   play: 'Chơi ngay', steps: (g) => `Cách chơi ${g}`, rulesH: (g) => `Luật chơi ${g}`, checked: (d) => `Lần cuối coi lại luật: ${d}.`, tableH: 'Lá nào luật nấy', differs: 'Mỗi nơi chơi một kiểu', changed: 'Khác bản gốc chỗ nào', sources: 'Nguồn',
   private: 'Trước khi chơi, chuyền máy cho từng người tự bấm chơi hay không, người khác không thấy. Có người không chịu thì thôi trò này.', more: 'Có thể bạn cũng thích',
   pageTitle: (g, play) => (play ? `${g}: trò chơi bàn nhậu trên điện thoại` : `${g}: cách chơi và luật chơi trên bàn nhậu`),
+  share: 'Chia sẻ trò này', closeShare: 'Đóng', scan: 'Quét mã là ra luật trò này.', scanPlaying: 'Ai muốn coi luật thì lấy máy mình quét. Cả bàn vẫn chơi chung máy này.',
+  sendLink: 'Gửi link', copyLink: 'Chép link', copied: 'Đã chép', copyFailed: 'Trình duyệt này không cho chép. Bấm giữ địa chỉ ở trên để chép nha.', codeLabel: (a) => `Mã QR mở ${a}`,
+  otherPhone: 'Mở trên máy khác', otherPhoneLine: 'Quét mã này, hoặc gửi link vô nhóm.',
   next: 'Sắp chơi', need: (n, g) => `${g} cần ít nhất ${n} người.`, tooMany: (n, g) => `${g} nhiều nhất ${n} người. Ai muốn nghỉ thì tạm rời bàn.`, start: 'Vào bàn',
 };
 export type SiteText = typeof en;
