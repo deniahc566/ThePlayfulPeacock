@@ -22,9 +22,14 @@ function Code({ href, label }: { href: string; label: string }) {
 function Pass({ lang, slug, name }: { lang: Lang; slug?: string; name?: string }) {
   const s = site[lang];
   const href = address(lang, slug);
+  /** Greyed out until the script is here. A tap before that would be lost without a word. */
+  const [ready, setReady] = useState(false);
   const [can, setCan] = useState(false);
   const [told, setTold] = useState<'copied' | 'failed'>();
-  useEffect(() => setCan(typeof navigator.share === 'function'), []);
+  useEffect(() => {
+    setReady(true);
+    setCan(typeof navigator.share === 'function');
+  }, []);
   useEffect(() => {
     if (told !== 'copied') return;
     const id = setTimeout(() => setTold(undefined), 2500);
@@ -39,7 +44,7 @@ function Pass({ lang, slug, name }: { lang: Lang; slug?: string; name?: string }
       <p class="address">{spoken(href).split(/(?<=\/)/).map((x) => <Fragment key={x}><span>{x}</span><wbr /></Fragment>)}</p>
       <div class="sends">
         {can && <button type="button" class="btn main" onClick={send}>{s.sendLink}</button>}
-        <button type="button" class={`btn ${can ? 'plain' : 'main'}`} onClick={copy}>{told === 'copied' ? s.copied : s.copyLink}</button>
+        <button type="button" class={`btn ${can ? 'plain' : 'main'}`} disabled={!ready} onClick={copy}>{told === 'copied' ? s.copied : s.copyLink}</button>
       </div>
       <p class={told === 'failed' ? 'told' : 'sr'} role="status">{told === 'failed' ? s.copyFailed : told === 'copied' ? s.copied : ''}</p>
     </div>
