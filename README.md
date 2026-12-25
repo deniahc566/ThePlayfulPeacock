@@ -2,7 +2,7 @@
 
 Drinking games for whoever's at the table, in English and Vietnamese. 49 games: 37 run on one phone that goes round the table, card and dice games included, and every one comes with full rules for playing with the real thing. Every game works without alcohol, and nothing here rewards drinking more.
 
-A static site: Astro and Preact, no server code, no accounts, no tracking. After the first visit the games work offline.
+A static site: Astro and Preact, no server code, no accounts, no cookies. Visits are counted with Cloudflare Web Analytics (`src/site/count.ts`). After the first visit the games work offline.
 
 ## Run it
 
