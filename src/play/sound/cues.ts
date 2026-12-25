@@ -1,6 +1,6 @@
 import type { Move, Round } from '../../engine/session';
 import { SEGMENTS } from '../../engine/wheel';
-import { LAP, type Ludo } from '../../engine/ludo';
+import { HOME, type Ludo } from '../../engine/ludo';
 import { DARK, DEAL_EACH, FINGERS, LAND, SPIN, barAt, hopMs, passes, type Thing } from '../motion';
 
 /** Every effect there is. The files are src/assets/sounds/<name>-<take>.mp3, built by scripts/sound/make.mjs. */
@@ -64,8 +64,8 @@ const dealsAgain = (a: Round['game'], b: Round['game']): boolean => (a.id === 'l
 const hooves = (s: Ludo, from: number): Cue[] => {
   const o = s.last?.ride;
   if (!o) return [];
-  const home = o.to >= LAP;
-  const steps = home ? LAP - 1 - o.from + 5 : o.from < 0 ? 1 : o.to - o.from;
+  const home = o.to >= HOME;
+  const steps = o.from < 0 ? 1 : o.to - o.from;
   const each = hopMs(steps, home ? LAND.home : LAND.hop);
   return [...Array.from({ length: steps }, (_, i) => cue('hoof', Math.round(from + each * (i + 1)), i % 2 ? 0.75 : 0.95)), ...(o.hit ? [cue('strike', Math.round(from + each * steps))] : [])];
 };

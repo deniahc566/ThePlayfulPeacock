@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'preact/hooks';
-import { LAP, YARD, colourOf, options, square, type Ludo, type Option } from '../engine/ludo';
+import { HOME, LAP, YARD, colourOf, options, square, type Ludo, type Option } from '../engine/ludo';
 import { INK as C } from '../posters/ink';
 import { Knight } from '../posters/pieces';
 import { LAND, hopMs } from './motion';
@@ -14,16 +14,16 @@ const LANE: XY[][] = [[1, 5], [5, 1], [9, 5], [5, 9]].map(([x, y]) => [0, 1, 2, 
 const YARDS: XY[] = [[0, 0], [7, 0], [7, 7], [0, 7]];
 export const COLOUR = [{ on: C.red, ink: C.bright }, { on: C.teal, ink: C.bright }, { on: C.amber, ink: C.night }, { on: C.night, ink: C.bright }];
 const mid = ([x, y]: XY): XY => [(x + 0.5) * CELL, (y + 0.5) * CELL];
-const HOME = mid([5, 5]);
+const HOUSE = mid([5, 5]);
 const slot = (colour: number, horse: number): XY => [(YARDS[colour]![0] + 2) * CELL + (horse ? 22 : -22), (YARDS[colour]![1] + 2) * CELL + 22];
-const place = (colour: number, horse: number, at: number): XY => (at === YARD ? slot(colour, horse) : at >= LAP ? HOME : mid(TRACK[square(colour, at)!]!));
+const place = (colour: number, horse: number, at: number): XY => (at === YARD ? slot(colour, horse) : at >= HOME ? HOUSE : mid(at >= LAP ? LANE[colour]![at - LAP]! : TRACK[square(colour, at)!]!));
 /** Every square a horse sets foot on, the one it leaves included. */
 const walk = (colour: number, o: Option): XY[] => [
   place(colour, o.horse, o.from),
-  ...(o.from === YARD ? [place(colour, o.horse, 0)] : Array.from({ length: Math.min(o.to, LAP - 1) - o.from }, (_, i) => place(colour, o.horse, o.from + i + 1))),
-  ...(o.to >= LAP ? [...LANE[colour]!.map(mid), HOME] : []),
+  ...(o.from === YARD ? [place(colour, o.horse, 0)] : Array.from({ length: o.to - o.from }, (_, i) => place(colour, o.horse, o.from + i + 1))),
 ];
 
+const Tag = ({ n, x, y }: { n: number; x: number; y: number }) => <g class="tag-n"><circle cx={x} cy={y} r="8.500" fill={C.night} stroke={C.bright} stroke-width="1.500" /><text class="p-big" x={x} y={y + 4.5} font-size="13" font-weight="900" text-anchor="middle" fill={C.bright}>{n}</text></g>;
 export const Token = ({ colour }: { colour: number }) => <svg class="token" viewBox="0 0 30 30" aria-hidden="true"><Knight x={15} y={15} on={COLOUR[colour]!.on} ink={COLOUR[colour]!.ink} /></svg>;
 
 export function Course({ s, label }: { s: Ludo; label: (id: string) => string }) {
@@ -35,7 +35,7 @@ export function Course({ s, label }: { s: Ludo; label: (id: string) => string })
     if (!at.current || !thing || !ride) return;
     const horse = (c: number, h: number) => at.current!.querySelector<SVGGElement>(`[data-horse='${c}${h}']`);
     const steps = walk(s.last!.colour, ride);
-    const each = hopMs(steps.length - 1, ride.to >= LAP ? LAND.home : LAND.hop);
+    const each = hopMs(steps.length - 1, ride.to >= HOME ? LAND.home : LAND.hop);
     const wait = thing === 'dice' ? LAND.dice : 0;
     const put = ([x, y]: XY, up = 0, more = '') => ({ transform: `translate(${x}px, ${y - up}px)${more}` });
     horse(s.last!.colour, ride.horse)?.animate(
@@ -77,10 +77,12 @@ export function Course({ s, label }: { s: Ludo; label: (id: string) => string })
       <rect x="151" y="151" width="28" height="28" fill={C.night} /><path d="M156 173v-9l9-8 9 8v9z" fill={C.amber} />
       {can.map((o) => {
         const steps = walk(mine, o);
+        const [x, y] = steps.at(-1)!;
         return (
           <g key={`w${o.horse}`} class="way" data-hit={o.hit ? '' : undefined}>
-            <path pathLength="1" d={`M${steps.map((q) => q.join(' ')).join('L')}`} fill="none" stroke={o.hit ? C.red : COLOUR[mine]!.on} stroke-width="5" stroke-linejoin="round" />
-            <circle cx={steps.at(-1)![0]} cy={steps.at(-1)![1]} r="16.500" fill="none" stroke={o.hit ? C.red : COLOUR[mine]!.on} stroke-width="3.500" />
+            {/* Edged in white, or it can't be seen on the lane of its own colour. */}
+            {[C.bright, COLOUR[mine]!.on].map((ink, k) => <path key={ink} pathLength="1" d={`M${steps.map((q) => q.join(' ')).join('L')}`} fill="none" stroke={ink} stroke-width={k ? 5 : 9} stroke-linejoin="round" />)}
+            {[C.bright, COLOUR[mine]!.on].map((ink, k) => <circle key={ink} cx={x} cy={y} r="16.500" fill="none" stroke={ink} stroke-width={k ? 3.5 : 7} />)}
           </g>
         );
       })}
@@ -92,10 +94,12 @@ export function Course({ s, label }: { s: Ludo; label: (id: string) => string })
           <g key={`${c}${h}`} data-horse={`${c}${h}`} data-can={c === mine && s.phase === 'pick' && can.some((o) => o.horse === h) ? '' : undefined} style={{ transform: `translate(${x}px, ${y}px)` }}>
             <Knight on={home ? COLOUR[c]!.ink : COLOUR[c]!.on} ink={home ? COLOUR[c]!.on : COLOUR[c]!.ink} />
             {!home && <circle r="15" fill="none" stroke={COLOUR[c]!.ink} stroke-width="1.500" />}
-            {n > 0 && <g class="tag-n"><circle cx="11" cy="-11" r="8.500" fill={C.night} stroke={C.bright} stroke-width="1.500" /><text class="p-big" x="11" y="-6.500" font-size="13" font-weight="900" text-anchor="middle" fill={C.bright}>{n}</text></g>}
+            {n > 0 && <Tag n={n} x={11} y={-11} />}
           </g>
         );
       }) : []))}
+      {/* Where each of them would stand, over the horses, with the number on its button. */}
+      {can.length > 1 && can.map((o, i) => { const [x, y] = place(mine, o.horse, o.to); return <Tag key={o.horse} n={i + 1} x={x + 11} y={y - 11} />; })}
     </svg>
   );
 }

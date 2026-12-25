@@ -2,15 +2,17 @@ import { present } from './house';
 import { Rng } from './rng';
 import type { Ctx, Outcome } from './types';
 
-/** Once round the board, ten squares to a side. The first horse to walk them all wins. */
+/** Once round the board, ten squares to a side. */
 export const LAP = 40;
+/** Then four squares of its own colour, where nobody can reach it, and the house. The first horse there wins. */
+export const HOME = LAP + 4;
 export const YARD = -1;
 /** These bring a horse out and give another roll, as they do in Vietnam. */
 export const lucky = (v?: number): boolean => v === 1 || v === 6;
 
 /** One thing the roll allows: which horse, where it ends up, and whose horse is standing there. */
 export interface Option { horse: number; from: number; to: number; hit?: { colour: number; horse: number } }
-export interface Last { who: string; colour: number; die: number; did: 'out' | 'ran' | 'home' | 'kick' | 'stuck' | 'sat'; ride?: Option }
+export interface Last { who: string; colour: number; die: number; did: 'out' | 'ran' | 'home' | 'kick' | 'stuck' | 'sat'; ride?: Option; /** Only one horse could move, so nobody was asked. */ alone?: boolean }
 
 export interface Ludo {
   id: 'ludo';
@@ -21,7 +23,7 @@ export interface Ludo {
   crews: string[][];
   /** Whose turn it is within each crew. */
   next: number[];
-  /** Steps each horse has walked from its own gate. YARD: not out. LAP: home. */
+  /** Steps each horse has walked from its own gate. YARD: not out. LAP and on: its own lane. HOME: there. */
   at: [number, number][];
   die?: number;
   last?: Last;
@@ -31,7 +33,7 @@ export interface Ludo {
 }
 export type LudoMove = { type: 'roll' } | { type: 'ride'; horse: number } | { type: 'settle' } | { type: 'skip' };
 
-/** Where a horse stands on the shared track, or undefined when it is in the yard or home. */
+/** Where a horse stands on the shared track, or undefined when it is in the yard, in its own lane or home. */
 export const square = (colour: number, at: number): number | undefined => (at === YARD || at >= LAP ? undefined : (colour * 10 + at) % LAP);
 /** The colour of whoever's turn it is. */
 export const colourOf = (s: Ludo, id = s.turn): number => s.crews.findIndex((c) => c.includes(id));
@@ -48,9 +50,10 @@ export function options(s: Ludo, v: number | undefined = s.die): Option[] {
   s.at[colour]!.forEach((from, horse) => {
     // Two horses in the yard are the same choice.
     if (from === YARD && (!lucky(v) || (horse === 1 && s.at[colour]![0] === YARD))) return;
-    const to = from === YARD ? 0 : Math.min(LAP, from + v);
+    const to = from === YARD ? 0 : Math.min(HOME, from + v);
+    if (s.at[colour]![1 - horse] === to) return;
     const there = to < LAP ? standing(s, square(colour, to)!) : undefined;
-    if (there?.colour !== colour) out.push({ horse, from, to, hit: there });
+    out.push({ horse, from, to, hit: there });
   });
   return out;
 }
@@ -60,8 +63,8 @@ function line(ctx: Ctx, seed: number): Ludo {
   const crews: string[][] = [[], [], [], []];
   // Two people sit across from each other.
   here.forEach((id, i) => crews[here.length === 2 ? i * 2 : i % 4]!.push(id));
-  // Both horses are out from the start, one at the gate and one at the first corner, so nobody sits there waiting for a six.
-  return { id: 'ludo', seed, turn: here[0]!, phase: 'roll', crews, next: [0, 0, 0, 0], at: crews.map((c) => (c.length ? [0, 4] : [YARD, YARD])), rolls: 0, payers: [] };
+  // Both horses are out from the start, one at the gate and one further along than a single roll, so nobody sits there waiting for a six and the first roll is a choice.
+  return { id: 'ludo', seed, turn: here[0]!, phase: 'roll', crews, next: [0, 0, 0, 0], at: crews.map((c) => (c.length ? [0, 7] : [YARD, YARD])), rolls: 0, payers: [] };
 }
 export const init = (ctx: Ctx, seed: number): Ludo => line(ctx, new Rng(seed).seed);
 
@@ -79,9 +82,9 @@ const onward = (s: Ludo): Ludo => (lucky(s.die) ? { ...s, phase: 'roll', payers:
 function ride(s: Ludo, o: Option): Ludo {
   const colour = colourOf(s);
   const at = s.at.map((pair, c) => pair.map((v, h) => (c === colour && h === o.horse ? o.to : o.hit && c === o.hit.colour && h === o.hit.horse ? YARD : v)) as [number, number]);
-  const last: Last = { who: s.turn, colour, die: s.die!, did: o.hit ? 'kick' : o.to >= LAP ? 'home' : o.from === YARD ? 'out' : 'ran', ride: o };
+  const last: Last = { who: s.turn, colour, die: s.die!, did: o.hit ? 'kick' : o.to >= HOME ? 'home' : o.from === YARD ? 'out' : 'ran', ride: o };
   const moved: Ludo = { ...s, at, last };
-  if (o.to >= LAP) return { ...moved, phase: 'end' };
+  if (o.to >= HOME) return { ...moved, phase: 'end' };
   return o.hit ? { ...moved, phase: 'kick', payers: [s.turn] } : onward(moved);
 }
 
@@ -96,7 +99,9 @@ export function move(s: Ludo, m: LudoMove): Outcome<Ludo> {
       const can = options(rolled);
       if (!can.length) return between(onward({ ...rolled, last: { who: s.turn, colour: colourOf(s), die, did: 'stuck' } }));
       // Nothing to choose: the horse goes by itself. Somebody still gets to bring the winner home.
-      return can.length === 1 && !can[0]!.hit && can[0]!.to < LAP ? between(ride(rolled, can[0]!)) : { state: { ...rolled, phase: 'pick' } };
+      if (can.length > 1 || can[0]!.hit || can[0]!.to >= HOME) return { state: { ...rolled, phase: 'pick' } };
+      const gone = ride(rolled, can[0]!);
+      return between({ ...gone, last: { ...gone.last!, alone: true } });
     }
     case 'ride': {
       const o = s.phase === 'pick' ? options(s).find((x) => x.horse === m.horse) : undefined;
@@ -110,11 +115,12 @@ export function move(s: Ludo, m: LudoMove): Outcome<Ludo> {
   }
 }
 
-/** Somebody who leaves hands the reins to the rest of their crew. A colour nobody rides for leaves the board. Newcomers join the smallest crew. */
+/** Somebody who leaves hands the reins to the rest of their crew. A colour nobody rides for leaves the board. Newcomers join the smallest crew, or get a colour of their own when nobody has rolled yet. */
 export function reseat(s: Ludo, ctx: Ctx): Ludo {
   const here = present(ctx.players).map((p) => p.id);
   const crews = s.crews.map((c) => c.filter((id) => here.includes(id)));
-  if (crews.filter((c) => c.length).length < 2) return line(ctx, s.seed);
+  const more = here.some((id) => !crews.flat().includes(id));
+  if ((more && !s.rolls) || crews.filter((c) => c.length).length < 2) return line(ctx, s.seed);
   for (const id of here) if (!crews.flat().includes(id)) crews.filter((c) => c.length).reduce((a, b) => (b.length < a.length ? b : a)).push(id);
   if (crews.every((c, i) => c.join() === s.crews[i]!.join())) return s;
   const next = s.next.map((n, i) => (crews[i]!.length ? n % crews[i]!.length : 0));

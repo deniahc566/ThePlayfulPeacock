@@ -40,7 +40,7 @@ export function lotoView({ s, ctx, ledger, t, lang, send }: ViewProps<Loto>): Vi
 
   const wait = near.length > 0
     ? <p class="line wait"><b>{near.map((id, i) => <span key={id}>{i > 0 && ', '}<Name of={nameOf(ctx.players, id)} among={people} max={10} /></span>)}</b> {t.lotoClose}</p>
-    : <p class="line wait">{late ? t.lotoLate(late) : t.lotoGoal}</p>;
+    : <p class="line wait">{late ? t.lotoLate(late) : s.heard.length && !s.called.length ? t.lotoAgain : t.lotoGoal}</p>;
   if (out) {
     const whose = nameOf(ctx.players, holder(s, n));
     const first = s.bonus && nameOf(ctx.players, s.bonus.to);
@@ -49,7 +49,7 @@ export function lotoView({ s, ctx, ledger, t, lang, send }: ViewProps<Loto>): Vi
       body: (
         <Bill key={`out-${n}`}>
           <div class="turned low"><Pouch n={n} /><Title class="title">{t.lotoHas(whose)}</Title></div>
-          <p class="line rhyme">{lines(`${asked} ${end || n}`)}</p>
+          <p class="line rhyme">{lines(`${asked}${end?.startsWith(',') ? '' : ' '}${end || n}`)}</p>
           <Rows s={s} people={people} tap={first ? undefined : { say: t.lotoTap, to: (player) => send({ type: 'bonus', player }) }} />
           <p class="line wait">{first ? t.lotoBonus(first, s.bonus!.n) : t.lotoFirst}</p>
         </Bill>

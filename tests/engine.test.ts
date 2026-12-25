@@ -1135,7 +1135,7 @@ describe('ludo', () => {
   const away: [number, number] = [ludo.YARD, ludo.YARD];
   it('starts with both horses out, on four squares nobody shares', () => {
     const s = ludo.init(s4, 1);
-    expect(s.at).toEqual([[0, 4], [0, 4], [0, 4], [0, 4]]);
+    expect(s.at).toEqual([[0, 7], [0, 7], [0, 7], [0, 7]]);
     expect(new Set(s.at.flatMap((pair, c) => pair.map((v) => ludo.square(c, v)))).size).toBe(8);
   });
   it('never puts two horses on one square, always ends, and only somebody who kicks drinks', () => {
@@ -1153,7 +1153,7 @@ describe('ludo', () => {
         expect(new Set(on).size).toBe(on.length);
       }
       expect(s.payers).toEqual([]);
-      expect(s.at.flat().filter((v) => v === ludo.LAP)).toHaveLength(1);
+      expect(s.at.flat().filter((v) => v === ludo.HOME)).toHaveLength(1);
     }
   });
   it('sends a horse back to its yard when another lands on it, and the rider who kicked drinks', () => {
@@ -1170,14 +1170,31 @@ describe('ludo', () => {
     for (let v = 1; v <= 6; v++) expect(ludo.options(board([away, [0, 4], away, away], v)).length).toBe(ludo.lucky(v) ? 1 : 0);
   });
   it('asks even when the only way is home, and a number too big still gets there', () => {
-    const s = board([[38, 34], away, away, away], 4);
-    expect(ludo.options(s)).toEqual([{ horse: 0, from: 38, to: ludo.LAP, hit: undefined }]);
+    const s = board([[40, 36], away, away, away], 4);
+    expect(ludo.options(s)).toEqual([{ horse: 0, from: 40, to: ludo.HOME, hit: undefined }]);
     expect(ludo.move(s, { type: 'ride', horse: 0 }).state).toMatchObject({ phase: 'end', last: { did: 'home', who: 'a' }, payers: [] });
     // Rolled for real: it waits for a tap.
     for (let seed = 1; seed < 80; seed++) {
-      const rolled = ludo.move({ ...ludo.init(s4, seed), at: [[39, 39], [0, 4], [0, 4], [0, 4]] }, { type: 'roll' }).state;
+      const rolled = ludo.move({ ...ludo.init(s4, seed), at: [[43, 42], [0, 4], [0, 4], [0, 4]] }, { type: 'roll' }).state;
       expect(rolled.phase).toBe('pick');
     }
+  });
+  it('has a lane of its own before the house: counted, and out of reach', () => {
+    // Red is on its last square of the track, five short of the house, with teal right behind.
+    const s = board([[39, ludo.YARD], [28, ludo.YARD], away, away], 3);
+    const inside = ludo.move(s, { type: 'ride', horse: 0 }).state;
+    expect(inside.at[0]).toEqual([42, ludo.YARD]);
+    expect(ludo.square(0, 42)).toBeUndefined();
+    for (let v = 1; v <= 6; v++) expect(ludo.options({ ...inside, turn: 'b', phase: 'pick' }, v).some((o) => o.hit)).toBe(false);
+  });
+  it('gives somebody who sits down before the first roll a colour of their own', () => {
+    const three = table(p('a'), p('b'), p('c'));
+    const s = ludo.reseat(ludo.init(three, 1), s4);
+    expect(s.crews).toEqual([['a'], ['b'], ['c'], ['d']]);
+    expect(s.at[3]).toEqual([0, 7]);
+    // Once the horses are moving, they share.
+    const later = ludo.reseat(ludo.move(ludo.init(three, 1), { type: 'roll' }).state, s4);
+    expect(later.crews).toEqual([['a', 'd'], ['b'], ['c'], []]);
   });
   it('puts eight people on four colours, and a colour carries on when one of its two leaves', () => {
     const eight = table(...'abcdefgh'.split('').map((id) => p(id)));

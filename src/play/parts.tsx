@@ -143,7 +143,7 @@ export function Name({ of, among, max = 14 }: { of: string; among: Player[]; max
 export function payText(id: string, players: Player[], ledger: Payment[], t: UI): { kind: PayKind; text: string } {
   const p = players.find((x) => x.id === id)!;
   const kind = payKind(p, ledger, Date.now());
-  return { kind, text: `${t.pays(kind)}${p.role === 'driver' ? `, ${t.driving}` : ''}` };
+  return { kind, text: `${t.pays(kind)}${p.role === 'driver' ? ` (${t.driving})` : ''}` };
 }
 
 /** Who pays, and what is in their glass. */

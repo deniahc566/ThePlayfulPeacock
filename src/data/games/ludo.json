@@ -28,8 +28,8 @@
       "vi": "Đổ xí ngầu, ra mấy thì chạy một con bấy nhiêu ô."
     },
     {
-      "en": "Land on somebody’s horse and you can kick it out, but then you take one sip. The first horse all the way round wins.",
-      "vi": "Dừng đúng ô có ngựa người khác thì được đá, đá xong uống một ngụm. Con nào chạy hết vòng trước là thắng."
+      "en": "Land on somebody’s horse and you can kick it out, but then you take one sip. The first horse home wins.",
+      "vi": "Dừng đúng ô có ngựa người khác thì được đá, đá xong uống một ngụm. Con nào về đích trước là thắng."
     }
   ],
   "rules": [
@@ -50,8 +50,8 @@
       "vi": "Không muốn đá thì chạy con kia hoặc bỏ qua."
     },
     {
-      "en": "You don’t need the exact number to get home.",
-      "vi": "Tới đích không cần đổ đúng số, dư cũng được."
+      "en": "The four squares before the middle are in your colour and only you can use them, so nobody can kick you out there. You don’t need the exact number to get home.",
+      "vi": "Bốn ô cùng màu trước đích là đường riêng, không ai đá được. Vô đích không cần đổ đúng số, dư cũng được."
     },
     {
       "en": "There are only four colours. If there’s more than four of you, some of you share one and take turns.",
