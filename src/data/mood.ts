@@ -5,7 +5,7 @@ export const MOODS: Mood[] = ['talk', 'luck', 'bluff', 'quick', 'brave'];
 /** Inside each kind, the easiest way in comes first. A game left out of this list goes last. */
 const EASY = [
   'never-have-i-ever', 'most-likely-to', 'would-you-rather', 'two-truths', 'five-fingers',
-  'big-or-small', 'red-or-black', 'bau-cua', 'number-bomb', 'finger-of-fate', 'horse-race', 'xi-dach', 'ship-captain-crew', 'three-man', 'house-dealer', 'kings-cup', 'ride-the-bus',
+  'big-or-small', 'red-or-black', 'bau-cua', 'loto', 'number-bomb', 'finger-of-fate', 'gold-mine', 'horse-race', 'xi-dach', 'ludo', 'ship-captain-crew', 'three-man', 'house-dealer', 'kings-cup', 'ride-the-bus',
   'the-informant', 'mia', 'liars-dice', 'pyramid', 'werewolf',
   'closing-time', 'two-letters', 'three-six-nine', 'word-chain', 'sevens', 'count-to-21', 'nunchi', 'medusa', 'five-ten-fifteen', 'flip-cup', 'beer-pong', 'quarters',
   'truth-or-drink', 'read-me', 'spin-the-bottle', 'straight-face', 'never-after-dark', 'on-a-scale', 'paranoia', 'secret-mission', 'secret-ballot', 'wheel-of-vice', 'the-boss', 'loaded-dice',

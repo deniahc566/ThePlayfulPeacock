@@ -7,6 +7,7 @@ import { SUITS, allowed, draw, heatOf } from '../src/engine/decks';
 import { SIPS_PER_HOUR, after, payKind, settle, waterDue, WATER_EVERY_MS } from '../src/engine/house';
 import * as call from '../src/engine/call';
 import * as face from '../src/engine/face';
+import * as mine from '../src/engine/mine';
 import * as mission from '../src/engine/mission';
 import * as readme from '../src/engine/readme';
 import * as scale from '../src/engine/scale';
@@ -20,6 +21,8 @@ import * as informant from '../src/engine/informant';
 import * as kings from '../src/engine/kings';
 import * as liar from '../src/engine/liar';
 import * as loaded from '../src/engine/loaded';
+import * as loto from '../src/engine/loto';
+import * as ludo from '../src/engine/ludo';
 import * as mia from '../src/engine/mia';
 import { Rng } from '../src/engine/rng';
 import { fill } from '../src/play/games/TheBoss';
@@ -1022,6 +1025,194 @@ describe('one thing turned over for everybody', () => {
     for (const lang of ['en', 'vi'] as const) {
       for (const c of decks.letters) expect(c[lang]).toMatch(/^\p{Lu}+ \p{Lu}+$/u);
       expect(new Set(decks.letters.map((c) => c[lang])).size).toBe(decks.letters.length);
+    }
+  });
+});
+
+describe('loto', () => {
+  const s4 = table(p('a'), p('b'), p('c'), p('d'));
+  const round = (seed: number, ctx = s4) => {
+    let s = loto.init(ctx, seed);
+    for (let i = 0; s.phase !== 'won'; i++) {
+      expect(i).toBeLessThan(80);
+      s = loto.move(s, { type: s.phase === 'call' ? 'ball' : 'settle' }, ctx).state;
+    }
+    return s;
+  };
+  it('gives everybody five numbers of their own, from five different tens', () => {
+    for (let seed = 1; seed < 200; seed++) {
+      const { rows } = loto.init(table(...'abcdefgh'.split('').map((id) => p(id))), seed);
+      const all = Object.values(rows).flat();
+      expect(all).toHaveLength(40);
+      expect(new Set(all).size).toBe(40);
+      expect(all.every((n) => n >= 1 && n <= 90)).toBe(true);
+      for (const row of Object.values(rows)) {
+        expect([...row].sort((x, y) => x - y)).toEqual(row);
+        expect(new Set(row.map((n) => Math.min(8, Math.floor(n / 10)))).size).toBe(5);
+      }
+    }
+  });
+  it('ends on the first full row, and everybody level on the most gaps drinks', () => {
+    for (let seed = 1; seed < 300; seed++) {
+      const s = round(seed);
+      expect(loto.blanks(s, s.winner!)).toBe(0);
+      const gaps = 'abcd'.split('').map((id) => loto.blanks(s, id));
+      expect(gaps.filter((n) => n === 0)).toHaveLength(1);
+      expect(s.payers).toEqual('abcd'.split('').filter((_, i) => gaps[i] === Math.max(...gaps)));
+    }
+  });
+  it('swapping a clue costs nothing and puts that number at the bottom of the bag', () => {
+    const s = loto.init(s4, 3);
+    const o = loto.move(s, { type: 'skip' }, s4);
+    expect(o.paid ?? []).toEqual([]);
+    expect(o.state.turn).toBe(s.turn);
+    expect(o.state.bag).toEqual([...s.bag.slice(1), s.bag[0]]);
+    expect(o.state.called).toEqual([]);
+  });
+  it('deals new rows after a win, whether the round was drunk or skipped, and the next one reads', () => {
+    const s = round(5);
+    const drunk = loto.move(s, { type: 'settle' }, s4);
+    const passed = loto.move(s, { type: 'skip' }, s4);
+    expect(drunk.paid).toEqual(s.payers);
+    expect(passed.paid).toEqual([]);
+    expect(drunk.state).toEqual(passed.state);
+    expect(drunk.state).toMatchObject({ phase: 'call', called: [] });
+    expect(drunk.state.turn).not.toBe(s.turn);
+  });
+  it('takes the numbers along when somebody leaves', () => {
+    let s = loto.init(s4, 9);
+    for (let i = 0; i < 4; i++) s = loto.move(loto.move(s, { type: 'ball' }, s4).state, { type: 'settle' }, s4).state;
+    const gone = s.rows.b!;
+    const left = loto.reseat(s, table(p('a'), p('b', 'drinks', true), p('c'), p('d')));
+    expect(Object.keys(left.rows).sort()).toEqual(['a', 'c', 'd']);
+    expect([...left.bag, ...left.called].some((n) => gone.includes(n))).toBe(false);
+    // Every number left in the bag still belongs to somebody.
+    expect(left.bag.every((n) => loto.holder(left, n))).toBe(true);
+  });
+});
+
+describe('ludo', () => {
+  const s4 = table(p('a'), p('b'), p('c'), p('d'));
+  /** A board with the horses put where a test wants them, and the next roll already known. */
+  const board = (at: ludo.Ludo['at'], die: number): ludo.Ludo => ({ ...ludo.init(s4, 1), at, die, phase: 'pick' });
+  const away: [number, number] = [ludo.YARD, ludo.YARD];
+  it('starts with both horses out, on four squares nobody shares', () => {
+    const s = ludo.init(s4, 1);
+    expect(s.at).toEqual([[0, 4], [0, 4], [0, 4], [0, 4]]);
+    expect(new Set(s.at.flatMap((pair, c) => pair.map((v) => ludo.square(c, v)))).size).toBe(8);
+  });
+  it('never puts two horses on one square, always ends, and only somebody who kicks drinks', () => {
+    for (let seed = 1; seed < 150; seed++) {
+      let s = ludo.init(s4, seed);
+      for (let i = 0; s.phase !== 'end'; i++) {
+        expect(i).toBeLessThan(900);
+        const can = ludo.options(s);
+        const o = ludo.move(s, s.phase === 'roll' ? { type: 'roll' } : s.phase === 'pick' ? { type: 'ride', horse: can[(seed + i) % can.length]!.horse } : { type: 'settle' });
+        expect(o.state).not.toBe(s);
+        if (o.paid?.length) expect(o.paid).toEqual([s.last!.who]);
+        expect(s.phase === 'kick').toBe(!!o.paid);
+        s = o.state;
+        const on = s.at.flatMap((pair, c) => pair.map((v) => ludo.square(c, v))).filter((x) => x !== undefined);
+        expect(new Set(on).size).toBe(on.length);
+      }
+      expect(s.payers).toEqual([]);
+      expect(s.at.flat().filter((v) => v === ludo.LAP)).toHaveLength(1);
+    }
+  });
+  it('sends a horse back to its yard when another lands on it, and the rider who kicked drinks', () => {
+    // Red stands three short of the second teal horse, which is on teal's fourth square.
+    const s = board([[11, 0], [0, 4], away, away], 3);
+    const kick = ludo.move(s, { type: 'ride', horse: 0 }).state;
+    expect(kick).toMatchObject({ phase: 'kick', payers: ['a'], last: { did: 'kick', ride: { hit: { colour: 1, horse: 1 } } } });
+    expect(kick.at[1]).toEqual([0, ludo.YARD]);
+    expect(ludo.move(kick, { type: 'settle' })).toMatchObject({ paid: ['a'], state: { phase: 'roll', turn: 'b' } });
+    expect(ludo.move(kick, { type: 'skip' })).toMatchObject({ paid: [], state: { phase: 'roll', turn: 'b' } });
+  });
+  it('lets nobody land on their own horse, and only a 1 or a 6 leave the yard', () => {
+    expect(ludo.options(board([[0, 4], away, away, away], 4)).map((o) => o.horse)).toEqual([1]);
+    for (let v = 1; v <= 6; v++) expect(ludo.options(board([away, [0, 4], away, away], v)).length).toBe(ludo.lucky(v) ? 1 : 0);
+  });
+  it('asks even when the only way is home, and a number too big still gets there', () => {
+    const s = board([[38, 34], away, away, away], 4);
+    expect(ludo.options(s)).toEqual([{ horse: 0, from: 38, to: ludo.LAP, hit: undefined }]);
+    expect(ludo.move(s, { type: 'ride', horse: 0 }).state).toMatchObject({ phase: 'end', last: { did: 'home', who: 'a' }, payers: [] });
+    // Rolled for real: it waits for a tap.
+    for (let seed = 1; seed < 80; seed++) {
+      const rolled = ludo.move({ ...ludo.init(s4, seed), at: [[39, 39], [0, 4], [0, 4], [0, 4]] }, { type: 'roll' }).state;
+      expect(rolled.phase).toBe('pick');
+    }
+  });
+  it('puts eight people on four colours, and a colour carries on when one of its two leaves', () => {
+    const eight = table(...'abcdefgh'.split('').map((id) => p(id)));
+    const s = ludo.init(eight, 1);
+    expect(s.crews).toEqual([['a', 'e'], ['b', 'f'], ['c', 'g'], ['d', 'h']]);
+    const gone = ludo.reseat(s, { ...eight, players: eight.players.map((x) => (x.id === 'a' ? { ...x, away: true } : x)) });
+    expect(gone).toMatchObject({ turn: 'e', crews: [['e'], ['b', 'f'], ['c', 'g'], ['d', 'h']] });
+    expect(gone.at).toEqual(s.at);
+    const both = ludo.reseat(gone, { ...eight, players: eight.players.map((x) => (['a', 'e'].includes(x.id) ? { ...x, away: true } : x)) });
+    expect(both.at[0]).toEqual(away);
+    expect(both.turn).toBe('b');
+  });
+});
+
+describe('gold mine', () => {
+  const s4 = table(p('a'), p('b'), p('c'), p('d'));
+  const walk = (seed: number, out: (s: mine.Mine) => string[] = () => []) => {
+    let s = mine.init(s4, seed);
+    const seen = [s];
+    for (let i = 0; s.phase !== 'end'; i++) {
+      expect(i).toBeLessThan(200);
+      if (s.phase === 'walk') for (const player of out(s)) s = mine.move(s, { type: 'leave', player }, s4).state;
+      s = mine.move(s, { type: s.phase === 'walk' ? 'flip' : 'settle' }, s4).state;
+      seen.push(s);
+    }
+    return seen;
+  };
+  it('opens every cave with two heaps of gold', () => {
+    for (let seed = 1; seed < 100; seed++) for (const s of walk(seed)) if (s.path.length === 2) expect(s.path.every((c) => c.gold)).toBe(true);
+  });
+  it('the second danger of a kind ends the cave, and only the people inside drink', () => {
+    for (let seed = 1; seed < 200; seed++) for (const s of walk(seed, (x) => (x.path.length === 4 ? ['a', 'b'] : []))) {
+      if (s.phase !== 'caught') continue;
+      const kinds = s.path.flatMap((c) => c.danger ?? []);
+      expect(new Set(kinds).size).toBe(kinds.length - 1);
+      expect(kinds.indexOf(kinds.at(-1)!)).toBeLessThan(kinds.length - 1);
+      expect(s.payers).toEqual(s.path.length > 5 || !s.inside.includes('a') ? ['c', 'd'] : ['a', 'b', 'c', 'd']);
+    }
+  });
+  it('whoever is out keeps what they carried, and the rest share more', () => {
+    let s = mine.init(s4, 4);
+    const held = s.hand;
+    s = { ...s, deck: [{ gold: 8 }, { danger: 'bat' }, { danger: 'bat' }] };
+    for (const player of ['a', 'b']) s = mine.move(s, { type: 'leave', player }, s4).state;
+    s = mine.move(s, { type: 'flip' }, s4).state;
+    expect(s).toMatchObject({ inside: ['c', 'd'], hand: held + 4, gain: 4, bank: { a: held, b: held } });
+    s = mine.move(mine.move(s, { type: 'flip' }, s4).state, { type: 'flip' }, s4).state;
+    expect(s).toMatchObject({ phase: 'caught', payers: ['c', 'd'] });
+    const next = mine.move(s, { type: 'settle' }, s4);
+    expect(next.paid).toEqual(['c', 'd']);
+    // What was in their hands is gone, what was carried out is not.
+    expect(next.state).toMatchObject({ phase: 'walk', cave: 2, turn: 'b', bank: { a: held, b: held }, inside: ['a', 'b', 'c', 'd'] });
+    expect(mine.move(s, { type: 'skip' }, s4).paid).toEqual([]);
+  });
+  it('lets the whole table walk out for free', () => {
+    const s = mine.init(s4, 4);
+    const all = mine.move(s, { type: 'skip' }, s4);
+    expect(all.paid ?? []).toEqual([]);
+    expect(all.state).toMatchObject({ phase: 'out', inside: [], bank: { a: s.hand, b: s.hand, c: s.hand, d: s.hand } });
+  });
+  it('a tap on a name can be taken back, and a leaver’s hand is not counted', () => {
+    const s = mine.init(s4, 4);
+    const once = mine.move(s, { type: 'leave', player: 'c' }, s4).state;
+    expect(once.leaving).toEqual(['c']);
+    expect(mine.move(once, { type: 'leave', player: 'c' }, s4).state.leaving).toEqual([]);
+    const gone = mine.reseat(once, table(p('a'), p('b'), p('c', 'drinks', true), p('d')));
+    expect(gone).toMatchObject({ inside: ['a', 'b', 'd'], leaving: [] });
+  });
+  it('stops after three caves, and nobody drinks for having the least', () => {
+    for (let seed = 1; seed < 100; seed++) {
+      const end = walk(seed).at(-1)!;
+      expect(end).toMatchObject({ cave: mine.CAVES, payers: [] });
     }
   });
 });

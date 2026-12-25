@@ -44,8 +44,9 @@ describe('the order games are offered in', () => {
     }
   });
   it('brings the new year games forward when it is time for them', () => {
-    const early = (tet: boolean) => Array.from({ length: 28 }, (_, day) => deal({ n: 5, country: 'VN', day, tet }).slice(0, 6)).flat().filter((g) => (facts as Record<string, { tet?: boolean }>)[g.slug]!.tet).length;
-    expect(early(true)).toBeGreaterThan(early(false));
+    // Where they stand in the pile, added up over four weeks.
+    const depth = (tet: boolean) => Array.from({ length: 28 }, (_, day) => deal({ n: 5, country: 'VN', day, tet })).flatMap((list) => list.flatMap((g, i) => ((facts as Record<string, { tet?: boolean }>)[g.slug]!.tet ? i : []))).reduce((x, y) => x + y, 0);
+    expect(depth(true)).toBeLessThan(depth(false));
   });
 });
 

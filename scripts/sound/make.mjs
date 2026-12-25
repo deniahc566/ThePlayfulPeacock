@@ -112,6 +112,15 @@ const SOUNDS = {
     [0.24, 0.37, 0.52].forEach((at, i) => mix(x, rec(`${rpg}bookFlip3`, { len: 0.18, speed: 0.8 + i * 0.12 }), RATE, at, 0.1 - i * 0.02));
     return tail(filter(x, RATE, 'high', 90), RATE, 0.15);
   })()]],
+  // The mine: gold counted into a hand, and the roof coming down on whoever is still inside.
+  gold: [-23, () => [rec(`${rpg}handleCoins2`, { len: 0.36, high: 400 }), rec(`${rpg}handleCoins`, { len: 0.4, high: 400 })]],
+  cave: [-15, () => [(() => {
+    const x = silence(RATE, 1.1);
+    mix(x, shape(filter(noise(RATE, 1, dice(33)), RATE, 'low', 620), RATE, (t) => 0.9 * Math.min(1, t / 0.05) * Math.exp(-t * 3.4)), RATE);
+    mix(x, thump(300, 80, 0.45), RATE, 0.06, 0.8);
+    [[0, 0, 0.72], [0.09, 2, 0.6], [0.17, 1, 0.82], [0.3, 3, 0.7], [0.47, 4, 0.9]].forEach(([at, n, speed], i) => mix(x, rec(`${impact}impactMining_00${n}`, { len: 0.4, speed, high: 150 }), RATE, at, 0.85 - i * 0.13));
+    return tail(x, RATE, 0.3);
+  })()]],
   dud: [-21, () => [layers(0.3, [rec(`${impact}impactTin_medium_000`, { len: 0.16, speed: 0.78, high: 220 })], [struck(RATE, 0.26, [[540, 0.3, 0.2], [830, 0.2, 0.14]]), 0.01, 0.5])]],
   cut: [-20, () => [layers(0.42, [rec(`${rpg}metalLatch`, { len: 0.12, speed: 0.7, high: 240 })], [neon(0.4, 9, (t) => Math.exp(-t * 9)), 0.01, 0.5], [thump(260, 130, 0.12), 0, 0.5])]],
   lamp: [-21, () => [layers(0.62, [rec('own/lamp.mp3', { len: 0.12, high: 240 }), 0, 0.8], [neon(0.6, 4, (t) => { const on = LAMP.some(([a, b]) => t * 1000 >= a && t * 1000 < b); return on ? 0.55 * Math.exp(-Math.max(0, t - 0.2) * 7) : 0.02; }), 0, 0.9])]],

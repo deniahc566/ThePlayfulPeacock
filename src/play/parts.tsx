@@ -167,11 +167,12 @@ export function PayList({ ids, players, ledger, t }: { ids: string[]; players: P
 }
 
 /** The names round the table, to tap. A pressed one may say something underneath without moving the others. */
-export function Names(props: { ask: string; people: Player[]; on?: string[]; under?: (id: string) => string; onTap: (id: string) => void }) {
+export function Names(props: { ask: string; people: Player[]; on?: string[]; under?: (id: string) => string; tight?: boolean; onTap: (id: string) => void }) {
   const { people, on } = props;
-  const max = people.length > 6 ? 10 : 14;
+  // `tight`: three to a row from the start, because a picture needs the room.
+  const max = props.tight || people.length > 6 ? 10 : 14;
   return (
-    <div class="chips" role="group" aria-label={props.ask}>
+    <div class="chips" data-tight={props.tight ? '' : undefined} role="group" aria-label={props.ask}>
       {people.map((p) => {
         const under = on?.includes(p.id) && props.under?.(p.id);
         return (

@@ -18,7 +18,7 @@ Còn dùng tạm: mức cao nhất là táo bạo, không mô tả tình dục l
 
 ## 2. Danh sách trò
 
-46 trò có nội dung hai thứ tiếng: 34 trò chơi được trên máy (✦) và 12 trò chỉ có luật. Trò bài và xí ngầu có ✦ thì chơi trên máy hay bằng đồ thật đều được. Nguồn từng trò ghi trong `src/data/games`.
+49 trò có nội dung hai thứ tiếng: 37 trò chơi được trên máy (✦) và 12 trò chỉ có luật. Trò bài và xí ngầu có ✦ thì chơi trên máy hay bằng đồ thật đều được. Nguồn từng trò ghi trong `src/data/games`.
 
 | Mức | Trò |
 |---|---|
@@ -81,7 +81,7 @@ Con số 6 ngụm, 20 phút và 3 ngụm là lựa chọn thiết kế, không l
 
 ## Cổng xác nhận tuổi
 
-- Nằm trên 102 trang có nội dung về trò chơi. Trang Quyền riêng tư và trang báo không tìm thấy thì để mở, để khách đọc được trang lưu gì trước khi nhập ngày sinh. Trang tải về đã đóng sẵn, chỉ ngày sinh đủ tuổi mới mở được. Tắt JavaScript thì cửa vẫn đóng.
+- Nằm trên 108 trang có nội dung về trò chơi. Trang Quyền riêng tư và trang báo không tìm thấy thì để mở, để khách đọc được trang lưu gì trước khi nhập ngày sinh. Trang tải về đã đóng sẵn, chỉ ngày sinh đủ tuổi mới mở được. Tắt JavaScript thì cửa vẫn đóng.
 - Hỏi ngày, tháng, năm sinh và quốc gia. Quốc gia đoán sẵn theo múi giờ của máy, khách sửa được.
 - Tuổi tối thiểu: 18, hoặc cao hơn nếu nước đó quy định cao hơn. Ví dụ Hàn Quốc và Canada 19, Nhật và Thái Lan 20, Mỹ 21, Ấn Độ 25. Nước nào có nhiều mức thì lấy mức cao nhất. Nguồn: bảng của Wikipedia, đọc ngày 24/12/2026. Cần xem lại trước khi ra mắt.
 - Nước cấm rượu hoàn toàn: tạm đặt 21. Luật sư nên cho ý kiến về các nước này.
@@ -102,7 +102,7 @@ Bốn việc trước khi tan cuộc, rồi chọn cho từng người về bằ
 
 ## Chưa kiểm được
 
-- Cả 46 trò đã được trợ lý AI đóng vai người chơi chơi thử để tìm chỗ khó hiểu (24/12/2026), chưa có bàn người thật nào chơi.
+- Cả 49 trò đã được trợ lý AI đóng vai người chơi chơi thử để tìm chỗ khó hiểu (24 và 25/12/2026), chưa có bàn người thật nào chơi.
 - Chưa thử trên điện thoại thật, chưa thử trong phòng tối với 4 đến 6 người.
 - Tiếng động và rung chủ dự án đã nghe và duyệt ở trang nghe thử, chưa thử lúc chơi trên điện thoại thật. Nhạc nền mới được chọn và cân độ to bằng máy.
 - Chưa thử trên Safari, mới chạy bằng Chromium.

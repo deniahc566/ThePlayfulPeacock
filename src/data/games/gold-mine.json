@@ -1,0 +1,67 @@
+{
+  "slug": "gold-mine",
+  "name": {
+    "en": "Gold Mine",
+    "vi": "Hầm vàng"
+  },
+  "room": "bar",
+  "mood": "luck",
+  "hook": {
+    "en": "Get out with your gold, or stay for more and hope the roof holds.",
+    "vi": "Về sớm thì tiếc, ở lại thì run."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 10,
+  "props": [],
+  "minutes": 8,
+  "spice": 1,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "The phone turns the cards one at a time. Gold is shared between everybody inside.",
+      "vi": "Máy lật từng lá. Ra vàng thì chia đều cho mấy người còn trong hầm."
+    },
+    {
+      "en": "Before each card, everybody shows a hand at the same time: open to stay, a fist to get out with your gold.",
+      "vi": "Trước mỗi lá, cả bàn cùng giơ tay: xòe là đi tiếp, nắm là mang vàng về."
+    },
+    {
+      "en": "When the same danger comes up twice in a cave, whoever’s still inside loses the gold from that cave and takes one sip.",
+      "vi": "Trong một hầm mà gặp cùng một thứ nguy hiểm hai lần là xui: ai còn ở trong mất hết vàng của hầm đó, uống một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "There are four dangers: a bat, a snake, a rockfall and a flood. The first time you meet one, nothing happens.",
+      "vi": "Có bốn thứ nguy hiểm: dơi, rắn, đá lở, nước ngập. Gặp lần đầu thì chưa sao."
+    },
+    {
+      "en": "The fewer people inside, the more gold each of you gets. Whatever won’t divide evenly stays behind.",
+      "vi": "Trong hầm càng ít người thì mỗi người chia được càng nhiều. Chia còn dư thì bỏ phần dư lại trong hầm."
+    },
+    {
+      "en": "Every cave starts with two gold cards, and the phone turns those over for you.",
+      "vi": "Hai lá đầu của mỗi hầm luôn là vàng, máy lật sẵn."
+    },
+    {
+      "en": "Once you’re out you stay out until the next cave. What you’ve carried out is yours for good.",
+      "vi": "Ra rồi thì chờ hầm sau. Vàng đã mang ra thì không mất nữa."
+    },
+    {
+      "en": "After three caves the phone counts up, and the most gold wins. Nobody drinks for having the least.",
+      "vi": "Hết ba hầm thì máy đếm, ai nhiều vàng nhất là thắng. Người ít vàng nhất cũng khỏi uống."
+    }
+  ],
+  "sources": [
+    "https://www.meeplemountain.com/reviews/diamant/",
+    "https://en.wikipedia.org/wiki/Diamant_(board_game)"
+  ],
+  "verified": true,
+  "note": "Cách chơi liều hay về là của dòng trò này, tên, lá bài và câu chữ tự đặt.",
+  "aka": [
+    "Đào vàng"
+  ],
+  "kit": "phone"
+}

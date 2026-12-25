@@ -1,0 +1,84 @@
+{
+  "slug": "ludo",
+  "name": {
+    "en": "Ludo",
+    "vi": "Cá ngựa"
+  },
+  "room": "bar",
+  "mood": "luck",
+  "hook": {
+    "en": "You can kick somebody’s horse off the board, but it’ll cost you a sip.",
+    "vi": "Đá ngựa bạn mình thì sướng, mà đá xong là phải uống."
+  },
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "props": [],
+  "minutes": 10,
+  "spice": 2,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Everybody gets a colour and two horses, already out on the track.",
+      "vi": "Mỗi người một màu, hai con ngựa. Vô ván là cả hai con đứng sẵn ngoài đường rồi."
+    },
+    {
+      "en": "Roll the die and move one of your horses that many squares.",
+      "vi": "Đổ xí ngầu, ra mấy thì chạy một con bấy nhiêu ô."
+    },
+    {
+      "en": "Land on somebody’s horse and you can kick it out, but then you take one sip. The first horse all the way round wins.",
+      "vi": "Dừng đúng ô có ngựa người khác thì được đá, đá xong uống một ngụm. Con nào chạy hết vòng trước là thắng."
+    }
+  ],
+  "rules": [
+    {
+      "en": "If your horse gets kicked out, it waits in your yard until you roll a 1 or a 6.",
+      "vi": "Ngựa bị đá thì về chuồng, đổ được 1 hoặc 6 mới ra lại."
+    },
+    {
+      "en": "A 1 or a 6 gives you another roll.",
+      "vi": "Ra 1 hoặc 6 thì được đổ thêm lần nữa."
+    },
+    {
+      "en": "You can jump over other horses, but you can’t land on one of your own.",
+      "vi": "Được nhảy qua ngựa khác, không được dừng trùng ô với ngựa mình."
+    },
+    {
+      "en": "You never have to kick. Move your other horse, or skip your turn.",
+      "vi": "Không muốn đá thì chạy con kia hoặc bỏ qua."
+    },
+    {
+      "en": "You don’t need the exact number to get home.",
+      "vi": "Tới đích không cần đổ đúng số, dư cũng được."
+    },
+    {
+      "en": "There are only four colours, so if there are more of you, some of you share one and take turns.",
+      "vi": "Đông hơn bốn người thì hai người chung một màu, thay phiên nhau đổ."
+    }
+  ],
+  "variants": [
+    {
+      "en": "On a real board you have four horses, you can’t jump, and all of them have to get home.",
+      "vi": "Chơi bàn cờ thật thì mỗi người bốn con, không được nhảy qua đầu nhau, và phải về đủ cả bốn."
+    }
+  ],
+  "changed": {
+    "en": "You get two horses here and only need one of them home, so a game takes ten minutes instead of an hour.",
+    "vi": "Ở đây bớt còn hai con ngựa, một con về đích là xong, nên một ván chừng mười phút."
+  },
+  "sources": [
+    "https://hoanghamobile.com/tin-tuc/cach-choi-co-ca-ngua/",
+    "https://vi.wikipedia.org/wiki/C%E1%BB%9D_c%C3%A1_ng%E1%BB%B1a",
+    "https://www.mykingdom.com.vn/en/blogs/hom-nay-con-choi-gi/chia-se-cach-choi-co-ca-ngua-co-ban-cho-nguoi-moi"
+  ],
+  "verified": true,
+  "note": "Người đá uống chứ không phải người bị đá, để không ai bị cả bàn dồn.",
+  "aka": [
+    "Cờ cá ngựa",
+    "Horse Chess",
+    "Parchís"
+  ],
+  "kit": "phone"
+}

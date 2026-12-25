@@ -37,7 +37,7 @@ const en = {
   ],
   faqTwo: 'Which drinking games work for two people?', faqTwoA: (n: number) => `${n} of them:`,
   // catalogue
-  catTitle: 'All 46 games', catTag: 'Drinking games by number of players, props and time', catLead: (n: number, phone: number) => `${n} drinking games. You can play ${phone} of them on your phone, and the rest come with full rules.`, catDesc: 'Find a drinking game by how many of you there are, what you’ve got and how long you have. They all work without alcohol.',
+  catTitle: 'All 49 games', catTag: 'Drinking games by number of players, props and time', catLead: (n: number, phone: number) => `${n} drinking games. You can play ${phone} of them on your phone, and the rest come with full rules.`, catDesc: 'Find a drinking game by how many of you there are, what you’ve got and how long you have. They all work without alcohol.',
   sixAnHour: 'The phone isn’t counting this one, so keep an eye on each other. After six sips in an hour, switch to water.',
   sixReal: 'The phone can’t count when you’re using real cards or dice, so keep an eye on each other. After six sips in an hour, switch to water.',
   noAlcohol: 'Every game here works without alcohol.',
@@ -88,7 +88,7 @@ const vi: typeof en = {
     ['Trang có lưu gì không?', 'Tên và cài đặt chỉ nằm trên điện thoại của bạn. Trang không có quảng cáo hay công cụ theo dõi. Câu trả lời trong Phòng trong thì không lưu.'],
   ],
   faqTwo: 'Hai người thì chơi được trò nào?', faqTwoA: (n) => `Có ${n} trò:`,
-  catTitle: 'Tất\u00a0cả 46\u00a0trò', catTag: 'Tất cả trò chơi bàn nhậu, lọc theo số người', catLead: (n, phone) => `Có ${n} trò chơi bàn nhậu. ${phone} trò mở máy lên là chơi, ${n - phone} trò còn lại có sẵn luật, chơi bằng bài, xí ngầu, ly hoặc tay không.`, catDesc: 'Kiếm trò chơi bàn nhậu hợp với bàn mình: mấy người, có sẵn đồ gì, chơi bao lâu, nhẹ hay bạo. Không uống rượu bia cũng chơi được hết.',
+  catTitle: 'Tất\u00a0cả 49\u00a0trò', catTag: 'Tất cả trò chơi bàn nhậu, lọc theo số người', catLead: (n, phone) => `Có ${n} trò chơi bàn nhậu. ${phone} trò mở máy lên là chơi, ${n - phone} trò còn lại có sẵn luật, chơi bằng bài, xí ngầu, ly hoặc tay không.`, catDesc: 'Kiếm trò chơi bàn nhậu hợp với bàn mình: mấy người, có sẵn đồ gì, chơi bao lâu, nhẹ hay bạo. Không uống rượu bia cũng chơi được hết.',
   sixAnHour: 'Nhớ tự đếm ngụm. Ai uống tới sáu ngụm trong một giờ thì đổi sang nước lọc.',
   sixReal: 'Chơi bằng bài hay xí ngầu thật thì nhớ tự đếm ngụm. Ai uống tới sáu ngụm trong một giờ thì đổi sang nước lọc.',
   noAlcohol: 'Không uống rượu bia cũng chơi được hết.',

@@ -1,6 +1,6 @@
 # Âm thanh
 
-43 file `<tên>-<bản>.mp3`, dựng bằng `scripts/sound/make.mjs`. Tiếng nào nghe nhiều thì có vài bản để không lặp y nguyên. Mọi bản thu đều có giấy phép CC0 (không bắt buộc ghi nguồn), đã cắt ngắn, đổi tốc độ, lọc và cân lại độ to. Tiếng "tự làm" được tính ra từ công thức trong script, không lấy từ đâu.
+46 file `<tên>-<bản>.mp3`, dựng bằng `scripts/sound/make.mjs`. Tiếng nào nghe nhiều thì có vài bản để không lặp y nguyên. Mọi bản thu đều có giấy phép CC0 (không bắt buộc ghi nguồn), đã cắt ngắn, đổi tốc độ, lọc và cân lại độ to. Tiếng "tự làm" được tính ra từ công thức trong script, không lấy từ đâu.
 
 | Tiếng | Dùng khi | Nguồn |
 |---|---|---|
@@ -27,6 +27,8 @@
 | `cut` | cúp đèn | Kenney, RPG Audio, thêm tiếng đèn ống tự làm |
 | `lamp` | đèn sáng lại | Mindloop, https://freesound.org/s/253659/, thêm tiếng đèn ống tự làm |
 | `bell` | xuất phát, về đích, hết ván | tự làm |
+| `gold` | có thêm vàng, mang vàng ra khỏi hầm | Kenney, RPG Audio |
+| `cave` | sập hầm | Kenney, Impact Sounds, thêm tiếng ầm tự làm |
 | `right` | đoán đúng | tự làm |
 | `wrong` | đoán sai | tự làm, thêm tiếng gỗ của Kenney, Impact Sounds |
 
