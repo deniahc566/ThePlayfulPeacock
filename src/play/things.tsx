@@ -1,6 +1,10 @@
+import { blanks, holder, type Loto } from '../engine/loto';
+import type { Player } from '../engine/types';
 import { INK as C } from '../posters/ink';
+import { Peg } from '../posters/pieces';
 import { Word } from '../posters/type';
 import { FINGERS, barAt } from './motion';
+import { briefAt } from './names';
 
 /*
  * Things that lie on the sheet and move. Each is drawn at rest, so with less motion nothing is missing.
@@ -122,3 +126,31 @@ export const Sky = () => (
     <path d="M0 312H800" stroke={C.cream} stroke-width="24" />
   </svg>
 );
+
+/** Loto: a hand goes into the bag, and one numbered piece comes out. The bag is only there while it does. */
+export const Pouch = ({ n }: { n: number }) => (
+  <svg class="pouch thing" viewBox="0 0 110 110" aria-hidden="true">
+    <g class="bag"><path d="M22 34C4 62 2 108 55 108S106 62 88 34Z" fill={C.night} /><path d="M18 14L34 22L55 12L76 22L92 14L86 36H24Z" fill={C.night} /><path d="M22 35H88" stroke={C.amber} stroke-width="6" /></g>
+    <g class="ball"><g transform="translate(55 55)"><Peg s={104} n={n} /><circle class="blind" r="37" fill={C.amber} /></g></g>
+  </svg>
+);
+/** A row for everybody. The number that has just come out is stamped into it, and one that is nearly full lights up. With `tap`, a whole row is a button. */
+export function Rows({ s, people, tap }: { s: Loto; people: Player[]; tap?: { say: (name: string) => string; to: (id: string) => void } }) {
+  const now = s.called.at(-1);
+  const who = holder(s, now);
+  const seats = people.filter((p) => s.rows[p.id]);
+  return (
+    <ul class="tally thing" style={{ '--n': seats.length }} data-phase={s.phase}>
+      {seats.map((p) => {
+        const left = blanks(s, p.id);
+        return (
+          <li key={p.id} data-near={left === 1 ? '' : undefined} data-now={p.id === who ? '' : undefined} data-full={left === 0 ? '' : undefined} data-low={s.payers.includes(p.id) ? '' : undefined}>
+            <strong>{briefAt(p.name, people.map((x) => x.name), 9)}</strong>
+            {tap && <button type="button" aria-label={tap.say(p.name)} onClick={() => tap.to(p.id)} />}
+            {s.rows[p.id]!.map((x, i) => <b key={x} style={{ '--i': i }} data-out={s.called.includes(x) ? '' : undefined} data-new={x === now ? '' : undefined} data-bonus={x === s.bonus?.n ? '' : undefined}><i>{x}</i></b>)}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

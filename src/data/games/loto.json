@@ -1,0 +1,96 @@
+{
+  "slug": "loto",
+  "name": {
+    "en": "Loto",
+    "vi": "Lô tô"
+  },
+  "called": {
+    "en": "Vietnamese bingo"
+  },
+  "room": "bar",
+  "mood": "luck",
+  "hook": {
+    "en": "Bingo the Vietnamese New Year way: somebody reads a rhyme and everyone shouts the number.",
+    "vi": "Nghe rao một câu, cả bàn giành nhau đoán số."
+  },
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "props": [],
+  "minutes": 5,
+  "spice": 1,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Everybody gets a row of five numbers on the phone.",
+      "vi": "Máy chia cho mỗi người một hàng năm số."
+    },
+    {
+      "en": "One person reads the clue out loud and everybody shouts a number. Whoever gets it first fills in an extra square.",
+      "vi": "Một người đọc câu rao, cả bàn hô số. Ai hô trúng trước được thêm một ô."
+    },
+    {
+      "en": "The first full row wins. Whoever’s furthest off a full row takes one sip.",
+      "vi": "Ai đủ một hàng trước thì hô “Kinh!” là thắng. Ai còn nhiều ô trống nhất thì uống một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "The clue stops one word short. The number finishes it, and it nearly always rhymes.",
+      "vi": "Câu rao chừa trống khúc cuối. Ráp con số vô là đủ câu, đọc lên thường có vần."
+    },
+    {
+      "en": "No two of you have the same number, and the phone only draws ones that somebody’s got.",
+      "vi": "Không ai trùng số với ai. Số nào lật ra cũng có người trúng."
+    },
+    {
+      "en": "If two people are tied for last, they both take one sip.",
+      "vi": "Mấy người trống bằng nhau thì cùng uống."
+    },
+    {
+      "en": "One person reads for the whole round, then it moves on to whoever’s next. Keep the phone flat on the table so everybody can see their row.",
+      "vi": "Một người rao hết ván, ván sau tới người kế bên. Để máy nằm giữa bàn cho ai cũng thấy hàng của mình."
+    }
+  ],
+  "example": {
+    "en": "Say there are four of you and the answer to the clue is 27. Sam shouts “27!” first and gets an extra square filled in. The 27 itself goes to whoever has it in their row.",
+    "vi": "Bàn bốn người, câu rao ra số 27. Sang hô “27!” trước nên được thêm một ô. Số 27 nằm ở hàng của ai thì người đó được đánh dấu."
+  },
+  "odds": [
+    {
+      "en": "No row is luckier than another. What helps is shouting the number first, because you get an extra square.",
+      "vi": "Hàng nào cũng dễ trúng như nhau, hơn nhau ở chỗ ai hô lẹ."
+    },
+    {
+      "en": "With four people it takes about 14 numbers before somebody fills a row. With two it’s about 8, and with eight about 24. Extra squares make it quicker.",
+      "vi": "Bàn bốn người thì rao chừng 14 số là có người hô “Kinh!”. Hai người thì mau hơn, chừng 8 số, còn tám người thì tới 24. Ai hô trúng được thêm ô nên ván cũng xong lẹ hơn."
+    },
+    {
+      "en": "With three or more of you, nearly half the rounds end with people tied for last. Everyone who’s tied takes a sip.",
+      "vi": "Chơi từ ba người trở lên thì gần nửa số ván có mấy người cùng về chót, ô trống nhiều bằng nhau. Mấy người đó cùng uống."
+    }
+  ],
+  "variants": [
+    {
+      "en": "At fairs in the south of Vietnam the numbers are sung, by performers in sequins.",
+      "vi": "Có đứa nào hát được thì để nó hát câu rao luôn."
+    }
+  ],
+  "changed": {
+    "en": "The real thing has nine rows of numbers to a ticket and money on the table. Here it’s one row and a sip.",
+    "vi": "Tờ lô tô ngoài chợ có chín hàng và chơi ăn tiền. Ở đây mỗi người một hàng, thua thì uống một ngụm."
+  },
+  "sources": [
+    "https://thuvienphapluat.vn/cong-dong-dan-luat/huong-dan-cach-choi-lo-to-choi-lo-to-co-phai-danh-bac-khong-209218.html",
+    "https://saigoneer.com/saigon-culture/15629-illustrations-board-games-101-saigoneer-s-simple-guide-on-how-to-destroy-relationships-this-tet",
+    "https://www.sggp.org.vn/sau-nhung-con-so-610063.html"
+  ],
+  "verified": true,
+  "note": "Câu rao tự viết, không lấy câu có sẵn. Mỗi người một hàng để một ván chừng năm phút.",
+  "aka": [
+    "Lô tô Tết",
+    "Vietnamese Bingo"
+  ],
+  "kit": "phone"
+}

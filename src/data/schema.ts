@@ -6,6 +6,8 @@ export const gameSchema = z
   .object({
     slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
     name: text,
+    /** The other name people look it up by, where one language needs it. Shown under the name and in the page title. */
+    called: text.partial().strict().optional(),
     room: z.enum(['bar', 'card-room', 'back-room']),
     /** The kind of game, which is how people look for one. */
     mood: z.enum(['talk', 'luck', 'bluff', 'quick', 'brave']),
@@ -27,6 +29,10 @@ export const gameSchema = z
     /** One rule per card, die or number, for games that are a list. */
     table: z.array(z.object({ on: z.string().max(3), en: z.string().min(1).max(110), vi: z.string().min(1).max(110) }).strict()).optional(),
     rules: z.array(text).min(1),
+    /** One round told from start to finish. */
+    example: text.optional(),
+    /** Worked out from the rules above, so change them together. tests/odds.test.ts counts them again. */
+    odds: z.array(text).min(1).optional(),
     /** Where sources or regions disagree. */
     variants: z.array(text).optional(),
     /** What this site changed from the usual game, and why. */
@@ -61,3 +67,10 @@ export const deckSchema = z
       .strict(),
   )
   .refine((d) => new Set(d.map((p) => p.id)).size === d.length, 'duplicate prompt id');
+
+const band = z.number().int().min(0).max(3);
+/** What the home page needs to put the easy games in order. See order.ts. */
+export const orderSchema = z.record(
+  z.string(),
+  z.object({ easy: band, best: z.tuple([z.number().int(), z.number().int()]).refine(([a, b]) => a <= b), known: z.object({ VN: band, KR: band, JP: band, CN: band, EN: band, DE: band }).strict(), tet: z.literal(true).optional() }).strict(),
+);

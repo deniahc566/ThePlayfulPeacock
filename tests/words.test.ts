@@ -19,7 +19,7 @@ describe('words about the games', () => {
     expect(summary(everything.find((g) => g.slug === 'five-ten-fifteen')!, 'en')).toContain('for 2 people');
   });
   it('keep titles short enough for a search result', () => {
-    for (const g of everything) for (const lang of ['en', 'vi'] as const) expect(site[lang].pageTitle(g.name[lang], onPhone(g)).length).toBeLessThanOrEqual(75);
+    for (const g of everything) for (const lang of ['en', 'vi'] as const) expect(site[lang].pageTitle(g.name[lang], onPhone(g), g.called?.[lang]).length).toBeLessThanOrEqual(75);
   });
   it('give assistants the same rules as the page', () => {
     for (const g of everything) {
@@ -33,6 +33,8 @@ describe('words about the games', () => {
     expect(pages.vi.lastCall.list).toHaveLength(pages.en.lastCall.list.length);
     expect(pages.vi.privacy.on).toHaveLength(pages.en.privacy.on.length);
     expect(pages.vi.about.parts).toHaveLength(pages.en.about.parts.length);
-    expect(site.vi.faq(46, 20)).toHaveLength(site.en.faq(46, 20).length);
+    for (const k of ['five', 'others'] as const) expect(Object.keys(pages.vi.vietnam[k])).toEqual(Object.keys(pages.en.vietnam[k]));
+    expect(pages.vi.vietnam.parts).toHaveLength(pages.en.vietnam.parts.length);
+    expect(site.vi.faq(49, 37)).toHaveLength(site.en.faq(49, 37).length);
   });
 });

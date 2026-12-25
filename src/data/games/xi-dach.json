@@ -4,6 +4,9 @@
     "en": "Xi Dach",
     "vi": "Xì dách"
   },
+  "called": {
+    "en": "Vietnamese blackjack"
+  },
   "room": "card-room",
   "mood": "luck",
   "hook": {

@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { CHECKED, everything, onPhone, type GameInfo } from '../data';
 import type { Lang } from '../engine/types';
 import { site, summary } from '../i18n/site';
@@ -16,8 +17,8 @@ const alike = (g: GameInfo): GameInfo[] => {
   return everything.filter((x) => x.slug !== g.slug).sort((a, b) => far(a) - far(b) || a.slug.localeCompare(b.slug)).slice(0, 4);
 };
 
-/** The poster, and beside it the same rule in words, on the same paper. No script needed to read it. */
-export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
+/** The poster, and beside it the same rule in words, on the same paper. No script needed to read it. The share button does need one, so the page hands it in. */
+export function GamePage({ g, lang, children }: { g: GameInfo; lang: Lang; children?: ComponentChildren }) {
   const s = site[lang];
   const phone = onPhone(g);
   return (
@@ -30,10 +31,14 @@ export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
             <div class="name">
             <p class="crumb"><a href={url(lang, 'games')}>{s.games}</a></p>
             <Title size="hero">{g.name[lang]}</Title>
+            {g.called?.[lang] && <p class="called">{s.called(g.called[lang]!)}</p>}
             <p class="hook">{g.hook[lang]}</p>
             </div>
             <Facts g={g} lang={lang} />
-            {phone && <p><a class="btn main" href={playUrl(lang, g.slug)}>{s.play}</a></p>}
+            <div class="go">
+              {phone && <a class="btn main" href={playUrl(lang, g.slug)}>{s.play}</a>}
+              {children}
+            </div>
             {g.spice >= 4 && phone && <p class="private">{s.private}</p>}
           </header>
           <section>
@@ -45,6 +50,8 @@ export function GamePage({ g, lang }: { g: GameInfo; lang: Lang }) {
             <h2>{s.rulesH(g.name[lang])}</h2>
             <ul class="law">{g.rules.map((x, i) => <li key={i}>{x[lang]}</li>)}{g.kit !== 'phone' && <li>{phone ? s.sixReal : s.sixAnHour}</li>}</ul>
           </section>
+          {g.example && <section><h2>{s.exampleH}</h2><p>{g.example[lang]}</p></section>}
+          {g.odds && <section><h2>{s.oddsH}</h2><ul class="law">{g.odds.map((x, i) => <li key={i}>{x[lang]}</li>)}</ul></section>}
           {g.variants && <section><h2>{s.differs}</h2><ul class="law">{g.variants.map((x, i) => <li key={i}>{x[lang]}</li>)}</ul></section>}
           {g.changed && <section><h2>{s.changed}</h2><p>{g.changed[lang]}</p></section>}
           <section class="small">

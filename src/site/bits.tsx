@@ -69,6 +69,7 @@ export function Frame({ lang, path, class: cls, paper = 'street', children }: { 
           </details>
           <nav aria-label={s.pages}>
             <a href={url(lang, 'games')}>{s.games}</a>
+            <a href={url(lang, 'vietnamese-drinking-games')}>{s.vietnam}</a>
             <a href={url(lang, 'about')}>{s.about}</a>
             <a href={url(lang, 'privacy')}>{s.privacy}</a>
             <a href="/llms.txt">{s.agents}</a>

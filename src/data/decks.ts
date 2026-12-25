@@ -29,6 +29,7 @@ import ways from './decks/face-ways.json';
 import missions from './decks/missions.json';
 import scale from './decks/scale-topics.json';
 import letters from './decks/letter-pairs.json';
+import calls from './decks/loto-calls.json';
 
 export const decks = {
   dealer: { categories, likely, rhymes, kings, lines, rules },
@@ -50,6 +51,7 @@ export const decks = {
   missions,
   scale,
   letters,
+  calls,
 } as unknown as {
   dealer: Record<'categories' | 'likely' | 'rhymes' | 'kings' | 'lines' | 'rules', Prompt[]>;
   topics: Prompt[];
@@ -70,6 +72,8 @@ export const decks = {
   missions: Prompt[];
   scale: Prompt[];
   letters: Prompt[];
+  /** One clue for every number from 1 to 90. The number itself is left out at the end. */
+  calls: Prompt[];
 };
 
 export const find = (deck: Prompt[], id?: string): Prompt | undefined => deck.find((p) => p.id === id);

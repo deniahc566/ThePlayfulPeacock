@@ -14,8 +14,11 @@ import { loadedView } from './games/LoadedDice';
 import { ParanoiaRead, paranoiaView } from './games/Paranoia';
 import { closingView, useClosingClock, useLightsOut } from './games/ClosingTime';
 import { houseDealerView } from './games/HouseDealer';
+import { mineView } from './games/GoldMine';
 import { horseView } from './games/HorseRace';
 import { InformantDeal, informantView } from './games/Informant';
+import { lotoView } from './games/Loto';
+import { ludoView } from './games/Ludo';
 import { bombView } from './games/NumberBomb';
 import { kingsView } from './games/KingsCup';
 import { PyramidLook, pyramidView } from './games/Pyramid';
@@ -44,11 +47,11 @@ import { Opening } from './Opening';
 import { Bill, Btn, Glass, HoldToExit, Say, SoundChip, Stage, reducedMotion } from './parts';
 import { cues, throws } from './sound/cues';
 import { blackout, hush, perform } from './sound/engine';
-import { loadDoor, loadNight, saveDoor, saveNight, saveRound, type Door, type Settings } from './store';
+import { loadDoor, loadNight, saveDoor, saveNight, savePlayed, saveRound, type Door, type Settings } from './store';
 import { TableSheet } from './TableSheet';
 
 /** Toggles can be tapped fast. Moves that end a screen ignore a double tap. */
-const TOGGLES: Move['type'][] = ['call', 'payer', 'rule', 'partner', 'aim', 'suspect', 'point', 'narrator', 'extra'];
+const TOGGLES: Move['type'][] = ['call', 'payer', 'rule', 'partner', 'aim', 'suspect', 'point', 'narrator', 'extra', 'leave'];
 /** Moving a dial or a finger is not a step worth taking back. */
 const IDLE: Move['type'][] = ['aim', 'suspect', 'point', 'narrator', 'extra'];
 const GUARD_MS = 320;
@@ -131,6 +134,7 @@ export function Table(props: {
     const night = loadNight();
     setRound((r) => (r ? reseat(r, ctx) : start(props.gameId, ctx, newSeed(), Date.now(), night.ledger, night.waterAt)));
   }, [asking.length, stuck, ctx]);
+  useEffect(() => { if (!bold) savePlayed(props.gameId); }, []);
   useEffect(() => {
     if (!round) return;
     saveNight({ ledger: round.ledger, waterAt: round.waterAt });
@@ -154,7 +158,7 @@ export function Table(props: {
         if (auto && next.game.id === 'horse-race' && next.game.phase !== 'race') free.current = now + GUARD_MS;
         if (!IDLE.includes(m.type)) setPast((h) => (sealed(r, m) ? [] : [...h, r].slice(-KEEP_UNDO)));
         const still = reducedMotion();
-        const thing = still || next.water ? undefined : throws(m, next);
+        const thing = still || next.water ? undefined : throws(m, next, r);
         const flies = thing && thing in LAND ? (thing as Thing) : undefined;
         if (flies && !OPEN.includes(flies)) free.current = now + Math.max(GUARD_MS, LAND[flies] + 60);
         setDrop(flies && { thing: flies, down: false });
@@ -329,6 +333,9 @@ export function Table(props: {
     case 'would-you-rather':
     case 'big-or-small': view = splitView({ ...vp, s: game }); break;
     case 'bau-cua': view = bauCuaView({ ...vp, s: game }); break;
+    case 'loto': view = lotoView({ ...vp, s: game }); break;
+    case 'ludo': view = ludoView({ ...vp, s: game }); break;
+    case 'gold-mine': view = mineView({ ...vp, s: game }); break;
     case 'number-bomb': view = bombView({ ...vp, s: game }); break;
     case 'the-informant': view = informantView({ ...vp, s: game }); break;
     case 'paranoia': view = paranoiaView({ ...vp, s: game }); break;
@@ -353,7 +360,7 @@ export function Table(props: {
       <Stage
         slug={info.slug} paper={held.current} air={drop?.thing} down={drop?.down} lamp={closing && !dark && closing.phase !== 'ready'} lang={settings.lang} dark={view.dark} top={top} actions={view.actions}
         // When the lights come back, a thumb still passing the phone must not press Done.
-        hold={closing?.phase === 'closed' ? `lights-${dark}` : ['the-informant', 'secret-ballot', 'paranoia', 'mia', 'liars-dice', 'xi-dach', 'pyramid', 'werewolf', 'read-me', 'on-a-scale', 'secret-mission', 'two-letters', 'finger-of-fate'].includes(game.id) && 'phase' in game ? game.phase : undefined}
+        hold={closing?.phase === 'closed' ? `lights-${dark}` : ['the-informant', 'secret-ballot', 'paranoia', 'mia', 'liars-dice', 'xi-dach', 'pyramid', 'werewolf', 'read-me', 'on-a-scale', 'secret-mission', 'two-letters', 'finger-of-fate', 'loto', 'ludo', 'gold-mine'].includes(game.id) && 'phase' in game ? game.phase : undefined}
         holdMs={closing ? 1000 : undefined}
       >
         {view.body}

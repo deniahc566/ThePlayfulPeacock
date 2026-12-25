@@ -80,6 +80,9 @@ Cuối cùng cho một agent chưa đọc code chơi thử trên trang đã buil
 - Phải chọn rồi mới đi tiếp được thì khóa nút chính tới khi chọn xong.
 - Máy tự làm gì giúp cả bàn thì nói ra.
 - Chữ rút gọn từ trang luật ("trong hay ngoài") phải giải thích lại ngay trên màn.
+- Số trên nút phải đếm được trên hình. "Còn 1 ô tới đích" mà bàn cờ còn năm ô là cả bàn cãi nhau.
+- Trò mà mỗi màu là một người thì đừng dùng màu đó cho việc khác.
+- Một người chỉ có một kiểu tên rút gọn, giống nhau ở mọi màn (`src/play/names.ts`).
 
 Xong khi: mọi lệnh qua, từng màn đã được nhìn ở 360px và 1280px, và người chơi thử không bị kẹt ở màn nào.
 

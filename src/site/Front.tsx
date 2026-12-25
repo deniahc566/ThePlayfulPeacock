@@ -5,15 +5,16 @@ import wallTallEn from '../assets/art/wall-tall-en.webp?url';
 import wallTallVi from '../assets/art/wall-tall-vi.webp?url';
 import { everything, type GameInfo } from '../data';
 import { BY_MOOD, behind, moodText, type Way } from '../data/mood';
+import { order } from '../data/order';
 import type { Lang } from '../engine/types';
 import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
-import { loadPlayers } from '../play/store';
 import { Garnish } from '../posters/Garnish';
 import { Poster } from '../posters/Poster';
 import { Title } from '../posters/type';
 import { people } from './bits';
 import { playUrl, url } from './nav';
+import { tonight } from './tonight';
 import './front.css';
 
 const PAPER = { easy: 'amber', brave: 'plum' } as const;
@@ -24,13 +25,14 @@ const asked = (): Way | undefined => (['easy', 'brave'] as const).find((w) => lo
 function Inside({ way, lang, line, onBack }: { way: Way; lang: Lang; line?: string; onBack: () => void }) {
   const s = site[lang];
   const t = ui[lang];
-  const [list, setList] = useState(() => behind(way));
+  // Dealt once, when somebody comes in: only games that seat everybody whose name is typed in, best suited first.
+  const [list] = useState(() => {
+    const table = tonight();
+    const fits = behind(way, table.n);
+    const pool = fits.length ? fits : behind(way);
+    return way === 'easy' ? order(pool, table) : pool;
+  });
   const [at, setAt] = useState(0);
-  useEffect(() => {
-    // Names already typed in tonight: only offer games that seat them all.
-    const fits = behind(way, loadPlayers()?.filter((p) => !p.away).length);
-    if (fits.length) setList(fits);
-  }, [way]);
   // In threes to the end of the list, so nothing comes round again before everything has been seen.
   const from = at < list.length ? at : 0;
   const [lead, ...rest] = list.slice(from, from + 3);
