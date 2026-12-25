@@ -50,15 +50,17 @@ function Pass({ lang, slug, name }: { lang: Lang; slug?: string; name?: string }
 export function Share({ lang, slug, name, playing }: { lang: Lang; slug: string; name: string; playing?: boolean }) {
   const s = site[lang];
   const ref = useRef<HTMLDialogElement>(null);
+  const id = `share-${slug}`;
   const close = () => ref.current?.close();
   return (
     <>
-      <button type="button" class="btn plain share" onClick={() => ref.current?.showModal()}>{s.share}</button>
-      <dialog ref={ref} class="sheet share-sheet" data-paper={paperOf(slug)} aria-labelledby="share-title" onClick={(e) => e.target === ref.current && close()}>
+      {/* The browser opens it by itself, so a tap before the script has arrived still counts. Older browsers wait for the script. */}
+      <button type="button" class="btn plain share" commandfor={id} command="show-modal" onClick={() => { if (!ref.current?.open) ref.current?.showModal(); }}>{s.share}</button>
+      <dialog ref={ref} id={id} class="sheet share-sheet" data-paper={paperOf(slug)} aria-labelledby="share-title" onClick={(e) => e.target === ref.current && close()}>
         <div class="sheet-in">
           <header>
             <h2 id="share-title">{name}</h2>
-            <button type="button" class="chip" onClick={close}>{s.closeShare}</button>
+            <button type="button" class="chip" commandfor={id} command="close" onClick={close}>{s.closeShare}</button>
           </header>
           <p>{playing ? s.scanPlaying : s.scan}</p>
           <Pass lang={lang} slug={slug} name={name} />
