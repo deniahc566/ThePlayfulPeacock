@@ -38,7 +38,8 @@ Thẻ Phòng trong có ba độ nóng. Máy bắt đầu từ thẻ nhẹ và n�
 - Preact và TypeScript: màn chơi chạy phía máy người dùng, gói nhẹ.
 - Zod: kiểm dữ liệu trò chơi mỗi lần chạy test, sai schema là báo lỗi.
 - Service worker tự viết: tải một lần rồi chơi được khi mất mạng. Chỉ lưu bản mới khi đã tải đủ và khớp nhau, và giữ file của hai bản trước cho trang đang mở. `scripts/check-update.cjs` thử lúc đang đổi bản.
-- Không có máy chủ, tài khoản hay công cụ theo dõi. Mọi thư viện đều mã nguồn mở.
+- Không có máy chủ hay tài khoản. Mọi thư viện đều mã nguồn mở.
+- Đếm lượt vào bằng Cloudflare Web Analytics, chủ dự án đồng ý ngày 25/12/2026. Không cookie, không gửi phần sau dấu “?”. Mã ở `src/site/count.ts`, chỉ chạy trên tên miền thật. Trong bảng Cloudflare phải chọn cách tự gắn mã, đừng để Cloudflare tự chèn. Đổi cách đếm thì sửa luôn trang Quyền riêng tư.
 
 ## Lựa chọn đã đưa vào màn chơi, đổi được
 
