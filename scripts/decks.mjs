@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 const dir = new URL('../src/data/decks/', import.meta.url);
 const decks = Object.fromEntries(readdirSync(dir).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(new URL(f, dir), 'utf8'))]));
-const LIMITS = ['touch', 'flirt', 'ex', 'perform', 'phone'];
+const LIMITS = ['touch', 'flirt', 'ex', 'sex', 'perform', 'phone'];
 const one = process.argv[2];
 
 if (one) {
@@ -12,7 +12,7 @@ if (one) {
   if (!name) throw new Error(`No deck called ${one}. There are: ${Object.keys(decks).join(', ')}`);
   for (const c of [...decks[name]].sort((a, b) => (a.heat ?? 0) - (b.heat ?? 0))) {
     const picks = (l) => (c.picks ? ` (${c.picks.map((p) => p[l]).join(' / ')})` : '');
-    console.log(`${c.id} ${c.heat ?? '-'} ${(c.tags ?? []).join(',') || '-'}\n   ${c.vi}${picks('vi')}\n   ${c.en}${picks('en')}`);
+    console.log(`${c.id} ${c.heat ?? '-'} ${(c.tags ?? []).join(',') || '-'}${c.needs ? ` needs ${c.needs.join(',')}` : ''}${c.spare ? ' spare' : ''}\n   ${c.vi}${picks('vi')}\n   ${c.en}${picks('en')}`);
   }
   process.exit();
 }

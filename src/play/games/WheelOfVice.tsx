@@ -71,7 +71,7 @@ export function wheelView({ s, ctx, ledger, t, lang, send }: ViewProps<Wheel>, s
   if (s.phase === 'landed' && settled) {
     const vice = SEGMENTS[s.segment!]!;
     const deck = { truth: decks.wheel.truths, dare: decks.wheel.dares, toast: decks.wheel.toasts, water: [], free: [] }[vice];
-    const text = find(deck, s.promptId)?.[lang] ?? (vice === 'water' ? t.viceWater : t.viceFree);
+    const text = find(deck, s.promptId)?.[lang].replaceAll('{p}', nameOf(ctx.players, s.whom)) ?? (vice === 'water' ? t.viceWater : t.viceFree);
     return {
       say: `${t.vice[vice]}. ${text}`,
       paper: LANDS[vice],

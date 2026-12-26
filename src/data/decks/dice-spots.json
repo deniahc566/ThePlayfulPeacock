@@ -1,14 +1,15 @@
 [
   {"id": "ds01", "en": "hand", "vi": "bàn tay", "heat": 1},
   {"id": "ds02", "en": "shoulder", "vi": "vai", "heat": 1},
-  {"id": "ds03", "en": "cheek", "vi": "má", "heat": 2},
-  {"id": "ds04", "en": "ear", "vi": "tai", "heat": 2},
-  {"id": "ds05", "en": "neck", "vi": "cổ", "heat": 3},
-  {"id": "ds06", "en": "chin", "vi": "cằm", "heat": 1},
-  {"id": "ds07", "en": "forehead", "vi": "trán", "heat": 1},
-  {"id": "ds08", "en": "nose", "vi": "mũi", "heat": 1},
-  {"id": "ds09", "en": "elbow", "vi": "cùi chỏ", "heat": 1},
-  {"id": "ds10", "en": "wrist", "vi": "cổ tay", "heat": 2},
-  {"id": "ds11", "en": "back", "vi": "lưng", "heat": 2},
-  {"id": "ds12", "en": "collarbone", "vi": "xương quai xanh", "heat": 3}
+  {"id": "ds03", "en": "cheek", "vi": "má", "heat": 1},
+  {"id": "ds04", "en": "ear", "vi": "tai", "heat": 1},
+  {"id": "ds05", "en": "neck", "vi": "cổ", "heat": 2},
+  {"id": "ds10", "en": "wrist", "vi": "cổ tay", "heat": 1},
+  {"id": "ds11", "en": "back", "vi": "lưng", "heat": 1},
+  {"id": "ds12", "en": "collarbone", "vi": "xương quai xanh", "heat": 2},
+  {"id": "ds13", "en": "waist", "vi": "eo", "needs": ["grope"], "heat": 2},
+  {"id": "ds14", "en": "nape", "vi": "gáy", "heat": 2},
+  {"id": "ds15", "en": "thigh", "vi": "đùi", "needs": ["grope"], "heat": 2},
+  {"id": "ds16", "en": "stomach", "vi": "bụng", "needs": ["grope"], "heat": 2},
+  {"id": "ds17", "en": "lips", "vi": "môi", "needs": ["kiss"], "heat": 2}
 ]

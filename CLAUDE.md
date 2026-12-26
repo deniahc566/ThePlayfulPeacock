@@ -38,9 +38,10 @@ Chủ dự án chỉ thích phần mềm mã nguồn mở. Astro, Preact, TypeSc
 - Uống luôn là tùy chọn. Mọi hình phạt đều có lựa chọn không cồn. "Bỏ qua" miễn phí và to bằng nút chính.
 - Đơn vị là "một ngụm". Không có uống cạn, thi tốc độ, thi số lượng hoặc thi sức chịu đựng.
 - Người lái xe và người không uống được đánh dấu từ đầu, trò chơi không giao lượt uống cho họ.
-- Mức 4-5 cần cả nhóm đồng ý, và từ chối thì không phải uống. Gợi ý thì được, không mô tả tình dục lộ liễu.
+- Mức 4-5 cần cả nhóm đồng ý, và từ chối thì không phải uống. Chuyện phòng the thì ngụ ý, không viết thẳng ra. Không có thẻ kêu người chơi quan hệ với nhau.
+- Sờ mó, hôn, cởi đồ (chủ dự án duyệt ngày 26/12/2026): chỉ ở mức 4-5, thẻ phải ghi `needs`, và máy chỉ đưa cho người đã tự chọn là chịu, lúc cầm máy một mình. Mặc định là không. Không đụng chỗ kín, đồ lót luôn giữ lại.
 - Ở "Thật hay uống", luôn có lựa chọn thứ ba là bỏ qua.
-- Không có thử thách liên quan người ngoài bàn, lái xe, độ cao, lửa, khỏa thân, chụp hình người khác hoặc đăng mạng.
+- Không có thử thách liên quan người ngoài bàn, lái xe, độ cao, lửa, cởi quá đồ lót, chụp hình người khác hoặc đăng mạng.
 - Không có bảng xếp hạng hay huy hiệu theo lượng uống.
 - Tài xỉu, bầu cua: chỉ tính ngụm hoặc điểm, không dùng tiền.
 - Không lưu câu trả lời thú nhận hoặc thử thách. Không lưu ngày sinh, chỉ lưu kết quả đủ tuổi.

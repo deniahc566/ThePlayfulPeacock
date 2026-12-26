@@ -1,4 +1,4 @@
-import type { Lang, LimitTag, Role, Suit } from '../engine/types';
+import type { Lang, LimitTag, OptIn, Role, Suit } from '../engine/types';
 
 /** a, b or c */
 const either = (l: string[], or: string) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} ${or} ${l.at(-1)}`);
@@ -78,9 +78,9 @@ const en = {
   viceWater: 'Water for you. Take your time.', viceFree: 'You’re off the hook this time.', did: 'Done',
   // consent
   cTitle: 'Before the Back Room', cPass: (n: string) => `Pass the phone to ${n}`, cPrivate: 'Only you should see the next screen.', cIam: (n: string) => `I’m ${n}`,
-  cAsk: 'Going in?', cWild: 'The questions and dares get bold in here. You can always skip.', cLimits: 'Tick anything you want left out tonight:', cApart: 'Don’t pair me with…', cApartNote: 'When the phone picks two people, it won’t pick the two of you together. It never says who asked.',
-  cAgain: 'This one goes further. Still in?', cKept: 'Anything you’ve already left out stays out.',
-  cMind: 'Change my limits', cMindNote: 'Take the phone and do it where nobody can see. It won’t tell anyone.', cWho: 'Just for you', cWhoAsk: 'Who are you?', cMore: 'Anything else to leave out?', cStop: 'I’d like to stop', cNever: 'Never mind',
+  cAsk: 'Going in?', cWild: 'The questions and dares get bold in here. You can always skip.', cOk: 'Tick what you’re up for tonight:', cOkNote: 'It only comes up between people who both ticked it. Nobody sees what you picked, and you can still skip.', cLimits: 'And anything you want left out:', cApart: 'Don’t pair me with…', cApartNote: 'When the phone picks two people, it won’t pick the two of you together. It never says who asked.',
+  cAgain: 'This one goes further. Still in?', cKept: 'Tick again what you’re up for. Anything already left out stays out.',
+  cMind: 'Change my limits', cMindNote: 'Take the phone and do it where nobody can see. It won’t tell anyone.', cWho: 'Just for you', cWhoAsk: 'Who are you?', cMore: 'Changed your mind?', cStop: 'I’d like to stop', cNever: 'Never mind',
   cYes: 'I’m in', cNo: 'Not tonight',
   cShut: 'The door stays shut.', cShutBody: 'Nobody has to say why. There are plenty of other games at the bar.', cBack: 'Back to the games', cReady: 'Everyone’s in.',
   cReadyBody: 'Everything you asked to leave out has been taken out of the deck.', cEnter: 'Go in',
@@ -215,9 +215,9 @@ const vi: typeof en = {
   vice: { truth: 'Thật', dare: 'Thách', toast: 'Nâng ly', water: 'Nước lọc', free: 'Thoát nạn' }, spin: 'Quay',
   viceWater: 'Uống miếng nước lọc đi, cứ từ từ.', viceFree: 'Lượt này khỏi làm gì.', did: 'Xong',
   cTitle: 'Trước khi vào Phòng trong', cPass: (n) => `Đưa máy cho ${n}`, cPrivate: 'Màn sau chỉ mình bạn xem.', cIam: (n) => `Tôi là ${n}`,
-  cAsk: 'Bạn vào không?', cWild: 'Trong này câu hỏi và thử thách bạo hơn. Không thích câu nào thì bỏ qua.', cLimits: 'Đánh dấu chuyện bạn muốn né tối nay:', cApart: 'Đừng ghép tôi với…', cApartNote: 'Máy không ghép hai người này chung một lượt, và không nói ai đã dặn.',
-  cAgain: 'Trò này bạo hơn trò trước. Bạn vẫn vào không?', cKept: 'Mấy chuyện cả bàn đã dặn thì máy vẫn nhớ.',
-  cMind: 'Sửa mấy chuyện đã dặn', cMindNote: 'Tự chọn, đừng cho ai xem. Máy không báo cho cả bàn.', cWho: 'Chỉ mình bạn xem', cWhoAsk: 'Bạn là ai?', cMore: 'Bạn muốn bỏ thêm gì không?', cStop: 'Tôi muốn dừng', cNever: 'Thôi, quay lại',
+  cAsk: 'Bạn vào không?', cWild: 'Trong này câu hỏi và thử thách bạo hơn. Không thích câu nào thì bỏ qua.', cOk: 'Tối nay bạn chịu tới đâu?', cOkNote: 'Hai người cùng đánh dấu thì máy mới ghép. Không ai thấy bạn chọn gì, và tới lượt vẫn bỏ qua được.', cLimits: 'Còn chuyện gì bạn muốn né?', cApart: 'Đừng ghép tôi với…', cApartNote: 'Máy không ghép hai người này chung một lượt, và không nói ai đã dặn.',
+  cAgain: 'Trò này bạo hơn trò trước. Bạn vẫn vào không?', cKept: 'Đánh dấu lại từ đầu mấy chuyện bạn chịu. Chuyện cả bàn đã né thì máy vẫn né.',
+  cMind: 'Sửa mấy chuyện đã dặn', cMindNote: 'Tự chọn, đừng cho ai xem. Máy không báo cho cả bàn.', cWho: 'Chỉ mình bạn xem', cWhoAsk: 'Bạn là ai?', cMore: 'Bạn đổi ý chuyện gì?', cStop: 'Tôi muốn dừng', cNever: 'Thôi, quay lại',
   cYes: 'Tôi vào', cNo: 'Tôi không vào',
   cShut: 'Thôi, tối nay khỏi vào.', cShutBody: 'Có người chưa muốn vào. Máy không nói là ai.', cBack: 'Về danh sách trò', cReady: 'Cả bàn đồng ý rồi.',
   cReadyBody: 'Câu nào có người muốn né thì máy bỏ ra rồi.', cEnter: 'Vào phòng',
@@ -279,10 +279,18 @@ export const ui: Record<Lang, UI> = { en, vi };
 
 export const roleLabel = (t: UI, r: Role) => ({ drinks: t.roleDrinks, dry: t.roleDry, driver: t.roleDriver })[r];
 
+/** Off until somebody ticks it, alone with the phone. */
+export const optLabel: Record<OptIn, Record<Lang, string>> = {
+  grope: { en: 'Wandering hands and lap sitting', vi: 'Sờ mó, ngồi lên đùi' },
+  kiss: { en: 'Kissing', vi: 'Hôn hít' },
+  strip: { en: 'Taking clothes off, down to underwear', vi: 'Cởi bớt đồ, chừa đồ lót' },
+};
+
 export const limitLabel: Record<LimitTag, Record<Lang, string>> = {
-  touch: { en: 'Touching anyone', vi: 'Chạm vào người khác' },
+  touch: { en: 'Any touching at all', vi: 'Mọi kiểu đụng chạm' },
   flirt: { en: 'Flirting', vi: 'Tán tỉnh' },
   ex: { en: 'Love life and exes', vi: 'Chuyện yêu đương, tình cũ' },
+  sex: { en: 'Bedroom talk', vi: 'Chuyện phòng the' },
   perform: { en: 'Performing for the table', vi: 'Diễn trước cả bàn' },
   phone: { en: 'My phone', vi: 'Lôi điện thoại của tôi ra' },
 };

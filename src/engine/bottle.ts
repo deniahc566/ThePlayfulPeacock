@@ -1,5 +1,5 @@
 import { mayPair, present, seated } from './house';
-import { draw, heatOf } from './decks';
+import { agreed, draw, heatOf } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Outcome, Prompt } from './types';
 
@@ -43,7 +43,8 @@ export function move(s: Bottle, m: BottleMove, ctx: Ctx, decks: BottleDecks): Ou
     const rng = new Rng(s.seed);
     // Some dares are about whoever spun. If one of the two asked not to be paired, those stay in the box.
     const pair = !s.target || mayPair(ctx, s.turn, s.target);
-    const d = draw(pair ? decks[m.kind] : decks[m.kind].filter((x) => !x.en.includes('{p}')), s.used[m.kind] ?? [], ctx.limits, rng, heatOf(s.played, ctx.players));
+    const deck = decks[m.kind].filter((x) => (x.en.includes('{p}') ? pair && agreed(ctx, x, [s.turn, s.target!]) : agreed(ctx, x, [s.turn])));
+    const d = draw(deck, s.used[m.kind] ?? [], ctx.limits, rng, heatOf(s.played, ctx.players));
     return { state: { ...s, seed: rng.seed, phase: 'card', kind: m.kind, promptId: d.id, used: { ...s.used, [m.kind]: d.used } } };
   }
   return { state: { ...s, played: s.played + (m.type === 'done' ? 1 : 0), turn: seated(ctx.players, s.target ?? s.turn), phase: 'idle', target: undefined, kind: undefined, promptId: undefined }, between: true };

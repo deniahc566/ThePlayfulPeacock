@@ -1,5 +1,5 @@
 import type { Round } from '../engine/session';
-import type { Lang, LimitTag, Payment, Player } from '../engine/types';
+import type { Lang, LimitTag, OptIn, Payment, Player } from '../engine/types';
 
 export interface Settings {
   lang: Lang;
@@ -64,14 +64,16 @@ export const saveSettings = (s: Settings) => write('settings.v1', s);
 
 /**
  * The Back Room asks once an evening, not once a game. Kept until the tab closes: how far each person agreed to go,
- * and what the whole table leaves out, never whose wish it was.
+ * what each person said yes to, and what the whole table leaves out, never whose wish that was.
  */
 export interface Door {
   agreed: Record<string, number>;
   limits: LimitTag[];
   apart: [string, string][];
+  ok: Partial<Record<OptIn, string[]>>;
 }
-export const loadDoor = (): Door => read<Door>('room.v1', () => sessionStorage) ?? { agreed: {}, limits: [], apart: [] };
+export const noDoor: Door = { agreed: {}, limits: [], apart: [], ok: {} };
+export const loadDoor = (): Door => ({ ...noDoor, ...read<Door>('room.v1', () => sessionStorage) });
 export const saveDoor = (d: Door) => write('room.v1', d, () => sessionStorage);
 /** Whether the slot before the Back Room has slid open since this tab was opened. It does that once. */
 export const slotOpened = () => read<boolean>('slot.v1', () => sessionStorage) === true;

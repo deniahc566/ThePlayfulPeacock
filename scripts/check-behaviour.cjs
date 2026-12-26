@@ -566,8 +566,8 @@ srv.listen(0, async () => {
     }),
     guard('second thoughts', async () => {
       const p = await open(); await games(p, 'td'); await agree(p); await p.locator('.top .chip').last().click(); await p.locator('.sheet').getByText('Change my limits').click(); await p.waitForTimeout(540); await p.locator('.chips button').first().click(); await p.waitForTimeout(540);
-      await p.locator('.limits input').nth(2).check({ force: true }); await p.locator('.apart summary').click(); await p.locator('.apart .chips button').first().click(); await p.locator('.actions .btn.main').click(); await p.locator('.three').waitFor();
-      const door = await p.evaluate(() => sessionStorage.getItem('room.v1')); check('second thoughts: kept for the table, without a name on the limits', /"limits":\["ex"\]/.test(door) && JSON.parse(door).apart.length === 1, door); check('second thoughts: and only until the tab closes', !(await p.evaluate(() => JSON.stringify(localStorage))).includes('"limits"'));
+      await p.locator('.limits').first().locator('input').nth(1).check({ force: true }); await p.locator('.limits').last().locator('input').nth(2).check({ force: true }); await p.locator('.apart summary').click(); await p.locator('.apart .chips button').first().click(); await p.locator('.actions .btn.main').click(); await p.locator('.three').waitFor();
+      const door = await p.evaluate(() => sessionStorage.getItem('room.v1')); check('second thoughts: kept for the table, without a name on the limits', /"limits":\["ex"\]/.test(door) && JSON.parse(door).apart.length === 1, door); check('second thoughts: a yes to kissing is one person’s alone', JSON.parse(door).ok.kiss.length === 1 && !JSON.parse(door).ok.strip.length, door); check('second thoughts: and only until the tab closes', !(await p.evaluate(() => JSON.stringify(localStorage))).includes('"limits"'));
       await sheet(p, '/play/?game=the-boss'); check('consent: a bolder room asks again', /Pass the phone/.test(await text(p, '.bill'))); await p.context().close();
     }),
     guard('too many', async () => {

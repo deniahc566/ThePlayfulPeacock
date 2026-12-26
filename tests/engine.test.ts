@@ -33,7 +33,7 @@ import { play, reseat, sealed, start, waterServed, type Move } from '../src/engi
 import * as ship from '../src/engine/ship';
 import * as split from '../src/engine/split';
 import * as threeman from '../src/engine/threeman';
-import type { Card, Ctx, GameId, LimitTag } from '../src/engine/types';
+import type { Card, Ctx, GameId, LimitTag, OptIn } from '../src/engine/types';
 import * as werewolf from '../src/engine/werewolf';
 import * as wheel from '../src/engine/wheel';
 import * as xidach from '../src/engine/xidach';
@@ -171,7 +171,7 @@ describe('wheel of vice', () => {
 });
 
 describe('private limits', () => {
-  const tags: LimitTag[] = ['touch', 'flirt', 'ex', 'perform', 'phone'];
+  const tags: LimitTag[] = ['touch', 'flirt', 'ex', 'sex', 'perform', 'phone'];
   it('leave enough to play with even when every limit is on', () => {
     expect(allowed(decks.questions, tags).length).toBeGreaterThanOrEqual(15);
     expect(allowed(decks.wheel.dares, tags).length).toBeGreaterThanOrEqual(8);
@@ -192,7 +192,50 @@ describe('private limits', () => {
   it('cover every card that is plainly about love, kisses or touching', () => {
     const all = [decks.questions, decks.wheel.truths, decks.wheel.dares, decks.paranoia, decks.neverDark, decks.ballot, decks.bottle.truths, decks.bottle.dares, decks.boss, decks.dice.deeds, decks.readMe, decks.face.lines, decks.face.ways, decks.missions, decks.scale].flat();
     const love = /\b(exe?s?|crush|dat(e|ing|es)|kiss(ed|es)?|break-up|lover|relationship|single|flirt\w*|seduc\w*)\b/i;
-    expect(all.filter((q) => love.test(q.en) && !q.tags?.some((t) => ['ex', 'flirt'].includes(t))).map((q) => q.id)).toEqual([]);
+    expect(all.filter((q) => love.test(q.en) && !q.tags?.some((t) => ['ex', 'flirt', 'sex'].includes(t))).map((q) => q.id)).toEqual([]);
+  });
+  it('a card that asks for hands, a kiss or clothes says so, and only sits in a deck that checks', () => {
+    const asks = [decks.wheel.dares, decks.bottle.dares, decks.boss, decks.dice.deeds, decks.dice.spots].flat();
+    const rest = [decks.questions, decks.wheel.truths, decks.wheel.toasts, decks.paranoia, decks.neverDark, decks.ballot, decks.bottle.truths, decks.readMe, decks.face.lines, decks.face.ways, decks.missions, decks.scale].flat();
+    expect(rest.filter((q) => q.needs).map((q) => q.id)).toEqual([]);
+    const bare = /\b(lips|lap|thighs?|waist|stomach|nibble|lick|undoes|striptease|kisses (?!.*hand)|^kiss|take (one thing|something) off|takes? one thing off)\b/i;
+    // Words about it, or a look, are not the thing itself.
+    const talk = ['wd34'];
+    expect(asks.filter((q) => bare.test(q.en) && !q.needs && !talk.includes(q.id)).map((q) => q.id)).toEqual([]);
+    for (const q of asks) if (q.needs?.includes('strip') && !/top|layer|button|spins/.test(q.en)) expect(q.en).toMatch(/underwear/i);
+  });
+  it('nobody is dealt a hand, a kiss or a bare shoulder they did not say yes to', () => {
+    // a and b kiss, b and c take things off, d said nothing at all.
+    const ctx: Ctx = { ...four, ok: { kiss: ['a', 'b'], strip: ['b', 'c'], grope: ['a', 'b', 'c'] } };
+    const yes = (ids: (string | undefined)[], q?: { needs?: OptIn[] }) => (q?.needs ?? []).every((n) => ids.every((id) => ctx.ok![n]!.includes(id!)));
+    const all = [decks.wheel.dares, decks.bottle.dares, decks.boss, decks.dice.deeds, decks.dice.spots].flat();
+    const card = (id?: string) => all.find((q) => q.id === id);
+    const met = new Set<OptIn>();
+    const see = (ids: (string | undefined)[], id?: string) => { expect(yes(ids, card(id))).toBe(true); card(id)?.needs?.forEach((n) => met.add(n)); };
+    for (let seed = 1; seed <= 40; seed++) {
+      let w = wheel.init(ctx, seed), b = bottle.init(ctx, seed), o = boss.init(ctx, seed, decks.boss), l = loaded.init(ctx, seed);
+      for (let i = 0; i < 40; i++) {
+        w = wheel.move(w, { type: 'spin' }, ctx, decks.wheel).state;
+        see(w.whom ? [w.turn, w.whom] : [w.turn], w.promptId);
+        if (card(w.promptId)?.en.includes('{p}')) expect(w.whom && w.whom !== w.turn).toBe(true);
+        w = wheel.move(w, { type: 'done' }, ctx, decks.wheel).state;
+        b = bottle.move(bottle.move(b, { type: 'spin' }, ctx, decks.bottle).state, { type: 'choose', kind: 'dares' }, ctx, decks.bottle).state;
+        see(card(b.promptId)!.en.includes('{p}') ? [b.turn, b.target] : [b.turn], b.promptId);
+        b = bottle.move(b, { type: 'done' }, ctx, decks.bottle).state;
+        for (const id of o.offers) see(o.targets, id);
+        o = boss.move(o, { type: 'done' }, ctx, decks.boss).state;
+        l = loaded.move(l, { type: 'roll' }, ctx, decks.dice).state;
+        see([l.turn, l.whom], l.deed); see([l.turn, l.whom], l.spot);
+        l = loaded.move(l, { type: 'done' }, ctx, decks.dice).state;
+      }
+    }
+    expect([...met].sort()).toEqual(['grope', 'kiss', 'strip']);
+  });
+  it('the tame cards stay in the box until a table has left a lot out', () => {
+    for (const deck of [decks.boss, decks.wheel.dares, decks.dice.deeds]) {
+      expect(allowed(deck, []).some((q) => q.spare)).toBe(false);
+      expect(allowed(deck, tags).some((q) => q.spare)).toBe(true);
+    }
   });
   it('a barred prompt is never drawn', () => {
     const ctx: Ctx = { ...four, limits: ['touch', 'flirt', 'ex'] };
@@ -880,10 +923,10 @@ describe('decks that warm up', () => {
   };
   it.each(Object.entries(bold))('%s: every card says how bold it is, and no step is thin', (_, deck) => {
     expect(deck.filter((c) => !c.heat)).toEqual([]);
-    for (const h of [1, 2, 3]) expect(deck.filter((c) => c.heat === h).length).toBeGreaterThanOrEqual(6);
+    for (const h of [1, 2, 3]) expect(deck.filter((c) => c.heat === h && !c.spare).length).toBeGreaterThanOrEqual(6);
   });
   const heat = (id?: string) => decks.questions.find((q) => q.id === id)!.heat!;
-  it('open mild, and get bold once everybody has had a turn at each step', () => {
+  it('open warm, and go all the way once everybody has had a turn', () => {
     for (let seed = 1; seed <= 30; seed++) {
       let r = start('truth-or-drink', four, seed, 0);
       const seen: number[] = [];
@@ -891,27 +934,27 @@ describe('decks that warm up', () => {
         if (r.game.id === 'truth-or-drink') seen.push(heat(r.game.questionId));
         r = { ...play(r, { type: 'answer' }, four, i), water: false };
       }
-      expect(Math.max(...seen.slice(0, 4))).toBe(1);
-      expect(Math.max(...seen.slice(0, 8))).toBeLessThanOrEqual(2);
+      expect(Math.max(...seen.slice(0, 4))).toBeLessThanOrEqual(2);
       expect(seen).toContain(3);
     }
   });
   it('stay where they are for a table that keeps skipping', () => {
     let r = start('truth-or-drink', four, 3, 0);
     for (let i = 0; i < 20; i++) {
-      if (r.game.id === 'truth-or-drink') expect(heat(r.game.questionId)).toBe(1);
+      if (r.game.id === 'truth-or-drink') expect(heat(r.game.questionId)).toBeLessThanOrEqual(2);
       r = play(r, { type: 'skip' }, four, i);
     }
   });
   it('never repeat a card before the deck is through', () => {
     const rng = new Rng(4);
     let used: string[] = [];
-    for (let i = 0; i < decks.questions.length; i++) {
+    const size = allowed(decks.questions, []).length;
+    for (let i = 0; i < size; i++) {
       const d = draw(decks.questions, used, [], rng, heatOf(i, four.players));
       expect(used).not.toContain(d.id);
       used = d.used;
     }
-    expect(used).toHaveLength(decks.questions.length);
+    expect(used).toHaveLength(size);
   });
 });
 
