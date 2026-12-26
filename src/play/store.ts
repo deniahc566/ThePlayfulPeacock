@@ -73,6 +73,9 @@ export interface Door {
 }
 export const loadDoor = (): Door => read<Door>('room.v1', () => sessionStorage) ?? { agreed: {}, limits: [], apart: [] };
 export const saveDoor = (d: Door) => write('room.v1', d, () => sessionStorage);
+/** Whether the slot before the Back Room has slid open since this tab was opened. It does that once. */
+export const slotOpened = () => read<boolean>('slot.v1', () => sessionStorage) === true;
+export const openSlot = () => write('slot.v1', true, () => sessionStorage);
 
 /** Only levels 1-3 are kept for resuming. Which Back Room game was played, and what came up, is never written down. */
 export const loadRound = () => read<Round>('round.v1');

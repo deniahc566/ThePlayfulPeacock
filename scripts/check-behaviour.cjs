@@ -185,6 +185,12 @@ srv.listen(0, async () => {
       await tick(46000); check('closing: goes dark, then names the holder', (await text(p, '.title')) === 'Closing time' && (await count(p.locator('.pays li'), 1)));
       check('closing: undo is off once the clock has run out', await p.locator('.top .chip').nth(1).isDisabled());
     }),
+    guard('consent slot', async () => {
+      const p = await open(); await games(p, 'td'); const moves = () => p.locator('.gate .shutter').evaluate((x) => getComputedStyle(x).animationName);
+      check('consent: the slot slides open for the first person', (await moves()) === 'unbolt'); await slow(p); await slow(p);
+      check('consent: and stands open for the next', (await count(p.locator('.gate[data-still]'), 1)) && (await moves()) === 'none');
+      await sheet(p, '/play/?game=the-boss'); check('consent: in another game too', (await moves()) === 'none');
+    }),
     guard('consent no', async () => {
       const p = await open(); await games(p, 'td');
       for (let i = 0; i < 4; i++) { await slow(p); if (i === 1) { await p.waitForTimeout(200); await skip(p); } else await slow(p); }

@@ -62,7 +62,7 @@ const vi: typeof en = {
   brand: 'The Playful Peacock', home: 'Trang chủ', games: 'Trò chơi', rules: 'Nội quy quán', skipTo: 'Tới nội dung chính',
   sign: 'Con công neon đeo nơ đỏ, xòe sáu lá bài làm đuôi.',
   title: 'Trò chơi bàn nhậu miễn phí trên điện thoại',
-  h1: 'Trò chơi bàn\u00a0nhậu, mấy\u00a0người cũng chơi được',
+  h1: 'Bàn\u00a0nhậu mình chơi\u00a0trò\u00a0gì\u00a0đây?',
   sub: (n) => `${n} trò. Miễn phí, khỏi đăng ký, không uống cũng chơi được.`,
   easy: 'Tối nay nhẹ\u00a0thôi', easyLine: (n) => `${n}\u00a0trò, ai chơi cũng được.`, braveLine: (n) => `${n}\u00a0trò cho đám bạn thân.`,
   letsPlay: 'Vào chơi', back: 'Quay lại', others: 'Trò khác', seeAll: (n) => `Xem cả ${n} trò`,
