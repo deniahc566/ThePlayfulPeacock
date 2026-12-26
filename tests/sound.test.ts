@@ -5,7 +5,7 @@ import { play, start, waterServed, type Move, type Round } from '../src/engine/s
 import type { Ctx, GameId } from '../src/engine/types';
 import { COIN, LAMP, LAND, SPIN, WHEEL, bezier, passes } from '../src/play/motion';
 import { FELT, SOUNDS, cues, throws } from '../src/play/sound/cues';
-import { TUNES } from '../src/play/sound/band';
+import { TUNES, tuneOf } from '../src/play/sound/band';
 import { MOVES, dress, four, legal } from './night';
 
 const ids = Object.keys(MOVES) as GameId[];
@@ -116,8 +116,8 @@ describe('the wheel', () => {
 describe('the music', () => {
   const folder = new URL('../src/assets/music/', import.meta.url);
   const files = readdirSync(folder).filter((f) => f.endsWith('.mp3'));
-  it('has two tunes for every kind of game, and none for a kind that does not exist', () => {
-    const moods = [...new Set(games.map((g) => g.mood))].sort();
+  it('has two tunes for every kind of game and for the Back Room, and none for a kind that does not exist', () => {
+    const moods = [...new Set(games.map(tuneOf))].sort();
     expect(Object.keys(TUNES).sort()).toEqual(moods);
     for (const m of moods) expect(TUNES[m].length).toBe(2);
   });

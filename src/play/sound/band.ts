@@ -1,10 +1,14 @@
-import type { Mood } from '../../data';
+import type { GameInfo, Mood } from '../../data';
+import { wayOf } from '../../data/mood';
 import { running, stage, wake } from './engine';
 
 const FILES = import.meta.glob<string>('../../assets/music/*.mp3', { query: '?url&no-inline', import: 'default', eager: true });
+/** The Back Room has music of its own, whatever kind of game is on. */
+export type Tune = Mood | 'brave';
+export const tuneOf = (g: GameInfo): Tune => (wayOf(g) === 'brave' ? 'brave' : g.mood);
 /** Recordings for each kind of game. The file name says which: luck-cumbish.mp3 belongs to the games of luck. */
-export const TUNES = {} as Record<Mood, string[]>;
-for (const [path, at] of Object.entries(FILES).sort(([a], [b]) => a.localeCompare(b))) (TUNES[/([a-z]+)-[^/]+$/.exec(path)![1] as Mood] ??= []).push(at);
+export const TUNES = {} as Record<Tune, string[]>;
+for (const [path, at] of Object.entries(FILES).sort(([a], [b]) => a.localeCompare(b))) (TUNES[/([a-z]+)-[^/]+$/.exec(path)![1] as Tune] ??= []).push(at);
 
 /** Under a conversation, not over it, and a good way under the effects. The files are all equally loud. */
 export const VOLUME = 0.36;
@@ -25,15 +29,15 @@ async function unpack(url: string): Promise<AudioBuffer | undefined> {
 }
 
 interface Turn {
-  mood: Mood;
+  mood: Tune;
   out: GainNode;
   src?: AudioBufferSourceNode;
 }
 let playing: Turn | undefined;
-let wanted: Mood | undefined;
+let wanted: Tune | undefined;
 let notBefore = 0;
 /** Which tune is next, for each kind of game. It runs on through the evening, so going back to a game doesn't start the same one again. */
-const next = new Map<Mood, number>();
+const next = new Map<Tune, number>();
 
 /** Play one tune after the other until the turn is over. */
 async function perform(turn: Turn) {
@@ -71,7 +75,7 @@ function leave({ out, src }: Turn) {
 }
 
 /** Start the music for a kind of game, change to another, or stop. Asking for what is already playing does nothing. */
-export async function setTune(mood: Mood | undefined) {
+export async function setTune(mood: Tune | undefined) {
   wanted = mood;
   if (playing && playing.mood !== mood) {
     const old = playing;

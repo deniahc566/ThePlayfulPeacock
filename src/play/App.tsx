@@ -10,7 +10,7 @@ import { nav, playUrl, url } from '../site/nav';
 import { present } from '../engine/house';
 import { tidy } from './names';
 import { CoatCheck } from './Setup';
-import { encore, setTune } from './sound/band';
+import { encore, setTune, tuneOf } from './sound/band';
 import { stock } from './sound/bank';
 import { doze, play, setSwitches, wake } from './sound/engine';
 import { loadPlayers, loadRound, loadSettings, saveDoor, savePlayers, saveRound, saveSettings, seatedTonight, takeSeats, type Settings } from './store';
@@ -51,10 +51,10 @@ export default function App({ lang }: { lang: Lang }) {
     if (settings.lang !== lang) nav.replace(want.id ? playUrl(settings.lang, want.id) : url(settings.lang, 'play'));
   }, [settings]);
   // The band plays for the kind of game on the table. Before one is chosen it plays what suits people talking.
-  const mood = want.id ? gameById(want.id).mood : 'talk';
+  const tune = want.id ? tuneOf(gameById(want.id)) : 'talk';
   const listen = (s: Settings) => {
     setSwitches(s);
-    void setTune(s.music ? mood : undefined);
+    void setTune(s.music ? tune : undefined);
   };
   useEffect(() => listen(settings), []);
   const setSettings = (s: Settings) => {

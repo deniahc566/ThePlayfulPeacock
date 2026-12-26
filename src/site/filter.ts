@@ -1,5 +1,5 @@
-import { onPhone, type GameInfo, type Kit, type Mood, type Room } from '../data';
-import { MOODS } from '../data/mood';
+import { everything, onPhone, type GameInfo, type Kit, type Mood, type Room } from '../data';
+import { MOODS, WAYS, wayOf, type Way } from '../data/mood';
 import type { Lang } from '../engine/types';
 
 export interface Filters {
@@ -14,12 +14,23 @@ export interface Filters {
   light: boolean;
   room?: Room;
   mood?: Mood;
+  /** An easy night or the bold games. Goes together with any mood. */
+  way?: Way;
 }
 export const NONE: Filters = { q: '', kit: [], lv: [], light: false };
 
 export const KITS: Kit[] = ['phone', 'cards', 'dice', 'cups', 'hands'];
 export const TIMES = [10, 20];
 const ROOMS: Room[] = ['bar', 'card-room', 'back-room'];
+
+/** The levels each way has. */
+export const LEVELS: Record<Way, number[]> = { easy: [1, 2, 3], brave: [4, 5] };
+/** Is there any game of this kind that way? */
+export const has = (mood: Mood, way?: Way): boolean => !way || everything.some((g) => g.mood === mood && wayOf(g) === way);
+/** Choose a way, and let go of a level or a kind it doesn't have. */
+export const towards = (f: Filters, way?: Way): Filters => ({
+  ...f, way, lv: way ? f.lv.filter((l) => LEVELS[way].includes(l)) : f.lv, mood: f.mood && has(f.mood, way) ? f.mood : undefined,
+});
 
 /** Filters live in the address, so a list can be shared or bookmarked. Anything unknown is dropped. */
 export function parse(query: string): Filters {
@@ -28,7 +39,9 @@ export function parse(query: string): Filters {
   const n = Number(p.get('n'));
   const t = Number(p.get('t'));
   const room = p.get('room') as Room;
-  return {
+  // Feeling brave used to be a mood, and links to it are still about.
+  const way = WAYS.find((x) => x === (p.get('way') ?? p.get('mood')));
+  return towards({
     q: (p.get('q') ?? '').slice(0, 60),
     n: Number.isInteger(n) && n >= 2 && n <= 20 ? n : undefined,
     kit: KITS.filter((k) => list('kit').includes(k)),
@@ -37,7 +50,7 @@ export function parse(query: string): Filters {
     light: p.get('light') === '1',
     room: ROOMS.includes(room) ? room : undefined,
     mood: MOODS.find((x) => x === p.get('mood')),
-  };
+  }, way);
 }
 
 export function serialize(f: Filters): string {
@@ -49,6 +62,7 @@ export function serialize(f: Filters): string {
   if (f.lv.length) out.push(`lv=${f.lv.join(',')}`);
   if (f.light) out.push('light=1');
   if (f.room) out.push(`room=${f.room}`);
+  if (f.way) out.push(`way=${f.way}`);
   if (f.mood) out.push(`mood=${f.mood}`);
   return out.length ? `?${out.join('&')}` : '';
 }
@@ -88,6 +102,7 @@ export function matches(g: GameInfo, f: Filters): boolean {
   if (f.lv.length && !f.lv.includes(g.spice)) return false;
   if (f.light && g.drinkLevel > 1) return false;
   if (f.room && g.room !== f.room) return false;
+  if (f.way && wayOf(g) !== f.way) return false;
   if (f.mood && g.mood !== f.mood) return false;
   const typed = wordsOf(f.q);
   if (!typed.length || wantsSoft(f.q)) return true;
@@ -114,6 +129,7 @@ export function parts(f: Filters): { key: keyof Filters; without: Filters }[] {
   if (f.lv.length) out.push({ key: 'lv', without: { ...f, lv: [] } });
   if (f.light) out.push({ key: 'light', without: { ...f, light: false } });
   if (f.room) out.push({ key: 'room', without: { ...f, room: undefined } });
+  if (f.way) out.push({ key: 'way', without: { ...f, way: undefined } });
   if (f.mood) out.push({ key: 'mood', without: { ...f, mood: undefined } });
   return out;
 }

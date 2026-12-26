@@ -4,7 +4,7 @@ import wallVi from '../assets/art/wall-vi.webp?url';
 import wallTallEn from '../assets/art/wall-tall-en.webp?url';
 import wallTallVi from '../assets/art/wall-tall-vi.webp?url';
 import { everything, type GameInfo } from '../data';
-import { BY_MOOD, behind, moodText, type Way } from '../data/mood';
+import { behind, moodText, wayOf, type Way } from '../data/mood';
 import { order } from '../data/order';
 import type { Lang } from '../engine/types';
 import { site } from '../i18n/site';
@@ -42,7 +42,7 @@ function Inside({ way, lang, line, onBack }: { way: Way; lang: Lang; line?: stri
       <div class="inside-head">
         <button type="button" class="chip" onClick={onBack}>{s.back}</button>
         <Garnish of={way} />
-        <Title as="h2" size="hero" id="way-in">{way === 'brave' ? moodText[lang].brave[0]! : s.easy}</Title>
+        <Title as="h2" size="hero" id="way-in">{way === 'brave' ? moodText[lang].brave : s.easy}</Title>
         {line && <p>{line}</p>}
       </div>
       <div class="dealt stamped" key={lead!.slug}>
@@ -91,7 +91,7 @@ export function Front({ lang }: { lang: Lang }) {
     setWay(undefined);
   };
   const [wide, tall] = lang === 'vi' ? [wallVi, wallTallVi] : [wallEn, wallTallEn];
-  const brave = BY_MOOD.brave.length;
+  const brave = everything.filter((g) => wayOf(g) === 'brave').length;
   const line = { easy: s.easyLine(everything.length - brave), brave: s.braveLine(brave) };
   return (
     <section class="front" data-in={way} ref={box}>
@@ -105,7 +105,7 @@ export function Front({ lang }: { lang: Lang }) {
           {(['easy', 'brave'] as const).map((k) => (
             <a key={k} class="way paper" href={`#${k}`} data-paper={PAPER[k]} data-way={k} onClick={() => { came.current = true; }}>
               <Garnish of={k} />
-              <span class="say"><b>{k === 'brave' ? moodText[lang].brave[0] : s.easy}</b><span>{line[k]}</span></span>
+              <span class="say"><b>{k === 'brave' ? moodText[lang].brave : s.easy}</b><span>{line[k]}</span></span>
               <span class="btn main">{s.letsPlay}</span>
             </a>
           ))}

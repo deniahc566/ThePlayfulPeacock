@@ -6,9 +6,9 @@ import { site } from '../i18n/site';
 import { ui } from '../i18n/ui';
 import { Title } from '../posters/type';
 import { Frame, Hung } from './bits';
-import { KITS, NONE, TIMES, parse, parts, search, serialize, wantsSoft, type Filters } from './filter';
+import { KITS, LEVELS, NONE, TIMES, has, parse, parts, search, serialize, towards, wantsSoft, type Filters } from './filter';
 import { nav, url } from './nav';
-import { BY_MOOD, MOODS, moodText } from '../data/mood';
+import { BY_MOOD, MOODS, WAYS, moodText } from '../data/mood';
 import { Row } from './Row';
 
 const flip = <T,>(list: T[], x: T): T[] => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
@@ -42,7 +42,7 @@ function Panel({ f, set, lang }: { f: Filters; set: (f: Filters) => void; lang: 
       </fieldset>
       <fieldset>
         <legend>{s.fLevel}</legend>
-        <div class="picks">{t.levels.map((name, i) => <Pick key={name} on={f.lv.includes(i + 1)} onClick={() => set({ ...f, lv: flip(f.lv, i + 1).sort() })}>{i + 1} {name}</Pick>)}</div>
+        <div class="picks">{t.levels.map((name, i) => (!f.way || LEVELS[f.way].includes(i + 1)) && <Pick key={name} on={f.lv.includes(i + 1)} onClick={() => set({ ...f, lv: flip(f.lv, i + 1).sort() })}>{i + 1} {name}</Pick>)}</div>
       </fieldset>
       <fieldset>
         <legend>{s.fSips}</legend>
@@ -79,22 +79,23 @@ export default function Catalogue({ lang }: { lang: Lang }) {
   }, [open]);
 
   const list = useMemo(() => search(everything, f, lang), [f, lang]);
-  const shelves = !f.mood && !f.room && !f.q.trim() && list.length > 6;
+  const shelves = !f.mood && f.way !== 'brave' && !f.room && !f.q.trim() && list.length > 6;
   const active = parts(f);
   const name = (k: keyof Filters): string =>
     ({
       q: `“${f.q.trim()}”`, n: s.people(f.n ?? 0), kit: f.kit.map((k2) => s.kit[k2]).join(', '), t: s.upTo(f.t ?? 0),
-      lv: f.lv.map((l) => t.levels[l - 1]).join(', '), light: `${s.fSips}: ${s.light.toLocaleLowerCase()}`, room: f.room ? s.rooms[f.room].name : '', mood: f.mood ? m[f.mood][0]! : '',
+      lv: f.lv.map((l) => t.levels[l - 1]).join(', '), light: `${s.fSips}: ${s.light.toLocaleLowerCase()}`, room: f.room ? s.rooms[f.room].name : '', mood: f.mood ? m[f.mood] : '', way: f.way ? m[f.way] : '',
     })[k];
 
   return (
     <Frame lang={lang} path={['games']} class="catalogue">
       <div class="cat-head"><Title size="hero">{s.catTitle}</Title><p class="lead">{s.catLead(everything.length, games.length)} {s.noAlcohol}</p><p><a href={url(lang, 'compare')}>{pages[lang].compare.link}</a></p></div>
+          <div class="two-ways" role="group" aria-label={s.fLevel}>{WAYS.map((k) => <button key={k} type="button" data-way={k} aria-pressed={f.way === k} onClick={() => set(towards(f, f.way === k ? undefined : k))}>{m[k]}</button>)}</div>
           <div class="finder">
             <label class="search"><span class="sr">{s.search}</span>
               <input type="search" value={f.q} placeholder={s.searchPh} autocomplete="off" enterkeyhint="search" onInput={(e) => set({ ...f, q: e.currentTarget.value })} />
             </label>
-            <div class="quick" role="group" aria-label={m.ask}>{MOODS.map((k) => <button key={k} type="button" aria-pressed={f.mood === k} onClick={() => set({ ...f, mood: f.mood === k ? undefined : k })}>{m[k][0]}</button>)}</div>
+            <div class="quick" role="group" aria-label={m.ask}>{MOODS.map((k) => <button key={k} type="button" aria-pressed={f.mood === k} disabled={!has(k, f.way)} onClick={() => set({ ...f, mood: f.mood === k ? undefined : k })}>{m[k]}</button>)}</div>
             <button type="button" class="filter-btn" onClick={() => setOpen(true)}>{s.filters}{active.filter((a) => a.key !== 'q').length > 0 && <b>{active.filter((a) => a.key !== 'q').length}</b>}</button>
           </div>
           <div class="active">
@@ -106,7 +107,7 @@ export default function Catalogue({ lang }: { lang: Lang }) {
             const all = BY_MOOD[k].flatMap((x) => list.filter((g) => g.slug === x));
             return all.length > 0 && (
               <section key={k} class="shelf">
-                <header><Title as="h2">{m[k][0]!}</Title>{m[k][1] && <p>{m[k][1]}</p>}</header>
+                <header><Title as="h2">{m[k]}</Title></header>
                 <ul>{all.map((g, i) => <li key={g.slug} hidden={i > 2}><Row g={g} lang={lang} /></li>)}</ul>
                 {all.length > 3 && <button type="button" class="btn plain" onClick={() => { set({ ...f, mood: k }); scrollTo(0, 0); }}>{m.all(all.length)}</button>}
               </section>

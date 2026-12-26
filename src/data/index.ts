@@ -2,8 +2,8 @@ import type { GameId, Text } from '../engine/types';
 
 export type Kit = 'phone' | 'cards' | 'dice' | 'cups' | 'hands';
 export type Room = 'bar' | 'card-room' | 'back-room';
-/** What the table is in the mood for: telling on each other, luck, bluffing, quick hands or the Back Room. */
-export type Mood = 'talk' | 'luck' | 'bluff' | 'quick' | 'brave';
+/** What the table is in the mood for: telling on each other, luck, bluffing or quick hands. How bold it gets is a separate question, see `wayOf`. */
+export type Mood = 'talk' | 'luck' | 'bluff' | 'quick';
 export interface GameInfo {
   slug: string;
   name: Text;

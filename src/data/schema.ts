@@ -10,7 +10,7 @@ export const gameSchema = z
     called: text.partial().strict().optional(),
     room: z.enum(['bar', 'card-room', 'back-room']),
     /** The kind of game, which is how people look for one. */
-    mood: z.enum(['talk', 'luck', 'bluff', 'quick', 'brave']),
+    mood: z.enum(['talk', 'luck', 'bluff', 'quick']),
     hook: text,
     minPlayers: z.number().int().min(1),
     maxPlayers: z.number().int().max(20),
@@ -47,8 +47,7 @@ export const gameSchema = z
   .refine((g) => g.minPlayers <= g.maxPlayers, 'minPlayers is above maxPlayers')
   .refine((g) => g.kit !== 'phone' || g.play === 'one-phone', 'a game whose only kit is the phone has to run on it')
   .refine((g) => g.alcoholFree, 'every game needs an alcohol-free way to play')
-  .refine((g) => (g.room === 'back-room') === g.spice >= 4, 'levels 4-5, and only those, belong in the back room')
-  .refine((g) => (g.mood === 'brave') === (g.room === 'back-room'), 'brave games are the ones in the back room');
+  .refine((g) => (g.room === 'back-room') === g.spice >= 4, 'levels 4-5, and only those, belong in the back room');
 
 export const deckSchema = z
   .array(
