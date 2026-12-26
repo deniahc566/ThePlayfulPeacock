@@ -250,6 +250,8 @@
 .bill:has(> .orders) .scene { max-height: 110px; margin-top: auto; }
 /* The slot in the Back Room door. Edge to edge, like the front door. */
 .gate { flex: none; margin-inline: calc(var(--gut) * -1); background: none; } .gate::after { display: none; }
+/* The slot opens once an evening. After that it hangs still while the words on the sheet change. */
+.bill.stamped:has(> .gate[data-still]) { animation: none; } .bill:has(> .gate[data-still]) > :not(.gate) { animation: stamp .18s var(--out); }
 .bill:has(> .gate)::before { margin-top: 0 !important; } .bill > .gate { margin-block: auto 10px; } .bill > .gate.small { margin-block: 0 auto; }
 @media (max-height: 799px) { .gate.small { display: none; } }
 /* Truth or Drink is its poster: the question on the first slab, the three ways out on the others. */

@@ -106,7 +106,7 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 - Trang luật: các bước chơi in ngược màu giấy, tràn hết bề ngang, vì đó là phần cả bàn cần đọc trước. Luật chi tiết ở dưới là danh sách kẻ nét như cũ.
 - Màn chơi trên điện thoại không có chỗ treo áp phích, nên một mảnh của áp phích lấp khoảng trống mà chữ chừa lại (`Scene.tsx`, `.motif`). Mảnh này nhường chỗ cho chữ và nút, máy thấp hoặc bàn đông thì tự thu lại. Trên máy tính thì ẩn, vì áp phích đã treo bên trái.
 - Đồ trang trí ly (`Garnish.tsx`): lát chanh là tối nay nhẹ thôi, cặp cherry là dám chơi lớn. Mỗi hình chỉ đi với một nghĩa đó. Không dùng mắt, môi hay ớt cho hai lối này, chủ dự án đã bỏ. Chanh và cherry cũng không đưa vào ô cửa.
-- Ô cửa có đôi mắt người nhìn ra (`Slot.tsx`) chỉ dùng ở chỗ hỏi ai được vào: cửa xác nhận tuổi và lúc hỏi riêng từng người trước Phòng trong. Mắt nháy khi cả bàn đều vào, ô cửa đóng khi có người không vào được.
+- Ô cửa có đôi mắt người nhìn ra (`Slot.tsx`) chỉ dùng ở chỗ hỏi ai được vào: cửa xác nhận tuổi và lúc hỏi riêng từng người trước Phòng trong. Mí mắt sụp nửa chừng, liếc ngang, mi dài, đuôi mắt kéo lên, chân mày cong mảnh. Mắt nháy khi cả bàn đều vào, ô cửa đóng khi có người không vào được.
 - Gạch đỏ trên chữ "chưa" ở Tôi chưa từng chỉ hiện khi đã có người nhận là từng.
 - "Uống nước lọc cũng được" chỉ hiện khi có người phải trả.
 - Máy tính: nội dung nằm trong 1200px, cột chữ không quá 640px. Áp phích treo bên trái, việc cần làm bên phải, cùng một loại giấy.
@@ -117,7 +117,7 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 ## 6. Chuyển động
 
 - Tờ mới đóng xuống như con dấu: 0,18 giây, từ 103,5% về 100%. Không trượt, không mờ dần từ dưới lên.
-- Ô cửa: tấm chắn kéo ra, đôi mắt chớp hai cái rồi đứng yên. Đủ tuổi thì tấm chắn đóng sập và cả cánh cửa mở vào trong, hết 1,15 giây.
+- Ô cửa: tấm chắn kéo ra, đôi mắt chớp hai cái rồi đứng yên. Trước Phòng trong chỉ chạy một lần cho cả phiên, lần đưa máy sau thì ô cửa mở sẵn và chỉ có chữ đóng xuống. Đủ tuổi thì tấm chắn đóng sập và cả cánh cửa mở vào trong, hết 1,15 giây.
 - Đồ vật thì động, giấy thì không. Bài lật, xí ngầu ném, xu tung, bát và ly nhấc lên, bánh xe quay, chai xoay. Bay bao lâu ghi ở `src/play/motion.ts`, cả hình lẫn tiếng đều đọc từ đó nên luôn khớp nhau. Đổi số ở đó rồi chạy lại `scripts/sound/make.mjs` nếu là xu, bánh xe, chai, đèn hoặc con công.
 - Vật chưa đáp thì tờ giấy chưa nói kết quả: chữ, tên người trả, nút và cả màu giấy đều đợi. Đáp rồi thì chữ đóng xuống, tên người trả chạy ra từng hàng.
 - Vật riêng của từng trò lấy từ chính áp phích của trò đó, vẽ ở `src/play/things.tsx`, cách động ở phần "What moves" cuối `play.css`:

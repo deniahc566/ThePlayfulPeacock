@@ -8,5 +8,6 @@
 /* The slot in the door. The shutter is pulled aside, the eyes take a look and blink. It is drawn open, so without motion nothing is missing. */
 .shutter { animation: unbolt .5s var(--out) .3s backwards; } .peep[data-look='shut'] .shutter { transform: translateX(-660px); animation: bolt .32s cubic-bezier(.6, 0, .9, .4) .25s backwards; }
 .lids { transform-box: fill-box; transform-origin: 50% 62%; animation: blink .2s ease-in-out 1.7s 2; }
+.peep[data-still] :is(.shutter, .lids) { animation: none; }
 @keyframes blink { 50% { transform: scaleY(.06); } }
 @keyframes unbolt { from { transform: translateX(-660px); } } @keyframes bolt { from { transform: none; } }

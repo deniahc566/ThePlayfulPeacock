@@ -1,9 +1,10 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { Lang, LimitTag, Player } from '../engine/types';
 import { limitLabel, type UI } from '../i18n/ui';
 import { Slot } from '../posters/Slot';
 import { Title } from '../posters/type';
 import { Bill, Btn, Names, Stage } from './parts';
+import { openSlot, slotOpened } from './store';
 
 const TAGS = Object.keys(limitLabel) as LimitTag[];
 
@@ -18,6 +19,13 @@ interface Common {
   t: UI;
   lang: Lang;
   top: preact.ComponentChildren;
+}
+
+/** Somebody looks out. The shutter slides and the eyes blink for the first person only; after that they are already there. */
+function Gate({ look, small }: { look?: 'wink'; small?: boolean }) {
+  const [still] = useState(slotOpened);
+  useEffect(openSlot, []);
+  return <Slot look={look} still={still} class={small ? 'gate small' : 'gate'} />;
 }
 
 /** The door stays shut. It never says why, or because of whom. */
@@ -45,7 +53,7 @@ function Sheet(props: Common & { me: Player; people: Player[]; title: string; no
       }
     >
       <Bill key={`${me.id}-ask`}>
-        <Slot class="gate small" />
+        <Gate small />
         <Title class="title">{props.title}</Title>
         {props.note && <p class="line">{props.note}</p>}
         <p class="ask">{t.cLimits}</p>
@@ -94,7 +102,7 @@ export function Consent(props: Common & {
     if (no || !works(wishes.apart)) return <Shut {...all} onShut={onShut} />;
     return (
       <Stage slug={props.slug} paper="plum" lang={props.lang} top={props.top} hold="ready" actions={<Btn kind="main" onClick={() => onOpen(wishes)}>{t.cEnter}</Btn>}>
-        <Bill key="ready"><Slot look="wink" class="gate" /><Title class="title" size="hero">{t.cReady}</Title><p class="line">{t.cReadyBody}</p></Bill>
+        <Bill key="ready"><Gate look="wink" /><Title class="title" size="hero">{t.cReady}</Title><p class="line">{t.cReadyBody}</p></Bill>
       </Stage>
     );
   }
@@ -102,7 +110,7 @@ export function Consent(props: Common & {
     return (
       <Stage slug={props.slug} paper="plum" lang={props.lang} top={props.top} hold={who.id} actions={<Btn kind="main" onClick={() => setMine(true)}>{t.cIam(who.name)}</Btn>}>
         <Bill key={who.id}>
-          <Slot class="gate" />
+          <Gate />
           <p class="big">{t.cTitle}</p>
           <Title class="title" size="hero">{t.cPass(who.name)}</Title>
           <p class="line">{t.cWild}</p>
