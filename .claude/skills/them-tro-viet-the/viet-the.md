@@ -44,7 +44,7 @@ Thẻ tiếng Anh có chữ như kiss, date, ex, crush mà thiếu `ex` hoặc `
 
 ## Thẻ phải xin trước `needs`
 
-`grope` (sờ mó, ngồi đùi), `kiss` (hôn, cắn, liếm), `strip` (cởi đồ). Thẻ nào kêu làm mấy chuyện này thì phải ghi, và chỉ được nằm trong Vòng quay, Xoay chai, Ông trùm, Xí ngầu bạo, vì chỉ bốn trò đó có kiểm người trong thẻ đã tự chọn là chịu chưa. Không đụng chỗ kín, đồ lót luôn giữ lại, và nói rõ điều đó trên thẻ cởi đồ. Chuyện phòng the thì ngụ ý, không viết thẳng ra. Đừng viết thẻ gắn chuyện phòng the với lúc say.
+`grope` (sờ mó, ngồi đùi), `kiss` (hôn, cắn, liếm, môi sát môi), `strip` (cởi đồ). Thẻ nào kêu làm mấy chuyện này thì phải ghi, và chỉ được nằm trong Vòng quay, Xoay chai, Ông trùm, Xí ngầu bạo, Trúng ý, Tới đâu thì dừng, Hai đứa mình, vì chỉ bảy trò đó có kiểm người trong thẻ đã tự chọn là chịu chưa. Không đụng chỗ kín, đồ lót luôn giữ lại, và nói rõ điều đó trên thẻ cởi đồ. Chuyện phòng the thì ngụ ý, không viết thẳng ra. Đừng viết thẻ gắn chuyện phòng the với lúc say.
 
 `spare: true` là thẻ hiền để dành, chỉ ra khi bàn né nhiều chuyện quá.
 
@@ -57,4 +57,4 @@ Thẻ tiếng Anh có chữ như kiss, date, ex, crush mà thiếu `ex` hoặc `
 
 ## Khung chữ cố định
 
-Vài bộ có khuôn riêng để máy ghép câu. Mở bộ đó ra xem ba thẻ trước khi viết: `never-dark` là phần sau của "Tôi chưa từng", `boss-orders` dùng `{a}` và `{b}`, thẻ nhắm vào một người dùng `{p}`, `read-me` và `scale-topics` có `picks`.
+Vài bộ có khuôn riêng để máy ghép câu. Mở bộ đó ra xem ba thẻ trước khi viết: `never-dark` là phần sau của "Tôi chưa từng", `boss-orders` dùng `{a}` và `{b}`, thẻ nhắm vào một người dùng `{p}`, `read-me` và `scale-topics` có `picks`, `mutual-wishes` có `deed` là việc hai người làm khi chọn trúng nhau, `ladder-rungs` là từng nấc nên phải ngắn (dưới 60 ký tự), `couple-cards` gọi người kia là "người ta" ở bản Việt và `{p}` ở bản Anh.

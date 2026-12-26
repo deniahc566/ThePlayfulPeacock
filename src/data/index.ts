@@ -47,6 +47,7 @@ const PLAYABLE: GameId[] = [
   'red-or-black', 'big-or-small', 'bau-cua', 'loto', 'ludo', 'gold-mine', 'house-dealer', 'ship-captain-crew',
   'horse-race', 'three-man', 'kings-cup', 'mia', 'liars-dice', 'xi-dach', 'pyramid', 'ride-the-bus', 'werewolf',
   'truth-or-drink', 'read-me', 'straight-face', 'on-a-scale', 'secret-mission', 'paranoia', 'never-after-dark', 'spin-the-bottle', 'secret-ballot', 'wheel-of-vice', 'the-boss', 'loaded-dice',
+  'its-mutual', 'how-far', 'just-us-two',
 ];
 /** Games the phone can run, in the order they appear. */
 export const games: GameInfo[] = PLAYABLE.map((id) => all.find((g) => g.slug === id)!);

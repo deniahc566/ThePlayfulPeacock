@@ -13,7 +13,7 @@ const BANNED =
 
 /** Taking clothes off belongs to the Back Room, and never goes past underwear. */
 const CLOTHES = /\bstrip|undress|cởi/iu;
-const BACK = ['ballot-questions', 'boss-orders', 'bottle-dares', 'bottle-truths', 'dice-deeds', 'face-lines', 'missions', 'never-dark', 'paranoia-questions', 'read-me', 'scale-topics', 'truth-questions', 'wheel-dares', 'wheel-truths'];
+const BACK = ['ballot-questions', 'boss-orders', 'bottle-dares', 'bottle-truths', 'couple-cards', 'dice-deeds', 'face-lines', 'ladder-rungs', 'missions', 'mutual-wishes', 'never-dark', 'paranoia-questions', 'read-me', 'scale-topics', 'truth-questions', 'wheel-dares', 'wheel-truths'];
 
 describe('game files', () => {
   it.each(read('games'))('%s matches the schema and its file name', (file, json) => {

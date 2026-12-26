@@ -450,3 +450,16 @@
 .stage[data-thing='deal'] .cave .stone { animation: dealt .18s calc(var(--i, 2) * 110ms) var(--out) backwards; }
 .haul li { animation: strip .2s calc(var(--nth, 0) * 55ms) var(--out) backwards; } .haul li:nth-child(2) { --nth: 1; } .haul li:nth-child(3) { --nth: 2; } .haul li:nth-child(4) { --nth: 3; } .haul li:nth-child(n + 5) { --nth: 4; }
 .heap .drop { animation: tip .32s calc(var(--i) * 50ms) cubic-bezier(.5, 0, .9, .7) backwards; } @keyframes tip { from { opacity: 0; transform: translateY(-190px); } 30% { opacity: 1; } 78% { transform: none; animation-timing-function: ease-out; } 90% { transform: translateY(-6px); } }
+/* How Far: what they might do, a number to each, and how far up they are. */
+.rungs button { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: center; min-height: 52px; padding: 6px 12px; font-size: 19px; } .rungs b { font: 900 30px/1 var(--big); color: var(--key); }
+.rungs button:active b { color: inherit; }
+.ladderway { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; border-block: 6px solid var(--ink); } .ladderway li { padding: 8px 0; text-align: center; font: 900 34px/1.1 var(--big); border-inline: 3px solid var(--ink); } .ladderway [data-done] { background: var(--ink); color: var(--sheet); }
+.ladderway [data-new] { background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 0 / 100% 100%; } .ladderway[data-over] li:not([data-done]) { transform: translateY(10px) rotate(calc(3deg - 1.5deg * var(--i))); background: var(--sheet); border-block: 6px solid var(--ink); }
+.rings { width: min(100%, 330px); overflow: visible; } @media (max-height: 700px) { .rings { width: 180px; } }
+/* The rung fills up in the time a finger takes to cross it. When they stop, the ones they left let go one by one. */
+.stage[data-thing='rung'] .ladderway [data-new] { animation: fill-up var(--rung) var(--out) backwards; } @keyframes fill-up { from { background-size: 0 100%; color: var(--ink); } }
+.stage[data-thing='halt'] .ladderway li:not([data-done]) { animation: let-go .32s calc(var(--i) * 60ms) cubic-bezier(.5, 0, .9, .6) backwards; } @keyframes let-go { from { transform: none; } 70% { transform: translateY(16px) rotate(5deg); animation-timing-function: ease-out; } }
+/* Both rings do the same until they are about to touch, so nobody can tell early. */
+.stage[data-thing='rings'] .rings .left { --go: -260px; --near: 95px; } .stage[data-thing='rings'] .rings .right { --go: 260px; --near: -95px; } .stage[data-thing='rings'] .rings[data-linked] .left { --go: -395px; --near: -40px; } .stage[data-thing='rings'] .rings[data-linked] .right { --go: 395px; --near: 40px; }
+.stage[data-thing='rings'] .rings circle { animation: meet var(--rings) backwards; } @keyframes meet { from { transform: translateX(var(--go)); animation-timing-function: cubic-bezier(.2, .7, .3, 1); } 52% { transform: translateX(var(--near)); animation-timing-function: linear; } 74% { transform: translateX(var(--near)); animation-timing-function: cubic-bezier(.5, 0, .2, 1); } }
+.stage[data-thing='rings'] .rings .over { animation: hold-off var(--rings) step-end; } @keyframes hold-off { from { opacity: 0; } 84%, to { opacity: 1; } }

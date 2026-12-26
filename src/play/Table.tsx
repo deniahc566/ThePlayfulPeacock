@@ -34,6 +34,9 @@ import { truthView } from './games/TruthDrink';
 import { MissionCard, missionView } from './games/SecretMission';
 import { ReadMePick, readMeView } from './games/ReadMe';
 import { ScaleLook, scaleView } from './games/OnAScale';
+import { ladderView } from './games/HowFar';
+import { MutualPick, mutualView } from './games/ItsMutual';
+import { duoView } from './games/JustUsTwo';
 import { faceView } from './games/StraightFace';
 import { callView } from './games/TurnOver';
 import { useSettled, wheelView } from './games/WheelOfVice';
@@ -128,7 +131,7 @@ export function Table(props: {
   const works = (apart: Door['apart']) => {
     const c = { ...ctx, apart: [...door.apart, ...apart] };
     if (props.gameId === 'the-boss') return present(players).some((p) => anyPair(c, p.id));
-    return !['loaded-dice', 'straight-face', 'on-a-scale'].includes(props.gameId) || anyPair(c);
+    return !['loaded-dice', 'straight-face', 'on-a-scale', 'its-mutual', 'how-far', 'just-us-two'].includes(props.gameId) || anyPair(c);
   };
   const stuck = bold && !round && !asking.length && !works([]);
 
@@ -138,6 +141,9 @@ export function Table(props: {
     const night = loadNight();
     setRound((r) => (r ? reseat(r, ctx) : start(props.gameId, ctx, newSeed(), Date.now(), night.ledger, night.waterAt)));
   }, [asking.length, stuck, ctx]);
+  // Somebody left or came back, so the turns before that may belong to people who aren't there.
+  const seats = present(players).length;
+  useEffect(() => setPast([]), [seats]);
   useEffect(() => { if (!bold) savePlayed(props.gameId); }, []);
   useEffect(() => {
     if (!round) return;
@@ -296,6 +302,11 @@ export function Table(props: {
     );
   }
 
+  // Two people can't hide a pick from each other, and somebody has to be left to guess.
+  if ((game.id === 'its-mutual' || game.id === 'how-far') && present(players).length < info.minPlayers) {
+    return <><Stage slug={info.slug} lang={settings.lang} top={top} actions={<Btn kind="main" onClick={() => setSheet(true)}>{t.tableBtn}</Btn>}><Bill key="few"><Title class="title" size="hero">{t.needMore(info.minPlayers)}</Title></Bill></Stage>{menu}</>;
+  }
+
   const eyes = { players, t, lang: settings.lang, top, slug: info.slug, send, ctx, drop };
   const secret =
     game.id === 'the-informant' && game.phase === 'deal' ? <InformantDeal key={game.turn + game.wordId} s={game} {...eyes} />
@@ -309,6 +320,7 @@ export function Table(props: {
     : game.id === 'werewolf' && game.phase === 'night' ? <WerewolfNight key={`night-${game.night}`} s={game} {...eyes} />
     : game.id === 'read-me' && game.phase === 'pick' ? <ReadMePick key={game.turn} s={game} {...eyes} />
     : game.id === 'on-a-scale' && game.phase === 'look' ? <ScaleLook key={game.turn} s={game} {...eyes} />
+    : game.id === 'its-mutual' && game.phase === 'pick' ? <MutualPick key={game.turn + game.cardId} s={game} {...eyes} />
     : game.id === 'secret-mission' && (game.phase === 'deal' || game.phase === 'own') ? <MissionCard key={game.phase + game.turn} s={game} {...eyes} />
     : null;
   if (secret) return <>{secret}{menu}</>;
@@ -351,6 +363,9 @@ export function Table(props: {
     case 'straight-face': view = faceView({ ...vp, s: game }); break;
     case 'secret-mission': view = missionView({ ...vp, s: game }); break;
     case 'on-a-scale': view = scaleView({ ...vp, s: game }); break;
+    case 'its-mutual': view = mutualView({ ...vp, s: game }); break;
+    case 'how-far': view = ladderView({ ...vp, s: game }); break;
+    case 'just-us-two': view = duoView({ ...vp, s: game }); break;
     case 'two-letters':
     case 'finger-of-fate': view = callView({ ...vp, s: game }); break;
   }
@@ -364,7 +379,7 @@ export function Table(props: {
       <Stage
         slug={info.slug} paper={held.current} air={drop?.thing} down={drop?.down} lamp={closing && !dark && closing.phase !== 'ready'} lang={settings.lang} dark={view.dark} top={top} actions={view.actions}
         // When the lights come back, a thumb still passing the phone must not press Done.
-        hold={closing?.phase === 'closed' ? `lights-${dark}` : ['the-informant', 'secret-ballot', 'paranoia', 'mia', 'liars-dice', 'xi-dach', 'pyramid', 'werewolf', 'read-me', 'on-a-scale', 'secret-mission', 'two-letters', 'finger-of-fate', 'loto', 'ludo', 'gold-mine'].includes(game.id) && 'phase' in game ? game.phase : undefined}
+        hold={closing?.phase === 'closed' ? `lights-${dark}` : ['the-informant', 'secret-ballot', 'paranoia', 'mia', 'liars-dice', 'xi-dach', 'pyramid', 'werewolf', 'read-me', 'on-a-scale', 'secret-mission', 'two-letters', 'finger-of-fate', 'loto', 'ludo', 'gold-mine', 'its-mutual', 'how-far', 'just-us-two'].includes(game.id) && 'phase' in game ? game.phase : undefined}
         holdMs={closing ? 1000 : undefined}
       >
         {view.body}

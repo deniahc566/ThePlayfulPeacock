@@ -13,6 +13,6 @@ export const PAPER: Record<string, Paper> = {
   sevens: 'night', 'ship-captain-crew': 'sage', 'spin-the-bottle': 'red', 'the-boss': 'amber', 'three-man': 'amber', 'truth-or-drink': 'red', 'wheel-of-vice': 'night',
   'word-chain': 'teal', 'would-you-rather': 'rose', 'xi-dach': 'red',
   'read-me': 'rose', 'straight-face': 'cream', 'secret-mission': 'sage', 'on-a-scale': 'amber', 'two-letters': 'red', 'finger-of-fate': 'plum', nunchi: 'rose',
-  loto: 'red', ludo: 'cream', 'gold-mine': 'teal',
+  loto: 'red', ludo: 'cream', 'gold-mine': 'teal', 'its-mutual': 'teal', 'how-far': 'cream', 'just-us-two': 'rose',
 };
 export const paperOf = (slug: string): Paper => PAPER[slug] ?? 'cream';

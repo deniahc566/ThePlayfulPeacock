@@ -58,7 +58,10 @@ export type GameId =
   | 'finger-of-fate'
   | 'loto'
   | 'ludo'
-  | 'gold-mine';
+  | 'gold-mine'
+  | 'its-mutual'
+  | 'how-far'
+  | 'just-us-two';
 
 /** The Back Room warms up as it goes. */
 export type Heat = 1 | 2 | 3;
@@ -79,6 +82,8 @@ export interface Prompt {
   spare?: boolean;
   /** Second half of a two-sided question. */
   or?: { en: string; vi: string };
+  /** What two people do once they have picked each other. */
+  deed?: Text;
   /** One word for the face of a die. */
   short?: { en: string; vi: string };
   /** What the informant is told instead of the word. */

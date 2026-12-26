@@ -1,0 +1,75 @@
+{
+  "slug": "its-mutual",
+  "name": {
+    "en": "It’s Mutual",
+    "vi": "Trúng ý"
+  },
+  "room": "back-room",
+  "mood": "talk",
+  "hook": {
+    "en": "Pick someone in secret. The phone only speaks up if they pick you back.",
+    "vi": "Lén chọn một người. Người đó cũng chọn bạn thì máy mới báo."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 20,
+  "spice": 5,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Pass the phone round. It asks something like: who here do you want to kiss?",
+      "vi": "Chuyền máy. Máy hỏi một câu, ví dụ: bạn muốn hôn ai ở bàn này?"
+    },
+    {
+      "en": "Pick a name in secret, or pick nobody.",
+      "vi": "Mỗi người lén chọn một tên, hoặc không chọn ai."
+    },
+    {
+      "en": "If two of you picked each other, the phone says so. You two do what’s on the card, and everyone else takes a sip.",
+      "vi": "Hai người chọn trúng nhau thì máy đọc tên. Hai người đó làm theo thẻ, mấy người còn lại uống mừng một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "If nobody matches, that’s all the phone says. It never tells who picked who.",
+      "vi": "Chưa ai trúng ý thì máy chỉ nói vậy thôi, không nói ai đã chọn ai."
+    },
+    {
+      "en": "No asking who anyone picked.",
+      "vi": "Không được hỏi người khác chọn ai."
+    },
+    {
+      "en": "Matched but changed your mind? That’s fine, and you don’t drink for it.",
+      "vi": "Trúng rồi mà đổi ý thì thôi, không phải uống."
+    },
+    {
+      "en": "For kissing, wandering hands and taking clothes off, the phone only matches people who’ve both ticked it. Underwear stays on.",
+      "vi": "Hôn, sờ mó, cởi đồ thì máy chỉ ghép hai người đã tự đánh dấu là chịu. Đồ lót luôn giữ lại."
+    },
+    {
+      "en": "If there’s someone you’d rather not be paired with, tell the phone in private.",
+      "vi": "Không muốn ghép với ai thì dặn riêng với máy."
+    }
+  ],
+  "example": {
+    "en": "Four of you, and the phone asks who you want to kiss. Ann picks Ben, Ben picks Ann, Cleo picks Ben and Dan picks nobody. The phone names Ann and Ben, and keeps Cleo’s pick to itself. Cleo and Dan take a sip.",
+    "vi": "Bàn bốn người, máy hỏi muốn hôn ai. Lan chọn Tú, Tú chọn Lan, Vy chọn Tú, Nam không chọn ai. Máy đọc tên Lan và Tú, còn Vy chọn ai thì không ai biết. Vy với Nam uống một ngụm."
+  },
+  "changed": {
+    "en": "Speed dating also tells you only when you’ve both said yes. Here the question changes every round, so it could be a kiss this time and late-night noodles the next.",
+    "vi": "Speed dating cũng chỉ báo khi hai người chọn trúng nhau. Ở đây máy hỏi nhiều câu, nên mỗi vòng trúng một chuyện khác."
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Speed_dating"
+  ],
+  "verified": true,
+  "note": "Trò nguyên bản. Cách chỉ báo khi hai bên cùng chọn lấy từ speed dating. Câu tự viết.",
+  "aka": [
+    "Secret match",
+    "Speed dating game"
+  ],
+  "kit": "phone"
+}

@@ -437,6 +437,40 @@ export const ART: Record<string, Art> = {
       </>
     );
   },
+  // A and B named each other. The other three named somebody who was looking elsewhere.
+  'its-mutual': (l) => {
+    const small = [['C', 170], ['D', 450], ['E', 730]] as const;
+    return (
+      <>
+        <Head h={226} fill={C.bright}>{l('IT’S MUTUAL', 'TRÚNG Ý')}</Head>
+        <path d="M250 466Q450 300 640 440" fill="none" stroke={C.bright} stroke-width="36" /><path d="M602 356L748 506L560 520Z" fill={C.bright} />
+        <path d="M650 718Q450 884 260 744" fill="none" stroke={C.bright} stroke-width="36" /><path d="M298 828L152 678L340 664Z" fill={C.bright} />
+        {([['A', 218], ['B', 682]] as const).map(([c, x]) => <g key={c}><circle cx={x} cy="592" r="140" fill={C.amber} /><Word x={x} y={680} s={250} a="middle" fill={C.night}>{c}</Word></g>)}
+        {small.map(([c, x], i) => <g key={c}><circle cx={x} cy="1010" r="78" fill="none" stroke={C.bright} stroke-width="12" /><Word x={x} y={1056} s={128} a="middle" fill={C.bright}>{c}</Word>{i < 2 && <><rect x={x + 92} y="1002" width="56" height="16" fill={C.bright} /><path d={`M${x + 144} 984L${x + 184} 1010L${x + 144} 1036Z`} fill={C.bright} /></>}</g>)}
+      </>
+    );
+  },
+  // They got three rungs up. The table has to say how many are left in them.
+  'how-far': (l) => (
+    <>
+      <Head h={206} fill={C.night}>{l('HOW FAR?', 'TỚI ĐÂU THÌ DỪNG')}</Head>
+      <rect x="48" y="290" width="44" height="800" fill={C.night} /><rect x="808" y="290" width="44" height="800" fill={C.night} />
+      {l('HOLD HANDS|BLOW ON NECK|KISS NECK|KISS LIPS|?', 'NẮM TAY|THỔI GÁY|HÔN CỔ|HÔN MÔI|?').split('|').map((t, i) => {
+        const y = 946 - i * 154; const done = i < 3;
+        return <g key={t}><rect x={done ? 48 : 92} y={y} width={done ? 804 : 716} height="126" fill={done ? C.red : 'none'} stroke={done ? 'none' : C.night} stroke-width="10" stroke-dasharray={done ? undefined : '26 18'} />{t === '?' ? <Word x={450} y={y + 106} s={124} a="middle" fill={C.night}>?</Word> : <Word x={450} y={y + 100} s={88} a="middle" fill={done ? C.bright : C.night}>{t}</Word>}</g>;
+      })}
+    </>
+  ),
+  // Two pillows, two cards, one phone lying face down.
+  'just-us-two': (l) => (
+    <>
+      <rect x="48" y="48" width="804" height="1042" fill={C.plum} />
+      {[84, 468].map((x) => <path key={x} d={`M${x + 24} 84Q${x + 174} 104 ${x + 324} 84Q${x + 350} 84 ${x + 346} 112Q${x + 330} 204 ${x + 346} 296Q${x + 350} 326 ${x + 324} 324Q${x + 174} 304 ${x + 24} 324Q${x - 2} 326 ${x + 2} 296Q${x + 18} 204 ${x + 2} 112Q${x - 2} 84 ${x + 24} 84Z`} fill={C.cream} />)}
+      <path d="M48 560L852 430V1090H48Z" fill={C.red} /><path d="M48 560L852 430V506L48 636Z" fill={C.bright} />
+      <g transform="translate(450 440) rotate(-9)"><rect x="-92" y="-160" width="184" height="330" rx="24" fill={C.night} /><rect x="-66" y="-134" width="58" height="84" rx="16" fill={C.rose} /><circle cx="-37" cy="-112" r="13" fill={C.night} /><circle cx="-37" cy="-74" r="13" fill={C.night} /></g>
+      <Block lines={l('JUST|US TWO', 'HAI ĐỨA|MÌNH').split('|')} x={96} w={708} y={690} h={360} fill={C.bright} />
+    </>
+  ),
   // Four went fine. Two people said five.
   nunchi: (l) => (
     <>

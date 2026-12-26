@@ -8,7 +8,7 @@ const EASY = [
   'big-or-small', 'red-or-black', 'bau-cua', 'loto', 'number-bomb', 'finger-of-fate', 'gold-mine', 'horse-race', 'xi-dach', 'ludo', 'ship-captain-crew', 'three-man', 'house-dealer', 'kings-cup', 'ride-the-bus',
   'the-informant', 'mia', 'liars-dice', 'pyramid', 'werewolf',
   'closing-time', 'two-letters', 'three-six-nine', 'word-chain', 'sevens', 'count-to-21', 'nunchi', 'medusa', 'five-ten-fifteen', 'flip-cup', 'beer-pong', 'quarters',
-  'truth-or-drink', 'read-me', 'spin-the-bottle', 'straight-face', 'never-after-dark', 'on-a-scale', 'paranoia', 'secret-mission', 'secret-ballot', 'wheel-of-vice', 'the-boss', 'loaded-dice',
+  'truth-or-drink', 'read-me', 'spin-the-bottle', 'straight-face', 'never-after-dark', 'its-mutual', 'on-a-scale', 'paranoia', 'secret-mission', 'secret-ballot', 'wheel-of-vice', 'the-boss', 'how-far', 'loaded-dice', 'just-us-two',
 ];
 const place = (slug: string) => (EASY.includes(slug) ? EASY.indexOf(slug) : EASY.length);
 export const BY_MOOD = Object.fromEntries(
