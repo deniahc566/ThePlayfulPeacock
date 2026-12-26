@@ -18,7 +18,7 @@ Mức cao nhất (chủ dự án chốt ngày 26/12/2026): sờ mó, hôn, cởi
 
 ## 2. Danh sách trò
 
-49 trò có nội dung hai thứ tiếng: 37 trò chơi được trên máy (✦) và 12 trò chỉ có luật. Trò bài và xí ngầu có ✦ thì chơi trên máy hay bằng đồ thật đều được. Nguồn từng trò ghi trong `src/data/games`.
+52 trò có nội dung hai thứ tiếng: 40 trò chơi được trên máy (✦) và 12 trò chỉ có luật. Trò bài và xí ngầu có ✦ thì chơi trên máy hay bằng đồ thật đều được. Nguồn từng trò ghi trong `src/data/games`.
 
 | Mức | Trò |
 |---|---|
@@ -26,9 +26,9 @@ Mức cao nhất (chủ dự án chốt ngày 26/12/2026): sờ mó, hôn, cởi
 | 2 Khởi động (13) | Cá ngựa ✦, Tôi chưa từng ✦, Ai dễ nhất ✦, Bầu cua ✦, Nhà cái ✦, Ship Captain Crew ✦, Kings Cup ✦, Đua ngựa ✦, Người số ba ✦, Xì dách ✦, 5-10-15, Năm ngón tay, Medusa |
 | 3 Ganh đua (10) | Kẻ mạo danh ✦, Giờ đóng cửa ✦, Lên xe buýt ✦, Kim tự tháp ✦, Mia ✦, Xí ngầu nói dối ✦, Beer pong, Lật ly, Nảy đồng xu, Ma Sói ✦ |
 | 4 Táo bạo (9) | Thật hay uống ✦, Đọc vị ✦, Xoay chai ✦, Mặt lạnh ✦, Tôi chưa từng bản khuya ✦, Mức mấy? ✦, Hoang tưởng ✦, Nhiệm vụ mật ✦, Phiếu kín ✦ |
-| 5 Quậy tưng (3) | Vòng quay thói hư ✦, Ông trùm ✦, Xí ngầu bạo ✦ |
+| 5 Quậy tưng (6) | Vòng quay thói hư ✦, Ông trùm ✦, Xí ngầu bạo ✦, Trúng ý ✦, Tới đâu thì dừng ✦, Hai đứa mình ✦ (hai người, không uống) |
 
-Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Phiếu kín, Vòng quay thói hư, Ông trùm, Xí ngầu bạo, Đọc vị, Mức mấy?, Nhiệm vụ mật. Trang "Trò nhà vua" cũ đã gộp vào Ông trùm.
+Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Phiếu kín, Vòng quay thói hư, Ông trùm, Xí ngầu bạo, Đọc vị, Mức mấy?, Nhiệm vụ mật, Trúng ý, Tới đâu thì dừng, Hai đứa mình. Trang "Trò nhà vua" cũ đã gộp vào Ông trùm.
 
 Thẻ Phòng trong có ba độ nóng. Máy mở đầu bằng thẻ độ 1 và 2, hết một vòng bàn thì lên độ 3, thẻ bị bỏ qua thì không tính. Thẻ hiền (`spare`) chỉ ra khi bàn né nhiều chuyện quá. Thẻ sờ mó, hôn, cởi đồ ghi ở `needs`: từng người tự đánh dấu lúc cầm máy một mình, mặc định là không, và máy chỉ ghép những người cùng chịu (`agreed` trong `src/engine/decks.ts`). Muốn thêm trò hay viết thẻ, dùng skill `.claude/skills/them-tro-viet-the`.
 
@@ -68,8 +68,11 @@ Thẻ Phòng trong có ba độ nóng. Máy mở đầu bằng thẻ độ 1 và
 | Lên xe buýt | Đoán theo vòng, mỗi vòng một câu. Câu cao hay thấp mà trùng số là sai. Máy tự đặt lá trùng xuống | `src/engine/bus.ts` |
 | Ma Sói | Máy chia vai và nhắc quản trò gọi ai dậy, quản trò vẫn là người. Có tiên tri từ 8 người chơi, bảo vệ từ 10, bàn đổi được | `src/engine/werewolf.ts` |
 | Phiếu kín | Nhà cái bỏ thêm hai phiếu bí mật, nên không ai suy chắc được người khác bỏ gì | `src/engine/ballot.ts` |
+| Trúng ý | Chỉ hai người chọn trúng nhau mới được đọc tên, người còn lại uống mừng. Chọn tên là chịu làm theo thẻ, nên thẻ nói trước sẽ phải làm gì. Đếm xong thì máy bỏ hết lựa chọn | `src/engine/mutual.ts` |
+| Tới đâu thì dừng | Năm nấc, hai nấc cuối ưu tiên thẻ cả hai đã đánh dấu là chịu. Hai người trên thang không bao giờ phải uống. Bấm "Đủ rồi" thì không hoàn tác được | `src/engine/ladder.ts` |
+| Hai đứa mình | Đúng hai người, mười hai thẻ thì hết, không uống và không có giờ nghỉ uống nước | `src/engine/duo.ts` |
 | Hỏi ai lái xe | Mỗi đêm một lần, sau 8 tiếng hỏi lại | `src/play/store.ts` |
-| Hai lối vào ở trang chủ | "Tối nay nhẹ thôi" bày các trò mức 1 đến 3 chơi trên máy, trò hợp bàn nhất lên trước (dòng dưới). "Dám chơi lớn" chỉ bày mười hai trò Phòng trong, vào trò vẫn hỏi riêng từng người. "Trò khác" đi hết rồi mới lặp. Đã nhập tên thì chỉ bày trò hợp số người | `behind` trong `src/data/mood.ts` |
+| Hai lối vào ở trang chủ | "Tối nay nhẹ thôi" bày các trò mức 1 đến 3 chơi trên máy, trò hợp bàn nhất lên trước (dòng dưới). "Dám chơi lớn" chỉ bày mười lăm trò Phòng trong, vào trò vẫn hỏi riêng từng người. "Trò khác" đi hết rồi mới lặp. Đã nhập tên thì chỉ bày trò hợp số người | `behind` trong `src/data/mood.ts` |
 | Trò nào lên trước | Chỉ cho lối "Tối nay nhẹ thôi". Tính bốn thứ: học nhanh cỡ nào, ở nước đó quen cỡ nào, hợp mấy người, vừa chơi trò gì. Ba trò một lượt là ba kiểu khác nhau. Trò vừa chơi thì lùi về cuối. Tết ở Việt Nam thì Lô tô, Bầu cua, Cá ngựa, Xì dách lên trước. Nước đoán theo múi giờ của máy, không gửi và không lưu. Điểm quen và dễ của từng trò là phán đoán, chưa đo bằng lượt chơi thật | `src/data/order.ts`, điểm ở `src/data/order.json` |
 | Lô tô | Mỗi người một hàng năm số, không ai trùng ai. Máy chỉ gọi số có trong hàng của bàn, nên ván chừng mười lăm tới hai mươi câu. Ai hô trúng trước được đóng thêm một ô, nên bàn đoán giỏi thì ván ngắn hơn. Câu đã nghe thì để dành cuối, ba ván đầu gần như không lặp | `src/engine/loto.ts` |
 | Cá ngựa | Hai con ngựa, cả hai ra đường sẵn, một con về là thắng. Hết một vòng còn bốn ô cùng màu, vô đó rồi thì không ai đá được. Đá ngựa người ta thì mình uống, vì bắt người bị đá uống nữa là phạt hai lần | `src/engine/ludo.ts` |
@@ -88,7 +91,7 @@ Con số 6 ngụm, 20 phút và 3 ngụm là lựa chọn thiết kế, không l
 
 ## Cổng xác nhận tuổi
 
-- Nằm trên 110 trang có nội dung về trò chơi. Trang Quyền riêng tư và trang báo không tìm thấy thì để mở, để khách đọc được trang lưu gì trước khi nhập ngày sinh. Trang tải về đã đóng sẵn, chỉ ngày sinh đủ tuổi mới mở được. Tắt JavaScript thì cửa vẫn đóng.
+- Nằm trên 122 trang có nội dung về trò chơi. Trang Quyền riêng tư và trang báo không tìm thấy thì để mở, để khách đọc được trang lưu gì trước khi nhập ngày sinh. Trang tải về đã đóng sẵn, chỉ ngày sinh đủ tuổi mới mở được. Tắt JavaScript thì cửa vẫn đóng.
 - Hỏi ngày, tháng, năm sinh và quốc gia. Quốc gia đoán sẵn theo múi giờ của máy, khách sửa được.
 - Tuổi tối thiểu: 18, hoặc cao hơn nếu nước đó quy định cao hơn. Ví dụ Hàn Quốc và Canada 19, Nhật và Thái Lan 20, Mỹ 21, Ấn Độ 25. Nước nào có nhiều mức thì lấy mức cao nhất. Nguồn: bảng của Wikipedia, đọc ngày 24/12/2026. Cần xem lại trước khi ra mắt.
 - Nước cấm rượu hoàn toàn: tạm đặt 21. Luật sư nên cho ý kiến về các nước này.
@@ -113,7 +116,7 @@ Bốn việc trước khi tan cuộc, rồi chọn cho từng người về bằ
 
 ## Chưa kiểm được
 
-- Cả 49 trò đã được trợ lý AI đóng vai người chơi chơi thử để tìm chỗ khó hiểu (24 và 25/12/2026), chưa có bàn người thật nào chơi.
+- 49 trò đầu đã được trợ lý AI đóng vai người chơi chơi thử để tìm chỗ khó hiểu (24 và 25/12/2026), ba trò thêm ngày 26/12 cũng vậy. Chưa có bàn người thật nào chơi.
 - Chưa thử trên điện thoại thật, chưa thử trong phòng tối với 4 đến 6 người.
 - Tiếng động và rung chủ dự án đã nghe và duyệt ở trang nghe thử, chưa thử lúc chơi trên điện thoại thật. Nhạc nền mới được chọn và cân độ to bằng máy.
 - Chưa thử trên Safari, mới chạy bằng Chromium.

@@ -21,12 +21,14 @@ export const LAND = {
   bars: 780, trail: 640, sky: 1000,
   // Question tickets and the boss's three cards.
   ticket: 240, deal: 360,
+  // One more rung filled in, the rungs they left dropping, two rings that link or don't.
+  rung: 300, halt: 620, rings: 1000,
   // A piece out of the Loto bag. A horse that has run, one that has kicked, one that is home. The mine coming down.
   ball: 780, hop: 480, kick: 900, home: 1100, cave: 820,
 };
 export type Thing = keyof typeof LAND;
 /** These carry their own words, so there is no answer to hold back while they move. */
-export const OPEN: Thing[] = ['ticket', 'deal'];
+export const OPEN: Thing[] = ['ticket', 'deal', 'rung'];
 /** Bars come up one after another, always in the same time however many there are. The last one is the answer. */
 export const barAt = (i: number, n: number) => (i === n - 1 ? LAND.bars - 180 : Math.round((i * (LAND.bars - 300)) / Math.max(1, n - 1)));
 /** One finger after another, then the number they lead to. */

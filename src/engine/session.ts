@@ -8,10 +8,12 @@ import * as bus from './bus';
 import * as call from './call';
 import * as closing from './closing';
 import * as dealer from './dealer';
+import * as duo from './duo';
 import * as face from './face';
 import * as horse from './horse';
 import * as informant from './informant';
 import * as kings from './kings';
+import * as ladder from './ladder';
 import * as liar from './liar';
 import * as loaded from './loaded';
 import * as loto from './loto';
@@ -19,6 +21,7 @@ import * as ludo from './ludo';
 import * as mia from './mia';
 import * as mine from './mine';
 import * as mission from './mission';
+import * as mutual from './mutual';
 import * as paranoia from './paranoia';
 import * as pyramid from './pyramid';
 import * as readme from './readme';
@@ -42,7 +45,8 @@ export type GameState =
   | horse.Horse | threeman.ThreeMan | kings.Kings | mia.Mia | liar.Liar
   | xidach.XiDach | pyramid.Pyramid | bus.Bus | werewolf.Werewolf
   | readme.ReadMe | face.Face | mission.Mission | scale.Scale | call.Call
-  | loto.Loto | ludo.Ludo | mine.Mine;
+  | loto.Loto | ludo.Ludo | mine.Mine
+  | mutual.Mutual | ladder.Ladder | duo.Duo;
 
 /** Everything undo can take back. Players and settings live outside it. */
 export interface Round {
@@ -91,6 +95,9 @@ export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: P
     loto: () => loto.init(ctx, seed),
     ludo: () => ludo.init(ctx, seed),
     'gold-mine': () => mine.init(ctx, seed),
+    'its-mutual': () => mutual.init(ctx, seed, decks.mutual),
+    'how-far': () => ladder.init(ctx, seed, decks.ladder),
+    'just-us-two': () => duo.init(ctx, seed, decks.duo),
   } satisfies Record<GameId, () => GameState>;
   return { game: make[id](), ledger, waterAt, water: false };
 }
@@ -128,7 +135,10 @@ export type Move =
   | call.CallMove
   | loto.LotoMove
   | ludo.LudoMove
-  | mine.MineMove;
+  | mine.MineMove
+  | mutual.MutualMove
+  | ladder.LadderMove
+  | duo.DuoMove;
 
 const tapDeck = (id: tap.Tap['id']) => ({ 'most-likely-to': decks.likely, 'never-have-i-ever': decks.never, 'never-after-dark': decks.neverDark })[id];
 
@@ -171,6 +181,9 @@ function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
     case 'loto': return loto.move(g, m as loto.LotoMove, ctx);
     case 'ludo': return ludo.move(g, m as ludo.LudoMove);
     case 'gold-mine': return mine.move(g, m as mine.MineMove, ctx);
+    case 'its-mutual': return mutual.move(g, m as mutual.MutualMove, ctx, decks.mutual);
+    case 'how-far': return ladder.move(g, m as ladder.LadderMove, ctx, decks.ladder);
+    case 'just-us-two': return duo.move(g, m as duo.DuoMove, ctx, decks.duo);
   }
 }
 
@@ -180,19 +193,22 @@ export const hidden = (g: GameState): boolean =>
   || (g.id === 'mia' && g.phase === 'claim') || (g.id === 'liars-dice' && g.phase === 'bid')
   || (g.id === 'xi-dach' && g.phase === 'play') || (g.id === 'pyramid' && g.phase === 'look')
   || (g.id === 'werewolf' && (g.phase === 'deal' || g.phase === 'night'))
-  || (g.id === 'read-me' && g.phase === 'pick') || (g.id === 'on-a-scale' && g.phase === 'look') || (g.id === 'secret-mission' && (g.phase === 'deal' || g.phase === 'own'));
+  || (g.id === 'read-me' && g.phase === 'pick') || (g.id === 'on-a-scale' && g.phase === 'look') || (g.id === 'secret-mission' && (g.phase === 'deal' || g.phase === 'own'))
+  || (g.id === 'its-mutual' && g.phase === 'pick');
 
 /**
  * Moves that undo may not cross: a clock that ran out, a race that is off, or a secret somebody has already seen.
  * Taking one of those back would hand the next person a card that wasn't theirs.
  */
 export function sealed(r: Round, m: Move): boolean {
-  if (['close', 'seen', 'name', 'ballot', 'order', 'accuse', 'run', 'step', 'say', 'trust', 'doubt', 'bid', 'call-bluff', 'hit', 'stand', 'deal-roles', 'wake-next', 'vote-out'].includes(m.type)) return true;
+  if (['close', 'seen', 'name', 'ballot', 'order', 'accuse', 'run', 'step', 'say', 'trust', 'doubt', 'bid', 'call-bluff', 'hit', 'stand', 'deal-roles', 'wake-next', 'vote-out', 'want'].includes(m.type)) return true;
   const g = r.game;
   // The last night belongs to the narrator. Daylight can't lead back into it.
   if (g.id === 'werewolf' && ['settle', 'skip'].includes(m.type)) return true;
   // Once the answer or the number is out, nobody gets to guess again.
   if ((g.id === 'read-me' && m.type === 'reveal') || (g.id === 'on-a-scale' && m.type === 'guess')) return true;
+  // Nobody gets to take back somebody else's "that's enough".
+  if (m.type === 'enough') return true;
   // A mission told to the table can't be a secret again.
   if (m.type === 'report') return true;
   return m.type === 'skip' && hidden(g);
@@ -250,5 +266,8 @@ export function reseat(r: Round, ctx: Ctx): Round {
     case 'loto': return { ...r, game: loto.reseat(g, ctx) };
     case 'ludo': return { ...r, game: ludo.reseat(g, ctx) };
     case 'gold-mine': return { ...r, game: mine.reseat(g, ctx) };
+    case 'its-mutual': return { ...r, game: mutual.reseat(g, ctx, decks.mutual) };
+    case 'how-far': return { ...r, game: ladder.reseat(g, ctx, decks.ladder) };
+    case 'just-us-two': return { ...r, game: duo.reseat(g, ctx, decks.duo) };
   }
 }

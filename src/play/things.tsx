@@ -103,6 +103,22 @@ export const Envelopes = ({ of: all, in: done, yes }: { of: number; in: number; 
   );
 };
 
+/** How Far: the ladder on its side. The rungs they have done are filled in, and once they stop, the ones they left hang loose. */
+export const Rungs = ({ of, n, over }: { of: number; n: number; over?: boolean }) => (
+  <ol class="ladderway thing" data-over={over ? '' : undefined} aria-hidden="true">
+    {Array.from({ length: of }, (_, i) => <li key={i} data-done={i < n ? '' : undefined} data-new={!over && i === n - 1 ? '' : undefined} style={{ '--i': i - n }}>{i + 1}</li>)}
+  </ol>
+);
+
+/** It's Mutual: the two rings from the poster come at each other the same way every time. Only at the last moment do they link, or miss. */
+export const Rings = ({ linked }: { linked: boolean }) => (
+  <svg class="rings thing" data-linked={linked ? '' : undefined} viewBox="0 0 600 200" aria-hidden="true">
+    <circle class="left" cx={linked ? 245 : 110} cy="100" r="78" fill="none" stroke={C.amber} stroke-width="26" />
+    <circle class="right" cx={linked ? 355 : 490} cy="100" r="78" fill="none" stroke={C.bright} stroke-width="26" />
+    {linked && <path class="over" d="M245 22A78 78 0 0 1 323 100" fill="none" stroke={C.amber} stroke-width="26" />}
+  </svg>
+);
+
 /** The Informant: the ??? from the poster is stuck over a name, and comes off. */
 export const Badge = ({ name }: { name: string }) => (
   <p class="badge thing" data-long={[...name].length > 8 ? '' : undefined} aria-hidden="true"><b>{name}</b><i>???</i></p>

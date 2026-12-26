@@ -20,6 +20,7 @@ const PART: Record<string, string> = {
   'read-me': '48 280 804 620',
   'secret-mission': '60 0 800 760',
   'on-a-scale': '48 372 804 640',
+  'its-mutual': '48 300 804 580',
   'finger-of-fate': '30 220 840 840',
 };
 /** Phones have no room for the poster beside the game, so its picture fills whatever the words leave empty. */

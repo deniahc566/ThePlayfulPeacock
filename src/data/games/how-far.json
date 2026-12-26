@@ -1,0 +1,70 @@
+{
+  "slug": "how-far",
+  "name": {
+    "en": "How Far?",
+    "vi": "Tới đâu thì dừng"
+  },
+  "room": "back-room",
+  "mood": "luck",
+  "hook": {
+    "en": "Two people go from holding hands to a kiss, or further. Everyone else guesses where they’ll stop.",
+    "vi": "Hai người đi từ nắm tay tới hôn môi, có khi hơn. Cả bàn đoán họ dừng ở đâu."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 20,
+  "spice": 5,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "The phone pairs two people and lists five steps, each bolder than the last.",
+      "vi": "Máy ghép hai người và đưa ra năm nấc, nấc sau bạo hơn nấc trước."
+    },
+    {
+      "en": "Everyone else guesses which step they’ll stop at.",
+      "vi": "Mấy người còn lại đoán hai người đó dừng ở nấc mấy."
+    },
+    {
+      "en": "They go one step at a time, until either of them says “that’s enough”. If you guessed wrong, take a sip.",
+      "vi": "Hai người làm từng nấc. Một người nói “đủ rồi” là dừng. Ai đoán trật thì uống một ngụm."
+    }
+  ],
+  "rules": [
+    {
+      "en": "The two of them can stop at any step, and never drink for it.",
+      "vi": "Dừng ở nấc mấy cũng được, hai người đó không phải uống."
+    },
+    {
+      "en": "No begging them to keep going.",
+      "vi": "Cả bàn không được nài thêm."
+    },
+    {
+      "en": "They can stop before the first step. That counts as 0.",
+      "vi": "Không muốn làm nấc nào thì dừng luôn từ đầu, tính là 0."
+    },
+    {
+      "en": "Kissing, wandering hands and taking clothes off only come up if both of the pair ticked them. Underwear stays on.",
+      "vi": "Hôn, sờ mó, cởi đồ chỉ ra khi cả hai người trong cặp đã tự đánh dấu là chịu. Đồ lót luôn giữ lại."
+    },
+    {
+      "en": "If there’s someone you’d rather not be paired with, tell the phone in private.",
+      "vi": "Không muốn ghép với ai thì dặn riêng với máy."
+    }
+  ],
+  "example": {
+    "en": "The phone pairs Ann and Ben. Cleo says 3, Dan says 5. They hold hands, Ben blows on Ann’s neck, then kisses it, and Ann says that’s enough. Cleo was right, so Dan takes a sip.",
+    "vi": "Máy ghép Lan với Tú. Vy đoán 3, Nam đoán 5. Hai người nắm tay, thổi gáy, hôn cổ xong thì Lan nói đủ rồi. Vy đoán trúng, Nam uống một ngụm."
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Truth_or_dare%3F"
+  ],
+  "verified": true,
+  "note": "Trò nguyên bản: thử thách leo thang, người ngoài đoán. Câu tự viết.",
+  "aka": [
+    "Dare ladder"
+  ],
+  "kit": "phone"
+}

@@ -1,0 +1,72 @@
+{
+  "slug": "just-us-two",
+  "name": {
+    "en": "Just Us Two",
+    "vi": "Hai đứa mình"
+  },
+  "room": "back-room",
+  "mood": "talk",
+  "hook": {
+    "en": "Twelve cards for the two of you. No drinking in this one.",
+    "vi": "Mười hai thẻ cho hai người. Trò này không uống."
+  },
+  "minPlayers": 2,
+  "maxPlayers": 2,
+  "props": [],
+  "minutes": 30,
+  "spice": 5,
+  "drinkLevel": 0,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "On your turn the phone gives you two cards. Pick one.",
+      "vi": "Tới lượt bạn, máy đưa hai thẻ. Chọn một."
+    },
+    {
+      "en": "Do it with the other person, then hand over the phone.",
+      "vi": "Làm theo thẻ với người kia, rồi đưa máy qua."
+    },
+    {
+      "en": "After twelve cards, put the phone down.",
+      "vi": "Xong mười hai thẻ thì bỏ điện thoại xuống."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Nobody drinks and nobody wins.",
+      "vi": "Không có uống, không có thắng thua."
+    },
+    {
+      "en": "Don’t fancy either card? Ask for two others, or skip.",
+      "vi": "Không thích thẻ nào thì đổi hai thẻ khác, hoặc bỏ qua."
+    },
+    {
+      "en": "It gets bolder as you go. Skipping doesn’t speed it up.",
+      "vi": "Càng chơi càng bạo. Bỏ qua thì máy giữ mức cũ."
+    },
+    {
+      "en": "Before you start, you each tick what you’re up for in private. A card only comes up if you both ticked it.",
+      "vi": "Trước khi chơi, mỗi người tự đánh dấu mình chịu tới đâu. Cả hai cùng chịu thì thẻ đó mới ra."
+    },
+    {
+      "en": "Underwear stays on, and hands and lips keep off what’s under it. If one of you says stop, you stop.",
+      "vi": "Đồ lót luôn giữ lại, tay với môi cũng chừa chỗ đó ra. Một người nói ngưng là ngưng."
+    }
+  ],
+  "example": {
+    "en": "Ann gets two cards: blow on the back of Ben’s neck, or say which kiss was the best so far. Ann goes for the neck, then hands Ben the phone.",
+    "vi": "Lan được hai thẻ: thổi vô gáy Tú, hay kể lần hôn nhau mà Lan nhớ nhất. Lan chọn thổi gáy, làm xong thì đưa máy cho Tú."
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Truth_or_dare%3F"
+  ],
+  "verified": true,
+  "note": "Cùng họ với Thật hay thách, bản hai người. Thẻ tự viết.",
+  "aka": [
+    "Couples truth or dare",
+    "Trò chơi cho cặp đôi",
+    "Truth or dare for two"
+  ],
+  "kit": "phone"
+}

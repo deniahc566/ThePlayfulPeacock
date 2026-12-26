@@ -46,15 +46,19 @@ export function throws(m: Move, now: Round, was?: Round): Thing | 'wheel' | 'bot
     case 'guess': return g.id === 'on-a-scale' ? 'bars' : undefined;
     case 'turn-over': return g.id === 'two-letters' ? 'letters' : 'trail';
     case 'ballot': return 'ballot';
+    case 'want': return g.id === 'its-mutual' && g.phase === 'result' ? 'rings' : undefined;
+    case 'up': return g.id === 'how-far' && g.phase === 'result' ? 'halt' : 'rung';
+    case 'enough': return 'halt';
+    case 'reshuffle': return g.id === 'the-boss' || g.id === 'just-us-two' ? 'deal' : undefined;
     case 'accuse': return 'badge';
     case 'wake-next': return g.id === 'werewolf' && g.phase === 'dawn' ? 'sky' : undefined;
     case 'ball': return 'ball';
     case 'ride': return g.id === 'ludo' ? (g.phase === 'kick' ? 'kick' : g.phase === 'end' ? 'home' : 'hop') : undefined;
     // A new round of Loto and a new cave are dealt out, whichever button led there.
     case 'settle': return was && dealsAgain(was.game, g) ? 'deal' : undefined;
-    case 'answer': case 'sip': case 'done': case 'skip': case 'reshuffle':
+    case 'answer': case 'sip': case 'done': case 'skip':
       if (was && dealsAgain(was.game, g)) return 'deal';
-      return g.id === 'truth-or-drink' ? 'ticket' : g.id === 'the-boss' && g.phase === 'orders' ? 'deal' : undefined;
+      return g.id === 'truth-or-drink' ? 'ticket' : (g.id === 'the-boss' && g.phase === 'orders') || (g.id === 'just-us-two' && g.phase === 'pick') ? 'deal' : undefined;
     default: return undefined;
   }
 }
@@ -71,12 +75,19 @@ const hooves = (s: Ludo, from: number): Cue[] => {
 };
 /** Three orders for the boss, one card after another. */
 const three = [0, 1, 2].map((i) => cue('card', i * DEAL_EACH, 1 - i * 0.12));
-const dealt = (b: Round['game']): Cue[] => (b.id === 'the-boss' && b.phase === 'orders' ? three : [cue('page')]);
+const dealt = (b: Round['game']): Cue[] => (b.id === 'the-boss' && b.phase === 'orders' ? three : b.id === 'just-us-two' && b.phase === 'pick' ? three.slice(0, 2) : [cue('page')]);
 
 function heard(m: Move, was: Round, now: Round): Cue[] {
   const a = was.game;
   const b = now.game;
   switch (m.type) {
+    // One card out of two, and one more rung.
+    case 'card': return [cue('card')];
+    case 'up': return b.id === 'how-far' && b.phase === 'result' ? [cue('tap'), cue('bell', LAND.halt)] : [cue('tap')];
+    case 'enough': return [cue('tap'), cue('strike', LAND.halt)];
+    // The same sheet for everybody, whoever they named. The last one in brings the answer.
+    case 'want': return b.id === 'its-mutual' && b.phase === 'result' ? [cue('page'), cue('stamp', LAND.rings)] : [cue('page')];
+    case 'bet': return [cue('tap')];
     // Marking a name or a side
     case 'call': case 'partner': case 'rule': case 'suspect': case 'narrator': case 'extra': case 'pick': case 'pass-pick': case 'back': case 'claim': case 'mine': case 'leave':
       return [cue('tap')];
@@ -121,7 +132,7 @@ function heard(m: Move, was: Round, now: Round): Cue[] {
     case 'reshuffle': case 'done': return dealt(b);
     // Drunk or passed, it sounds the same: here the dice go back under the cup, everywhere else a sheet is turned.
     case 'settle': case 'skip':
-      if (b.id === 'the-boss') return dealt(b);
+      if (b.id === 'the-boss' || b.id === 'just-us-two') return dealt(b);
       if (dealsAgain(a, b)) return three;
       if (b.id === 'gold-mine' && a.id === 'gold-mine' && a.phase !== b.phase) return [cue('gold')];
       return [cue((a.id === 'mia' && a.phase === 'open') || (a.id === 'liars-dice' && a.phase === 'open') ? 'shake' : 'page')];

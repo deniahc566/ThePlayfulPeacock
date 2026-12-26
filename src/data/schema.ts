@@ -57,6 +57,7 @@ export const deckSchema = z
         en: z.string().min(1).max(140),
         vi: z.string().min(1).max(140),
         or: text.optional(),
+        deed: text.optional(),
         short: text.optional(),
         kind: z.enum(['place', 'food', 'thing', 'job', 'animal', 'occasion']).optional(),
         tags: z.array(z.enum(['touch', 'flirt', 'ex', 'sex', 'perform', 'phone'])).optional(),
