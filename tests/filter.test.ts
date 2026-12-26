@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { everything } from '../src/data';
-import { NONE, matches, parse, parts, plain, search, serialize } from '../src/site/filter';
+import { LEVELS, NONE, matches, parse, parts, plain, search, serialize, towards } from '../src/site/filter';
 
 describe('catalogue filters', () => {
   it('go into the address and come back the same', () => {
@@ -39,6 +39,20 @@ describe('catalogue filters', () => {
         expect(g.maxPlayers).toBeGreaterThanOrEqual(n);
       }
     expect(everything.filter((g) => matches(g, { ...NONE, light: true })).every((g) => g.drinkLevel <= 1)).toBe(true);
+  });
+  it('take the way in apart from the kind of game, and the two together', () => {
+    const find = (q: string) => search(everything, parse(q), 'en');
+    expect(find('?way=easy').length + find('?way=brave').length).toBe(everything.length);
+    expect(find('?way=brave').every((g) => g.room === 'back-room')).toBe(true);
+    const both = find('?way=brave&mood=luck');
+    expect(both.length).toBeGreaterThan(0);
+    expect(both.every((g) => g.spice >= 4 && g.mood === 'luck')).toBe(true);
+    expect(find('?mood=brave')).toEqual(find('?way=brave'));
+    for (const g of everything) expect(LEVELS[matches(g, parse('?way=easy')) ? 'easy' : 'brave']).toContain(g.spice);
+  });
+  it('choosing a way lets go of what it does not have', () => {
+    expect(towards(parse('?n=5&lv=2,4&mood=quick'), 'brave')).toEqual({ ...NONE, n: 5, lv: [4], way: 'brave', mood: undefined });
+    expect(towards(parse('?mood=luck'), 'brave').mood).toBe('luck');
   });
   it('dropping a filter never shows fewer games', () => {
     const f = parse('?n=4&kit=cards,phone&t=20&lv=1,2');

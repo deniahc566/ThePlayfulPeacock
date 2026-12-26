@@ -110,7 +110,7 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
 - Gạch đỏ trên chữ "chưa" ở Tôi chưa từng chỉ hiện khi đã có người nhận là từng.
 - "Uống nước lọc cũng được" chỉ hiện khi có người phải trả.
 - Máy tính: nội dung nằm trong 1200px, cột chữ không quá 640px. Áp phích treo bên trái, việc cần làm bên phải, cùng một loại giấy.
-- Danh mục chia theo năm kiểu chơi, mỗi kiểu hiện ba trò trước. Mở một kiểu hoặc tìm theo tên thì áp phích xếp lưới đều. Dưới mỗi tờ luôn có tên, câu tóm tắt, số người, thời gian. Hình gợi luật, chữ nói chắc.
+- Danh mục chia theo bốn kiểu chơi, mỗi kiểu hiện ba trò trước. Hai ô "Nhẹ thôi" và "Dám chơi lớn" đứng thành hàng riêng phía trên, chọn rồi thì đổ vàng hoặc hồng, theo màu hai lối vào ở trang chủ. Mở một kiểu hoặc tìm theo tên thì áp phích xếp lưới đều. Dưới mỗi tờ luôn có tên, câu tóm tắt, số người, thời gian. Hình gợi luật, chữ nói chắc.
 - Con công trên bảng hiệu là logo phóng to: thân tôn sơn, đeo nơ đỏ, sáu lá bài làm đuôi, viền ống neon. Ánh sáng nào trong cảnh cũng phải có đèn thật chiếu ra, không có vệt sáng lơ lửng.
 - Bảng hiệu neon chỉ là cảnh. Trên máy tính, chữ của trang nằm ở phần tường tối bên trái, không đè lên đèn. Trên điện thoại, chữ neon hiện trọn vẹn, câu tiêu đề và hai lối vào nằm ngay dưới.
 

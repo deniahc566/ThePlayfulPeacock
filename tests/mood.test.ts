@@ -3,7 +3,7 @@ import { everything, games } from '../src/data';
 import { BY_MOOD, MOODS, behind } from '../src/data/mood';
 
 describe('moods', () => {
-  it('put every game in exactly one, and only the bold ones under brave', () => {
+  it('put every game in exactly one', () => {
     expect(MOODS.flatMap((k) => BY_MOOD[k]).sort()).toEqual(everything.map((g) => g.slug).sort());
     for (const k of MOODS) expect(BY_MOOD[k].length).toBeGreaterThan(0);
   });
