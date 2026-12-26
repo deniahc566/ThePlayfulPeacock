@@ -103,6 +103,8 @@ Bốn việc trước khi tan cuộc, rồi chọn cho từng người về bằ
 
 - Mỗi trang có địa chỉ chuẩn, liên kết hai ngôn ngữ, ảnh chia sẻ riêng và dữ liệu có cấu trúc. Có `sitemap.xml` và `robots.txt`.
 - Trang “Vietnamese drinking games” (`/vietnamese-drinking-games/`, có bản tiếng Việt) gom bầu cua, tài xỉu, lô tô, xì dách, cá ngựa cho người tìm bằng tiếng Anh. Chữ ở mục `vietnam` trong `src/i18n/pages.ts`.
+- Ba trang nữa, đều có hai tiếng: `/tet-games/` (trò ngày Tết, chọn theo số người), `/imposter-game/` (cùng trò với Kẻ mạo danh, thêm mẹo và từ khóa chơi bằng giấy), `/compare/` (bảng tất cả các trò, sinh từ dữ liệu). Chữ ở mục `tet`, `imposter`, `compare` trong `src/i18n/pages.ts`.
+- Có trang mới lên trang thật thì chạy `node scripts/indexnow.mjs /dia-chi/ /vi/dia-chi/` để báo cho Bing. Google không dùng cách này, Google đọc `sitemap.xml`.
 - Trò nào người ta hay tìm bằng tên khác thì ghi ở `called` trong dữ liệu, tên đó hiện dưới tên trò và trong tiêu đề trang. Bầu cua, tài xỉu, lô tô có thêm `example` và `odds`; đổi luật thì sửa cả hai, `tests/odds.test.ts` đếm lại xác suất.
 - Trợ lý AI đọc được `llms.txt`, bản Markdown của từng trang luật, `api/games.json`, `openapi.json` và `SKILL.md`.
 - Trình duyệt có trợ lý AI dùng được ba công cụ: tìm trò, đọc luật, mở trò. Viết theo bản nháp WebMCP tháng 12/2026. Bản nháp này còn đổi, phần đăng ký nằm gọn trong `src/agent/tools.ts`.

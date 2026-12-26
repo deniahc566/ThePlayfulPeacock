@@ -97,6 +97,9 @@ ${everything.filter((g) => !onPhone(g)).sort(byLevel).map((g) => row(g, abs)).jo
 ## About
 
 - [Vietnamese drinking games](${abs('/vietnamese-drinking-games/')}): bau cua, tai xiu, lo to, xi dach and ca ngua, and how people play them in Vietnam
+- [Games for Tết](${abs('/tet-games/')}): which Vietnamese New Year games suit how many people
+- [Imposter game](${abs('/imposter-game/')}): how to play on one phone or on paper, with word lists
+- [All games compared](${abs('/compare/')}): one table with players, time, boldness and what you need
 - [About the site and its rules](${abs('/about/')})
 - [Last call: getting everyone home](${abs('/last-call/')})
 - [Privacy](${abs('/privacy/')})

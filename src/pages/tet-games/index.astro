@@ -1,0 +1,9 @@
+---
+import Page from '../../layouts/Page.astro';
+import { pages } from '../../i18n/pages';
+import { Guide } from '../../site/Guide';
+import { guideLd } from '../../site/meta';
+import '../../site/site.css';
+const t = pages.en.tet;
+---
+<Page lang="en" title={t.tag} description={t.desc} path={['tet-games']} ld={(abs) => guideLd('tet', 'en', abs)} share="loto"><Guide of="tet" lang="en" /></Page>

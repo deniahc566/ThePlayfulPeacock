@@ -1,9 +1,9 @@
 ---
 import Page from '../../../layouts/Page.astro';
 import { pages } from '../../../i18n/pages';
-import { Vietnam } from '../../../site/Vietnam';
-import { vietnamLd } from '../../../site/meta';
+import { Guide } from '../../../site/Guide';
+import { guideLd } from '../../../site/meta';
 import '../../../site/site.css';
 const t = pages.vi.vietnam;
 ---
-<Page lang="vi" title={t.tag} description={t.desc} path={['vietnamese-drinking-games']} ld={(abs) => vietnamLd('vi', abs)} share="bau-cua"><Vietnam lang="vi" /></Page>
+<Page lang="vi" title={t.tag} description={t.desc} path={['vietnamese-drinking-games']} ld={(abs) => guideLd('vietnam', 'vi', abs)} share="bau-cua"><Guide of="vietnam" lang="vi" /></Page>
