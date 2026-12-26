@@ -63,13 +63,20 @@ export type GameId =
 /** The Back Room warms up as it goes. */
 export type Heat = 1 | 2 | 3;
 
-export type LimitTag = 'touch' | 'flirt' | 'ex' | 'perform' | 'phone';
+export type LimitTag = 'touch' | 'flirt' | 'ex' | 'sex' | 'perform' | 'phone';
+
+/** What nobody is asked to do unless they said yes to it, alone with the phone. */
+export type OptIn = 'grope' | 'kiss' | 'strip';
 
 export interface Prompt {
   id: string;
   en: string;
   vi: string;
   tags?: LimitTag[];
+  /** Only comes up when everybody in it said yes to all of these beforehand. */
+  needs?: OptIn[];
+  /** A tamer card, kept back for tables that left a lot out. */
+  spare?: boolean;
   /** Second half of a two-sided question. */
   or?: { en: string; vi: string };
   /** One word for the face of a die. */
@@ -95,6 +102,8 @@ export interface Ctx {
   limits: LimitTag[];
   /** Pairs the phone must not put together, in no order and without saying who asked. */
   apart?: [string, string][];
+  /** Who said yes to what, in private. Not on the list means no. */
+  ok?: Partial<Record<OptIn, string[]>>;
 }
 
 /** What a move did, beyond the new state. */

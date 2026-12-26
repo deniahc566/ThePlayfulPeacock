@@ -13,7 +13,7 @@ import { CoatCheck } from './Setup';
 import { encore, setTune, tuneOf } from './sound/band';
 import { stock } from './sound/bank';
 import { doze, play, setSwitches, wake } from './sound/engine';
-import { loadPlayers, loadRound, loadSettings, saveDoor, savePlayers, saveRound, saveSettings, seatedTonight, takeSeats, type Settings } from './store';
+import { loadPlayers, loadRound, loadSettings, noDoor, saveDoor, savePlayers, saveRound, saveSettings, seatedTonight, takeSeats, type Settings } from './store';
 import { Table } from './Table';
 import { blank } from './TableSheet';
 
@@ -86,7 +86,7 @@ export default function App({ lang }: { lang: Lang }) {
         onDone={() => {
           setPlayers(tidy(players, t.guest));
           // What was agreed last night doesn't count tonight.
-          if (!seatedTonight()) saveDoor({ agreed: {}, limits: [], apart: [] });
+          if (!seatedTonight()) saveDoor(noDoor);
           takeSeats();
           if (!want.id) return home();
           if (!saved) saveRound(undefined);

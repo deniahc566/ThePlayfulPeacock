@@ -59,7 +59,9 @@ export const deckSchema = z
         or: text.optional(),
         short: text.optional(),
         kind: z.enum(['place', 'food', 'thing', 'job', 'animal', 'occasion']).optional(),
-        tags: z.array(z.enum(['touch', 'flirt', 'ex', 'perform', 'phone'])).optional(),
+        tags: z.array(z.enum(['touch', 'flirt', 'ex', 'sex', 'perform', 'phone'])).optional(),
+        needs: z.array(z.enum(['grope', 'kiss', 'strip'])).min(1).optional(),
+        spare: z.literal(true).optional(),
         heat: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
         picks: z.tuple([text, text]).optional(),
       })

@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'preact/hooks';
-import type { Lang, LimitTag, Player } from '../engine/types';
-import { limitLabel, type UI } from '../i18n/ui';
+import type { Lang, LimitTag, OptIn, Player } from '../engine/types';
+import { limitLabel, optLabel, type UI } from '../i18n/ui';
 import { Slot } from '../posters/Slot';
 import { Title } from '../posters/type';
 import { Bill, Btn, Names, Stage } from './parts';
 import { openSlot, slotOpened } from './store';
 
 const TAGS = Object.keys(limitLabel) as LimitTag[];
+export const OPT_IN = Object.keys(optLabel) as OptIn[];
 
-/** What one person, or the whole table, wants left out. */
+/** What one person, or the whole table, wants left out, and what each of them said yes to. */
 export interface Wishes {
   limits: LimitTag[];
   apart: [string, string][];
+  ok: Record<string, OptIn[]>;
 }
 
 interface Common {
@@ -37,10 +39,21 @@ export function Shut({ slug, t, lang, top, onShut }: Common & { onShut: () => vo
   );
 }
 
+const flip = <T,>(list: T[], x: T): T[] => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
+const Tick = ({ label, on, onTap }: { label: string; on: boolean; onTap: () => void }) => (
+  <label>
+    <input type="checkbox" checked={on} onChange={onTap} />
+    <span>{label}</span>
+    <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12.5 9.5 19 21 5" /></svg></i>
+  </label>
+);
+
 /** One person's private sheet: in or not, what to leave out, and whom not to be paired with. */
 function Sheet(props: Common & { me: Player; people: Player[]; title: string; note?: string; yes: string; no: string; onAnswer: (w: Wishes | undefined) => void }) {
   const { t, lang, me } = props;
   const [own, setOwn] = useState<LimitTag[]>([]);
+  // Never filled in from last time: anybody could tap a name and read somebody else's answers.
+  const [up, setUp] = useState<OptIn[]>([]);
   const [not, setNot] = useState<string[]>([]);
   return (
     <Stage
@@ -48,7 +61,7 @@ function Sheet(props: Common & { me: Player; people: Player[]; title: string; no
       actions={
         <>
           <Btn onClick={() => props.onAnswer(undefined)}>{props.no}</Btn>
-          <Btn kind="main" onClick={() => props.onAnswer({ limits: own, apart: not.map((id) => [me.id, id].sort() as [string, string]) })}>{props.yes}</Btn>
+          <Btn kind="main" onClick={() => props.onAnswer({ limits: own, apart: not.map((id) => [me.id, id].sort() as [string, string]), ok: { [me.id]: up } })}>{props.yes}</Btn>
         </>
       }
     >
@@ -56,15 +69,14 @@ function Sheet(props: Common & { me: Player; people: Player[]; title: string; no
         <Gate small />
         <Title class="title">{props.title}</Title>
         {props.note && <p class="line">{props.note}</p>}
+        <p class="ask">{t.cOk}</p>
+        <div class="limits">
+          {OPT_IN.map((o) => <Tick key={o} label={optLabel[o][lang]} on={up.includes(o)} onTap={() => setUp((u) => flip(u, o))} />)}
+        </div>
+        <p class="fine">{t.cOkNote}</p>
         <p class="ask">{t.cLimits}</p>
         <div class="limits">
-          {TAGS.map((tag) => (
-            <label key={tag}>
-              <input type="checkbox" checked={own.includes(tag)} onChange={() => setOwn((o) => (o.includes(tag) ? o.filter((x) => x !== tag) : [...o, tag]))} />
-              <span>{limitLabel[tag][lang]}</span>
-              <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12.5 9.5 19 21 5" /></svg></i>
-            </label>
-          ))}
+          {TAGS.map((tag) => <Tick key={tag} label={limitLabel[tag][lang]} on={own.includes(tag)} onTap={() => setOwn((o) => flip(o, tag))} />)}
         </div>
         <details class="apart">
           <summary>{t.cApart}</summary>
@@ -94,7 +106,7 @@ export function Consent(props: Common & {
   const all = { ...common, t };
   const [i, setI] = useState(0);
   const [mine, setMine] = useState(false);
-  const [wishes, setWishes] = useState<Wishes>({ limits: [], apart: [] });
+  const [wishes, setWishes] = useState<Wishes>({ limits: [], apart: [], ok: {} });
   const [no, setNo] = useState(false);
   const who = asking[i];
 
@@ -123,7 +135,7 @@ export function Consent(props: Common & {
     <Sheet
       {...all} key={who.id} me={who} people={people} title={known(who.id) ? t.cAgain : t.cAsk} note={known(who.id) ? t.cKept : undefined} yes={t.cYes} no={t.cNo}
       onAnswer={(w) => {
-        if (w) setWishes((x) => ({ limits: [...new Set([...x.limits, ...w.limits])], apart: [...x.apart, ...w.apart] }));
+        if (w) setWishes((x) => ({ limits: [...new Set([...x.limits, ...w.limits])], apart: [...x.apart, ...w.apart], ok: { ...x.ok, ...w.ok } }));
         else setNo(true);
         setMine(false);
         setI(i + 1);

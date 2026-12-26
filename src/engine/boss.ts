@@ -1,5 +1,5 @@
 import { anyPair, mayPair, present, seated } from './house';
-import { allowed, draw, heatOf } from './decks';
+import { agreed, allowed, draw, heatOf } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Outcome, Prompt } from './types';
 
@@ -30,13 +30,13 @@ function crown(seed: number, used: string[], played: number, turn: string, ctx: 
   const fine = pairs.filter(([a, b]) => mayPair(ctx, a, b));
   const targets = (fine.length ? fine : pairs)[rng.int((fine.length || pairs.length))]!;
   // Nobody left who may be paired: only orders that carry no label at all.
-  const deck = fine.length ? all : all.filter((o) => !o.tags?.length);
+  const deck = (fine.length ? all : all.filter((o) => !o.tags?.length)).filter((o) => agreed(ctx, o, targets));
   const offers: string[] = [];
   let seen = used;
   const want = Math.min(3, allowed(deck, ctx.limits).length);
   while (offers.length < want) {
-    const d = draw(deck, [...seen, ...offers], ctx.limits, rng, heatOf(played, ctx.players));
-    if (offers.includes(d.id)) break;
+    // Three different orders, also when the deck runs out halfway and starts again.
+    const d = draw(deck.filter((o) => !offers.includes(o.id)), seen, ctx.limits, rng, heatOf(played, ctx.players));
     offers.push(d.id);
     seen = d.used;
   }

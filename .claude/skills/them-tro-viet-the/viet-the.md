@@ -25,7 +25,7 @@ Câu trả lời của thẻ phải là chuyện của chính người trả l�
 | 2 | Chạm tới tình cảm, hoặc tới một người trong bàn | Đi xe giường nằm đường dài, bạn muốn nằm cạnh ai? |
 | 3 | Táo bạo nhất trang cho phép: gợi, không tả | Kể một buổi tối đi với bạn sẽ ra sao. Tới khúc hay nhất thì dừng. |
 
-Chia khoảng 45 / 35 / 20 phần trăm. Máy tự đi từ 1 lên 3 và giữ nguyên mức khi có người bỏ qua (`src/engine/decks.ts`). Nóng dần là lựa chọn để bàn kịp quen, nghiên cứu chưa chứng minh nó vui hơn thứ tự khác.
+Chia khoảng 45 / 35 / 20 phần trăm. Máy mở đầu ở độ 2, hết một vòng bàn thì lên 3, và giữ nguyên mức khi có người bỏ qua (`src/engine/decks.ts`). Nóng dần là lựa chọn để bàn kịp quen, nghiên cứu chưa chứng minh nó vui hơn thứ tự khác.
 
 ## Nhãn `tags`
 
@@ -33,6 +33,7 @@ Nhãn cho phép từng người tắt riêng một loại chuyện trên máy, n
 
 | Nhãn | Khi |
 |---|---|
+| `sex` | Chuyện phòng the, dù chỉ ngụ ý |
 | `touch` | Có chạm vào nhau, kể cả nắm tay |
 | `flirt` | Có thả thính, thích, hôn mà chưa phải chuyện cũ |
 | `ex` | Người yêu, hẹn hò, người yêu cũ |
@@ -40,6 +41,12 @@ Nhãn cho phép từng người tắt riêng một loại chuyện trên máy, n
 | `phone` | Đụng tới điện thoại của người chơi |
 
 Thẻ tiếng Anh có chữ như kiss, date, ex, crush mà thiếu `ex` hoặc `flirt` thì `npm test` báo lỗi.
+
+## Thẻ phải xin trước `needs`
+
+`grope` (sờ mó, ngồi đùi), `kiss` (hôn, cắn, liếm), `strip` (cởi đồ). Thẻ nào kêu làm mấy chuyện này thì phải ghi, và chỉ được nằm trong Vòng quay, Xoay chai, Ông trùm, Xí ngầu bạo, vì chỉ bốn trò đó có kiểm người trong thẻ đã tự chọn là chịu chưa. Không đụng chỗ kín, đồ lót luôn giữ lại, và nói rõ điều đó trên thẻ cởi đồ. Chuyện phòng the thì ngụ ý, không viết thẳng ra. Đừng viết thẻ gắn chuyện phòng the với lúc say.
+
+`spare: true` là thẻ hiền để dành, chỉ ra khi bàn né nhiều chuyện quá.
 
 ## Tiếng Việt
 

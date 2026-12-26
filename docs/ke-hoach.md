@@ -14,7 +14,7 @@ Cập nhật: 25/12/2026.
 | Nơi đặt trang | Cloudflare |
 | Tên miền | theplayfulpeacock.app. Địa chỉ workers.dev cũ tự chuyển sang |
 
-Còn dùng tạm: mức cao nhất là táo bạo, không mô tả tình dục lộ liễu. Web app trên điện thoại, không làm app iOS.
+Mức cao nhất (chủ dự án chốt ngày 26/12/2026): sờ mó, hôn, cởi đồ tới đồ lót, chuyện phòng the thì ngụ ý. Còn dùng tạm: Web app trên điện thoại, không làm app iOS.
 
 ## 2. Danh sách trò
 
@@ -30,7 +30,7 @@ Còn dùng tạm: mức cao nhất là táo bạo, không mô tả tình dục l
 
 Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Phiếu kín, Vòng quay thói hư, Ông trùm, Xí ngầu bạo, Đọc vị, Mức mấy?, Nhiệm vụ mật. Trang "Trò nhà vua" cũ đã gộp vào Ông trùm.
 
-Thẻ Phòng trong có ba độ nóng. Máy bắt đầu từ thẻ nhẹ và nóng dần theo số thẻ cả bàn đã chơi, thẻ bị bỏ qua thì không tính. Muốn thêm trò hay viết thẻ, dùng skill `.claude/skills/them-tro-viet-the`.
+Thẻ Phòng trong có ba độ nóng. Máy mở đầu bằng thẻ độ 1 và 2, hết một vòng bàn thì lên độ 3, thẻ bị bỏ qua thì không tính. Thẻ hiền (`spare`) chỉ ra khi bàn né nhiều chuyện quá. Thẻ sờ mó, hôn, cởi đồ ghi ở `needs`: từng người tự đánh dấu lúc cầm máy một mình, mặc định là không, và máy chỉ ghép những người cùng chịu (`agreed` trong `src/engine/decks.ts`). Muốn thêm trò hay viết thẻ, dùng skill `.claude/skills/them-tro-viet-the`.
 
 ## 3. Công nghệ
 
@@ -53,7 +53,7 @@ Thẻ Phòng trong có ba độ nóng. Máy bắt đầu từ thẻ nhẹ và n�
 | Đỏ hay đen | Cả bàn sai thì nhà cái trả thay. Nguồn không nói rõ trả thay hay trả thêm | `src/engine/redblack.ts` |
 | Ship Captain Crew | Ít hàng nhất trả. Wikipedia ghi mọi người trừ người thắng đều uống | `src/engine/ship.ts` |
 | Bầu cua | Từ hai người chọn trở lên mà ai cũng trúng thì người lắc uống | `src/engine/baucua.ts` |
-| Thẻ Phòng trong nóng dần | Hết một vòng bàn (3 tới 6 thẻ) thì lên một nấc, cứ bốn thẻ có một thẻ được nhẹ hơn hẳn | `src/engine/decks.ts` |
+| Thẻ Phòng trong nóng dần | Mở đầu ở độ 2, hết một vòng bàn (3 tới 6 thẻ) thì lên độ 3, mười thẻ thì chừng bảy thẻ ở đúng độ đó, còn lại nhẹ hơn | `src/engine/decks.ts` |
 | Mức mấy? | Lệch một vẫn tính là đúng, lệch hơn thì cả hai uống | `src/engine/scale.ts` |
 | Nhiệm vụ mật | Có người đổi ý riêng thì cả bàn nhận nhiệm vụ mới, để không ai đoán được là ai | `src/engine/mission.ts` |
 | Chỉ trúng ai | Máy ra số từ 5 tới 15 | `src/engine/call.ts` |

@@ -1,5 +1,5 @@
 import { after, mayPair, present, seated } from './house';
-import { allowed, heatOf, near } from './decks';
+import { agreed, allowed, heatOf, near } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Outcome, Prompt } from './types';
 
@@ -41,10 +41,12 @@ export function move(s: Loaded, m: LoadedMove, ctx: Ctx, decks: LoadedDecks): Ou
     };
     const mates = partners(ctx, s.turn);
     const heat = heatOf(s.played, ctx.players);
-    const deeds = near(allowed(decks.deeds, ctx.limits), heat, rng);
-    const deed = pick(mates.length ? deeds : near(allowed(decks.deeds, ctx.limits).filter((d) => !d.tags?.length), heat, rng), s.deed);
-    const spot = pick(near(decks.spots, heat, rng), s.spot);
     const whom = pick(mates.length ? mates : present(ctx.players).filter((p) => p.id !== s.turn), s.whom);
+    // What two people may be asked to do, and where, depends on what both of them said yes to.
+    const both = (list: Prompt[]) => list.filter((x) => agreed(ctx, x, [s.turn, whom]));
+    const deeds = mates.length ? decks.deeds : decks.deeds.filter((d) => !d.tags?.length);
+    const deed = pick(near(allowed(both(deeds), ctx.limits), heat, rng), s.deed);
+    const spot = pick(near(both(decks.spots), heat, rng), s.spot);
     return { state: { ...s, seed: rng.seed, phase: 'rolled', roll: s.roll + 1, deed, spot, whom } };
   }
   return { state: { ...s, played: s.played + (m.type === 'done' ? 1 : 0), phase: 'idle', turn: roller(ctx, after(ctx.players, s.turn)), deed: undefined, spot: undefined, whom: undefined }, between: true };

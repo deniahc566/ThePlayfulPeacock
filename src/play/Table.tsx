@@ -5,7 +5,7 @@ import { newSeed } from '../engine/rng';
 import { hidden, play, reseat, sealed, start, waterServed, type Move, type Round } from '../engine/session';
 import type { Ctx, GameId, Player } from '../engine/types';
 import { ui } from '../i18n/ui';
-import { Consent, SecondThoughts, Shut, type Wishes } from './Consent';
+import { Consent, OPT_IN, SecondThoughts, Shut, type Wishes } from './Consent';
 import { bauCuaView } from './games/BauCua';
 import { BallotVote, ballotView } from './games/SecretBallot';
 import { bossView } from './games/TheBoss';
@@ -58,7 +58,11 @@ const GUARD_MS = 320;
 const KEEP_UNDO = 20;
 
 const MAX = 18;
-const join = (d: Door, w: Wishes): Door => ({ ...d, limits: [...new Set([...d.limits, ...w.limits])], apart: [...d.apart, ...w.apart] });
+/** What is left out only grows. What somebody said yes to is replaced by their last answer. */
+const join = (d: Door, w: Wishes): Door => ({
+  ...d, limits: [...new Set([...d.limits, ...w.limits])], apart: [...d.apart, ...w.apart],
+  ok: Object.fromEntries(OPT_IN.map((o) => [o, [...(d.ok[o] ?? []).filter((id) => !(id in w.ok)), ...Object.keys(w.ok).filter((id) => w.ok[id]!.includes(o))]])),
+});
 
 function useWakeLock() {
   useEffect(() => {
@@ -119,7 +123,7 @@ export function Table(props: {
   const visible = useVisible();
   useWakeLock();
 
-  const ctx: Ctx = useMemo(() => (bold ? { players, limits: door.limits, apart: door.apart } : { players, limits: [] }), [players, door, bold]);
+  const ctx: Ctx = useMemo(() => (bold ? { players, limits: door.limits, apart: door.apart, ok: door.ok } : { players, limits: [] }), [players, door, bold]);
   const asking = bold ? present(players).filter((p) => (door.agreed[p.id] ?? 0) < info.spice) : [];
   const works = (apart: Door['apart']) => {
     const c = { ...ctx, apart: [...door.apart, ...apart] };
@@ -198,7 +202,7 @@ export function Table(props: {
     clear();
     setDoor(d);
     saveDoor(d);
-    const next: Ctx = { players, limits: d.limits, apart: d.apart };
+    const next: Ctx = { players, limits: d.limits, apart: d.apart, ok: d.ok };
     setRound((r) => r && reseat(play(r, { type: 'skip' }, next, Date.now()), next));
     setPast([]);
     setAside(undefined);
