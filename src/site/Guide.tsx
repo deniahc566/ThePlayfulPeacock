@@ -9,14 +9,17 @@ import { playUrl, url } from './nav';
 
 const game = (slug: string): GameInfo => everything.find((g) => g.slug === slug)!;
 
-/** The games people in Vietnam grew up with, for somebody who has never seen one. */
-export function Vietnam({ lang }: { lang: Lang }) {
-  const t = pages[lang].vietnam;
+/** Pages that gather a few games under one subject, and the address each one lives at. */
+export const GUIDES = { vietnam: 'vietnamese-drinking-games', tet: 'tet-games' } as const;
+export type GuideKey = keyof typeof GUIDES;
+
+export function Guide({ lang, of }: { lang: Lang; of: GuideKey }) {
+  const t = pages[lang][of];
   const s = site[lang];
   return (
-    <Frame lang={lang} path={['vietnamese-drinking-games']} class="plain-page vietnam" paper="cream">
+    <Frame lang={lang} path={[GUIDES[of]]} class="plain-page guide" paper="cream">
       <div class="page-head"><Title size="hero">{t.h1}</Title><p class="lead">{t.lead}</p></div>
-      <ul class="tet">
+      <ul class="picked">
         {Object.entries(t.five).map(([slug, [name, about]]) => {
           const g = game(slug);
           return (
@@ -26,7 +29,7 @@ export function Vietnam({ lang }: { lang: Lang }) {
                 <Title as="h2">{name}</Title>
                 <p>{about}</p>
                 <Facts g={g} lang={lang} />
-                <p class="ways-out">{onPhone(g) && <a class="btn main" href={playUrl(lang, slug)}>{s.play}<span class="sr">: {name}</span></a>}<a class="btn plain" href={url(lang, 'games', slug)}>{t.rules}<span class="sr">: {name}</span></a></p>
+                <p class="ways-out">{onPhone(g) && <a class="btn main" href={playUrl(lang, slug)}>{s.play}<span class="sr">: {name}</span></a>}<a class="btn plain" href={url(lang, 'games', slug)}>{s.rulesBtn}<span class="sr">: {name}</span></a></p>
               </div>
             </li>
           );

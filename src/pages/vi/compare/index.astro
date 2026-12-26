@@ -1,0 +1,10 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { everything } from '../../../data';
+import { pages } from '../../../i18n/pages';
+import { Compare } from '../../../site/Compare';
+import { compareLd } from '../../../site/meta';
+import '../../../site/site.css';
+const t = pages.vi.compare;
+---
+<Page lang="vi" title={t.tag(everything.length)} description={t.desc} path={['compare']} ld={(abs) => compareLd('vi', abs)} share="home"><Compare lang="vi" /></Page>

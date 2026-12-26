@@ -1,6 +1,7 @@
 import { everything, onPhone, type GameInfo } from '../data';
 import type { Lang } from '../engine/types';
 import { pages } from '../i18n/pages';
+import { GUIDES, type GuideKey } from './Guide';
 import { site, summary } from '../i18n/site';
 import { playUrl, url } from './nav';
 
@@ -35,9 +36,9 @@ export const catalogueLd = (lang: Lang, abs: Abs): Ld =>
     crumbs(abs, [[site[lang].home, url(lang)], [site[lang].games, url(lang, 'games')]]),
   );
 
-export const vietnamLd = (lang: Lang, abs: Abs): Ld => {
-  const t = pages[lang].vietnam;
-  const here = url(lang, 'vietnamese-drinking-games');
+export const guideLd = (of: GuideKey, lang: Lang, abs: Abs): Ld => {
+  const t = pages[lang][of];
+  const here = url(lang, GUIDES[of]);
   const five = Object.entries(t.five);
   return graph(
     {
@@ -46,6 +47,30 @@ export const vietnamLd = (lang: Lang, abs: Abs): Ld => {
     },
     house(abs),
     crumbs(abs, [[site[lang].home, url(lang)], [t.h1, here]]),
+  );
+};
+
+export const imposterLd = (lang: Lang, abs: Abs): Ld => {
+  const t = pages[lang].imposter;
+  const here = url(lang, 'imposter-game');
+  return graph(
+    { '@type': 'WebPage', name: t.h1, url: abs(here), description: t.desc, inLanguage: lang, publisher: { '@id': abs('/#house') }, about: { '@id': abs(url(lang, 'games', 'the-informant')) + '#game' } },
+    house(abs),
+    crumbs(abs, [[site[lang].home, url(lang)], [t.h1, here]]),
+  );
+};
+
+export const compareLd = (lang: Lang, abs: Abs): Ld => {
+  const t = pages[lang].compare;
+  const here = url(lang, 'compare');
+  const n = everything.length;
+  return graph(
+    {
+      '@type': 'CollectionPage', name: t.h1(n), url: abs(here), description: t.desc, inLanguage: lang, publisher: { '@id': abs('/#house') },
+      mainEntity: { '@type': 'ItemList', numberOfItems: n, itemListElement: everything.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name[lang], url: abs(url(lang, 'games', g.slug)) })) },
+    },
+    house(abs),
+    crumbs(abs, [[site[lang].home, url(lang)], [site[lang].games, url(lang, 'games')], [t.h1(n), here]]),
   );
 };
 

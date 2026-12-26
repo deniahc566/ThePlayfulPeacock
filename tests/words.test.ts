@@ -34,6 +34,9 @@ describe('words about the games', () => {
     expect(pages.vi.privacy.on).toHaveLength(pages.en.privacy.on.length);
     expect(pages.vi.about.parts).toHaveLength(pages.en.about.parts.length);
     for (const k of ['five', 'others'] as const) expect(Object.keys(pages.vi.vietnam[k])).toEqual(Object.keys(pages.en.vietnam[k]));
+    for (const k of ['five', 'others'] as const) expect(Object.keys(pages.vi.tet[k])).toEqual(Object.keys(pages.en.tet[k]));
+    expect(pages.vi.tet.parts).toHaveLength(pages.en.tet.parts.length);
+    for (const k of ['example', 'size', 'tips', 'lists', 'pairList', 'faq'] as const) expect(pages.vi.imposter[k]).toHaveLength(pages.en.imposter[k].length);
     expect(pages.vi.vietnam.parts).toHaveLength(pages.en.vietnam.parts.length);
     expect(site.vi.faq(49, 37)).toHaveLength(site.en.faq(49, 37).length);
   });

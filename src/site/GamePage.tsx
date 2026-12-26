@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { CHECKED, everything, onPhone, type GameInfo } from '../data';
 import type { Lang } from '../engine/types';
+import { pages } from '../i18n/pages';
 import { site, summary } from '../i18n/site';
 import { paperOf } from '../posters/ink';
 import { Poster } from '../posters/Poster';
@@ -54,6 +55,7 @@ export function GamePage({ g, lang, children }: { g: GameInfo; lang: Lang; child
           {g.odds && <section><h2>{s.oddsH}</h2><ul class="law">{g.odds.map((x, i) => <li key={i}>{x[lang]}</li>)}</ul></section>}
           {g.variants && <section><h2>{s.differs}</h2><ul class="law">{g.variants.map((x, i) => <li key={i}>{x[lang]}</li>)}</ul></section>}
           {g.changed && <section><h2>{s.changed}</h2><p>{g.changed[lang]}</p></section>}
+          {g.slug === 'the-informant' && <section><p class="source"><a href={url(lang, 'imposter-game')}>{pages[lang].imposter.also}</a></p></section>}
           <section class="small">
             <p>{summary(g, lang)}</p>
             <div class="sources">

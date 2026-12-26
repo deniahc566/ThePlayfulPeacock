@@ -4,7 +4,7 @@ import type { Lang } from '../engine/types';
 const en = {
   brand: 'The Playful Peacock', home: 'Home', games: 'Games', rules: 'House rules', skipTo: 'Skip to content',
   sign: 'A neon peacock in a red bow tie, with six playing cards for a tail.',
-  title: 'Free drinking games you can play on one phone',
+  title: 'Free drinking games in your browser: one phone, no app',
   h1: 'Drinking games for whoever’s at the table',
   sub: (_n: number) => 'Free, no sign-up, nobody has to drink.',
   easy: 'Take it easy tonight', easyLine: (n: number) => `${n}\u00a0games anyone can play.`, braveLine: (n: number) => `${n}\u00a0games for close friends.`,
@@ -49,8 +49,8 @@ const en = {
   // game page
   play: 'Play now', steps: (g: string) => `How to play ${g}`, rulesH: (g: string) => `${g} rules`, checked: (d: string) => `Rules last checked ${d}.`, tableH: 'What each card means', differs: 'Other ways to play it', changed: 'What we changed', sources: 'Sources',
   private: 'Before this one starts, everyone tells the phone in private whether they’re in. If anyone isn’t, the game doesn’t start.', more: 'If you like this',
-  exampleH: 'A round, for example', oddsH: 'What are the odds?', called: (x: string) => `Also called ${x}`, vietnam: 'Vietnamese games',
-  pageTitle: (g: string, play: boolean, called?: string) => (play ? `${g}${called ? ` (${called})` : ''} drinking game: play free on one phone` : `${g}${called ? ` (${called})` : ''} rules: how to play the drinking game`),
+  exampleH: 'A round, for example', oddsH: 'What are the odds?', called: (x: string) => `Also called ${x}`, vietnam: 'Vietnamese games', tet: 'Games for Tết', imposter: 'Imposter game', compare: 'All games compared', rulesBtn: 'Rules',
+  pageTitle: (g: string, play: boolean, called?: string) => (play ? `${g}${called ? ` (${called})` : ''} drinking game: free in your browser, no app` : `${g}${called ? ` (${called})` : ''} rules: how to play the drinking game`),
   // passing it on
   share: 'Share this game', closeShare: 'Close', scan: 'Scan this to see the rules.', scanPlaying: 'Anyone can scan this to read the rules. You still play on this phone.',
   sendLink: 'Send link', copyLink: 'Copy link', copied: 'Copied', copyFailed: 'This browser won’t copy it. Press and hold the address above.', codeLabel: (a: string) => `QR code for ${a}`,
@@ -104,7 +104,7 @@ const vi: typeof en = {
   phone: 'Chơi trên máy', phoneOr: { cards: 'Chơi trên máy hoặc bằng bài', dice: 'Chơi trên máy hoặc bằng xí ngầu', cups: 'Chơi trên máy hoặc bằng ly', hands: 'Có máy hay không cũng chơi được' },
   play: 'Chơi ngay', steps: (g) => `Cách chơi ${g}`, rulesH: (g) => `Luật chơi ${g}`, checked: (d) => `Lần cuối coi lại luật: ${d}.`, tableH: 'Lá nào luật nấy', differs: 'Mỗi nơi chơi một kiểu', changed: 'Khác bản gốc chỗ nào', sources: 'Nguồn',
   private: 'Trước khi chơi, chuyền máy cho từng người tự bấm chơi hay không, người khác không thấy. Có người không chịu thì thôi trò này.', more: 'Có thể bạn cũng thích',
-  exampleH: 'Ví dụ một ván', oddsH: 'Dễ trúng không?', called: (x) => `Còn gọi là ${x}`, vietnam: 'Trò chơi Việt Nam',
+  exampleH: 'Ví dụ một ván', oddsH: 'Dễ trúng không?', called: (x) => `Còn gọi là ${x}`, vietnam: 'Trò chơi Việt Nam', tet: 'Trò chơi ngày Tết', imposter: 'Ai là gián điệp', compare: 'So sánh các trò', rulesBtn: 'Luật chơi',
   pageTitle: (g, play, called) => (play ? `${g}${called ? ` (${called})` : ''}: trò chơi bàn nhậu trên điện thoại` : `${g}${called ? ` (${called})` : ''}: cách chơi và luật chơi trên bàn nhậu`),
   share: 'Chia sẻ trò này', closeShare: 'Đóng', scan: 'Quét mã là ra luật trò này.', scanPlaying: 'Ai muốn coi luật thì lấy máy mình quét. Cả bàn vẫn chơi chung máy này.',
   sendLink: 'Gửi link', copyLink: 'Chép link', copied: 'Đã chép', copyFailed: 'Trình duyệt này không cho chép. Bấm giữ địa chỉ ở trên để chép nha.', codeLabel: (a) => `Mã QR mở ${a}`,
