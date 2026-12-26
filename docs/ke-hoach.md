@@ -32,6 +32,8 @@ Trò nguyên bản hoặc biến tấu riêng: Nhà cái, Giờ đóng cửa, Ph
 
 Thẻ Phòng trong có ba độ nóng. Máy mở đầu bằng thẻ độ 1 và 2, hết một vòng bàn thì lên độ 3, thẻ bị bỏ qua thì không tính. Thẻ hiền (`spare`) chỉ ra khi bàn né nhiều chuyện quá. Thẻ sờ mó, hôn, cởi đồ ghi ở `needs`: từng người tự đánh dấu lúc cầm máy một mình, mặc định là không, và máy chỉ ghép những người cùng chịu (`agreed` trong `src/engine/decks.ts`). Muốn thêm trò hay viết thẻ, dùng skill `.claude/skills/them-tro-viet-the`.
 
+Trò sắp làm: Bịt mắt đoán người, Cởi hay khai, và nâng cấp Xí ngầu bạo. Luật đề xuất ở `docs/tro-sap-lam.md`.
+
 ## 3. Công nghệ
 
 - Astro: trang luật thành HTML tĩnh, dễ lên Google.
