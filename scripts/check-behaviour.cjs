@@ -50,7 +50,8 @@ srv.listen(0, async () => {
   // Private sheets ignore taps for half a second, so that a double tap can't show or answer the next one.
   const slow = async (p) => { await p.waitForTimeout(540); await landed(p); await p.locator('.actions .btn.main').click(); };
   // Stop the page's own clock. From here on it moves by runFor alone, however long the machine takes in between. Needs clock.install() before the game opens.
-  const freeze = async (p) => { await p.locator('.opening').waitFor({ state: 'detached' }); await p.clock.pauseAt(await p.evaluate(() => Date.now() + 60000)); };
+  // Right after the last person agrees there is nothing on the page for a moment, and stopping the clock then would keep it that way.
+  const freeze = async (p) => { await p.locator('.stage').waitFor(); await p.locator('.opening').waitFor({ state: 'detached' }); await p.clock.pauseAt(await p.evaluate(() => Date.now() + 60000)); };
   // A new sheet settles over its first moments. Measure it once it lies still.
   const still = (p) => p.evaluate(async () => {
     // Two frames first: a sheet that has only just appeared has not begun to move yet.
@@ -113,7 +114,7 @@ srv.listen(0, async () => {
     }),
     guard('door: every way in', async () => {
       const html = fs.readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html')); const open = html.filter((f) => { const h = fs.readFileSync(path.join(dist, f), 'utf8'); return !/id="door"/.test(h) || !/<div id="inside" inert>/.test(h); }).sort();
-      check('door: closed on all 110 pages about games, open only for privacy and not found', html.length === 114 && open.join() === '404.html,privacy/index.html,vi/404.html,vi/privacy/index.html', html.length + ' ' + open.join());
+      check('door: closed on all 116 pages about games, open only for privacy and not found', html.length === 120 && open.join() === '404.html,privacy/index.html,vi/404.html,vi/privacy/index.html', html.length + ' ' + open.join());
       for (const u of ['/', '/games/?room=back-room', '/games/the-boss/', '/play/?game=the-boss&n=4', '/vi/play/?resume=1']) { const p = await street({}, u); const top = await p.evaluate(() => [[195, 20], [195, 420], [195, 800], [20, 300]].every(([x, y]) => document.elementFromPoint(x, y)?.closest('#door'))); check(`door: covers ${u}`, top && (await p.locator('#inside[inert]').count()) === 1); await p.context().close(); }
       const p = await street({ javaScriptEnabled: false }, '/play/?game=loaded-dice'); check('door: stays shut without JavaScript, and says why', (await p.locator('#door').isVisible()) && (await p.locator('#door .btn').isDisabled()) && (await p.locator('#door noscript').count()) === 1);
     }),

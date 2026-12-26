@@ -1,0 +1,9 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { pages } from '../../../i18n/pages';
+import { Imposter } from '../../../site/Imposter';
+import { imposterLd } from '../../../site/meta';
+import '../../../site/site.css';
+const t = pages.vi.imposter;
+---
+<Page lang="vi" title={t.tag} description={t.desc} path={['imposter-game']} ld={(abs) => imposterLd('vi', abs)} share="the-informant"><Imposter lang="vi" /></Page>

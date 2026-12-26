@@ -1,3 +1,4 @@
+import type { Kit } from '../data';
 import type { Lang } from '../engine/types';
 
 /** Words for the pages around the games: last call, about, privacy, not found. */
@@ -31,7 +32,6 @@ const en = {
   vietnam: {
     tag: 'Vietnamese drinking games: bầu cua, tài xỉu, lô tô', desc: 'How to play bầu cua, tài xỉu, lô tô, xì dách and cá ngựa, five games from Vietnam. They’re free to play on one phone, and nobody plays for money.',
     h1: 'Vietnamese drinking games', lead: 'If you’ve been at a Vietnamese family’s house over Tết, the Lunar New Year, you’ve probably seen at least one of these. People usually play them for small change. Here you take a sip when you lose, and water is fine.',
-    rules: 'Rules',
     five: {
       'bau-cua': ['Bầu cua', 'The name means “gourd, crab”, two of the six pictures on the dice. Everyone picks a picture, somebody shakes three dice under a bowl, and you hope yours is there when the bowl comes up. If it isn’t, you take a sip. It takes about ten seconds to learn, so start with this one.'],
       'big-or-small': ['Tài xỉu', 'You might know it as sic bo. Three dice, and you guess whether they add up to a big number (11 to 17) or a small one (4 to 10). Three of a kind doesn’t count as either.'],
@@ -46,6 +46,51 @@ const en = {
       ['Why there’s no money', ['Gambling at home is against the law in Vietnam, even for small amounts and even at Tết. People do it anyway. We’d rather not get into that, so everything here is for sips or points.']],
       ['Where our rules come from', ['The games are old, and each page lists where we got the rules. The drinking rules are often our own. We couldn’t find anyone who’d written down how to play lô tô or cá ngựa for drinks, so we made that bit up.']],
     ] as [string, string[]][],
+  },
+  tet: {
+    tag: 'Tết games: lô tô, bầu cua and more on one phone', desc: 'Games people play at Tết, the Vietnamese New Year, and how to play them on one phone in your browser. Pick one by how many of you there are.',
+    h1: 'Games for Tết', lead: 'Tết is the Vietnamese New Year, and a lot of it is spent at somebody’s house, eating and playing games. If nobody brought the board, one phone will do for these four. There’s no app to install. The site is for adults, but you can play with soft drinks.',
+    five: {
+      loto: ['Lô tô', 'Vietnamese bingo, for up to eight of you. The phone gives everyone a row of numbers and marks them off. Ask somebody loud to read out the clues. They’re in English on this version of the site.'],
+      'bau-cua': ['Bầu cua', 'The one to start with if there are a lot of you, because twelve can play. One person has the bowl and everyone else picks one of six pictures. If yours isn’t on the dice, you take a sip.'],
+      ludo: ['Cá ngựa', 'You might know it as ludo. The Vietnamese set has four horses each, but we cut it to two so a game takes about ten minutes. If there are more than four of you, some of you share a colour.'],
+      'xi-dach': ['Xì dách', 'Vietnamese blackjack, for up to eight. The phone deals the cards and adds them up. Someone new is the dealer each round.'],
+    } as Record<string, [string, string]>,
+    moreH: 'If the battery’s dead', more: 'You don’t need a phone for these:',
+    others: { 'word-chain': 'Your word has to start with the last letter of the one before. In Vietnamese you use the whole last syllable, which is harder.', 'two-truths': 'Say three things about yourself, one of them made up. Good with cousins you only see once a year.', werewolf: 'For seven to eighteen people, with a pack of cards or slips of paper to give out the roles.' } as Record<string, string>,
+    parts: [
+      ['How many of you are there?', ['With two to eight people, all four of the games at the top work.', 'With nine to twelve, play bầu cua, or split up and use two phones.', 'With more than twelve, play Werewolf. It takes about half an hour.']],
+      ['If the signal’s bad', ['Open the site once while you’re online. After that the games work without a connection, which helps if you’re out in the countryside.']],
+      ['Money and motorbikes', ['A lot of families play for small change at Tết, but gambling at home is against the law in Vietnam. Here you only play for sips or points.', 'If you’ve had even one beer, don’t ride to the next house. The legal limit in Vietnam is zero.']],
+    ] as [string, string[]][],
+  },
+  imposter: {
+    tag: 'Imposter game: play free in your browser on one phone, no app', desc: 'Play the imposter word game free on one phone, with nothing to install. Rules, a sample round, tips for giving clues, and words you can use on paper.',
+    h1: 'Imposter game', lead: 'Everyone gets the same secret word except one person, the imposter. You each give a one-word clue, then try to work out who doesn’t know it. You need three to twelve people and one phone.',
+    name: 'On this site the game is called The Informant. Whoever loses takes a sip, and it can be water.',
+    stepsH: 'How to play', exampleH: 'A sample round',
+    example: ['Four of you are playing and the word is “beach”. Maya is the imposter, so when the phone gets to her, all it says is that it’s a place.', 'Tom says “towel”, Ana says “crowded” and Jo says “gulls”. Maya says “ticket”, because plenty of places need one. On the second go she’s heard enough to say “sunny”.', 'You all talk it over and accuse Maya because of “ticket”. She’s been caught, so she gets one guess. If she says “beach”, nobody drinks. If she gets it wrong, she takes a sip. If you’d accused Tom instead, everyone but Maya would take one.'],
+    sizeH: 'How many people do you need?', size: ['Three is the minimum. It works, but there are only two people to suspect.', 'Five to eight is a good size. There are enough people to hide behind, and you aren’t waiting long for your turn.', 'Up to twelve can play on one phone, always with one imposter. Some versions use two imposters in a big group. If there are more than twelve of you, split up and use two phones.'],
+    tipsH: 'Giving a good clue', tips: ['If you know the word, don’t make it easy. “Sand” gives away “beach” to everyone, including the imposter.', 'Don’t be too vague either, or people will think it’s you.', 'If you’re the imposter, listen to the clues before yours and say something that goes with them. If you have to go first, pick a word that fits lots of things, like “busy” or “expensive”.'],
+    wordsH: 'Words to use on paper', words: 'If you’d rather not use a phone, one person picks a word and sits the round out. They write it on slips of paper, leave one slip blank, then fold them up and hand them out. You need at least four of you for this.',
+    lists: [['Places', 'museum, petrol station, campsite, aquarium, lift, supermarket, dentist’s waiting room, ferry'], ['Food', 'sushi, pancakes, garlic, ketchup, birthday cake, curry, crisps, watermelon'], ['Things', 'ladder, toothbrush, passport, tent, headphones, fridge, balloon, alarm clock'], ['Jobs', 'postman, lifeguard, plumber, DJ, teacher, wedding photographer, clown, farmer']] as [string, string][],
+    pairsH: 'The version with two words', pairs: 'In another version the imposter gets a word too, but it’s slightly different from everyone else’s, and nobody’s told who has it. You need two words that are close. Try these:',
+    pairList: ['coffee and tea', 'guitar and violin', 'beach and swimming pool', 'cinema and theatre', 'taxi and bus', 'wolf and dog', 'pizza and lasagne', 'birthday and wedding'],
+    faqH: 'Questions', faq: [
+      ['Does the imposter get a hint?', 'Yes, a small one. The phone tells them what kind of thing the word is, such as a place, a food or a job.'],
+      ['Do we need an app or an account?', 'No. It opens in the browser on any phone, and it’s free. Once you’ve opened it, it works offline too.'],
+      ['Can we play it without drinking?', 'Yes. Sip water, or tap Skip and don’t drink anything. The site is for adults, though, so it asks your age first.'],
+      ['Is it the same as Among Us, Undercover or Spyfall?', 'It’s the same idea, but not the same game. Undercover is the version with two similar words. In Spyfall you ask each other questions about a place, and Among Us is a video game.'],
+    ] as [string, string][],
+    also: 'Tips and words for the imposter game',
+  },
+  compare: {
+    tag: (n: number) => `All ${n} drinking games compared: players, time and what you need`, desc: 'A table of every drinking game on the site: how many people it’s for, how long it takes, how bold it is and what you need to play.',
+    h1: (n: number) => `${n} games compared`, lead: 'How many people each game is for, how long it takes, and how bold it gets. Level 1 is easy and level 5 is wild. They all work without alcohol.',
+    game: 'Game', people: 'People', min: 'Min', level: 'Level',
+    kit: { phone: ['Just a phone', ''], cards: ['Cards, or a phone', 'If you haven’t got a pack, the phone deals.'], dice: ['Dice, or a phone', 'If you haven’t got any dice, the phone rolls.'], hands: ['Nothing at all', 'You read the rules here, then put the phone away.'], cups: ['Cups', 'You need plastic cups or glasses. Quarters needs a coin, beer pong needs two table-tennis balls, and flip cup and beer pong both need a long table.'] } as Record<Kit, [string, string]>,
+    quickH: 'Quick answers', quick: { two: 'For two people', big: 'For more than twelve people', fast: 'Five minutes or less', bold: 'The boldest, level 5' },
+    link: 'Compare them all in one table',
   },
   privacy: {
     tag: 'Privacy: what stays on your phone', desc: 'The Playful Peacock has no accounts, ads or cookies. What it remembers stays on your phone, and this page lists all of it, along with what we count.',
@@ -98,7 +143,6 @@ const vi: typeof en = {
   vietnam: {
     tag: 'Trò chơi Việt Nam trên bàn nhậu: bầu cua, tài xỉu, lô tô', desc: 'Chỉ cách chơi bầu cua, tài xỉu, lô tô, xì dách, cá ngựa trên bàn nhậu. Mở điện thoại lên là chơi, thua uống một ngụm, không ăn tiền.',
     h1: 'Trò chơi Việt Nam trên bàn nhậu', lead: 'Mấy trò cứ Tết là thấy, giờ chơi chung trên một chiếc điện thoại. Ai thua thì uống, nước lọc cũng được.',
-    rules: 'Luật chơi',
     five: {
       'bau-cua': ['Bầu cua', 'Chọn một trong sáu con rồi chờ khui. Trò này dễ nhất, gần như ai cũng biết chơi rồi.'],
       'big-or-small': ['Tài xỉu', 'Ba viên xí ngầu, 11 tới 17 điểm là tài, 4 tới 10 là xỉu. Một ván chưa tới một phút.'],
@@ -113,6 +157,51 @@ const vi: typeof en = {
       ['Sao không chơi ăn tiền', ['Đánh bài ăn tiền ở nhà là phạm luật, chơi nhỏ hay chơi ngày Tết cũng vậy. Ở đây chỉ tính ngụm hoặc điểm.']],
       ['Luật lấy ở đâu', ['Trang của từng trò có ghi nguồn. Luật uống thì nhiều chỗ là tự đặt ra, vì chưa thấy ai viết luật uống cho lô tô hay cá ngựa.']],
     ],
+  },
+  tet: {
+    tag: 'Trò chơi ngày Tết trên điện thoại: lô tô, bầu cua, cá ngựa', desc: 'Chơi lô tô, bầu cua, cá ngựa, xì dách ngày Tết trên một chiếc điện thoại, không cần tải app. Có gợi ý trò theo số người.',
+    h1: 'Trò chơi ngày Tết', lead: 'Nhà không có sẵn lô tô hay bàn bầu cua thì mở điện thoại lên chơi. Cả bàn chơi chung một máy, không cần tải app. Trang này cho người lớn, ai không uống bia thì uống nước ngọt.',
+    five: {
+      loto: ['Lô tô', 'Máy phát cho mỗi người một hàng số rồi tự dò. Ai giọng lớn nhất thì đọc câu rao. Tối đa tám người.'],
+      'bau-cua': ['Bầu cua', 'Đông người thì chơi trò này, tới 12 người vẫn được. Một người lắc, mấy người còn lại mỗi người chọn một con.'],
+      ludo: ['Cá ngựa', 'Mỗi người có hai con ngựa thay vì bốn, nên một ván chừng 10 phút là xong. Hơn bốn người thì có người chơi chung màu.'],
+      'xi-dach': ['Xì dách', 'Máy chia bài, tính điểm luôn. Tối đa tám người, mỗi ván một người làm cái.'],
+    },
+    moreH: 'Điện thoại hết pin', more: 'Mấy trò này không cần máy:',
+    others: { 'word-chain': 'Con cá, cá heo, heo quay. Ai bí thì thua.', 'two-truths': 'Mỗi người kể ba chuyện về mình, trong đó có một chuyện bịa, cho cả bàn đoán. Hợp với anh em họ cả năm mới gặp.', werewolf: 'Từ 7 tới 18 người. Chia vai bằng bộ bài hoặc giấy viết tay.' },
+    parts: [
+      ['Mấy người thì chơi gì?', ['Từ hai tới tám người: bốn trò ở trên đều chơi được.', 'Từ 9 tới 12 người: chơi bầu cua, hoặc chia hai nhóm, mỗi nhóm một máy.', 'Hơn 12 người: chơi Ma Sói, một ván chừng nửa tiếng.']],
+      ['Về quê sóng yếu', ['Mở trang này một lần lúc còn mạng. Sau đó mất mạng vẫn chơi được.']],
+      ['Tiền lì xì và xe máy', ['Đánh bài, lắc bầu cua ăn tiền là phạm luật, ngày Tết cũng vậy. Ở đây chỉ tính ngụm hoặc điểm, tiền lì xì cứ để dành.', 'Uống một ly bia rồi cũng đừng chạy xe qua nhà khác chúc Tết. Gọi xe, hoặc nhờ người không uống chở.']],
+    ],
+  },
+  imposter: {
+    tag: 'Ai là gián điệp: cách chơi, gợi ý từ khóa, chơi trên một điện thoại', desc: 'Cách chơi Ai là gián điệp, ví dụ một ván, mẹo gợi ý và danh sách từ khóa để chơi bằng giấy. Có bản chơi trên một điện thoại, không cần tải app.',
+    h1: 'Ai là gián điệp', lead: 'Cả bàn cùng biết một từ khóa, trừ một người. Mỗi người nói một từ gợi ý, rồi cả bàn tìm xem ai không biết. Cần từ 3 tới 12 người và một chiếc điện thoại.',
+    name: 'Trên trang này trò có tên Kẻ mạo danh. Ai thua thì uống một ngụm, nước lọc cũng được.',
+    stepsH: 'Cách chơi', exampleH: 'Ví dụ một ván',
+    example: ['Bàn bốn người, từ khóa là “bãi biển”. Hà là gián điệp, tới lượt Hà coi thì máy chỉ nói đó là một nơi.', 'Tuấn nói “khăn”, Vy nói “đông”, Long nói “dừa”. Hà nói đại “vé”, vì nhiều nơi phải mua vé. Tới vòng hai, nghe mọi người nói rồi, Hà nói “nắng”.', 'Cả bàn nghi chữ “vé” nên tố Hà. Hà bị bắt, được đoán một lần. Đoán ra “bãi biển” thì không ai uống, đoán sai thì Hà uống một ngụm. Còn nếu bắt nhầm Tuấn thì cả bàn uống, trừ Hà.'],
+    sizeH: 'Mấy người chơi thì vừa?', size: ['Ít nhất là ba người. Ba người vẫn chơi được, nhưng chỉ có hai người để nghi.', 'Từ năm tới tám người là vừa, gián điệp dễ trốn mà không ai phải chờ lâu.', 'Một máy chơi được tối đa 12 người, lúc nào cũng một gián điệp. Có chỗ chơi đông thì cho hai người làm gián điệp. Hơn 12 người thì chia hai nhóm, mỗi nhóm một máy.'],
+    tipsH: 'Gợi ý sao cho khéo', tips: ['Biết từ khóa thì đừng nói lộ quá. Từ khóa là “bãi biển” mà nói “cát” thì gián điệp cũng đoán ra.', 'Nói khó hiểu quá thì cả bàn lại nghi mình.', 'Làm gián điệp thì nghe mấy người trước rồi nói theo hướng đó. Lỡ phải nói đầu tiên thì nói từ nào chung chung, như “đông” hay “mắc tiền”.'],
+    wordsH: 'Từ khóa để chơi bằng giấy', words: 'Không muốn dùng máy thì nhờ một người nghĩ từ khóa, ván đó khỏi chơi. Viết từ khóa ra giấy, mỗi người một tờ, chừa một tờ trắng, gấp lại rồi phát. Chơi kiểu này cần ít nhất bốn người.',
+    lists: [['Chỗ', 'cây xăng, tiệm nét, bến xe, chùa, hồ bơi, quán karaoke, siêu thị, sở thú'], ['Món ăn', 'bún bò, bánh xèo, trứng vịt lộn, sầu riêng, lẩu, bánh chưng, nước mắm, chè'], ['Đồ vật', 'nón bảo hiểm, quạt máy, bàn chải, cái thang, tai nghe, tủ lạnh, dép lào, cái mùng'], ['Nghề', 'shipper, thợ hồ, cô giáo, bảo vệ, thợ chụp hình, ca sĩ đám cưới, nông dân, bác sĩ thú y']],
+    pairsH: 'Kiểu chơi hai từ gần giống', pairs: 'Có nơi gián điệp cũng được một từ, gần giống từ của cả bàn, và không ai biết mình có phải gián điệp không. Chơi kiểu này thì cần từng cặp từ:',
+    pairList: ['trà sữa và cà phê sữa', 'phở và hủ tiếu', 'bãi biển và hồ bơi', 'đám cưới và đám giỗ', 'taxi và xe ôm', 'chó và chó sói', 'bánh chưng và bánh tét', 'kem đánh răng và sữa rửa mặt'],
+    faqH: 'Hỏi thêm', faq: [
+      ['Gián điệp có được gợi ý gì không?', 'Có một chút. Máy cho biết từ khóa thuộc loại nào, ví dụ một nơi, một món ăn hay một nghề.'],
+      ['Có phải tải app hay đăng ký không?', 'Không. Mở bằng trình duyệt là chơi, miễn phí. Mở một lần rồi thì mất mạng vẫn chơi được.'],
+      ['Không uống bia rượu thì chơi được không?', 'Được. Uống nước lọc hoặc bấm bỏ qua đều được. Trang này cho người lớn nên lúc vào có hỏi tuổi.'],
+      ['Có giống Among Us, Undercover hay Spyfall không?', 'Na ná nhau nhưng khác luật. Undercover là kiểu hai từ gần giống. Spyfall thì hỏi nhau về một địa điểm. Còn Among Us là game trên máy.'],
+    ],
+    also: 'Mẹo chơi và từ khóa cho Ai là gián điệp',
+  },
+  compare: {
+    tag: (n) => `Bảng so sánh ${n} trò chơi bàn nhậu: số người, thời gian, đồ cần có`, desc: 'Bảng tất cả trò chơi bàn nhậu trên trang: mấy người chơi, chơi bao lâu, nhẹ hay bạo và cần chuẩn bị gì.',
+    h1: (n) => `So sánh ${n} trò`, lead: 'Mỗi trò mấy người chơi, chơi bao lâu, nhẹ hay bạo. Mức 1 là nhẹ nhất, mức 5 là bạo nhất. Không uống rượu bia cũng chơi được hết.',
+    game: 'Trò', people: 'Người', min: 'Phút', level: 'Mức',
+    kit: { phone: ['Chỉ cần điện thoại', ''], cards: ['Bộ bài hoặc điện thoại', 'Không có bộ bài thì máy chia.'], dice: ['Xí ngầu hoặc điện thoại', 'Không có xí ngầu thì máy đổ giùm.'], hands: ['Không cần gì', 'Đọc luật ở đây rồi cất máy đi.'], cups: ['Ly', 'Cần ly nhựa hoặc ly thủy tinh. Nảy đồng xu cần thêm một đồng xu. Beer pong cần hai trái bóng bàn. Beer pong và Lật ly đều cần bàn dài.'] },
+    quickH: 'Tìm nhanh', quick: { two: 'Hai người chơi được', big: 'Hơn 12 người', fast: 'Năm phút trở xuống', bold: 'Bạo nhất, mức 5' },
+    link: 'Xem bảng so sánh tất cả các trò',
   },
   privacy: {
     tag: 'Quyền riêng tư: những gì nằm trên máy bạn', desc: 'The Playful Peacock không có tài khoản, quảng cáo hay cookie. Những gì trang nhớ đều nằm trên điện thoại của bạn. Ở đây liệt kê hết, kể cả những gì chúng tôi đếm.',
