@@ -43,7 +43,7 @@ describe('sounds', () => {
   it.each(ids)('%s: every move is heard, except the one that would give somebody away', (id) => {
     for (const [was, m, now] of steps(id)) {
       const heard = cues(m, was, now);
-      if (m.type === 'point' && phase(was.game) === 'night') expect(heard).toEqual([]);
+      if ((m.type === 'point' && phase(was.game) === 'night') || (id === 'blindfold' && ['blind', 'swap'].includes(m.type)) || m.type === 'bare') expect(heard).toEqual([]);
       else expect(heard.length, m.type).toBeGreaterThan(0);
       for (const c of heard) {
         expect(SOUNDS).toContain(c.sound);
@@ -68,7 +68,7 @@ describe('sounds', () => {
 
   it('what somebody holds in private is not heard across the table', () => {
     // Whatever card comes, whatever is claimed, whoever is voted for: one sound each.
-    for (const [id, type] of [['xi-dach', 'hit'], ['mia', 'say'], ['liars-dice', 'bid'], ['secret-ballot', 'ballot'], ['paranoia', 'name'], ['the-informant', 'seen'], ['pyramid', 'seen'], ['werewolf', 'seen'], ['read-me', 'swap'], ['on-a-scale', 'swap'], ['secret-mission', 'seen'], ['secret-mission', 'swap'], ['its-mutual', 'want']] as [GameId, string][]) {
+    for (const [id, type] of [['xi-dach', 'hit'], ['mia', 'say'], ['liars-dice', 'bid'], ['secret-ballot', 'ballot'], ['paranoia', 'name'], ['the-informant', 'seen'], ['pyramid', 'seen'], ['werewolf', 'seen'], ['read-me', 'swap'], ['on-a-scale', 'swap'], ['secret-mission', 'seen'], ['secret-mission', 'swap'], ['its-mutual', 'want'], ['blindfold', 'let'], ['strip-or-spill', 'bare'], ['strip-or-spill', 'over']] as [GameId, string][]) {
       const heard = new Set<string>();
       for (const [was, m, now] of steps(id, 12)) if (m.type === type && phase(was.game) === phase(now.game) && !now.water) heard.add(JSON.stringify(cues(m, was, now)));
       expect(heard.size, `${id} ${type}`).toBeLessThanOrEqual(1);

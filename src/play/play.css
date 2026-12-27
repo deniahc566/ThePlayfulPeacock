@@ -6,6 +6,7 @@
 .exit { position: relative; isolation: isolate; user-select: none; -webkit-user-select: none; touch-action: none; }
 .exit::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ink); opacity: .28; transform: scaleX(0); transform-origin: left; }
 .exit[data-state='holding']::before { transform: none; transition: transform .8s linear; }
+@media (max-width: 400px) { .exit:not([data-state='idle']) + .chip { display: none; } }
 .play { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; display: grid; grid-template-columns: minmax(0, 1fr); }
 .bill { min-width: 0; padding: 14px var(--gut) 10px; display: flex; flex-direction: column; gap: 14px; }
 .actions { padding: 10px var(--gut) max(14px, env(safe-area-inset-bottom)); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
@@ -148,8 +149,8 @@
 .dial.small { grid-template-columns: 64px minmax(0, 1fr) 64px; background: var(--key); color: var(--plum); } .dial.small output { font-size: 34px; } .dial.small button { min-height: 52px; font-size: 32px; color: inherit; } .dial.small button:active:not(:disabled) { background: var(--cream); }
 .redacted { display: grid; gap: 7px; } .redacted i { height: 24px; background: var(--night); }
 .worddice { margin-block: 4px; display: grid; grid-template-columns: repeat(3, minmax(0, 104px)); gap: 10px; }
-.worddice > span { aspect-ratio: 1.05; min-width: 0; padding: 6px; display: grid; align-content: center; text-align: center; background: var(--red); color: var(--bright); rotate: -4deg; }
-.worddice > span:nth-child(2) { background: var(--rose); color: var(--plum); rotate: 3deg; } .worddice > span:nth-child(3) { background: var(--amber); color: var(--night); rotate: -2deg; }
+.worddice > * { aspect-ratio: 1.05; min-width: 0; padding: 6px; display: grid; align-content: center; text-align: center; background: var(--red); color: var(--bright); rotate: -4deg; }
+.worddice > :nth-child(2) { background: var(--rose); color: var(--plum); rotate: 3deg; } .worddice > :nth-child(3) { background: var(--amber); color: var(--night); rotate: -2deg; }
 
 /* Private limits: one line each, and what it is set to */
 .limits { margin-top: -6px; border-bottom: 2px solid var(--key); }
@@ -303,7 +304,7 @@
 .tower [data-up='now'] { animation: over .22s var(--out) backwards; } @keyframes over { from { transform: scaleX(0); } }
 
 /* Dice are thrown in from the left, knock once and lie down. The last of five is still when the time is up. */
-:is(.stage[data-air='dice'], .stage[data-down='dice']) :is(.die[data-tumble], .worddice:not([data-idle]) > span) { animation: throw calc(var(--dice) - 120ms) calc(var(--i) * 30ms) backwards; }
+:is(.stage[data-air='dice'], .stage[data-down='dice']) :is(.die[data-tumble], .worddice:not([data-idle]) > :not([data-held])) { animation: throw calc(var(--dice) - 120ms) calc(var(--i) * 30ms) backwards; }
 @keyframes throw {
   from { opacity: 0; transform: translate(-64px, -120px) rotate(-250deg) scale(1.12); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 6% { opacity: 1; }
   54% { transform: translate(-10px, 0) rotate(-34deg); animation-timing-function: ease-out; } 70% { transform: translate(-4px, -13px) rotate(-12deg); animation-timing-function: ease-in; } 86% { transform: rotate(4deg); }
@@ -463,3 +464,14 @@
 .stage[data-thing='rings'] .rings .left { --go: -260px; --near: 95px; } .stage[data-thing='rings'] .rings .right { --go: 260px; --near: -95px; } .stage[data-thing='rings'] .rings[data-linked] .left { --go: -395px; --near: -40px; } .stage[data-thing='rings'] .rings[data-linked] .right { --go: 395px; --near: 40px; }
 .stage[data-thing='rings'] .rings circle { animation: meet var(--rings) backwards; } @keyframes meet { from { transform: translateX(var(--go)); animation-timing-function: cubic-bezier(.2, .7, .3, 1); } 52% { transform: translateX(var(--near)); animation-timing-function: linear; } 74% { transform: translateX(var(--near)); animation-timing-function: cubic-bezier(.5, 0, .2, 1); } }
 .stage[data-thing='rings'] .rings .over { animation: hold-off var(--rings) step-end; } @keyframes hold-off { from { opacity: 0; } 84%, to { opacity: 1; } }
+/* Loaded Dice: a die they keep stands straight and is boxed in, and only the others are thrown again. */
+.worddice > button { border: 0; font: inherit; transition: transform .12s var(--out); } .worddice > button:active { transform: scale(.96); }
+.worddice > :is([aria-pressed='true'], [data-held]) { rotate: 0deg; outline: 5px solid var(--ink); outline-offset: 4px; }
+.bill:has(> .worddice) .calls { margin-top: auto; }
+/* Who Was That?: the scarf over the name. It hangs still, then drops, right or wrong. */
+.veil { position: relative; align-self: start; max-width: 100%; padding: 8px 18px; background: var(--red); color: var(--bright); font: 900 var(--result)/1.16 var(--big); text-transform: uppercase; white-space: nowrap; } .veil[data-long] { font-size: var(--hero); white-space: normal; } .veil b { font-weight: inherit; }
+.veil i { position: absolute; inset: -8px -12px; background: linear-gradient(174deg, transparent 0 20%, var(--night) 20% 24%, transparent 24% 58%, var(--night) 58% 62%, transparent 62%) var(--cream); transform-origin: 0 0; opacity: 0; }
+.stage[data-thing='veil'] .veil i { animation: slip-off var(--veil) backwards; } @keyframes slip-off { from { opacity: 1; transform: none; } 34% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, .8, .5); } 88% { opacity: 1; } to { opacity: 0; transform: translateY(190%) rotate(9deg); } }
+/* Strip or Spill: it comes down past the words, and stays where it lands. */
+.shirt { width: min(100%, 300px); margin-top: auto; overflow: visible; } .shirt g { transform-origin: 50% 100%; transform: rotate(-5deg); }
+.stage[data-thing='fall'] .shirt g { animation: come-off var(--fall) backwards; } @keyframes come-off { from { transform: translateY(-640px) rotate(24deg); animation-timing-function: cubic-bezier(.4, .1, .8, .7); } 74% { transform: translateY(0) rotate(-8deg) scaleY(.8); animation-timing-function: ease-out; } to { transform: rotate(-5deg); } }

@@ -1,6 +1,7 @@
 import { decks } from '../data/decks';
 import * as ballot from './ballot';
 import * as baucua from './baucua';
+import * as blindfold from './blindfold';
 import * as bomb from './bomb';
 import * as boss from './boss';
 import * as bottle from './bottle';
@@ -28,6 +29,7 @@ import * as readme from './readme';
 import * as redblack from './redblack';
 import * as scale from './scale';
 import * as ship from './ship';
+import * as spill from './spill';
 import * as split from './split';
 import * as tap from './tap';
 import * as threeman from './threeman';
@@ -46,7 +48,8 @@ export type GameState =
   | xidach.XiDach | pyramid.Pyramid | bus.Bus | werewolf.Werewolf
   | readme.ReadMe | face.Face | mission.Mission | scale.Scale | call.Call
   | loto.Loto | ludo.Ludo | mine.Mine
-  | mutual.Mutual | ladder.Ladder | duo.Duo;
+  | mutual.Mutual | ladder.Ladder | duo.Duo
+  | blindfold.Blindfold | spill.Spill;
 
 /** Everything undo can take back. Players and settings live outside it. */
 export interface Round {
@@ -98,6 +101,8 @@ export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: P
     'its-mutual': () => mutual.init(ctx, seed, decks.mutual),
     'how-far': () => ladder.init(ctx, seed, decks.ladder),
     'just-us-two': () => duo.init(ctx, seed, decks.duo),
+    blindfold: () => blindfold.init(ctx, seed),
+    'strip-or-spill': () => spill.init(ctx, seed),
   } satisfies Record<GameId, () => GameState>;
   return { game: make[id](), ledger, waterAt, water: false };
 }
@@ -138,7 +143,9 @@ export type Move =
   | mine.MineMove
   | mutual.MutualMove
   | ladder.LadderMove
-  | duo.DuoMove;
+  | duo.DuoMove
+  | blindfold.BlindfoldMove
+  | spill.SpillMove;
 
 const tapDeck = (id: tap.Tap['id']) => ({ 'most-likely-to': decks.likely, 'never-have-i-ever': decks.never, 'never-after-dark': decks.neverDark })[id];
 
@@ -184,6 +191,8 @@ function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
     case 'its-mutual': return mutual.move(g, m as mutual.MutualMove, ctx, decks.mutual);
     case 'how-far': return ladder.move(g, m as ladder.LadderMove, ctx, decks.ladder);
     case 'just-us-two': return duo.move(g, m as duo.DuoMove, ctx, decks.duo);
+    case 'blindfold': return blindfold.move(g, m as blindfold.BlindfoldMove, ctx, decks.blind);
+    case 'strip-or-spill': return spill.move(g, m as spill.SpillMove, ctx, decks.spill);
   }
 }
 
@@ -194,21 +203,25 @@ export const hidden = (g: GameState): boolean =>
   || (g.id === 'xi-dach' && g.phase === 'play') || (g.id === 'pyramid' && g.phase === 'look')
   || (g.id === 'werewolf' && (g.phase === 'deal' || g.phase === 'night'))
   || (g.id === 'read-me' && g.phase === 'pick') || (g.id === 'on-a-scale' && g.phase === 'look') || (g.id === 'secret-mission' && (g.phase === 'deal' || g.phase === 'own'))
-  || (g.id === 'its-mutual' && g.phase === 'pick');
+  || (g.id === 'its-mutual' && g.phase === 'pick') || (g.id === 'blindfold' && g.phase === 'pick') || (g.id === 'strip-or-spill' && g.phase === 'choose');
 
 /**
  * Moves that undo may not cross: a clock that ran out, a race that is off, or a secret somebody has already seen.
  * Taking one of those back would hand the next person a card that wasn't theirs.
  */
 export function sealed(r: Round, m: Move): boolean {
-  if (['close', 'seen', 'name', 'ballot', 'order', 'accuse', 'run', 'step', 'say', 'trust', 'doubt', 'bid', 'call-bluff', 'hit', 'stand', 'deal-roles', 'wake-next', 'vote-out', 'want'].includes(m.type)) return true;
+  if (['close', 'seen', 'name', 'ballot', 'order', 'accuse', 'run', 'step', 'say', 'trust', 'doubt', 'bid', 'call-bluff', 'hit', 'stand', 'deal-roles', 'wake-next', 'vote-out', 'want', 'let', 'strip', 'spill', 'bare'].includes(m.type)) return true;
   const g = r.game;
   // The last night belongs to the narrator. Daylight can't lead back into it.
   if (g.id === 'werewolf' && ['settle', 'skip'].includes(m.type)) return true;
   // Once the answer or the number is out, nobody gets to guess again.
   if ((g.id === 'read-me' && m.type === 'reveal') || (g.id === 'on-a-scale' && m.type === 'guess')) return true;
   // Nobody gets to take back somebody else's "that's enough".
-  if (m.type === 'enough') return true;
+  if (m.type === 'enough' || m.type === 'refuse') return true;
+  // One second throw means one. Taking it back would be a third.
+  if (g.id === 'loaded-dice' && m.type === 'reroll') return true;
+  // The card is up. Nobody gets to call it again.
+  if (m.type === 'over') return true;
   // A mission told to the table can't be a secret again.
   if (m.type === 'report') return true;
   return m.type === 'skip' && hidden(g);
@@ -269,5 +282,7 @@ export function reseat(r: Round, ctx: Ctx): Round {
     case 'its-mutual': return { ...r, game: mutual.reseat(g, ctx, decks.mutual) };
     case 'how-far': return { ...r, game: ladder.reseat(g, ctx, decks.ladder) };
     case 'just-us-two': return { ...r, game: duo.reseat(g, ctx, decks.duo) };
+    case 'blindfold': return { ...r, game: blindfold.reseat(g, ctx, decks.blind) };
+    case 'strip-or-spill': return { ...r, game: spill.reseat(g, ctx, decks.spill) };
   }
 }

@@ -6,7 +6,7 @@ import { Gem, Knight, Peg, Peril } from './pieces';
 import { Block, Head, Line, Word } from './type';
 
 /**
- * Forty-nine posters. On each one the drawing is the rule: the range closing in, the word that is a lie, the clap where a number should be.
+ * One poster for every game. On each one the drawing is the rule: the range closing in, the word that is a lie, the clap where a number should be.
  * All of them share a 900 x 1200 sheet. The bottom 90 belongs to the footer.
  */
 type Art = (l: (en: string, vi: string) => string, lang: Lang) => ComponentChildren;
@@ -469,6 +469,31 @@ export const ART: Record<string, Art> = {
       <path d="M48 560L852 430V1090H48Z" fill={C.red} /><path d="M48 560L852 430V506L48 636Z" fill={C.bright} />
       <g transform="translate(450 440) rotate(-9)"><rect x="-92" y="-160" width="184" height="330" rx="24" fill={C.night} /><rect x="-66" y="-134" width="58" height="84" rx="16" fill={C.rose} /><circle cx="-37" cy="-112" r="13" fill={C.night} /><circle cx="-37" cy="-74" r="13" fill={C.night} /></g>
       <Block lines={l('JUST|US TWO', 'HAI ĐỨA|MÌNH').split('|')} x={96} w={708} y={690} h={360} fill={C.bright} />
+    </>
+  ),
+  // Six hands come at a face that can't see them. Only one of them is the answer.
+  blindfold: (l) => {
+    const hand = (x: number, y: number, a: number, fill: string) => <g key={`${x}${y}`} transform={`translate(${x} ${y}) rotate(${a})`} fill={fill}><rect x="-330" y="-34" width="250" height="68" /><rect x="-120" y="-62" width="116" height="124" rx="34" /><rect x="-40" y="-56" width="140" height="34" rx="17" /><rect x="-40" y="-16" width="104" height="30" rx="15" /><rect x="-40" y="16" width="92" height="28" rx="14" /><rect x="-84" y="-104" width="34" height="80" rx="17" transform="rotate(24 -67 -64)" /></g>;
+    return (
+      <>
+        <Head h={196} fill={C.cream}>{l('WHO WAS THAT?', 'BỊT MẮT ĐOÁN NGƯỜI')}</Head>
+        <path d="M450 330C590 330 652 430 640 600C630 760 552 880 450 880C348 880 270 760 260 600C248 430 310 330 450 330Z" fill={C.cream} />
+        <path d="M250 500L650 470V610L250 640Z" fill={C.red} /><path d="M640 500L760 420L742 520L800 590L640 580Z" fill={C.red} />
+        <path d="M388 768Q450 806 512 768" fill="none" stroke={C.night} stroke-width="22" stroke-linecap="round" />
+        {hand(196, 420, 14, C.rose)}{hand(170, 700, -8, C.rose)}{hand(700, 800, 188, C.amber)}{hand(724, 330, 160, C.rose)}
+        <Block lines={[l('ONE OF THEM TOUCHED YOU', 'TAY AI VỪA CHẠM BẠN?')]} y={968} h={120} fill={C.amber} />
+      </>
+    );
+  },
+  // What has come off so far hangs on the line, and the card that did it hangs last.
+  'strip-or-spill': (l) => (
+    <>
+      <path d="M0 150Q450 230 900 120" fill="none" stroke={C.night} stroke-width="12" />
+      <g transform="translate(60 176) rotate(3)"><path d="M70 0L126 0Q160 42 194 0L250 0L322 70L272 130L238 106V350H82V106L48 130L-2 70Z" fill={C.red} /></g>
+      <g transform="translate(424 200)"><path d="M0 0H84V200Q84 220 104 234L166 276Q190 330 140 340Q96 346 60 318L16 284Q0 270 0 246Z" fill={C.night} /><rect y="26" width="84" height="20" fill={C.sage} /></g>
+      <g transform="translate(646 176) rotate(-3)"><rect width="190" height="270" rx="16" fill={C.bright} /><Word x={95} y={168} s={170} a="middle" fill={C.red}>4</Word><Suit k="h" x={95} y={220} s={64} fill={C.red} /></g>
+      {[[122, 150], [306, 168], [452, 174], [686, 150], [790, 140]].map(([x, y]) => <rect key={x} x={x} y={y} width="18" height="58" fill={C.night} />)}
+      <Block lines={l('STRIP|OR SPILL', 'CỞI|HAY KHAI').split('|')} y={600} h={490} fill={[C.night, C.red]} />
     </>
   ),
   // Four went fine. Two people said five.

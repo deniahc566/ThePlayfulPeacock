@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { gameById } from '../data';
-import { anyPair, present } from '../engine/house';
+import { anyPair, mayPair, present } from '../engine/house';
 import { newSeed } from '../engine/rng';
 import { hidden, play, reseat, sealed, start, waterServed, type Move, type Round } from '../engine/session';
 import type { Ctx, GameId, Player } from '../engine/types';
@@ -37,6 +37,8 @@ import { ScaleLook, scaleView } from './games/OnAScale';
 import { ladderView } from './games/HowFar';
 import { MutualPick, mutualView } from './games/ItsMutual';
 import { duoView } from './games/JustUsTwo';
+import { BlindfoldPick, blindfoldView } from './games/Blindfold';
+import { SpillChoose, spillView } from './games/StripSpill';
 import { faceView } from './games/StraightFace';
 import { callView } from './games/TurnOver';
 import { useSettled, wheelView } from './games/WheelOfVice';
@@ -54,7 +56,7 @@ import { loadDoor, loadNight, saveDoor, saveNight, savePlayed, saveRound, type D
 import { TableSheet } from './TableSheet';
 
 /** Toggles can be tapped fast. Moves that end a screen ignore a double tap. */
-const TOGGLES: Move['type'][] = ['call', 'payer', 'rule', 'partner', 'aim', 'suspect', 'point', 'narrator', 'extra', 'leave'];
+const TOGGLES: Move['type'][] = ['call', 'payer', 'rule', 'partner', 'aim', 'suspect', 'point', 'narrator', 'extra', 'leave', 'keep', 'side', 'bare'];
 /** Moving a dial or a finger is not a step worth taking back. */
 const IDLE: Move['type'][] = ['aim', 'suspect', 'point', 'narrator', 'extra'];
 const GUARD_MS = 320;
@@ -131,6 +133,7 @@ export function Table(props: {
   const works = (apart: Door['apart']) => {
     const c = { ...ctx, apart: [...door.apart, ...apart] };
     if (props.gameId === 'the-boss') return present(players).some((p) => anyPair(c, p.id));
+    if (props.gameId === 'blindfold') return present(players).some((p) => present(players).filter((q) => mayPair(c, p.id, q.id)).length > 1);
     return !['loaded-dice', 'straight-face', 'on-a-scale', 'its-mutual', 'how-far', 'just-us-two'].includes(props.gameId) || anyPair(c);
   };
   const stuck = bold && !round && !asking.length && !works([]);
@@ -303,7 +306,7 @@ export function Table(props: {
   }
 
   // Two people can't hide a pick from each other, and somebody has to be left to guess.
-  if ((game.id === 'its-mutual' || game.id === 'how-far') && present(players).length < info.minPlayers) {
+  if ((game.id === 'its-mutual' || game.id === 'how-far' || game.id === 'blindfold') && present(players).length < info.minPlayers) {
     return <><Stage slug={info.slug} lang={settings.lang} top={top} actions={<Btn kind="main" onClick={() => setSheet(true)}>{t.tableBtn}</Btn>}><Bill key="few"><Title class="title" size="hero">{t.needMore(info.minPlayers)}</Title></Bill></Stage>{menu}</>;
   }
 
@@ -321,6 +324,8 @@ export function Table(props: {
     : game.id === 'read-me' && game.phase === 'pick' ? <ReadMePick key={game.turn} s={game} {...eyes} />
     : game.id === 'on-a-scale' && game.phase === 'look' ? <ScaleLook key={game.turn} s={game} {...eyes} />
     : game.id === 'its-mutual' && game.phase === 'pick' ? <MutualPick key={game.turn + game.cardId} s={game} {...eyes} />
+    : game.id === 'blindfold' && game.phase === 'pick' ? <BlindfoldPick key={game.turn} s={game} {...eyes} />
+    : game.id === 'strip-or-spill' && game.phase === 'choose' ? <SpillChoose key={game.turn + game.questionId} s={game} {...eyes} />
     : game.id === 'secret-mission' && (game.phase === 'deal' || game.phase === 'own') ? <MissionCard key={game.phase + game.turn} s={game} {...eyes} />
     : null;
   if (secret) return <>{secret}{menu}</>;
@@ -366,6 +371,8 @@ export function Table(props: {
     case 'its-mutual': view = mutualView({ ...vp, s: game }); break;
     case 'how-far': view = ladderView({ ...vp, s: game }); break;
     case 'just-us-two': view = duoView({ ...vp, s: game }); break;
+    case 'blindfold': view = blindfoldView({ ...vp, s: game }); break;
+    case 'strip-or-spill': view = spillView({ ...vp, s: game }); break;
     case 'two-letters':
     case 'finger-of-fate': view = callView({ ...vp, s: game }); break;
   }
@@ -379,7 +386,7 @@ export function Table(props: {
       <Stage
         slug={info.slug} paper={held.current} air={drop?.thing} down={drop?.down} lamp={closing && !dark && closing.phase !== 'ready'} lang={settings.lang} dark={view.dark} top={top} actions={view.actions}
         // When the lights come back, a thumb still passing the phone must not press Done.
-        hold={closing?.phase === 'closed' ? `lights-${dark}` : ['the-informant', 'secret-ballot', 'paranoia', 'mia', 'liars-dice', 'xi-dach', 'pyramid', 'werewolf', 'read-me', 'on-a-scale', 'secret-mission', 'two-letters', 'finger-of-fate', 'loto', 'ludo', 'gold-mine', 'its-mutual', 'how-far', 'just-us-two'].includes(game.id) && 'phase' in game ? game.phase : undefined}
+        hold={closing?.phase === 'closed' ? `lights-${dark}` : ['the-informant', 'secret-ballot', 'paranoia', 'mia', 'liars-dice', 'xi-dach', 'pyramid', 'werewolf', 'read-me', 'on-a-scale', 'secret-mission', 'two-letters', 'finger-of-fate', 'loto', 'ludo', 'gold-mine', 'its-mutual', 'how-far', 'just-us-two', 'loaded-dice', 'blindfold', 'strip-or-spill'].includes(game.id) && 'phase' in game ? game.phase : undefined}
         holdMs={closing ? 1000 : undefined}
       >
         {view.body}

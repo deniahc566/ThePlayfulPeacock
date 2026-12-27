@@ -6,6 +6,8 @@ import * as dealer from '../src/engine/dealer';
 import { SUITS, allowed, draw, heatOf } from '../src/engine/decks';
 import { SIPS_PER_HOUR, after, payKind, settle, waterDue, WATER_EVERY_MS } from '../src/engine/house';
 import * as call from '../src/engine/call';
+import * as blindfold from '../src/engine/blindfold';
+import * as spill from '../src/engine/spill';
 import * as duo from '../src/engine/duo';
 import * as ladder from '../src/engine/ladder';
 import * as mutual from '../src/engine/mutual';
@@ -32,7 +34,7 @@ import { fill } from '../src/play/games/TheBoss';
 import { brief, briefAt, tidy } from '../src/play/names';
 import * as pyramid from '../src/engine/pyramid';
 import * as redblack from '../src/engine/redblack';
-import { play, reseat, sealed, start, waterServed, type Move } from '../src/engine/session';
+import { hidden, play, reseat, sealed, start, waterServed, type Move } from '../src/engine/session';
 import * as ship from '../src/engine/ship';
 import * as split from '../src/engine/split';
 import * as threeman from '../src/engine/threeman';
@@ -191,10 +193,10 @@ describe('private limits', () => {
     expect(allowed(decks.face.ways, tags).length).toBeGreaterThanOrEqual(8);
     expect(allowed(decks.missions, tags).length).toBeGreaterThanOrEqual(12);
     expect(allowed(decks.scale, tags).length).toBeGreaterThanOrEqual(10);
-    for (const deck of [decks.mutual, decks.ladder, decks.duo]) expect(allowed(deck, tags).length).toBeGreaterThanOrEqual(10);
+    for (const deck of [decks.mutual, decks.ladder, decks.duo, decks.blind, decks.spill]) expect(allowed(deck, tags).length).toBeGreaterThanOrEqual(10);
   });
   it('cover every card that is plainly about love, kisses or touching', () => {
-    const all = [decks.questions, decks.wheel.truths, decks.wheel.dares, decks.paranoia, decks.neverDark, decks.ballot, decks.bottle.truths, decks.bottle.dares, decks.boss, decks.dice.deeds, decks.readMe, decks.face.lines, decks.face.ways, decks.missions, decks.scale, decks.mutual, decks.ladder, decks.duo].flat();
+    const all = [decks.questions, decks.wheel.truths, decks.wheel.dares, decks.paranoia, decks.neverDark, decks.ballot, decks.bottle.truths, decks.bottle.dares, decks.boss, decks.dice.deeds, decks.readMe, decks.face.lines, decks.face.ways, decks.missions, decks.scale, decks.mutual, decks.ladder, decks.duo, decks.blind, decks.spill].flat();
     const love = /\b(exe?s?|crush|dat(e|ing|es)|kiss(ed|es)?|break-up|lover|relationship|single|flirt\w*|seduc\w*)\b/i;
     expect(all.filter((q) => love.test(q.en) && !q.tags?.some((t) => ['ex', 'flirt', 'sex'].includes(t))).map((q) => q.id)).toEqual([]);
   });
@@ -230,7 +232,7 @@ describe('private limits', () => {
         o = boss.move(o, { type: 'done' }, ctx, decks.boss).state;
         l = loaded.move(l, { type: 'roll' }, ctx, decks.dice).state;
         see([l.turn, l.whom], l.deed); see([l.turn, l.whom], l.spot);
-        l = loaded.move(l, { type: 'done' }, ctx, decks.dice).state;
+        l = loaded.move(loaded.move(l, { type: 'lock' }, ctx, decks.dice).state, { type: 'done' }, ctx, decks.dice).state;
       }
     }
     expect([...met].sort()).toEqual(['grope', 'kiss', 'strip']);
@@ -444,10 +446,35 @@ describe('loaded dice', () => {
     const ctx: Ctx = { ...four, limits: ['touch', 'flirt'] };
     let s = loaded.init(ctx, 4);
     for (let i = 0; i < 200; i++) {
-      s = loaded.move(s, { type: 'reroll' }, ctx, decks.dice).state;
+      s = loaded.move(s, { type: 'skip' }, ctx, decks.dice).state;
+      s = loaded.move(s, { type: 'roll' }, ctx, decks.dice).state;
+      if (i % 2) s = loaded.move(s, { type: 'reroll' }, ctx, decks.dice).state;
       expect(decks.dice.deeds.find((d) => d.id === s.deed)?.tags?.some((t) => ctx.limits.includes(t)) ?? false).toBe(false);
       expect(s.whom).not.toBe(s.turn);
     }
+  });
+  const go = (s: loaded.Loaded, ctx: Ctx, ...ms: loaded.LoadedMove[]) => ms.reduce((x, m) => loaded.move(x, m, ctx, decks.dice).state, s);
+  it('keeps what was kept, throws the rest once, and never lands on something one of them said no to', () => {
+    const ctx: Ctx = { ...four, ok: { kiss: ['a', 'b'], grope: ['a', 'b', 'c'] } };
+    const of = (id?: string) => [...decks.dice.deeds, ...decks.dice.spots].find((x) => x.id === id)!;
+    for (let seed = 1; seed < 300; seed++) for (const die of ['deed', 'spot', 'whom'] as const) {
+      const one = go({ ...loaded.init(ctx, seed), played: 9 }, ctx, { type: 'roll' }, { type: 'keep', die });
+      const two = go(one, ctx, { type: 'reroll' });
+      expect(two[die]).toBe(one[die]);
+      for (const x of [of(two.deed), of(two.spot)]) for (const n of x.needs ?? []) for (const id of [two.turn, two.whom!]) expect(ctx.ok![n]).toContain(id);
+      expect(go(two, ctx, { type: 'reroll' })).toBe(two);
+    }
+    const all = go(loaded.init(four, 3), four, { type: 'roll' }, { type: 'keep', die: 'deed' }, { type: 'keep', die: 'spot' }, { type: 'keep', die: 'whom' });
+    expect(go(all, four, { type: 'reroll' })).toBe(all);
+  });
+  it('only people who called it wrong pay, never the two of them, and a no stays a no', () => {
+    const s = go(loaded.init(four, 3), four, { type: 'roll' }, { type: 'lock' });
+    const [x, y] = ['a', 'b', 'c', 'd'].filter((id) => id !== s.turn && id !== s.whom) as [string, string];
+    const bets = go(s, four, { type: 'side', player: x, yes: true }, { type: 'side', player: y, yes: false }, { type: 'side', player: s.turn, yes: true }, { type: 'side', player: s.whom!, yes: true });
+    expect(go(bets, four, { type: 'done' })).toMatchObject({ phase: 'result', did: true, payers: [y], played: 1 });
+    expect(go(bets, four, { type: 'refuse' })).toMatchObject({ phase: 'result', did: false, payers: [x], played: 0 });
+    expect(go(s, four, { type: 'refuse' })).toMatchObject({ phase: 'idle', payers: [] });
+    for (const type of ['refuse', 'reroll'] as const) expect(sealed({ game: bets, ledger: [], waterAt: 0, water: false }, { type })).toBe(true);
   });
 });
 
@@ -463,7 +490,7 @@ describe('people who asked not to be paired', () => {
         b = boss.move(b, { type: 'done' }, ctx, decks.boss).state;
         l = loaded.move(l, { type: 'roll' }, ctx, decks.dice).state;
         expect(apart(l.turn, l.whom)).toBe(false);
-        l = loaded.move(l, { type: 'done' }, ctx, decks.dice).state;
+        l = loaded.move(loaded.move(l, { type: 'lock' }, ctx, decks.dice).state, { type: 'done' }, ctx, decks.dice).state;
       }
     }
   });
@@ -923,7 +950,7 @@ describe('werewolf', () => {
 describe('decks that warm up', () => {
   const bold = {
     questions: decks.questions, 'wheel truths': decks.wheel.truths, 'wheel dares': decks.wheel.dares, 'bottle truths': decks.bottle.truths, 'bottle dares': decks.bottle.dares,
-    ballot: decks.ballot, paranoia: decks.paranoia, 'after dark': decks.neverDark, boss: decks.boss, 'read me': decks.readMe, 'straight face': decks.face.lines, missions: decks.missions, scale: decks.scale, 'its mutual': decks.mutual, 'how far': decks.ladder, 'just us two': decks.duo,
+    ballot: decks.ballot, paranoia: decks.paranoia, 'after dark': decks.neverDark, boss: decks.boss, 'read me': decks.readMe, 'straight face': decks.face.lines, missions: decks.missions, scale: decks.scale, 'its mutual': decks.mutual, 'how far': decks.ladder, 'just us two': decks.duo, blindfold: decks.blind, 'strip or spill': decks.spill,
   };
   it.each(Object.entries(bold))('%s: every card says how bold it is, and no step is thin', (_, deck) => {
     expect(deck.filter((c) => !c.heat)).toEqual([]);
@@ -1436,6 +1463,80 @@ describe('just us two', () => {
   });
 });
 
+describe('blindfold', () => {
+  const all: Ctx = { ...four, ok: { kiss: ['a', 'b', 'c'], grope: ['a', 'b'] } };
+  const go = (s: blindfold.Blindfold, ctx: Ctx, ...ms: blindfold.BlindfoldMove[]) => ms.reduce((x, m) => blindfold.move(x, m, ctx, decks.blind).state, s);
+  const card = (s: blindfold.Blindfold) => decks.blind.find((c) => c.id === s.cardId)!;
+  it('only sends people who were let near, with things both of them said yes to, and swaps for somebody else', () => {
+    for (let seed = 1; seed < 200; seed++) {
+      let s = go({ ...blindfold.init(all, seed), played: 9 }, all, { type: 'let', ids: ['b', 'd'] }, { type: 'blind' });
+      for (let i = 0; i < 6; i++) {
+        expect(['b', 'd']).toContain(s.who);
+        for (const n of card(s).needs ?? []) expect(all.ok![n]).toContain(s.who);
+        const was = s.who;
+        s = go(s, all, { type: 'swap' });
+        expect(s.who).not.toBe(was);
+      }
+    }
+  });
+  it('never says that somebody on the list asked not to be paired', () => {
+    const s = blindfold.init(all, 4);
+    const skipped = go(s, all, { type: 'skip' });
+    expect(go(s, all, { type: 'let', ids: ['b'] })).toEqual(skipped);
+    const apart: Ctx = { ...all, apart: [['a', 'c']] };
+    const one = go(s, apart, { type: 'let', ids: ['b', 'c'] }, { type: 'blind' });
+    expect(one).toMatchObject({ phase: 'touch', who: 'b' });
+    expect(go(one, apart, { type: 'swap' })).toMatchObject({ phase: 'pick', turn: 'b', payers: [] });
+    expect(go(s, { ...all, apart: [['a', 'c'], ['b', 'a']] }, { type: 'let', ids: ['b', 'c'] })).toEqual(skipped);
+    expect(go(s, { ...all, apart: [['a', 'c']] }, { type: 'let', ids: ['b', 'c', 'd'] }).pool).toEqual(['b', 'd']);
+  });
+  it('caught, they pay. Missed, the blindfold pays. Then the list is gone', () => {
+    const s = go(blindfold.init(all, 4), all, { type: 'let', ids: ['b', 'c'] }, { type: 'blind' }, { type: 'touched' });
+    expect(go(s, all, { type: 'finger', who: s.who! })).toMatchObject({ phase: 'result', payers: [s.who], pool: [] });
+    expect(go(s, all, { type: 'finger', who: 'd' })).toMatchObject({ payers: ['a'], pool: [] });
+    expect(go(s, all, { type: 'skip' })).toMatchObject({ phase: 'pick', turn: 'b', pool: [] });
+  });
+  it('starts over when somebody on the list leaves, or takes back their yes', () => {
+    const s = go(blindfold.init(all, 4), all, { type: 'let', ids: ['b', 'c'] }, { type: 'blind' });
+    expect(blindfold.reseat(s, all, decks.blind)).toEqual(s);
+    expect(blindfold.reseat(s, { ...all, players: four.players.map((x) => ({ ...x, away: x.id === 'c' })) }, decks.blind)).toMatchObject({ phase: 'pick', pool: [] });
+    const kiss = { ...s, cardId: decks.blind.find((c) => c.needs?.includes('kiss'))!.id };
+    expect(blindfold.reseat(kiss, { ...all, ok: {} }, decks.blind).phase).toBe('pick');
+  });
+  it('never undresses anybody', () => expect(decks.blind.filter((c) => c.needs?.includes('strip'))).toEqual([]));
+});
+
+describe('strip or spill', () => {
+  const all: Ctx = { ...four, ok: { strip: ['a'] } };
+  const go = (s: spill.Spill, ctx: Ctx, ...ms: spill.SpillMove[]) => ms.reduce((x, m) => spill.move(x, m, ctx, decks.spill).state, s);
+  const at = (card: number, ...deck: number[]): spill.Spill => ({ ...spill.init(all, 1), card: { rank: card, suit: 'heart' }, deck: deck.map((rank) => ({ rank, suit: 'spade' as const })) });
+  it('three right in a row and the others drink. The same number is right', () => {
+    const s = go(at(5, 9, 9, 2), all, { type: 'over', high: true }, { type: 'more' }, { type: 'over', high: true }, { type: 'more' }, { type: 'over', high: false });
+    expect(s).toMatchObject({ phase: 'streak', payers: ['b', 'c', 'd'] });
+    expect(go(at(5, 9), all, { type: 'over', high: true }, { type: 'hand-on' })).toMatchObject({ phase: 'guess', turn: 'b', card: { rank: 9 }, streak: 0 });
+  });
+  it('taking something off is only for people who ticked it and still have something to take off', () => {
+    const miss = go(at(5, 2), all, { type: 'over', high: true });
+    expect(miss.phase).toBe('choose');
+    expect(go(miss, all, { type: 'strip' })).toMatchObject({ phase: 'told', did: 'strip' });
+    expect(go(miss, four, { type: 'strip' })).toBe(miss);
+    const bare = go(miss, all, { type: 'bare' });
+    expect(go(bare, all, { type: 'strip' })).toBe(bare);
+    expect(go(bare, all, { type: 'bare' }, { type: 'strip' }).did).toBe('strip');
+    expect(hidden(miss)).toBe(true);
+  });
+  it('nobody drinks for a miss, whatever they choose', () => {
+    const miss = go(at(5, 2), all, { type: 'over', high: true });
+    for (const ms of [[{ type: 'skip' }], [{ type: 'spill' }, { type: 'done' }], [{ type: 'strip' }, { type: 'skip' }]] as spill.SpillMove[][]) expect(go(miss, all, ...ms)).toMatchObject({ phase: 'guess', turn: 'b', payers: [] });
+    expect(spill.move(miss, { type: 'skip' }, all, decks.spill).paid ?? []).toEqual([]);
+  });
+  it('asks something else once somebody rules the question out', () => {
+    const miss = { ...go(at(5, 2), all, { type: 'over', high: true }), questionId: decks.spill.find((c) => c.tags?.includes('sex'))!.id };
+    expect(spill.reseat(miss, all, decks.spill)).toEqual(miss);
+    expect(spill.reseat(miss, { ...all, limits: ['sex'] }, decks.spill)).toMatchObject({ phase: 'guess', questionId: undefined });
+  });
+});
+
 describe('undo and secrets', () => {
   it('cannot cross a secret somebody has seen, but can cross an ordinary skip', () => {
     const at = (id: GameId) => start(id, four, 1, 0);
@@ -1455,6 +1556,8 @@ describe('undo and secrets', () => {
     expect(sealed(at('secret-mission'), { type: 'report', found: true })).toBe(true);
     expect(sealed(at('its-mutual'), { type: 'want', who: 'b' })).toBe(true);
     expect(sealed(at('its-mutual'), { type: 'skip' })).toBe(true);
+    expect(sealed(at('blindfold'), { type: 'let', ids: [] })).toBe(true);
+    expect(sealed(at('strip-or-spill'), { type: 'over', high: true })).toBe(true);
     expect(sealed(at('truth-or-drink'), { type: 'skip' })).toBe(false);
     expect(sealed(at('red-or-black'), { type: 'settle' })).toBe(false);
   });

@@ -1,0 +1,80 @@
+{
+  "slug": "blindfold",
+  "name": {
+    "en": "Who Was That?",
+    "vi": "Bịt mắt đoán người"
+  },
+  "room": "back-room",
+  "mood": "luck",
+  "hook": {
+    "en": "One of you shuts their eyes. Someone creeps up and does something to them. Who was it?",
+    "vi": "Một người bịt mắt, một người lén tới chạm hoặc hôn. Đoán coi ai?"
+  },
+  "minPlayers": 4,
+  "maxPlayers": 12,
+  "props": [
+    {
+      "en": "A scarf, if you have one",
+      "vi": "Một cái khăn, nếu có"
+    }
+  ],
+  "minutes": 20,
+  "spice": 5,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "Take the phone alone and tick everyone who’s allowed near you. Two names at least. Then cover your eyes and give the phone to someone else.",
+      "vi": "Cầm máy một mình, chọn những ai được tới gần bạn, ít nhất hai người. Xong bịt mắt lại, đưa máy cho người khác."
+    },
+    {
+      "en": "The phone shows a name and what to do. That person goes and does it. Everyone else keeps quiet.",
+      "vi": "Máy hiện tên một người và việc phải làm. Người đó tới làm, mấy người còn lại nín thinh."
+    },
+    {
+      "en": "Say who you think it was. Get it right and they take a sip. Get it wrong and you do.",
+      "vi": "Bạn nói tên người đó. Đoán trúng thì người đó uống một ngụm, đoán trật thì bạn uống."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Put your hand up and whoever it is stops at once.",
+      "vi": "Người bịt mắt giơ tay lên là phải ngưng liền."
+    },
+    {
+      "en": "Only people you ticked can be sent over. The phone never shows anyone your list.",
+      "vi": "Máy chỉ gọi những người bạn đã chọn, và không cho ai coi danh sách đó."
+    },
+    {
+      "en": "If the phone picks you and you don’t fancy it, tap “Someone else”. You don’t have to say why, and you don’t drink.",
+      "vi": "Máy gọi trúng bạn mà bạn không muốn thì bấm “Đổi người”. Khỏi giải thích, khỏi uống."
+    },
+    {
+      "en": "Kisses and wandering hands only come up if you both ticked them before the game. Nobody’s clothes come off.",
+      "vi": "Hai người đều đã tự chọn là chịu thì máy mới đưa mấy việc hôn với sờ mó. Trò này không cởi đồ."
+    },
+    {
+      "en": "No blindfold? Shutting your eyes is fine. No peeking.",
+      "vi": "Không có khăn thì nhắm mắt lại, cấm ti hí."
+    }
+  ],
+  "example": {
+    "en": "Ann ticks Ben and Cleo, then ties a scarf over her eyes. The phone sends Cleo to blow on the back of her neck. Ann says it was Ben, so Ann takes a sip.",
+    "vi": "Lan chọn Tú với Vy rồi lấy khăn bịt mắt. Máy kêu Vy tới thổi gáy Lan. Lan đoán là Tú, trật rồi, Lan uống một ngụm."
+  },
+  "changed": {
+    "en": "In blind man’s buff, the one in the blindfold chases everyone. Here you sit still, and only people you’ve said yes to come near you.",
+    "vi": "Bịt mắt bắt dê thì người bịt mắt chạy đi bắt. Trò này người bịt mắt ngồi yên, và chọn sẵn từ đầu ai được tới gần mình."
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Blind_man%27s_buff"
+  ],
+  "verified": true,
+  "note": "Biến tấu từ bịt mắt bắt dê: người bịt mắt ngồi yên, người khác tới. Thẻ tự viết.",
+  "aka": [
+    "Blindfold game",
+    "Bịt mắt đoán ai hôn"
+  ],
+  "kit": "phone"
+}

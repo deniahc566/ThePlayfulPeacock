@@ -159,6 +159,17 @@ const en = {
   hfAt: (n: number, of: number) => (n === 0 ? 'They never started' : n === of ? 'All the way up' : `They stopped at step ${n}`), hfSaid: (who: string, n: number) => `${who} said ${n}`, hfAllRight: 'Everyone guessed right. Nobody drinks.', hfNext: 'Next pair',
   // just us two
   juAsk: 'picks one', juOther: 'Two others', juLeft: (n: number) => (n === 0 ? 'Last card' : `${n} more after this`), juEnd: 'Put the phone down', juEndBody: 'That’s all the cards. You two can take it from here.', juBye: 'Goodnight',
+  // blindfold
+  bfAsk: 'Who’s allowed near you?', bfMay: (kiss: boolean, grope: boolean) => `You won’t see it coming. Could be a light touch, could be a breath on your neck${kiss ? ', could be a kiss' : ''}${grope ? ', could be wandering hands' : ''}.`, bfSounds: 'You won’t see it coming. Nobody will touch you, but someone might creep up and make a noise.', bfNote: 'Tick at least two, or there’s nothing to guess. Nobody else gets to see this.',
+  bfReady: (n: string) => `${n}, cover your eyes`, bfReadyBody: 'Then hand the phone to someone else. Everyone gets to look except you.', bfStop: 'Want it to stop? Put your hand up.', bfBlind: 'Eyes covered',
+  bfGoes: 'goes over', bfHush: 'Everyone else, not a sound.', bfHand: (n: string) => `If ${n} puts a hand up, stop at once.`, bfSwap: 'Someone else', bfWho: (n: string) => `${n}, who was that?`, bfTap: 'Keep your eyes shut and say a name. Whoever has the phone taps it.', bfItWas: 'It was', bfWas: (n: string) => `It was ${n}.`, bfRight: (n: string, w: string) => `${n} got it. ${w} takes a sip.`, bfWrong: (n: string, g: string) => `${n} said ${g}. Wrong, so ${n} takes a sip.`,
+  // strip or spill
+  soAsk: (r: string) => `Higher or lower than ${r}?`, soRule: (n: number) => `Get it wrong and you strip or spill. Get ${n} in a row and everyone else drinks.`, soAce: 'Ace is low, king is high. If it’s the same number, you’re right.', soRun: (n: number) => `${n} right so far`,
+  soSame: 'Same number, so you’re right.', soLeft: (n: number) => (n === 1 ? 'One more and everyone else drinks. Or pass the phone while you’re ahead.' : `${n} more and everyone else drinks. Or pass the phone while you’re ahead.`), soThree: (n: string) => `Three in a row for ${n}. The rest of you, one sip each.`, soPass: 'Pass it on', soMore: 'Go again',
+  soMiss: 'Wrong', soAlone: (n: string) => `${n}, look at this on your own`, soQ: 'If you spill, this is the question:', soOr: 'Or take one thing off. You pick what.', soNote: 'Skipping is fine, and you don’t drink for it.', soStrip: 'Strip', soSpill: 'Spill', soBare: 'I’m down to my underwear', soDressed: 'I’ve put something back on',
+  soOff: (n: string) => `${n} takes one thing off`, soOffBody: 'You pick what, and nobody helps. Underwear stays on.', soTells: 'spills',
+  // loaded dice
+  ldKeep: 'Tap the dice you want to keep. You can roll the rest once more.', ldLock: 'Go with this', ldBet: (two: string) => `Everyone else: will ${two} do it?`, ldYes: 'They will', ldNo: 'They won’t', ldRefuse: 'We won’t', ldDid: (two: string) => `${two} did it`, ldDidnt: (two: string) => `${two} said no`, ldMiss: 'If you called it wrong, take a sip.', ldHit: 'You all called it. Nobody drinks.',
   perils: { bat: 'bat', snake: 'snake', rock: 'rockfall', flood: 'flood' }, perilShort: { bat: 'Bat', snake: 'Snake', rock: 'Rocks', flood: 'Flood' },
 };
 
@@ -286,6 +297,14 @@ const vi: typeof en = {
   hfStep: (n, of) => `Nấc ${n}/${of}`, hfRule: 'Ai làm cho ai thì hai bạn tự chia. Muốn dừng lúc nào cũng được, cả bàn không được nài.', hfEnough: 'Đủ rồi', hfUp: 'Xong, lên nữa', hfTop: 'Xong nấc cuối',
   hfAt: (n, of) => (n === 0 ? 'Chưa làm gì đã dừng' : n === of ? 'Làm hết luôn' : `Dừng ở nấc ${n}`), hfSaid: (who, n) => `${who} đoán ${n}`, hfAllRight: 'Ai cũng đoán trúng, không ai uống.', hfNext: 'Cặp kế',
   juAsk: 'chọn một thẻ', juOther: 'Hai thẻ khác', juLeft: (n) => (n === 0 ? 'Thẻ cuối rồi đó' : `Còn ${n} thẻ nữa`), juEnd: 'Để điện thoại xuống đi', juEndBody: 'Hết thẻ rồi, phần sau hai bạn tự lo.', juBye: 'Ngủ ngon nha',
+  bfAsk: 'Bạn cho ai tới gần mình?', bfMay: (kiss, grope) => `Không ai báo trước cho bạn đâu. Có thể là chạm nhẹ, thổi gáy${kiss ? ', hôn' : ''}${grope ? ', sờ mó' : ''}.`, bfSounds: 'Không ai báo trước cho bạn đâu. Cũng không ai chạm vô bạn, chỉ lại gần giả giọng chọc bạn thôi.', bfNote: 'Chọn ít nhất hai người thì mới có cái để đoán. Màn này chỉ mình bạn coi.',
+  bfReady: (n) => `${n} bịt mắt lại đi`, bfReadyBody: 'Xong đưa máy cho người khác cầm. Cả bàn được coi, trừ bạn.', bfStop: 'Muốn ngưng thì giơ tay lên.', bfBlind: 'Bịt rồi',
+  bfGoes: 'lên đi', bfHush: 'Mấy người còn lại nín thinh nha.', bfHand: (n) => `${n} giơ tay là ngưng liền.`, bfSwap: 'Đổi người', bfWho: (n) => `${n} đoán coi ai nè?`, bfTap: 'Khoan mở mắt, nói tên ra đi. Người cầm máy bấm tên đó.', bfItWas: 'Người đó là', bfWas: (n) => `Là ${n} đó.`, bfRight: (n, w) => `${n} đoán trúng rồi. ${w} uống một ngụm.`, bfWrong: (n, g) => `${n} đoán ${g}, trật rồi. ${n} uống một ngụm.`,
+  soAsk: (r) => `Lá kế cao hay thấp hơn ${r}?`, soRule: (n) => `Trật thì cởi hoặc khai. Trúng ${n} lần liền thì mấy người kia uống.`, soAce: 'A nhỏ nhất, K lớn nhất. Trùng số thì tính là trúng.', soRun: (n) => `trúng ${n} lần rồi`,
+  soSame: 'Trùng số, vẫn tính là trúng.', soLeft: (n) => `Trúng ${n} lần nữa là mấy người kia uống. Ngán thì chuyền máy đi.`, soThree: (n) => `${n} trúng ba lần liền. Mấy người còn lại uống một ngụm.`, soPass: 'Chuyền máy', soMore: 'Đoán tiếp',
+  soMiss: 'Trật', soAlone: (n) => `${n} coi một mình nha`, soQ: 'Muốn khai thì trả lời câu này:', soOr: 'Còn không thì cởi một món, món nào cũng được.', soNote: 'Bỏ qua cũng được, không phải uống.', soStrip: 'Cởi', soSpill: 'Khai', soBare: 'Tôi chỉ còn đồ lót', soDressed: 'Tôi mặc đồ lại rồi',
+  soOff: (n) => `${n} cởi một món`, soOffBody: 'Món nào thì tự chọn, tự cởi. Đồ lót giữ lại.', soTells: 'khai đi',
+  ldKeep: 'Ưng viên nào thì chạm để giữ. Mấy viên kia được đổ lại một lần.', ldLock: 'Chốt vậy đi', ldBet: (two) => `Mấy người còn lại đoán coi ${two} có làm không?`, ldYes: 'Làm', ldNo: 'Không', ldRefuse: 'Không làm', ldDid: (two) => `${two} làm rồi`, ldDidnt: (two) => `${two} không làm`, ldMiss: 'Ai đoán trật thì uống một ngụm.', ldHit: 'Ai cũng đoán trúng, không ai uống.',
   perils: { bat: 'dơi', snake: 'rắn', rock: 'đá lở', flood: 'nước ngập' }, perilShort: { bat: 'Dơi', snake: 'Rắn', rock: 'Đá lở', flood: 'Nước' },
 };
 

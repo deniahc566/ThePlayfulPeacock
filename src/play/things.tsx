@@ -110,6 +110,18 @@ export const Rungs = ({ of, n, over }: { of: number; n: number; over?: boolean }
   </ol>
 );
 
+/** Bịt mắt: the name lies under a scarf, whoever it is and whether or not they were caught. Then it slides off. */
+export const Veil = ({ name }: { name: string }) => (
+  <p class="veil thing" data-long={[...name].length > 8 ? '' : undefined} aria-hidden="true"><b>{name}</b><i /></p>
+);
+
+/** Strip or Spill: one shirt off the poster's line. It is always a shirt, because what came off is their business. */
+export const Shirt = () => (
+  <svg class="shirt thing" viewBox="0 0 320 170" aria-hidden="true">
+    <g><path d="M96 16L128 4Q160 34 192 4L224 16L306 72L268 116L236 96V166H84V96L52 116L14 72Z" fill={C.red} /><path d="M160 34V166" stroke={C.night} stroke-width="6" /></g>
+  </svg>
+);
+
 /** It's Mutual: the two rings from the poster come at each other the same way every time. Only at the last moment do they link, or miss. */
 export const Rings = ({ linked }: { linked: boolean }) => (
   <svg class="rings thing" data-linked={linked ? '' : undefined} viewBox="0 0 600 200" aria-hidden="true">

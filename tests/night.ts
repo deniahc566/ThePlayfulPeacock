@@ -29,7 +29,7 @@ export const MOVES: Record<GameId, Move['type'][]> = {
   'spin-the-bottle': ['spin', 'choose', 'done', 'skip'],
   'secret-ballot': ['ballot', 'ballot', 'ballot', 'settle', 'skip'],
   'the-boss': ['order', 'reshuffle', 'done', 'skip'],
-  'loaded-dice': ['roll', 'reroll', 'done', 'skip'],
+  'loaded-dice': ['roll', 'keep', 'reroll', 'lock', 'side', 'side', 'done', 'refuse', 'settle', 'skip'],
   'horse-race': ['back', 'back', 'pass-pick', 'run', 'step', 'step', 'step', 'payer', 'settle', 'skip'],
   'three-man': ['roll', 'roll', 'roll', 'hand', 'settle', 'settle', 'skip'],
   'xi-dach': ['hit', 'hit', 'stand', 'stand', 'stand', 'settle', 'skip'],
@@ -51,6 +51,8 @@ export const MOVES: Record<GameId, Move['type'][]> = {
   'its-mutual': ['want', 'want', 'want', 'want', 'settle', 'skip'],
   'how-far': ['bet', 'bet', 'bet', 'up', 'up', 'enough', 'settle', 'skip'],
   'just-us-two': ['card', 'card', 'reshuffle', 'done', 'skip'],
+  blindfold: ['let', 'let', 'blind', 'blind', 'swap', 'touched', 'finger', 'settle', 'skip'],
+  'strip-or-spill': ['over', 'over', 'over', 'more', 'more', 'hand-on', 'bare', 'strip', 'spill', 'done', 'settle', 'skip'],
 };
 /** Fill in whatever a move needs, from the state it is played on. */
 export const dress = (r: Round, t: string, ctx: Ctx, rnd: (n: number) => number): Move => {
@@ -59,7 +61,7 @@ export const dress = (r: Round, t: string, ctx: Ctx, rnd: (n: number) => number)
   const g = r.game;
   const n = g.id === 'number-bomb' ? g.low + rnd(g.high - g.low + 1) : g.id === 'liars-dice' ? (g.bid?.n ?? 0) + rnd(3) : g.id === 'on-a-scale' ? rnd(10) + 1 : g.id === 'how-far' ? rnd(6) : 0;
   const value = g.id === 'mia' ? mia.higher(g.said)[rnd(3)] : 0;
-  return { type: t, player, side: rnd(2) ? 'a' : 'b', symbol: SYMBOLS[rnd(6)], suit: SUITS[rnd(4)], on: rnd(2) === 0, n, value, face: rnd(6) + 1, pick: g.id === 'ride-the-bus' ? bus.ANSWERS[g.q]![rnd(2)] : '', role: rnd(2) ? 'seer' : 'guard', right: rnd(2) === 0, found: rnd(2) === 0, kind: rnd(2) ? 'truths' : 'dares', horse: rnd(2), yes: [true, false, null][rnd(3)], bet: rnd(6), id: g.id === 'the-boss' ? g.offers[rnd(3)] : g.id === 'just-us-two' ? g.offers[rnd(2)] : '', who: rnd(4) ? player : null } as unknown as Move;
+  return { type: t, player, side: rnd(2) ? 'a' : 'b', symbol: SYMBOLS[rnd(6)], suit: SUITS[rnd(4)], on: rnd(2) === 0, n, value, face: rnd(6) + 1, pick: g.id === 'ride-the-bus' ? bus.ANSWERS[g.q]![rnd(2)] : '', role: rnd(2) ? 'seer' : 'guard', right: rnd(2) === 0, found: rnd(2) === 0, kind: rnd(2) ? 'truths' : 'dares', horse: rnd(2), yes: [true, false, null][rnd(3)], bet: rnd(6), id: g.id === 'the-boss' ? g.offers[rnd(3)] : g.id === 'just-us-two' ? g.offers[rnd(2)] : '', who: rnd(4) || g.id === 'blindfold' ? player : null, ids: here.filter(() => rnd(4) > 0).map((q) => q.id), high: rnd(2) === 0, die: (['deed', 'spot', 'whom'] as const)[rnd(3)] } as unknown as Move;
 };
 export const legal = (r: Round, t: string) => {
   const g = r.game;
