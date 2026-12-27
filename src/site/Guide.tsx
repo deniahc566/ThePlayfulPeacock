@@ -10,8 +10,11 @@ import { playUrl, url } from './nav';
 const game = (slug: string): GameInfo => everything.find((g) => g.slug === slug)!;
 
 /** Pages that gather a few games under one subject, and the address each one lives at. */
-export const GUIDES = { vietnam: 'vietnamese-drinking-games', tet: 'tet-games' } as const;
+export const GUIDES = { vietnam: 'vietnamese-drinking-games', tet: 'tet-games', two: 'drinking-games-for-two', hands: 'no-equipment-drinking-games' } as const;
 export type GuideKey = keyof typeof GUIDES;
+
+/** The guides that mention a game, so its rule page can point back to them. */
+export const guidesWith = (slug: string): GuideKey[] => (Object.keys(GUIDES) as GuideKey[]).filter((k) => slug in pages.en[k].five || slug in pages.en[k].others);
 
 export function Guide({ lang, of }: { lang: Lang; of: GuideKey }) {
   const t = pages[lang][of];

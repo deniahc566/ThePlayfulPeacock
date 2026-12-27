@@ -7,6 +7,7 @@ import { paperOf } from '../posters/ink';
 import { Poster } from '../posters/Poster';
 import { Title } from '../posters/type';
 import { Facts, Frame, Hung } from './bits';
+import { GUIDES, guidesWith } from './Guide';
 import { playUrl, url } from './nav';
 
 const day = (lang: Lang) => new Intl.DateTimeFormat(lang === 'vi' ? 'vi-VN' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(CHECKED));
@@ -22,6 +23,7 @@ const alike = (g: GameInfo): GameInfo[] => {
 export function GamePage({ g, lang, children }: { g: GameInfo; lang: Lang; children?: ComponentChildren }) {
   const s = site[lang];
   const phone = onPhone(g);
+  const lists = guidesWith(g.slug);
   return (
     <Frame lang={lang} path={['games', g.slug]} class="game-page" paper={paperOf(g.slug)}>
       <div class="spread">
@@ -56,6 +58,7 @@ export function GamePage({ g, lang, children }: { g: GameInfo; lang: Lang; child
           {g.variants && <section><h2>{s.differs}</h2><ul class="law">{g.variants.map((x, i) => <li key={i}>{x[lang]}</li>)}</ul></section>}
           {g.changed && <section><h2>{s.changed}</h2><p>{g.changed[lang]}</p></section>}
           {g.slug === 'the-informant' && <section><p class="source"><a href={url(lang, 'imposter-game')}>{pages[lang].imposter.also}</a></p></section>}
+          {lists.length > 0 && <section><p class="source">{s.inLists}: {lists.map((k, i) => <>{i > 0 && ', '}<a href={url(lang, GUIDES[k])}>{s[k]}</a></>)}</p></section>}
           <section class="small">
             <p>{summary(g, lang)}</p>
             <div class="sources">
