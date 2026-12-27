@@ -1,0 +1,9 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { pages } from '../../../i18n/pages';
+import { Guide } from '../../../site/Guide';
+import { guideLd } from '../../../site/meta';
+import '../../../site/site.css';
+const t = pages.vi.hands;
+---
+<Page lang="vi" title={t.tag} description={t.desc} path={['no-equipment-drinking-games']} ld={(abs) => guideLd('hands', 'vi', abs)} share="three-six-nine"><Guide of="hands" lang="vi" /></Page>

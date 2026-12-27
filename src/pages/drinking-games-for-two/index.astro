@@ -1,0 +1,9 @@
+---
+import Page from '../../layouts/Page.astro';
+import { pages } from '../../i18n/pages';
+import { Guide } from '../../site/Guide';
+import { guideLd } from '../../site/meta';
+import '../../site/site.css';
+const t = pages.en.two;
+---
+<Page lang="en" title={t.tag} description={t.desc} path={['drinking-games-for-two']} ld={(abs) => guideLd('two', 'en', abs)} share="liars-dice"><Guide of="two" lang="en" /></Page>
