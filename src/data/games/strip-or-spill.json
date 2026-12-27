@@ -1,0 +1,77 @@
+{
+  "slug": "strip-or-spill",
+  "name": {
+    "en": "Strip or Spill",
+    "vi": "Cởi hay khai"
+  },
+  "room": "back-room",
+  "mood": "luck",
+  "hook": {
+    "en": "Higher or lower? Guess wrong and you take something off, or answer the question.",
+    "vi": "Đoán lá kế cao hay thấp. Trật thì cởi một món, hoặc khai một chuyện."
+  },
+  "minPlayers": 3,
+  "maxPlayers": 12,
+  "props": [],
+  "minutes": 20,
+  "spice": 5,
+  "drinkLevel": 1,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "One card is face up. Say if the next one will be higher or lower.",
+      "vi": "Trên bàn có một lá ngửa. Bạn đoán lá kế cao hơn hay thấp hơn."
+    },
+    {
+      "en": "Right? Go again or pass the phone. Three in a row and everyone else takes a sip.",
+      "vi": "Trúng thì đoán tiếp hoặc chuyền máy. Trúng ba lần liền thì mấy người còn lại uống một ngụm."
+    },
+    {
+      "en": "Wrong? Take the phone where nobody can see it, and choose: take one thing off, answer the question, or skip.",
+      "vi": "Trật thì cầm máy coi một mình rồi chọn: cởi một món, trả lời câu hỏi, hoặc bỏ qua."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Ace is low, king is high. If it’s the same number, you’re right.",
+      "vi": "A nhỏ nhất, K lớn nhất. Ra trùng số thì tính là trúng."
+    },
+    {
+      "en": "You choose what comes off, and you take it off yourself. Socks count.",
+      "vi": "Cởi món nào thì bạn tự chọn, tự cởi. Một chiếc vớ cũng tính là một món."
+    },
+    {
+      "en": "Underwear stays on. Down to that? Tell the phone, and from then on you’ll only get questions.",
+      "vi": "Đồ lót luôn giữ lại. Ai chỉ còn đồ lót thì lén bấm cho máy biết, từ đó máy chỉ hỏi chứ không kêu cởi nữa."
+    },
+    {
+      "en": "You’ll only get the strip option if you ticked it in private. Nobody else can tell whether you got it.",
+      "vi": "Từ đầu bạn chọn là chịu cởi đồ thì máy mới hiện nút “Cởi”. Máy có hiện nút đó hay không, chỉ mình bạn biết."
+    },
+    {
+      "en": "Skip if you like. You don’t drink for it. Get dressed again whenever you want.",
+      "vi": "Bỏ qua thoải mái, không phải uống. Muốn mặc đồ lại lúc nào cũng được."
+    }
+  ],
+  "example": {
+    "en": "There’s a 6 on the table and Ann says higher. It’s a 4. She looks at the phone on her own and decides to strip, so off comes one sock. Ben starts from the 4.",
+    "vi": "Trên bàn đang là lá 6, Lan đoán cao hơn. Ra lá 4. Lan coi máy một mình rồi chọn cởi, lột một chiếc vớ ra. Tới Tú đoán tiếp từ lá 4."
+  },
+  "changed": {
+    "en": "In strip poker you lose, so you strip. Here you can always answer or skip instead, and it never goes past underwear.",
+    "vi": "Strip poker thua là phải cởi. Ở đây luôn được khai hoặc bỏ qua, và không ai cởi quá đồ lót."
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Strip_poker",
+    "https://en.wikipedia.org/wiki/Truth_or_dare%3F"
+  ],
+  "verified": true,
+  "note": "Ghép đoán cao thấp với strip poker và nói thật. Câu tự viết.",
+  "aka": [
+    "Strip high low",
+    "Strip poker",
+    "Bài cởi đồ"
+  ],
+  "kit": "phone"
+}

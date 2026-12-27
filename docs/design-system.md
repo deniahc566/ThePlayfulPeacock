@@ -8,7 +8,7 @@ Hệ này nằm trong code, không có file thiết kế riêng. Sửa ở đún
 |---|---|
 | Màu, chữ, nút, bảng trượt | `src/styles/base.css` |
 | Mỗi trò in trên giấy nào | `src/posters/ink.ts` |
-| 52 áp phích | `src/posters/art.tsx` |
+| 54 áp phích | `src/posters/art.tsx` |
 | Cách xếp chữ khít khổ | `src/posters/type.tsx` |
 | Màn chơi | `src/play/play.css`, `src/play/parts.tsx` |
 | Các trang | `src/site/site.css`, `src/site/bits.tsx` |
@@ -128,6 +128,7 @@ Chưa tìm được nghiên cứu nào về đọc ở tầm tay trong phòng t�
   - Chọn một trong hai: phe ít người rớt khỏi thanh treo. Ma Sói: trăng lặn, mặt trời lên.
   - Thật hay uống: câu mới kéo lên. Ông trùm: chia ba lệnh. Hai trò này chữ đi cùng vật nên bấm được ngay, không phải đợi.
   - Trúng ý: hai vòng chạy lại gần nhau y như nhau, tới sát mới móc vào nhau hoặc dội ra. Tới đâu thì dừng: xong nấc nào thì nấc đó đầy mực, dừng lại thì mấy nấc còn lại rớt xuống. Hai đứa mình: chia hai thẻ.
+  - Bịt mắt đoán người: khăn che tên nằm yên một nhịp rồi mới tuột, trúng hay trật cũng y vậy. Lúc máy chỉ người thì không kêu, vì người bịt mắt đang nghe. Cởi hay khai: lật lá bài, ai chịu cởi thì một cái áo rơi xuống nằm ở mép dưới. Luôn là cái áo, cởi món gì là chuyện của họ. Xí ngầu bạo: viên được giữ đứng yên có viền, chỉ mấy viên kia lăn lại.
   - Ai dễ nhất: các mũi tên lao vào tên bị chỉ. Tôi chưa từng: nét gạch chạy qua chữ "chưa".
 - Khi vật còn đang bay, hình không được làm lộ kết quả. Mức mấy chừa sẵn chỗ cho số hai chữ số, vẽ sẵn đủ mười cột rỗng.
 - Hoàn tác hoặc mở lại ván đang chơi thì không ném lại, vật nằm sẵn đó. Màn kín của một người cũng vậy: xem thẻ xong quay ra thì phiếu không rơi lại.

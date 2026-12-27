@@ -61,7 +61,9 @@ export type GameId =
   | 'gold-mine'
   | 'its-mutual'
   | 'how-far'
-  | 'just-us-two';
+  | 'just-us-two'
+  | 'blindfold'
+  | 'strip-or-spill';
 
 /** The Back Room warms up as it goes. */
 export type Heat = 1 | 2 | 3;

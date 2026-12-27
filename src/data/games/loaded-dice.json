@@ -7,29 +7,29 @@
   "room": "back-room",
   "mood": "luck",
   "hook": {
-    "en": "Three dice tell you what to do, where, and who with.",
-    "vi": "Đổ xí ngầu xem phải làm gì, với ai."
+    "en": "Three dice say what, where and who with. Everyone else bets on whether you’ll do it.",
+    "vi": "Đổ ba viên xí ngầu coi làm gì, ở đâu, với ai. Cả bàn đoán hai bạn có dám làm không."
   },
   "minPlayers": 3,
   "maxPlayers": 12,
   "props": [],
   "minutes": 15,
   "spice": 5,
-  "drinkLevel": 0,
+  "drinkLevel": 1,
   "alcoholFree": true,
   "play": "one-phone",
   "steps": [
     {
-      "en": "Roll all three dice.",
-      "vi": "Đổ ba viên."
+      "en": "Roll three dice: what to do, where, and who with.",
+      "vi": "Đổ ba viên: làm gì, ở đâu, với ai."
     },
     {
-      "en": "Read the sentence they make.",
-      "vi": "Đọc to câu vừa ra."
+      "en": "Like some of it? Keep one or two dice and roll the rest again, once.",
+      "vi": "Ưng viên nào thì giữ viên đó, đổ lại mấy viên kia một lần."
     },
     {
-      "en": "If both of you say yes, do it. If not, roll again or skip.",
-      "vi": "Cả hai đồng ý thì làm. Không thì đổ lại hoặc bỏ qua."
+      "en": "Everyone else bets on whether you’ll both go through with it. Then you two decide. Whoever called it wrong takes a sip.",
+      "vi": "Mấy người còn lại đoán hai bạn làm hay không. Rồi hai bạn quyết. Ai đoán trật thì uống một ngụm."
     }
   ],
   "rules": [
@@ -38,25 +38,33 @@
       "vi": "Hỏi người kia trước, họ gật đầu mới làm."
     },
     {
-      "en": "Hands, kisses and clothes only come up between people who each said yes to them in private. Underwear always stays on.",
-      "vi": "Sờ mó, hôn, cởi đồ thì máy chỉ ghép những người đã tự chọn là chịu. Đồ lót luôn giữ lại."
+      "en": "You’ll only get kisses or wandering hands with someone if you both said yes to them in private.",
+      "vi": "Cả hai đều đã tự chọn là chịu thì xí ngầu mới ra mấy mặt hôn với sờ mó."
     },
     {
-      "en": "Roll again or skip as often as you like. Nobody has to drink in this one.",
-      "vi": "Đổ lại hay bỏ qua mấy lần cũng được. Trò này không ai phải uống."
+      "en": "You two never drink in this one, whether you do it or not.",
+      "vi": "Làm hay không làm, hai người đó đều khỏi uống."
     },
     {
-      "en": "If anyone here ruled out touching or flirting, those faces come off the dice.",
-      "vi": "Có người không muốn đụng chạm hay tán tỉnh thì máy bỏ mấy mặt đó ra."
+      "en": "No begging. If they say no, leave it.",
+      "vi": "Cả bàn không được nài. Họ nói không là thôi."
     },
     {
-      "en": "It gets bolder as you go.",
-      "vi": "Càng chơi càng bạo."
+      "en": "If anyone’s said no to touching or flirting, the dice won’t land on it.",
+      "vi": "Trong bàn có ai không muốn đụng chạm hay tán tỉnh thì máy tự bỏ mấy mặt xí ngầu loại đó."
+    },
+    {
+      "en": "The dice start off tame and get cheekier as you go.",
+      "vi": "Càng về sau xí ngầu ra việc càng bạo."
     }
   ],
+  "example": {
+    "en": "Ann rolls “kiss”, “wrist” and “Ben”. She keeps the kiss and Ben, rolls the other die again and gets “neck”. Cleo says they’ll do it, Dan says they won’t. They do, so Dan takes a sip.",
+    "vi": "Lan đổ ra “hôn”, “cổ tay”, “Tú”. Lan giữ hai viên “hôn” và “Tú”, đổ lại viên kia, ra “cổ”. Vy đoán là làm, Nam đoán là không. Hai người làm thiệt, Nam uống một ngụm."
+  },
   "changed": {
-    "en": "Nobody drinks for saying no.",
-    "vi": "Từ chối thì không phải uống."
+    "en": "With ordinary dirty dice you’re stuck with what you roll. Here you get one re-roll, and only the people who bet wrong drink.",
+    "vi": "Xí ngầu kiểu cũ đổ ra gì là phải làm nấy. Ở đây được giữ viên mình ưng, đổ lại một lần, và chỉ ai đoán trật mới uống."
   },
   "sources": [
     "https://wongmaingiap.com/drinking-games/"
