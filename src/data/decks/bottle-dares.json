@@ -40,5 +40,18 @@
   {"id": "bd50", "en": "You and {p} each take one thing off. Underwear stays on. Slowest wins.", "vi": "Bạn với {p} mỗi người cởi một món, chừa đồ lót. Ai cởi chậm hơn là thắng.", "tags": ["flirt"], "needs": ["strip"], "heat": 3},
   {"id": "bd51", "en": "Whisper the naughtiest thing in your head to {p}.", "vi": "Nói nhỏ cho {p} nghe chuyện bậy nhất đang có trong đầu bạn.", "tags": ["flirt", "sex"], "heat": 3},
   {"id": "bd52", "en": "Show {p} where you most like being kissed. Just point.", "vi": "Chỉ cho {p} coi bạn thích được hôn chỗ nào nhất. Chỉ tay thôi, khỏi nói.", "tags": ["flirt"], "heat": 3},
-  {"id": "bd53", "en": "Act it out with {p}: it’s just getting good when the landlord knocks.", "vi": "Diễn với {p} cảnh đang tới khúc hay thì chủ nhà gõ cửa.", "tags": ["flirt", "sex", "perform"], "heat": 3}
+  {"id": "bd53", "en": "Act it out with {p}: it’s just getting good when the landlord knocks.", "vi": "Diễn với {p} cảnh đang tới khúc hay thì chủ nhà gõ cửa.", "tags": ["flirt", "sex", "perform"], "heat": 3},
+  {"id": "bd54", "en": "You’ve just got home from a first date with {p}. Say the text you’d send them out loud.", "vi": "Bạn mới đi chơi với {p} bữa đầu, vừa về tới nhà. Nhắn gì cho {p}? Đọc to lên.", "tags": ["flirt", "ex"], "heat": 1},
+  {"id": "bd55", "en": "Shut your eyes and say what {p} is wearing. Compliment every bit you get wrong.", "vi": "Nhắm mắt, nói coi {p} đang mặc gì. Sai món nào thì khen món đó.", "tags": ["flirt"], "heat": 1},
+  {"id": "bd56", "en": "Link arms with {p} and take a sip like newlyweds. Water counts.", "vi": "Tréo tay với {p} uống một ngụm như đám cưới. Nước lọc cũng được.", "tags": ["touch", "flirt"], "heat": 1},
+  {"id": "bd57", "en": "You’re {p}’s biggest fan. Beg for an autograph. They sign your hand with a finger.", "vi": "Bạn mê {p} như mê ca sĩ. Năn nỉ xin chữ ký đi, {p} lấy ngón tay ký lên tay bạn.", "tags": ["touch", "perform"], "heat": 1},
+  {"id": "bd58", "en": "Hold {p}’s hand and tell us about your day. Every time they squeeze, slip in a compliment.", "vi": "Nắm tay {p}, kể hôm nay bạn làm gì. Cứ bị {p} siết tay là phải khen {p} một câu.", "tags": ["touch", "flirt"], "heat": 2},
+  {"id": "bd59", "en": "Be jealous over {p} for twenty seconds. They haven’t done anything.", "vi": "Ghen với {p} hai mươi giây, dù {p} chưa làm gì hết.", "tags": ["flirt", "perform"], "heat": 2},
+  {"id": "bd60", "en": "Tell {p} the first thing you noticed about them, even if it’s embarrassing.", "vi": "Nói cho {p} biết lần đầu gặp bạn để ý cái gì ở {p}. Nói thiệt.", "tags": ["flirt"], "heat": 2},
+  {"id": "bd61", "en": "Trace circles on {p}’s palm until they pull their hand away.", "vi": "Lấy ngón tay vẽ vòng tròn trong lòng bàn tay {p} tới khi {p} rụt tay lại.", "tags": ["touch", "flirt"], "heat": 2},
+  {"id": "bd62", "en": "Whisper back and forth with {p}, three lines each. The table guesses what it’s about.", "vi": "Bạn với {p} thì thầm qua lại, mỗi người ba câu. Cả bàn đoán đang nói chuyện gì.", "tags": ["flirt"], "heat": 2},
+  {"id": "bd63", "en": "Guess where {p} most likes being touched. They can only say warmer or colder.", "vi": "Đoán coi {p} thích được đụng chỗ nào nhất. {p} chỉ được nói “gần đúng” hay “trật lất”.", "tags": ["flirt", "sex"], "heat": 3},
+  {"id": "bd64", "en": "Feed {p} one bite, so slowly that everyone else has to look away.", "vi": "Đút cho {p} một miếng, chậm tới mức cả bàn phải quay mặt đi.", "tags": ["flirt"], "heat": 3},
+  {"id": "bd65", "en": "On three, you and {p} both answer: better in the morning or late at night?", "vi": "Đếm tới ba, bạn với {p} cùng nói: chuyện đó sáng sớm hay nửa đêm thì thích hơn?", "tags": ["flirt", "sex"], "heat": 3},
+  {"id": "bd66", "en": "Undress {p} with your eyes for ten seconds. Don’t laugh.", "vi": "Nhìn {p} từ trên xuống dưới như {p} không mặc gì hết. Mười giây, không được cười.", "tags": ["flirt", "sex"], "heat": 3}
 ]

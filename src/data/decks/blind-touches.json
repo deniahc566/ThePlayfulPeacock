@@ -48,5 +48,19 @@
   {"id": "bt47", "en": "Say {p}’s name like you’re eighty years old.", "vi": "Gọi tên {p} bằng giọng ông cụ tám chục tuổi.", "spare": true, "heat": 1},
   {"id": "bt48", "en": "Read {p} the shipping forecast, very softly.", "vi": "Rao bánh mì ngay bên tai {p}.", "spare": true, "heat": 1},
   {"id": "bt49", "en": "Fan {p} with whatever’s in reach. Don’t say anything.", "vi": "Quạt cho {p} năm cái, đừng nói gì.", "spare": true, "heat": 1},
-  {"id": "bt50", "en": "Walk round {p} twice, and let them hear your steps.", "vi": "Đi vòng quanh {p} hai vòng, giậm chân cho nghe.", "spare": true, "heat": 1}
+  {"id": "bt50", "en": "Walk round {p} twice, and let them hear your steps.", "vi": "Đi vòng quanh {p} hai vòng, giậm chân cho nghe.", "spare": true, "heat": 1},
+  {"id": "bt52", "en": "Hold {p}’s hand up and give it a high five.", "vi": "Giơ tay {p} lên rồi đập tay một cái.", "tags": ["touch"], "heat": 1},
+  {"id": "bt53", "en": "Stroke {p}’s head like they’re a cat.", "vi": "Xoa đầu {p} như xoa đầu con mèo.", "tags": ["touch"], "heat": 1},
+  {"id": "bt54", "en": "Drum a tune on {p}’s back.", "vi": "Gõ một điệu nhạc lên lưng {p}.", "tags": ["touch"], "heat": 1},
+  {"id": "bt55", "en": "Put your palm flat against {p}’s, like you’re seeing whose hand is bigger.", "vi": "Úp bàn tay mình vô bàn tay {p}, như đang đo coi tay ai bự hơn.", "tags": ["touch"], "heat": 1},
+  {"id": "bt56", "en": "Tickle {p} for two seconds, no longer.", "vi": "Cù lét {p} đúng hai giây.", "tags": ["touch"], "heat": 1},
+  {"id": "bt57", "en": "Take {p} by the wrist and pull them a little closer.", "vi": "Nắm cổ tay {p}, kéo nhẹ về phía mình.", "tags": ["touch", "flirt"], "heat": 2},
+  {"id": "bt58", "en": "Lift {p}’s chin with one finger.", "vi": "Lấy một ngón tay nâng cằm {p} lên.", "tags": ["touch", "flirt"], "heat": 2},
+  {"id": "bt59", "en": "Rest your chin on {p}’s shoulder for five seconds.", "vi": "Gác cằm lên vai {p} năm giây.", "tags": ["touch", "flirt"], "heat": 2},
+  {"id": "bt60", "en": "Hold {p}’s hand to your neck so they can feel your pulse.", "vi": "Cầm tay {p} áp lên cổ mình cho {p} nghe mạch đập.", "tags": ["touch", "flirt"], "heat": 2},
+  {"id": "bt61", "en": "Breathe in close to {p}’s neck, then step back.", "vi": "Ghé sát cổ {p} hít một hơi, rồi lùi ra.", "tags": ["flirt"], "heat": 2},
+  {"id": "bt62", "en": "Press a cold glass to {p}’s wrist, then warm the spot up with your breath.", "vi": "Áp ly nước lạnh vô cổ tay {p}, rồi hà hơi cho ấm lại.", "tags": ["touch", "flirt"], "heat": 3},
+  {"id": "bt63", "en": "Slide a hand into {p}’s hair and give it a gentle tug.", "vi": "Luồn tay vô tóc {p}, nắm nhẹ một cái.", "tags": ["touch", "flirt"], "heat": 3},
+  {"id": "bt64", "en": "Whisper “guess” in {p}’s ear in a fake voice, then blow on it.", "vi": "Giả giọng nói nhỏ “đoán đi” vô tai {p}, rồi thổi một cái.", "tags": ["touch", "flirt"], "heat": 3},
+  {"id": "bt65", "en": "Trail your nails from behind {p}’s ear down to their shoulder.", "vi": "Rê móng tay từ sau tai {p} xuống tới vai.", "tags": ["touch", "flirt"], "heat": 3}
 ]
