@@ -22,5 +22,22 @@
   {"id": "wr21", "en": "speak every language", "vi": "nói được mọi thứ tiếng", "or": {"en": "play every instrument", "vi": "chơi được mọi nhạc cụ"}},
   {"id": "wr22", "en": "be the detective who solves it", "vi": "làm công an bắt trộm", "or": {"en": "be the criminal who gets away with it", "vi": "làm ăn trộm mà không ai bắt được"}},
   {"id": "wr23", "en": "have it rain every day", "vi": "ngày nào cũng mưa", "or": {"en": "never see rain again", "vi": "không bao giờ có mưa"}},
-  {"id": "wr24", "en": "tell your best mate something they don’t want to hear", "vi": "chê thẳng bạn thân một câu", "or": {"en": "have them tell you something you don’t want to hear", "vi": "nghe bạn thân chê thẳng một câu"}}
+  {"id": "wr24", "en": "tell your best mate something they don’t want to hear", "vi": "chê thẳng bạn thân một câu", "or": {"en": "have them tell you something you don’t want to hear", "vi": "nghe bạn thân chê thẳng một câu"}},
+  {"id": "wr25", "en": "only eat food that’s way too spicy", "vi": "ăn cái gì cũng thấy cay xé lưỡi", "or": {"en": "only eat food that tastes of nothing", "vi": "ăn cái gì cũng thấy lạt nhách"}},
+  {"id": "wr26", "en": "forget your mum’s birthday", "vi": "quên sinh nhật mẹ", "or": {"en": "have your mum forget yours", "vi": "mẹ quên sinh nhật mình"}},
+  {"id": "wr28", "en": "be on 1% battery all day", "vi": "điện thoại còn 1% pin cả ngày", "or": {"en": "have slow internet all week", "vi": "mạng chậm cả tuần"}},
+  {"id": "wr29", "en": "send your boss a text meant for a mate", "vi": "nhắn nhầm cho sếp", "or": {"en": "send your mum a text meant for a mate", "vi": "nhắn nhầm cho mẹ"}},
+  {"id": "wr30", "en": "go anywhere in the world, alone", "vi": "đi đâu trên đời cũng được, mà đi một mình", "or": {"en": "go camping down the road with all of us", "vi": "đi Vũng Tàu với cả bàn này"}},
+  {"id": "wr31", "en": "be stuck in traffic, bursting for a wee", "vi": "kẹt xe mà đang mắc tiểu", "or": {"en": "walk home in the pouring rain", "vi": "lội mưa đi bộ về nhà"}},
+  {"id": "wr32", "en": "cry at work", "vi": "khóc giữa công ty", "or": {"en": "get the giggles while your boss tells you off", "vi": "mắc cười lúc đang bị sếp la"}},
+  {"id": "wr33", "en": "get up at five every day", "vi": "ngày nào cũng phải dậy lúc năm giờ sáng", "or": {"en": "never get to bed before two", "vi": "đêm nào cũng hai giờ sáng mới ngủ được"}},
+  {"id": "wr34", "en": "go to a wedding in pyjamas", "vi": "mặc đồ ngủ đi đám cưới", "or": {"en": "sleep in a suit every night", "vi": "đêm nào cũng mặc vest đi ngủ"}},
+  {"id": "wr35", "en": "eat whatever the worst cook here makes", "vi": "ăn món của người nấu dở nhất bàn", "or": {"en": "do all the washing-up", "vi": "rửa hết chén cho cả bàn"}},
+  {"id": "wr36", "en": "understand what cats and dogs say", "vi": "hiểu chó mèo nói gì", "or": {"en": "understand why babies are crying", "vi": "hiểu em bé khóc đòi gì"}},
+  {"id": "wr37", "en": "live in a house with no windows", "vi": "ở nhà không có cửa sổ", "or": {"en": "live in a house with no bathroom door", "vi": "ở nhà mà nhà tắm không có cửa"}},
+  {"id": "wr38", "en": "have the same job in ten years", "vi": "làm chỗ này thêm mười năm nữa", "or": {"en": "quit tomorrow with no plan", "vi": "mai nghỉ luôn, tính sau"}},
+  {"id": "wr39", "en": "hear it to your face", "vi": "bị chê thẳng mặt", "or": {"en": "find out we said it behind your back", "vi": "bị nói sau lưng rồi mới biết"}},
+  {"id": "wr40", "en": "show us your search history", "vi": "cho cả bàn coi lịch sử tìm kiếm", "or": {"en": "show us your camera roll", "vi": "cho cả bàn coi hết hình trong máy"}},
+  {"id": "wr41", "en": "sneeze ten times every morning", "vi": "sáng nào cũng hắt xì mười cái", "or": {"en": "hiccup for an hour every night", "vi": "tối nào cũng nấc cụt cả tiếng đồng hồ"}},
+  {"id": "wr42", "en": "turn up late to an interview", "vi": "đi phỏng vấn trễ", "or": {"en": "turn up on time with your shirt inside out", "vi": "tới đúng giờ mà mặc áo trái"}}
 ]

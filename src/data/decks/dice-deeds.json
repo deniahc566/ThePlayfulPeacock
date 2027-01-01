@@ -17,5 +17,16 @@
   {"id": "dd19", "en": "Lick {p}’s {s}, just once", "vi": "Liếm {s} của {p} một cái", "short": {"en": "Lick", "vi": "Liếm"}, "tags": ["touch", "flirt"], "needs": ["kiss"], "heat": 3},
   {"id": "dd20", "en": "Run your nails lightly over {p}’s {s}", "vi": "Cào nhẹ {s} của {p}", "short": {"en": "Scratch", "vi": "Cào"}, "tags": ["touch", "flirt"], "needs": ["grope"], "heat": 3},
   {"id": "dd21", "en": "Stroke {p}’s {s} until they tell you to stop", "vi": "Vuốt ve {s} của {p} tới khi {p} nói thôi", "short": {"en": "Stroke", "vi": "Vuốt"}, "tags": ["touch", "flirt"], "needs": ["grope"], "heat": 3},
-  {"id": "dd22", "en": "Tell {p} what you’d like to do to their {s}", "vi": "Nói cho {p} biết bạn muốn làm gì với {s} của {p}", "short": {"en": "Want", "vi": "Muốn"}, "tags": ["flirt", "sex"], "heat": 2}
+  {"id": "dd22", "en": "Tell {p} what you’d like to do to their {s}", "vi": "Nói cho {p} biết bạn muốn làm gì với {s} của {p}", "short": {"en": "Want", "vi": "Muốn"}, "tags": ["flirt", "sex"], "heat": 2},
+  {"id": "dd23", "en": "Apologise to {p}’s {s} for staring at it all night", "vi": "Xin lỗi {s} của {p} vì nãy giờ nhìn hoài", "short": {"en": "Sorry", "vi": "Xin lỗi"}, "tags": ["flirt"], "heat": 1},
+  {"id": "dd24", "en": "Pretend to take a pulse on {p}’s {s}, then break the bad news", "vi": "Bắt mạch trên {s} của {p} rồi phán coi tim {p} đang đập vì ai", "short": {"en": "Pulse", "vi": "Bắt mạch"}, "tags": ["touch", "flirt"], "heat": 1},
+  {"id": "dd25", "en": "Tap out a song on {p}’s {s}. They guess which one", "vi": "Gõ một bài lên {s} của {p} cho {p} đoán", "short": {"en": "Tap", "vi": "Gõ"}, "tags": ["touch"], "heat": 1},
+  {"id": "dd26", "en": "Sign your name on {p}’s {s} with one finger", "vi": "Lấy ngón tay ký tên lên {s} của {p}", "short": {"en": "Sign", "vi": "Ký tên"}, "tags": ["touch", "flirt"], "heat": 1},
+  {"id": "dd27", "en": "Chat up {p}’s {s} as if {p} isn’t there", "vi": "Thả thính {s} của {p}, coi như {p} không có ở đây", "short": {"en": "Chat up", "vi": "Thả thính"}, "tags": ["flirt"], "heat": 1},
+  {"id": "dd28", "en": "Hold a cold glass against {p}’s {s} for three seconds", "vi": "Áp ly nước lạnh vô {s} của {p} ba giây", "short": {"en": "Chill", "vi": "Áp lạnh"}, "tags": ["touch", "flirt"], "heat": 2},
+  {"id": "dd29", "en": "Brush the back of your hand over {p}’s {s}", "vi": "Lấy mu bàn tay quẹt nhẹ qua {s} của {p}", "short": {"en": "Brush", "vi": "Quẹt"}, "tags": ["touch", "flirt"], "heat": 2},
+  {"id": "dd30", "en": "Get your face as close to {p}’s {s} as you can without touching", "vi": "Kề mặt sát {s} của {p} mà đừng đụng, năm giây", "short": {"en": "Get close", "vi": "Kề sát"}, "tags": ["flirt"], "heat": 2},
+  {"id": "dd31", "en": "{p} shuts their eyes. Touch their {s} when they least expect it", "vi": "Kêu {p} nhắm mắt. Để {p} chờ một hồi rồi mới chạm vô {s}", "short": {"en": "Surprise", "vi": "Bất ngờ"}, "tags": ["touch", "flirt"], "heat": 2},
+  {"id": "dd32", "en": "Tell {p} exactly how you’d kiss their {s}", "vi": "Kể cho {p} nghe bạn sẽ hôn {s} của {p} kiểu nào", "short": {"en": "Describe", "vi": "Kể"}, "tags": ["flirt"], "heat": 3},
+  {"id": "dd34", "en": "{p} puts your hand on their {s}. See who pulls away first", "vi": "{p} cầm tay bạn để lên {s} của {p}. Coi ai buông trước", "short": {"en": "Guide", "vi": "Dẫn tay"}, "tags": ["touch", "flirt"], "heat": 3}
 ]

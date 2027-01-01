@@ -56,5 +56,18 @@
   {"id": "wd69", "en": "Whisper to {p} what you’d do first if it were just the two of you in here.", "vi": "Ghé tai {p} nói nhỏ: giờ mà chỉ còn hai người thì bạn sẽ làm gì trước.", "tags": ["flirt", "sex"], "heat": 3},
   {"id": "wd70", "en": "Say “don’t stop” three ways. The table picks the most convincing.", "vi": "Nói “đừng ngừng” ba kiểu. Cả bàn chọn kiểu nghe thiệt nhất.", "tags": ["flirt", "sex", "perform"], "heat": 3},
   {"id": "wd71", "en": "Eat something off the table so suggestively that somebody has to look away.", "vi": "Ăn món gì trên bàn thiệt gợi, gợi tới mức có người phải quay mặt đi.", "tags": ["flirt", "perform"], "heat": 3},
-  {"id": "wd72", "en": "Tell the table how you like to be undressed.", "vi": "Kể cho cả bàn nghe bạn thích người ta cởi đồ cho mình kiểu nào.", "tags": ["flirt", "sex"], "heat": 3}
+  {"id": "wd72", "en": "Tell the table how you like to be undressed.", "vi": "Kể cho cả bàn nghe bạn thích người ta cởi đồ cho mình kiểu nào.", "tags": ["flirt", "sex"], "heat": 3},
+  {"id": "wd73", "en": "You’re on a dating show. Three sentences about yourself, and one has to be a bad habit. Hands up who’d say yes.", "vi": "Bạn đi show hẹn hò. Giới thiệu mình ba câu, phải có một tật xấu. Ai chịu thì giơ tay.", "tags": ["ex", "flirt", "perform"], "heat": 1},
+  {"id": "wd74", "en": "Pick someone and compliment everything they’re wearing, socks included.", "vi": "Chọn một người, khen hết mấy thứ họ đang mặc, khen luôn đôi vớ.", "tags": ["flirt"], "heat": 1},
+  {"id": "wd75", "en": "Wink at one person without the rest of us noticing. We guess who it was.", "vi": "Nháy mắt với một người, đừng để ai thấy. Cả bàn đoán coi là ai.", "tags": ["flirt"], "heat": 1},
+  {"id": "wd76", "en": "Shake {p}’s hand for far too long. First to let go owes the other a compliment.", "vi": "Bắt tay {p} hoài không buông. Ai rút tay trước thì phải khen người kia.", "tags": ["touch", "flirt"], "heat": 1},
+  {"id": "wd77", "en": "Who here would you most like to be stuck in a lift with? Don’t say, just look at them for three seconds.", "vi": "Bạn muốn kẹt thang máy chung với ai nhất? Nhìn người đó ba giây, khỏi nói tên.", "tags": ["flirt"], "heat": 2},
+  {"id": "wd78", "en": "Give {p} your hand. They can do what they like with it for ten seconds.", "vi": "Đưa bàn tay cho {p}. Trong mười giây {p} muốn làm gì với nó cũng được.", "tags": ["touch", "flirt"], "heat": 2},
+  {"id": "wd79", "en": "Sit facing {p}, knees touching, till the next person’s had their spin.", "vi": "Quay ghế qua ngồi đối mặt {p}, đầu gối chạm nhau, tới khi người kế quay xong.", "tags": ["touch", "flirt"], "heat": 2},
+  {"id": "wd80", "en": "Say “come here” to {p} three ways: as their mum, as their boss, then as a lover.", "vi": "Nói “lại đây” với {p} ba kiểu: mẹ kêu, sếp kêu, rồi người yêu kêu.", "tags": ["flirt", "perform"], "heat": 2},
+  {"id": "wd81", "en": "Tell us your go-to flirting move, then try it on {p}.", "vi": "Khai ra chiêu thả thính bạn hay xài nhất, rồi xài thử với {p}.", "tags": ["flirt"], "heat": 2},
+  {"id": "wd82", "en": "What song goes on once the bedroom door’s shut? We’ll give it marks out of ten.", "vi": "Đóng cửa phòng rồi thì bạn mở bài gì? Cả bàn chấm điểm gu nhạc.", "tags": ["flirt", "sex"], "heat": 3},
+  {"id": "wd83", "en": "We ask you five yes-or-no questions about the bedroom. You’re allowed one lie.", "vi": "Cả bàn hỏi bạn năm câu có hay không về chuyện phòng the. Bạn được nói xạo đúng một câu.", "tags": ["flirt", "sex"], "heat": 3},
+  {"id": "wd84", "en": "Count down from five in {p}’s ear, slower every time.", "vi": "Ghé tai {p} đếm ngược từ năm về một, càng đếm càng chậm.", "tags": ["flirt"], "heat": 3},
+  {"id": "wd85", "en": "Someone’s coming back to yours. Tell us how you’d set the mood, and stop just before it gets rude.", "vi": "Kể coi bạn dụ người ta vô phòng kiểu nào. Kể tới khúc kéo rèm thì ngưng.", "tags": ["flirt", "sex"], "heat": 3}
 ]
