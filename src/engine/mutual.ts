@@ -32,7 +32,7 @@ export function open(seed: number, used: string[], played: number, turn: string,
   const q = draw(fits, used, ctx.limits, rng, heatOf(played, ctx.players));
   return { id: 'its-mutual', seed: rng.seed, turn, phase: 'pick', cardId: q.id, used: q.used, picked: [], wants: {}, pairs: [], payers: [], played };
 }
-export const init = (ctx: Ctx, seed: number, deck: Prompt[]): Mutual => open(seed, [], 0, present(ctx.players)[0]!.id, ctx, deck);
+export const init = (ctx: Ctx, seed: number, deck: Prompt[], used: string[] = []): Mutual => open(seed, used, 0, present(ctx.players)[0]!.id, ctx, deck);
 
 export function move(s: Mutual, m: MutualMove, ctx: Ctx, deck: Prompt[]): Outcome<Mutual> {
   if (m.type === 'want') {

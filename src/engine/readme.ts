@@ -28,7 +28,7 @@ function ask(seed: number, used: string[], played: number, turn: string, ctx: Ct
   const q = draw(deck, used, ctx.limits, rng, heatOf(played, ctx.players));
   return { id: 'read-me', seed: rng.seed, turn, phase: 'pick', questionId: q.id, used: q.used, calls: {}, payers: [], played };
 }
-export const init = (ctx: Ctx, seed: number, deck: Prompt[]): ReadMe => ask(seed, [], 0, present(ctx.players)[0]!.id, ctx, deck);
+export const init = (ctx: Ctx, seed: number, deck: Prompt[], used: string[] = []): ReadMe => ask(seed, used, 0, present(ctx.players)[0]!.id, ctx, deck);
 
 export function move(s: ReadMe, m: ReadMeMove, ctx: Ctx, deck: Prompt[]): Outcome<ReadMe> {
   switch (m.type) {

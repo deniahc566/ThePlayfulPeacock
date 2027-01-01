@@ -43,13 +43,13 @@ export type DealerMove =
 
 const SIDE: Record<number, keyof DealerDecks> = { 6: 'categories', 9: 'rhymes', 11: 'likely', 13: 'kings' };
 
-export function init(ctx: Ctx, seed: number, decks: DealerDecks): Dealer {
+export function init(ctx: Ctx, seed: number, decks: DealerDecks, used: Dealer['used'] = {}): Dealer {
   const rng = new Rng(seed);
   const deck = freshDeck(rng);
-  const line = draw(decks.lines, [], [], rng);
+  const line = draw(decks.lines, used.lines ?? [], [], rng);
   return {
     id: 'house-dealer', seed: rng.seed, turn: present(ctx.players)[0]!.id, phase: 'back', deck,
-    offers: [], used: { lines: line.used }, lineId: line.id, kings: 0, payers: [],
+    offers: [], used: { ...used, lines: line.used }, lineId: line.id, kings: 0, payers: [],
   };
 }
 
@@ -86,7 +86,13 @@ export function move(s: Dealer, m: DealerMove, ctx: Ctx, decks: DealerDecks): Ou
         next.promptId = d.id;
         next.used[side] = d.used;
       }
-      if (rank === 5) next.offers = rng.shuffle(decks.rules.filter((r) => r.id !== s.rule?.id)).slice(0, 3).map((r) => r.id);
+      if (rank === 5) {
+        while (next.offers.length < 3) {
+          const d = draw(decks.rules.filter((r) => r.id !== s.rule?.id && !next.offers.includes(r.id)), next.used.rules ?? [], [], rng);
+          next.offers = [...next.offers, d.id];
+          next.used.rules = d.used;
+        }
+      }
       if (rank === 3) next.payers = [s.turn];
       if (rank === 1 || (rank === 13 && next.kings === 4)) next.payers = present(ctx.players).map((p) => p.id);
       next.seed = rng.seed;

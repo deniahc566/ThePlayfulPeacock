@@ -1,6 +1,6 @@
 # Kế hoạch và quyết định
 
-Cập nhật: 25/12/2026.
+Cập nhật: 02/01/2027.
 
 ## 1. Đã chốt với chủ dự án
 
@@ -53,6 +53,7 @@ Thẻ Phòng trong có ba độ nóng. Máy mở đầu bằng thẻ độ 1 và
 | Đỏ hay đen | Cả bàn sai thì nhà cái trả thay. Nguồn không nói rõ trả thay hay trả thêm | `src/engine/redblack.ts` |
 | Ship Captain Crew | Ít hàng nhất trả. Wikipedia ghi mọi người trừ người thắng đều uống | `src/engine/ship.ts` |
 | Bầu cua | Từ hai người chọn trở lên mà ai cũng trúng thì người lắc uống | `src/engine/baucua.ts` |
+| Thẻ đã ra thì để dành | Mỗi trò nhớ thẻ đã ra, kể cả khi chơi lại, tải lại trang hay đổi trò. Ra hết rồi thì lấy trong một phần ba số thẻ ra lâu nhất. Trò mức 1 đến 3 nhớ trên máy, Phòng trong chỉ nhớ tới khi đóng tab. Chỉ lưu số của thẻ, không lưu ai trúng hay trả lời gì | `draw` trong `src/engine/decks.ts`, `seen.v1` trong `src/play/store.ts` |
 | Thẻ Phòng trong nóng dần | Mở đầu ở độ 2, hết một vòng bàn (3 tới 6 thẻ) thì lên độ 3, mười thẻ thì chừng bảy thẻ ở đúng độ đó, còn lại nhẹ hơn | `src/engine/decks.ts` |
 | Mức mấy? | Lệch một vẫn tính là đúng, lệch hơn thì cả hai uống | `src/engine/scale.ts` |
 | Nhiệm vụ mật | Có người đổi ý riêng thì cả bàn nhận nhiệm vụ mới, để không ai đoán được là ai | `src/engine/mission.ts` |

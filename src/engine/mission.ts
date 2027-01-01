@@ -56,8 +56,8 @@ function deal(s: Mission, ctx: Ctx, deck: Prompt[]): Mission {
   for (const id of here) next = assign(next, id, ctx, deck);
   return onward(next);
 }
-export const init = (ctx: Ctx, seed: number, deck: Prompt[]): Mission =>
-  deal({ id: 'secret-mission', seed, turn: '', phase: 'deal', jobs: {}, todo: [], used: [], payers: [], played: 0 }, ctx, deck);
+export const init = (ctx: Ctx, seed: number, deck: Prompt[], used: string[] = []): Mission =>
+  deal({ id: 'secret-mission', seed, turn: '', phase: 'deal', jobs: {}, todo: [], used, payers: [], played: 0 }, ctx, deck);
 
 export function move(s: Mission, m: MissionMove, ctx: Ctx, deck: Prompt[]): Outcome<Mission> {
   switch (m.type) {

@@ -34,10 +34,10 @@ export type SpillMove = { type: 'over'; high: boolean } | { type: 'more' } | { t
 
 export const mayStrip = (s: Spill, ctx: Ctx): boolean => !!ctx.ok?.strip?.includes(s.turn) && !s.bare.includes(s.turn);
 
-export function init(ctx: Ctx, seed: number): Spill {
+export function init(ctx: Ctx, seed: number, used: string[] = []): Spill {
   const rng = new Rng(seed);
   const [card, ...deck] = freshDeck(rng);
-  return { id: 'strip-or-spill', seed: rng.seed, turn: present(ctx.players)[0]!.id, phase: 'guess', deck, card: card!, streak: 0, used: [], bare: [], payers: [], played: 0 };
+  return { id: 'strip-or-spill', seed: rng.seed, turn: present(ctx.players)[0]!.id, phase: 'guess', deck, card: card!, streak: 0, used, bare: [], payers: [], played: 0 };
 }
 /** The card on the table stays there for the next person. */
 const pass = (s: Spill, turn: string): Spill => ({ ...s, turn, phase: 'guess', before: undefined, high: undefined, streak: 0, questionId: undefined, did: undefined, payers: [] });

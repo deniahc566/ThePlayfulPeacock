@@ -1,5 +1,5 @@
 import { anyPair, mayPair, present, seated } from './house';
-import { agreed, allowed, draw, heatOf } from './decks';
+import { agreed, allowed, draw, heatOf, passedOver } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Outcome, Prompt } from './types';
 
@@ -48,10 +48,10 @@ const bosses = (ctx: Ctx, not?: string) => {
   const fit = here.filter((p) => anyPair(ctx, p.id));
   return (fit.length ? fit : here).map((p) => p.id);
 };
-export const init = (ctx: Ctx, seed: number, deck: Prompt[]): Boss => crown(seed, [], 0, bosses(ctx)[0]!, ctx, deck);
+export const init = (ctx: Ctx, seed: number, deck: Prompt[], used: string[] = []): Boss => crown(seed, used, 0, bosses(ctx)[0]!, ctx, deck);
 
 export function move(s: Boss, m: BossMove, ctx: Ctx, deck: Prompt[]): Outcome<Boss> {
-  if (m.type === 'order') return s.phase === 'orders' && s.offers.includes(m.id) ? { state: { ...s, phase: 'reveal', orderId: m.id } } : { state: s };
+  if (m.type === 'order') return s.phase === 'orders' && s.offers.includes(m.id) ? { state: { ...s, phase: 'reveal', orderId: m.id, used: passedOver(s.used, s.offers.filter((id) => id !== m.id)) } } : { state: s };
   if (m.type === 'reshuffle') return s.phase === 'orders' ? { state: crown(s.seed, s.used, s.played, s.turn, ctx, deck) } : { state: s };
   const rng = new Rng(s.seed);
   const others = bosses(ctx, s.turn);

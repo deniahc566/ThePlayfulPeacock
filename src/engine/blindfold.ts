@@ -1,5 +1,5 @@
 import { after, mayPair, present, seated } from './house';
-import { agreed, allowed, heatOf, near } from './decks';
+import { agreed, allowed, heatOf, pick, shown } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Outcome, Prompt } from './types';
 
@@ -25,7 +25,7 @@ export interface Blindfold {
 export type BlindfoldMove = { type: 'let'; ids: string[] } | { type: 'blind' } | { type: 'swap' } | { type: 'touched' } | { type: 'finger'; who: string } | { type: 'settle' } | { type: 'skip' };
 
 const fresh = (s: Pick<Blindfold, 'seed' | 'used' | 'played'>, turn: string): Blindfold => ({ id: 'blindfold', seed: s.seed, turn, phase: 'pick', pool: [], used: s.used, payers: [], played: s.played });
-export const init = (ctx: Ctx, seed: number): Blindfold => fresh({ seed, used: [], played: 0 }, present(ctx.players)[0]!.id);
+export const init = (ctx: Ctx, seed: number, used: string[] = []): Blindfold => fresh({ seed, used, played: 0 }, present(ctx.players)[0]!.id);
 
 /** Somebody from the list, other than the last one sent, and something both of them said yes to. */
 function send(s: Blindfold, ctx: Ctx, deck: Prompt[]): Blindfold {
@@ -33,10 +33,8 @@ function send(s: Blindfold, ctx: Ctx, deck: Prompt[]): Blindfold {
   const others = s.pool.filter((id) => id !== s.who);
   const who = others[rng.int(others.length)]!;
   const fits = allowed(deck.filter((c) => agreed(ctx, c, [s.turn, who])), ctx.limits);
-  const unseen = fits.filter((c) => !s.used.includes(c.id));
-  const left = near(unseen.length ? unseen : fits, heatOf(s.played, ctx.players), rng);
-  const cardId = left[rng.int(left.length)]!.id;
-  return { ...s, seed: rng.seed, phase: 'touch', who, cardId, used: unseen.length ? [...s.used, cardId] : [cardId] };
+  const cardId = pick(fits, s.used, heatOf(s.played, ctx.players), rng).id;
+  return { ...s, seed: rng.seed, phase: 'touch', who, cardId, used: shown(s.used, cardId) };
 }
 
 export function move(s: Blindfold, m: BlindfoldMove, ctx: Ctx, deck: Prompt[]): Outcome<Blindfold> {

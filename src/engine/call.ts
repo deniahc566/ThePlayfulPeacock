@@ -20,7 +20,7 @@ export type CallMove = { type: 'turn-over' } | { type: 'payer'; player: string }
 /** Long enough that nobody can work out where the count will end before it starts. */
 export const STEPS = [5, 15] as const;
 
-export const init = (id: Call['id'], ctx: Ctx, seed: number): Call => ({ id, seed, turn: present(ctx.players)[0]!.id, phase: 'ready', used: [], payers: [] });
+export const init = (id: Call['id'], ctx: Ctx, seed: number, used: string[] = []): Call => ({ id, seed, turn: present(ctx.players)[0]!.id, phase: 'ready', used, payers: [] });
 
 export function move(s: Call, m: CallMove, ctx: Ctx, deck: Prompt[]): Outcome<Call> {
   if (m.type === 'turn-over') {

@@ -59,10 +59,20 @@ export interface Round {
   water: boolean;
 }
 
-export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: Payment[] = [], waterAt = now): Round {
+/** Cards that have come up in one game, the latest last, deck by deck. */
+export type Seen = Record<string, string[]>;
+/** What the phone should remember, so that the next round of the same game starts with other cards. */
+export function seenIn(g: GameState): Seen {
+  if ('heard' in g) return { all: g.heard.map(String) };
+  if (!('used' in g)) return {};
+  return Array.isArray(g.used) ? { all: g.used } : g.used;
+}
+
+export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: Payment[] = [], waterAt = now, seen: Seen = {}): Round {
+  const used = seen.all ?? [];
   const make = {
     'red-or-black': () => redblack.init(ctx, seed),
-    'house-dealer': () => dealer.init(ctx, seed, decks.dealer),
+    'house-dealer': () => dealer.init(ctx, seed, decks.dealer, seen),
     'ship-captain-crew': () => ship.init(ctx, seed),
     'horse-race': () => horse.init(ctx, seed),
     'three-man': () => threeman.init(ctx, seed),
@@ -73,36 +83,36 @@ export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: P
     pyramid: () => pyramid.init(ctx, seed),
     'ride-the-bus': () => bus.init(ctx, seed),
     werewolf: () => werewolf.init(ctx, seed),
-    'closing-time': () => closing.init(ctx, seed, decks.topics),
-    'truth-or-drink': () => truth.init(ctx, seed, decks.questions),
-    'wheel-of-vice': () => wheel.init(ctx, seed),
-    'never-have-i-ever': () => tap.init('never-have-i-ever', ctx, seed, decks.never),
-    'most-likely-to': () => tap.init('most-likely-to', ctx, seed, decks.likely),
-    'would-you-rather': () => split.init('would-you-rather', ctx, seed, decks.rather),
+    'closing-time': () => closing.init(ctx, seed, decks.topics, used),
+    'truth-or-drink': () => truth.init(ctx, seed, decks.questions, used),
+    'wheel-of-vice': () => wheel.init(ctx, seed, seen),
+    'never-have-i-ever': () => tap.init('never-have-i-ever', ctx, seed, decks.never, used),
+    'most-likely-to': () => tap.init('most-likely-to', ctx, seed, decks.likely, used),
+    'would-you-rather': () => split.init('would-you-rather', ctx, seed, decks.rather, used),
     'big-or-small': () => split.init('big-or-small', ctx, seed, []),
     'bau-cua': () => baucua.init(ctx, seed),
     'number-bomb': () => bomb.init(ctx, seed),
-    'the-informant': () => informant.init(ctx, seed, decks.words),
-    paranoia: () => paranoia.init(ctx, seed, decks.paranoia),
-    'never-after-dark': () => tap.init('never-after-dark', ctx, seed, decks.neverDark),
-    'spin-the-bottle': () => bottle.init(ctx, seed),
-    'secret-ballot': () => ballot.init(ctx, seed, decks.ballot),
-    'the-boss': () => boss.init(ctx, seed, decks.boss),
-    'loaded-dice': () => loaded.init(ctx, seed),
-    'read-me': () => readme.init(ctx, seed, decks.readMe),
-    'straight-face': () => face.init(ctx, seed, decks.face),
-    'secret-mission': () => mission.init(ctx, seed, decks.missions),
-    'on-a-scale': () => scale.init(ctx, seed, decks.scale),
-    'two-letters': () => call.init('two-letters', ctx, seed),
+    'the-informant': () => informant.init(ctx, seed, decks.words, used),
+    paranoia: () => paranoia.init(ctx, seed, decks.paranoia, used),
+    'never-after-dark': () => tap.init('never-after-dark', ctx, seed, decks.neverDark, used),
+    'spin-the-bottle': () => bottle.init(ctx, seed, seen),
+    'secret-ballot': () => ballot.init(ctx, seed, decks.ballot, used),
+    'the-boss': () => boss.init(ctx, seed, decks.boss, used),
+    'loaded-dice': () => loaded.init(ctx, seed, seen),
+    'read-me': () => readme.init(ctx, seed, decks.readMe, used),
+    'straight-face': () => face.init(ctx, seed, decks.face, seen),
+    'secret-mission': () => mission.init(ctx, seed, decks.missions, used),
+    'on-a-scale': () => scale.init(ctx, seed, decks.scale, used),
+    'two-letters': () => call.init('two-letters', ctx, seed, used),
     'finger-of-fate': () => call.init('finger-of-fate', ctx, seed),
-    loto: () => loto.init(ctx, seed),
+    loto: () => loto.init(ctx, seed, used.map(Number)),
     ludo: () => ludo.init(ctx, seed),
     'gold-mine': () => mine.init(ctx, seed),
-    'its-mutual': () => mutual.init(ctx, seed, decks.mutual),
-    'how-far': () => ladder.init(ctx, seed, decks.ladder),
-    'just-us-two': () => duo.init(ctx, seed, decks.duo),
-    blindfold: () => blindfold.init(ctx, seed),
-    'strip-or-spill': () => spill.init(ctx, seed),
+    'its-mutual': () => mutual.init(ctx, seed, decks.mutual, used),
+    'how-far': () => ladder.init(ctx, seed, decks.ladder, used),
+    'just-us-two': () => duo.init(ctx, seed, decks.duo, used),
+    blindfold: () => blindfold.init(ctx, seed, used),
+    'strip-or-spill': () => spill.init(ctx, seed, used),
   } satisfies Record<GameId, () => GameState>;
   return { game: make[id](), ledger, waterAt, water: false };
 }

@@ -29,7 +29,7 @@ function pair(seed: number, used: Face['used'], played: number, turn: string, ct
   const way = draw(decks.ways, used.ways, ctx.limits, rng);
   return { id: 'straight-face', seed: rng.seed, turn: who, target, lineId: line.id, wayId: way.id, used: { lines: line.used, ways: way.used }, payers: [], played };
 }
-export const init = (ctx: Ctx, seed: number, decks: FaceDecks): Face => pair(seed, { lines: [], ways: [] }, 0, present(ctx.players)[0]!.id, ctx, decks);
+export const init = (ctx: Ctx, seed: number, decks: FaceDecks, used: Partial<Face['used']> = {}): Face => pair(seed, { lines: [], ways: [], ...used }, 0, present(ctx.players)[0]!.id, ctx, decks);
 
 export function move(s: Face, m: FaceMove, ctx: Ctx, decks: FaceDecks): Outcome<Face> {
   if (m.type === 'payer') {

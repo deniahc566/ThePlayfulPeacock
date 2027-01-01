@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { gameById } from '../data';
 import { anyPair, mayPair, present } from '../engine/house';
 import { newSeed } from '../engine/rng';
-import { hidden, play, reseat, sealed, start, waterServed, type Move, type Round } from '../engine/session';
+import { hidden, play, reseat, sealed, seenIn, start, waterServed, type Move, type Round } from '../engine/session';
 import type { Ctx, GameId, Player } from '../engine/types';
 import { ui } from '../i18n/ui';
 import { Consent, OPT_IN, SecondThoughts, Shut, type Wishes } from './Consent';
@@ -52,7 +52,7 @@ import { Opening } from './Opening';
 import { Bill, Btn, Glass, HoldToExit, Say, SoundChip, Stage, reducedMotion } from './parts';
 import { cues, throws } from './sound/cues';
 import { blackout, hush, perform } from './sound/engine';
-import { loadDoor, loadNight, saveDoor, saveNight, savePlayed, saveRound, type Door, type Settings } from './store';
+import { loadDoor, loadNight, loadSeen, saveDoor, saveNight, savePlayed, saveRound, saveSeen, type Door, type Settings } from './store';
 import { TableSheet } from './TableSheet';
 
 /** Toggles can be tapped fast. Moves that end a screen ignore a double tap. */
@@ -142,7 +142,7 @@ export function Table(props: {
   useEffect(() => {
     if (asking.length || stuck) return;
     const night = loadNight();
-    setRound((r) => (r ? reseat(r, ctx) : start(props.gameId, ctx, newSeed(), Date.now(), night.ledger, night.waterAt)));
+    setRound((r) => (r ? reseat(r, ctx) : start(props.gameId, ctx, newSeed(), Date.now(), night.ledger, night.waterAt, loadSeen(props.gameId, bold))));
   }, [asking.length, stuck, ctx]);
   // Somebody left or came back, so the turns before that may belong to people who aren't there.
   const seats = present(players).length;
@@ -152,6 +152,7 @@ export function Table(props: {
     if (!round) return;
     saveNight({ ledger: round.ledger, waterAt: round.waterAt });
     if (!bold) saveRound(round);
+    saveSeen(props.gameId, bold, seenIn(round.game));
   }, [round, bold]);
 
   const send = useCallback(
@@ -204,7 +205,7 @@ export function Table(props: {
     clear();
     perform([{ sound: 'fan', at: 0 }]);
     setPast([]);
-    setRound((r) => start(props.gameId, ctx, newSeed(), Date.now(), r?.ledger, r?.waterAt));
+    setRound((r) => start(props.gameId, ctx, newSeed(), Date.now(), r?.ledger, r?.waterAt, r && seenIn(r.game)));
   };
   /** New wishes: the prompt on screen may be one of them, so move on to the next turn without a word. */
   const settleDoor = (d: Door) => {

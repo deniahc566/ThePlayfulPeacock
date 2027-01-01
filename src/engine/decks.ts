@@ -42,16 +42,26 @@ export function near<T extends { heat?: Heat }>(cards: T[], heat: Heat, rng: Rng
   return cards.filter((c) => of(c) === mildest);
 }
 
-/** Draw without repeats until the allowed deck runs out, then start it again. */
+/** Cards this phone hasn't shown yet. Once all of them have been up, the third that was shown longest ago. */
+export function rested<T extends { id: string }>(cards: T[], used: string[]): T[] {
+  const unseen = cards.filter((c) => !used.includes(c.id));
+  if (unseen.length) return unseen;
+  return [...cards].sort((a, b) => used.lastIndexOf(a.id) - used.lastIndexOf(b.id)).slice(0, Math.ceil(cards.length / 3));
+}
+/** Shown just now: the last ones to come back. */
+export const shown = (used: string[], ...ids: string[]): string[] => [...used.filter((id) => !ids.includes(id)), ...ids];
+/** Dealt but passed over. They come back before anything that was played. */
+export const passedOver = (used: string[], ids: string[]): string[] => [...ids, ...used.filter((id) => !ids.includes(id))];
+
+/** One card, no bolder than the table is ready for. An opening lap would rather repeat an old card than skip ahead to a bold one. */
+export function pick<T extends { id: string; heat?: Heat }>(cards: T[], used: string[], heat: Heat, rng: Rng): T {
+  const warm = cards.filter((c) => (c.heat ?? 1) <= heat);
+  const left = near(rested(warm.length ? warm : cards, used), heat, rng);
+  return left[rng.int(left.length)]!;
+}
+
+/** Draw from what this table may see. `used` is every card shown so far, the latest last, also from earlier games. */
 export function draw(deck: Prompt[], used: string[], limits: LimitTag[], rng: Rng, heat: Heat = 3): { id: string; used: string[] } {
-  const pool = allowed(deck, limits);
-  let left = pool.filter((p) => !used.includes(p.id));
-  let seen = used;
-  if (left.length === 0) {
-    left = pool;
-    seen = [];
-  }
-  left = near(left, heat, rng);
-  const id = left[rng.int(left.length)]!.id;
-  return { id, used: [...seen, id] };
+  const { id } = pick(allowed(deck, limits), used, heat, rng);
+  return { id, used: shown(used, id) };
 }

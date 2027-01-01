@@ -24,7 +24,7 @@ export interface Bottle {
 }
 export type BottleMove = { type: 'spin' } | { type: 'choose'; kind: BottleKind } | { type: 'done' } | { type: 'skip' };
 
-export const init = (ctx: Ctx, seed: number): Bottle => ({ id: 'spin-the-bottle', seed, turn: present(ctx.players)[0]!.id, phase: 'idle', angle: 0, used: {}, played: 0 });
+export const init = (ctx: Ctx, seed: number, used: Bottle['used'] = {}): Bottle => ({ id: 'spin-the-bottle', seed, turn: present(ctx.players)[0]!.id, phase: 'idle', angle: 0, used, played: 0 });
 
 export function move(s: Bottle, m: BottleMove, ctx: Ctx, decks: BottleDecks): Outcome<Bottle> {
   const people = present(ctx.players);
