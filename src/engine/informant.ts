@@ -35,7 +35,7 @@ function deal(ctx: Ctx, seed: number, used: string[], turn: string, words: Promp
   const informant = people[rng.int(people.length)]!.id;
   return { id: 'the-informant', seed: rng.seed, turn, phase: 'deal', wordId: word.id, used: word.used, informant, seen: [], payers: [] };
 }
-export const init = (ctx: Ctx, seed: number, words: Prompt[]): Informant => deal(ctx, seed, [], present(ctx.players)[0]!.id, words);
+export const init = (ctx: Ctx, seed: number, words: Prompt[], used: string[] = []): Informant => deal(ctx, seed, used, present(ctx.players)[0]!.id, words);
 
 export function move(s: Informant, m: InformantMove, ctx: Ctx, words: Prompt[]): Outcome<Informant> {
   switch (m.type) {

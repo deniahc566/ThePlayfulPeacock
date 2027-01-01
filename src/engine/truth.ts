@@ -21,8 +21,8 @@ function ask(seed: number, used: string[], played: number, turn: string, ctx: Ct
   return { id: 'truth-or-drink', seed: rng.seed, turn, questionId: q.id, used: q.used, played };
 }
 
-export const init = (ctx: Ctx, seed: number, deck: Prompt[]): Truth =>
-  ask(seed, [], 0, present(ctx.players)[0]!.id, ctx, deck);
+export const init = (ctx: Ctx, seed: number, deck: Prompt[], used: string[] = []): Truth =>
+  ask(seed, used, 0, present(ctx.players)[0]!.id, ctx, deck);
 
 export function move(s: Truth, m: TruthMove, ctx: Ctx, deck: Prompt[]): Outcome<Truth> {
   const state = ask(s.seed, s.used, s.played + (m.type === 'skip' ? 0 : 1), after(ctx.players, s.turn), ctx, deck);

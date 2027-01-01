@@ -34,9 +34,10 @@ import { fill } from '../src/play/games/TheBoss';
 import { brief, briefAt, tidy } from '../src/play/names';
 import * as pyramid from '../src/engine/pyramid';
 import * as redblack from '../src/engine/redblack';
-import { hidden, play, reseat, sealed, start, waterServed, type Move } from '../src/engine/session';
+import { hidden, play, reseat, sealed, seenIn, start, waterServed, type Move } from '../src/engine/session';
 import * as ship from '../src/engine/ship';
 import * as split from '../src/engine/split';
+import * as truth from '../src/engine/truth';
 import * as threeman from '../src/engine/threeman';
 import type { Card, Ctx, GameId, LimitTag, OptIn } from '../src/engine/types';
 import * as werewolf from '../src/engine/werewolf';
@@ -986,6 +987,37 @@ describe('decks that warm up', () => {
       used = d.used;
     }
     expect(used).toHaveLength(size);
+  });
+  it('bring back what was shown longest ago, and never two thirds of the deck that is still fresh in mind', () => {
+    const rng = new Rng(9);
+    const size = allowed(decks.questions, []).length;
+    let used: string[] = [];
+    for (let i = 0; i < size * 4; i++) {
+      const recent = used.slice(-Math.floor((size * 2) / 3) + 1);
+      const d = draw(decks.questions, used, [], rng, 3);
+      expect(recent).not.toContain(d.id);
+      used = d.used;
+    }
+    expect(used).toHaveLength(size);
+  });
+  it('do not come back when the same game is started again', () => {
+    const MOVE: [GameId, string, (g: any) => string[]][] = [
+      ['truth-or-drink', 'answer', (g) => [g.questionId]], ['never-have-i-ever', 'settle', (g) => [g.promptId]], ['most-likely-to', 'settle', (g) => [g.promptId]],
+      ['the-informant', 'skip', (g) => [g.wordId]], ['closing-time', 'topic', (g) => [g.topicId]], ['paranoia', 'skip', (g) => [g.questionId]], ['the-boss', 'skip', (g) => g.offers], ['how-far', 'skip', (g) => g.rungs],
+    ];
+    for (const [id, type, cards] of MOVE) for (let seed = 1; seed < 20; seed++) {
+      let r = start(id, four, seed, 0);
+      const first = new Set<string>();
+      const n = ['the-boss', 'how-far'].includes(id) ? 1 : 5;
+      for (let i = 0; i < n; i++) { cards(r.game).forEach((c) => first.add(c)); if (i < n - 1) r = play(r, { type } as Move, four, 0); }
+      let again = start(id, four, seed + 500, 0, [], 0, seenIn(r.game));
+      for (let i = 0; i < n; i++) { cards(again.game).forEach((c) => expect(first, id).not.toContain(c)); if (i < n - 1) again = play(again, { type } as Move, four, 0); }
+    }
+  });
+  it('still open warm when every mild card has been seen', () => {
+    const heat = new Map(decks.questions.map((c) => [c.id, c.heat]));
+    const mild = decks.questions.filter((c) => c.heat !== 3).map((c) => c.id);
+    for (let seed = 1; seed < 40; seed++) expect(heat.get((start('truth-or-drink', four, seed, 0, [], 0, { all: mild }).game as truth.Truth).questionId)).toBeLessThan(3);
   });
 });
 

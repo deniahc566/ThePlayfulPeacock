@@ -33,7 +33,7 @@ function open(id: Split['id'], seed: number, used: string[], turn: string, deck:
   const p = draw(deck, used, [], rng);
   return { ...base, seed: rng.seed, promptId: p.id, used: p.used };
 }
-export const init = (id: Split['id'], ctx: Ctx, seed: number, deck: Prompt[]): Split => open(id, seed, [], present(ctx.players)[0]!.id, deck);
+export const init = (id: Split['id'], ctx: Ctx, seed: number, deck: Prompt[], used: string[] = []): Split => open(id, seed, used, present(ctx.players)[0]!.id, deck);
 
 /** 4-10 is small, 11-17 is big, three of a kind is neither. */
 export function readDice(dice: number[]): Side | 'triple' {

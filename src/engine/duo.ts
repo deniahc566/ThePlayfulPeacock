@@ -1,5 +1,5 @@
 import { after, present, seated } from './house';
-import { agreed, allowed, draw, heatOf } from './decks';
+import { agreed, allowed, draw, heatOf, passedOver } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Outcome, Prompt } from './types';
 
@@ -30,13 +30,13 @@ function deal(seed: number, used: string[], played: number, turn: string, ctx: C
   const b = draw(cards.filter((c) => c.id !== a.id), a.used, ctx.limits, rng, heat);
   return { id: 'just-us-two', seed: rng.seed, turn, phase: 'pick', offers: [a.id, b.id], used: b.used, played };
 }
-export const init = (ctx: Ctx, seed: number, deck: Prompt[]): Duo => deal(seed, [], 0, present(ctx.players)[0]!.id, ctx, deck);
+export const init = (ctx: Ctx, seed: number, deck: Prompt[], used: string[] = []): Duo => deal(seed, used, 0, present(ctx.players)[0]!.id, ctx, deck);
 
 export function move(s: Duo, m: DuoMove, ctx: Ctx, deck: Prompt[]): Outcome<Duo> {
   switch (m.type) {
     case 'card':
-      // The one left behind goes back, so it can come up again.
-      return { state: s.phase === 'pick' && s.offers.includes(m.id) ? { ...s, phase: 'do', cardId: m.id, used: s.used.filter((id) => id === m.id || !s.offers.includes(id)) } : s };
+      // The one left behind goes back near the top, so it can come up again.
+      return { state: s.phase === 'pick' && s.offers.includes(m.id) ? { ...s, phase: 'do', cardId: m.id, used: passedOver(s.used, s.offers.filter((id) => id !== m.id)) } : s };
     case 'reshuffle':
       return { state: s.phase === 'pick' ? deal(s.seed, s.used, s.played, s.turn, ctx, deck) : s };
     case 'done': {

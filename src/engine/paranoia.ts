@@ -24,7 +24,7 @@ function whisper(seed: number, used: string[], played: number, turn: string, ctx
   const q = draw(deck, used, ctx.limits, rng, heatOf(played, ctx.players));
   return { id: 'paranoia', seed: rng.seed, turn, phase: 'read', questionId: q.id, used: q.used, played };
 }
-export const init = (ctx: Ctx, seed: number, deck: Prompt[]): Paranoia => whisper(seed, [], 0, present(ctx.players)[0]!.id, ctx, deck);
+export const init = (ctx: Ctx, seed: number, deck: Prompt[], used: string[] = []): Paranoia => whisper(seed, used, 0, present(ctx.players)[0]!.id, ctx, deck);
 
 export function move(s: Paranoia, m: ParanoiaMove, ctx: Ctx, deck: Prompt[]): Outcome<Paranoia> {
   if (m.type === 'name') {

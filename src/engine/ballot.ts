@@ -32,7 +32,7 @@ function open(seed: number, used: string[], played: number, turn: string, ctx: C
   const q = draw(deck, used, ctx.limits, rng, heatOf(played, ctx.players));
   return { id: 'secret-ballot', seed: rng.seed, turn, phase: 'vote', questionId: q.id, used: q.used, voted: [], yes: 0, votes: 0, bets: {}, payers: [], played };
 }
-export const init = (ctx: Ctx, seed: number, deck: Prompt[]): Ballot => open(seed, [], 0, present(ctx.players)[0]!.id, ctx, deck);
+export const init = (ctx: Ctx, seed: number, deck: Prompt[], used: string[] = []): Ballot => open(seed, used, 0, present(ctx.players)[0]!.id, ctx, deck);
 
 export const HOUSE_VOTES = 2;
 /** How many of the house's votes are a yes. The total stays between 2 and the number of people who voted. */

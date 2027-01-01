@@ -31,8 +31,8 @@ export type WheelMove = { type: 'spin' } | { type: 'done' } | { type: 'skip' };
 
 const DECK: Partial<Record<Vice, keyof WheelDecks>> = { truth: 'truths', dare: 'dares', toast: 'toasts' };
 
-export const init = (ctx: Ctx, seed: number): Wheel => ({
-  id: 'wheel-of-vice', seed, turn: present(ctx.players)[0]!.id, phase: 'idle', angle: 0, used: {}, played: 0,
+export const init = (ctx: Ctx, seed: number, used: Wheel['used'] = {}): Wheel => ({
+  id: 'wheel-of-vice', seed, turn: present(ctx.players)[0]!.id, phase: 'idle', angle: 0, used, played: 0,
 });
 
 export function move(s: Wheel, m: WheelMove, ctx: Ctx, decks: WheelDecks): Outcome<Wheel> {

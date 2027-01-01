@@ -48,7 +48,7 @@ function check(s: Loto, who: string): Loto {
   const most = Math.max(...ids.map((id) => blanks(s, id)));
   return { ...s, phase: 'won', winner: who, payers: ids.filter((id) => blanks(s, id) === most) };
 }
-export const init = (ctx: Ctx, seed: number): Loto => deal(ctx, seed, present(ctx.players)[0]!.id);
+export const init = (ctx: Ctx, seed: number, heard: number[] = []): Loto => deal(ctx, seed, present(ctx.players)[0]!.id, heard);
 
 export function move(s: Loto, m: LotoMove, ctx: Ctx): Outcome<Loto> {
   switch (m.type) {

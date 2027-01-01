@@ -1,5 +1,5 @@
 import { after, matched, mayPair, present, seated } from './house';
-import { agreed, allowed, near } from './decks';
+import { agreed, allowed, near, rested, shown } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Heat, OptIn, Outcome, Prompt } from './types';
 
@@ -51,8 +51,7 @@ function build(ctx: Ctx, pair: string[], used: string[], deck: Prompt[], rng: Rn
   const rungs: string[] = [];
   for (const heat of STEPS) {
     const free = pool.filter((c) => !rungs.includes(c.id));
-    let left = free.filter((c) => !used.includes(c.id) && c.heat === heat);
-    if (!left.length) left = free.filter((c) => c.heat === heat);
+    let left = rested(free.filter((c) => c.heat === heat), used);
     if (!left.length) left = near(free, heat, rng);
     const top = heat === 3 ? left.filter((c) => c.needs) : [];
     if (top.length) left = top;
@@ -66,12 +65,10 @@ function set(seed: number, used: string[], turn: string, ctx: Ctx, deck: Prompt[
   const rng = new Rng(seed);
   const [who, partner] = couple(ctx, turn, last, rng);
   const rungs = build(ctx, [who, partner], used, deck, rng);
-  // Once most of the deck has been up, the oldest cards may come back.
-  const seen = [...used.filter((id) => !rungs.includes(id)), ...rungs].slice(-Math.floor(deck.length / 2));
   const bets = present(ctx.players).some((p) => p.id !== who && p.id !== partner);
-  return { id: 'how-far', seed: rng.seed, turn: who, partner, phase: bets ? 'bet' : 'climb', rungs, asking: after(ctx.players, who, [who, partner]), asked: [], bets: {}, at: 0, used: seen, payers: [] };
+  return { id: 'how-far', seed: rng.seed, turn: who, partner, phase: bets ? 'bet' : 'climb', rungs, asking: after(ctx.players, who, [who, partner]), asked: [], bets: {}, at: 0, used: shown(used, ...rungs), payers: [] };
 }
-export const init = (ctx: Ctx, seed: number, deck: Prompt[]): Ladder => set(seed, [], present(ctx.players)[0]!.id, ctx, deck);
+export const init = (ctx: Ctx, seed: number, deck: Prompt[], used: string[] = []): Ladder => set(seed, used, present(ctx.players)[0]!.id, ctx, deck);
 
 const stop = (s: Ladder, at: number): Ladder => ({ ...s, phase: 'result', at, payers: Object.keys(s.bets).filter((id) => s.bets[id] !== at) });
 /** On to the next guess, or up the ladder once everybody has been asked. */

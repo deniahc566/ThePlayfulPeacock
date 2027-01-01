@@ -32,7 +32,7 @@ function set(seed: number, used: string[], played: number, turn: string, ctx: Ct
   const number = rng.int(TEN) + 1;
   return { id: 'on-a-scale', seed: rng.seed, turn: who, guesser, phase: 'look', topicId: q.id, number, aim: 5, used: q.used, payers: [], played };
 }
-export const init = (ctx: Ctx, seed: number, deck: Prompt[]): Scale => set(seed, [], 0, present(ctx.players)[0]!.id, ctx, deck);
+export const init = (ctx: Ctx, seed: number, deck: Prompt[], used: string[] = []): Scale => set(seed, used, 0, present(ctx.players)[0]!.id, ctx, deck);
 
 export function move(s: Scale, m: ScaleMove, ctx: Ctx, deck: Prompt[]): Outcome<Scale> {
   switch (m.type) {

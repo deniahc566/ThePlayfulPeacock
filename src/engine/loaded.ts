@@ -1,5 +1,5 @@
 import { after, mayPair, present, seated } from './house';
-import { agreed, allowed, heatOf, near } from './decks';
+import { agreed, allowed, heatOf, pick, shown } from './decks';
 import { Rng } from './rng';
 import type { Ctx, Outcome, Prompt } from './types';
 
@@ -26,6 +26,8 @@ export interface Loaded {
   calls: Record<string, boolean>;
   did?: boolean;
   payers: string[];
+  /** What has come up before, the latest last. */
+  used: { deeds: string[]; spots: string[] };
   /** Throws both people said yes to, which is what warms the dice up. */
   played: number;
 }
@@ -39,27 +41,24 @@ const roller = (ctx: Ctx, id: string): string => {
   return id;
 };
 const clean = { deed: undefined, spot: undefined, whom: undefined, held: [], again: false, calls: {}, did: undefined, payers: [] };
-export const init = (ctx: Ctx, seed: number): Loaded => ({ ...clean, id: 'loaded-dice', seed, turn: roller(ctx, present(ctx.players)[0]!.id), phase: 'idle', roll: 0, played: 0 });
+export const init = (ctx: Ctx, seed: number, used: Partial<Loaded['used']> = {}): Loaded => ({ ...clean, used: { deeds: [], spots: [], ...used }, id: 'loaded-dice', seed, turn: roller(ctx, present(ctx.players)[0]!.id), phase: 'idle', roll: 0, played: 0 });
 
 /** Throw every die that isn't being kept. Whatever comes out, both of them said yes to all of it. */
 function toss(s: Loaded, ctx: Ctx, decks: LoadedDecks): Loaded {
   const rng = new Rng(s.seed);
-  const pick = (list: { id: string }[], last?: string) => {
-    const rest = list.length > 1 ? list.filter((x) => x.id !== last) : list;
-    return rest[rng.int(rest.length)]!.id;
-  };
   const kept = (d: Die) => s.held.includes(d);
   const lies = [...decks.deeds.filter((x) => kept('deed') && x.id === s.deed), ...decks.spots.filter((x) => kept('spot') && x.id === s.spot)];
   const mates = partners(ctx, s.turn);
   const heat = heatOf(s.played, ctx.players);
   const crowd = (mates.length ? mates : present(ctx.players).filter((p) => p.id !== s.turn)).filter((p) => lies.every((x) => agreed(ctx, x, [s.turn, p.id])));
-  const whom = kept('whom') ? s.whom! : pick(crowd, s.whom);
+  const others = crowd.length > 1 ? crowd.filter((p) => p.id !== s.whom) : crowd;
+  const whom = kept('whom') ? s.whom! : others[rng.int(others.length)]!.id;
   // What two people may be asked to do, and where, depends on what both of them said yes to.
   const both = (list: Prompt[]) => list.filter((x) => agreed(ctx, x, [s.turn, whom]));
   const deeds = mates.length ? decks.deeds : decks.deeds.filter((d) => !d.tags?.length);
-  const deed = kept('deed') ? s.deed! : pick(near(allowed(both(deeds), ctx.limits), heat, rng), s.deed);
-  const spot = kept('spot') ? s.spot! : pick(near(both(decks.spots), heat, rng), s.spot);
-  return { ...s, seed: rng.seed, phase: 'rolled', roll: s.roll + 1, deed, spot, whom };
+  const deed = kept('deed') ? s.deed! : pick(allowed(both(deeds), ctx.limits), s.used.deeds, heat, rng).id;
+  const spot = kept('spot') ? s.spot! : pick(both(decks.spots), s.used.spots, heat, rng).id;
+  return { ...s, seed: rng.seed, phase: 'rolled', roll: s.roll + 1, deed, spot, whom, used: { deeds: shown(s.used.deeds, deed), spots: shown(s.used.spots, spot) } };
 }
 
 export function move(s: Loaded, m: LoadedMove, ctx: Ctx, decks: LoadedDecks): Outcome<Loaded> {

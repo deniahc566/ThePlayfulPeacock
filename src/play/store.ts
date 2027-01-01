@@ -1,4 +1,4 @@
-import type { Round } from '../engine/session';
+import type { Round, Seen } from '../engine/session';
 import type { Lang, LimitTag, OptIn, Payment, Player } from '../engine/types';
 
 export interface Settings {
@@ -79,6 +79,19 @@ export const saveDoor = (d: Door) => write('room.v1', d, () => sessionStorage);
 export const slotOpened = () => read<boolean>('slot.v1', () => sessionStorage) === true;
 export const openSlot = () => write('slot.v1', true, () => sessionStorage);
 
-/** Only levels 1-3 are kept for resuming. Which Back Room game was played, and what came up, is never written down. */
+/**
+ * Cards that have come up, game by game, so that playing again brings other ones. Only the cards' numbers, never
+ * who got them or what anybody said. What came up in the Back Room is forgotten when the tab closes.
+ */
+const shelf = (bold: boolean) => (bold ? () => sessionStorage : () => localStorage);
+export const loadSeen = (game: string, bold: boolean): Seen => {
+  const kept = read<Record<string, Seen>>('seen.v1', shelf(bold))?.[game] ?? {};
+  return Object.fromEntries(Object.entries(kept).filter(([, ids]) => Array.isArray(ids)));
+};
+export const saveSeen = (game: string, bold: boolean, seen: Seen) => {
+  if (Object.keys(seen).length) write('seen.v1', { ...read<Record<string, Seen>>('seen.v1', shelf(bold)), [game]: seen }, shelf(bold));
+};
+
+/** Only levels 1-3 are kept for resuming. A Back Room game is never kept. */
 export const loadRound = () => read<Round>('round.v1');
 export const saveRound = (r: Round | undefined) => write('round.v1', r);

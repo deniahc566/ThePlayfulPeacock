@@ -41,8 +41,8 @@ function setUp(s: Pick<Closing, 'seed' | 'used' | 'round'>, turn: string, topics
   };
 }
 
-export const init = (ctx: Ctx, seed: number, topics: Prompt[]): Closing =>
-  setUp({ seed, used: [], round: 0 }, present(ctx.players)[0]!.id, topics);
+export const init = (ctx: Ctx, seed: number, topics: Prompt[], used: string[] = []): Closing =>
+  setUp({ seed, used, round: 0 }, present(ctx.players)[0]!.id, topics);
 
 export function move(s: Closing, m: ClosingMove, ctx: Ctx, topics: Prompt[]): Outcome<Closing> {
   switch (m.type) {

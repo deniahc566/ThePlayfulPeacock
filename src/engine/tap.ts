@@ -21,7 +21,7 @@ function read(id: Tap['id'], seed: number, used: string[], played: number, turn:
   const p = draw(deck, used, ctx.limits, rng, heatOf(played, ctx.players));
   return { id, seed: rng.seed, turn, promptId: p.id, used: p.used, payers: [], played };
 }
-export const init = (id: Tap['id'], ctx: Ctx, seed: number, deck: Prompt[]): Tap => read(id, seed, [], 0, present(ctx.players)[0]!.id, ctx, deck);
+export const init = (id: Tap['id'], ctx: Ctx, seed: number, deck: Prompt[], used: string[] = []): Tap => read(id, seed, used, 0, present(ctx.players)[0]!.id, ctx, deck);
 
 export function move(s: Tap, m: TapMove, ctx: Ctx, deck: Prompt[]): Outcome<Tap> {
   if (m.type === 'payer') {
