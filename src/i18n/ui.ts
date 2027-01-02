@@ -168,6 +168,12 @@ const en = {
   soSame: 'Same number, so you’re right.', soLeft: (n: number) => (n === 1 ? 'One more and everyone else drinks. Or pass the phone while you’re ahead.' : `${n} more and everyone else drinks. Or pass the phone while you’re ahead.`), soThree: (n: string) => `Three in a row for ${n}. The rest of you, one sip each.`, soPass: 'Pass it on', soMore: 'Go again',
   soMiss: 'Wrong', soAlone: (n: string) => `${n}, look at this on your own`, soQ: 'If you spill, this is the question:', soOr: 'Or take one thing off. You pick what.', soNote: 'Skipping is fine, and you don’t drink for it.', soStrip: 'Strip', soSpill: 'Spill', soBare: 'I’m down to my underwear', soDressed: 'I’ve put something back on',
   soOff: (n: string) => `${n} takes one thing off`, soOffBody: 'You pick what, and nobody helps. Underwear stays on.', soTells: 'spills',
+  // green light
+  glPlace: 'Is it just you two?', glPlaceBody: 'Cards about lying down, laps or taking a top off only come up when nobody else is around.', glOthers: 'Other people here', glAlone: 'Just us',
+  glOf: (n: number, all: number) => `Card ${n} of ${all}`, glIn: (n: string) => `${n} has picked. Don’t ask what.`, glPicks: 'picks, no peeking', glAskNote: 'The phone shows both answers once you’ve both picked.', glDareNote: 'Pick the most you’re up for. The phone only shows what you’re both up for.',
+  glSame: 'Same answer', glDiffer: 'Two different answers', glPicked: (n: string) => `${n} picked`, glTell: (a: string, b: string) => `${a} goes first, then ${b}.`,
+  glRed: 'Red light', glRedBody: 'This card’s gone, and nobody has to say why.', glNext: 'Next card', glLater: 'Maybe another night', glGo: 'You’re both up for it, so go ahead.', glTurns: (a: string, b: string) => `${a} does it first, then ${b}.`, glMind: 'Changed your mind? Just skip.', glBoth: 'You both said yes to this.', glDeal: 'It’s a deal',
+  glEnd: 'That’s all the cards', glEndBody: 'Put the phone away. You two can work out the rest.', glBye: 'Put it away',
   // loaded dice
   ldKeep: 'Tap the dice you want to keep. You can roll the rest once more.', ldLock: 'Go with this', ldBet: (two: string) => `Everyone else: will ${two} do it?`, ldYes: 'They will', ldNo: 'They won’t', ldRefuse: 'We won’t', ldDid: (two: string) => `${two} did it`, ldDidnt: (two: string) => `${two} said no`, ldMiss: 'If you called it wrong, take a sip.', ldHit: 'You all called it. Nobody drinks.',
   perils: { bat: 'bat', snake: 'snake', rock: 'rockfall', flood: 'flood' }, perilShort: { bat: 'Bat', snake: 'Snake', rock: 'Rocks', flood: 'Flood' },
@@ -304,6 +310,11 @@ const vi: typeof en = {
   soSame: 'Trùng số, vẫn tính là trúng.', soLeft: (n) => `Trúng ${n} lần nữa là mấy người kia uống. Ngán thì chuyền máy đi.`, soThree: (n) => `${n} trúng ba lần liền. Mấy người còn lại uống một ngụm.`, soPass: 'Chuyền máy', soMore: 'Đoán tiếp',
   soMiss: 'Trật', soAlone: (n) => `${n} coi một mình nha`, soQ: 'Muốn khai thì trả lời câu này:', soOr: 'Còn không thì cởi một món, món nào cũng được.', soNote: 'Bỏ qua cũng được, không phải uống.', soStrip: 'Cởi', soSpill: 'Khai', soBare: 'Tôi chỉ còn đồ lót', soDressed: 'Tôi mặc đồ lại rồi',
   soOff: (n) => `${n} cởi một món`, soOffBody: 'Món nào thì tự chọn, tự cởi. Đồ lót giữ lại.', soTells: 'khai đi',
+  glPlace: 'Chỉ có hai đứa mình hả?', glPlaceBody: 'Mấy thẻ nằm xuống, ngồi đùi, cởi áo chỉ ra khi không có ai khác ở đó.', glOthers: 'Có người khác', glAlone: 'Chỉ hai đứa',
+  glOf: (n, all) => `Thẻ ${n} trên ${all}`, glIn: (n) => `${n} chọn xong rồi. Đừng hỏi chọn gì.`, glPicks: 'chọn, đừng cho ai coi', glAskNote: 'Cả hai chọn xong thì máy mở hai câu trả lời.', glDareNote: 'Chịu tới đâu thì chọn tới đó. Máy chỉ mở mức cả hai cùng chịu.',
+  glSame: 'Trùng ý', glDiffer: 'Mỗi người một kiểu', glPicked: (n) => `${n} chọn`, glTell: (a, b) => `${a} trước, rồi tới ${b}.`,
+  glRed: 'Đèn đỏ', glRedBody: 'Bỏ thẻ này, khỏi giải thích. Qua thẻ kế đi.', glNext: 'Thẻ kế', glLater: 'Hẹn bữa khác', glGo: 'Đèn xanh rồi, làm đi.', glTurns: (a, b) => `${a} làm trước, xong tới ${b}.`, glMind: 'Đổi ý thì bấm bỏ qua.', glBoth: 'Chuyện này thì cả hai cùng chịu.', glDeal: 'Chốt',
+  glEnd: 'Hết thẻ rồi', glEndBody: 'Cất điện thoại đi. Khúc sau hai người tự tính.', glBye: 'Cất máy',
   ldKeep: 'Ưng viên nào thì chạm để giữ. Mấy viên kia được đổ lại một lần.', ldLock: 'Chốt vậy đi', ldBet: (two) => `Mấy người còn lại đoán coi ${two} có làm không?`, ldYes: 'Làm', ldNo: 'Không', ldRefuse: 'Không làm', ldDid: (two) => `${two} làm rồi`, ldDidnt: (two) => `${two} không làm`, ldMiss: 'Ai đoán trật thì uống một ngụm.', ldHit: 'Ai cũng đoán trúng, không ai uống.',
   perils: { bat: 'dơi', snake: 'rắn', rock: 'đá lở', flood: 'nước ngập' }, perilShort: { bat: 'Dơi', snake: 'Rắn', rock: 'Đá lở', flood: 'Nước' },
 };

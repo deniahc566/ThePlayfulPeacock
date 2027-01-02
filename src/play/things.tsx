@@ -131,6 +131,18 @@ export const Rings = ({ linked }: { linked: boolean }) => (
   </svg>
 );
 
+/** Green Light: the traffic light from the poster, on its side. Each of the two owns half of the green lamp, and `first` is the side that went first. */
+export const Lamp = ({ on, shut, first, look }: { on: 0 | 1 | 2; shut?: boolean; first: 'l' | 'r'; look: 'wait' | 'open' }) => (
+  <svg class="lamp thing" data-shut={shut ? '' : undefined} viewBox="0 0 560 190" aria-hidden="true">
+    <rect width="560" height="190" fill={C.night} />
+    {[[96, 62], [252, 62], [446, 76]].map(([x, r]) => <circle key={x} cx={x} cy="95" r={r} fill="none" stroke={C.cream} stroke-opacity=".45" stroke-width="5" stroke-dasharray="12 10" />)}
+    {look === 'wait' && <circle cx="252" cy="95" r="65" fill={C.amber} />}
+    {shut && <circle class="stop" cx="96" cy="95" r="65" fill={C.red} />}
+    {(on === 2 || (on === 1 && first === 'l')) && <path class="left" d={on === 2 ? `M${shut ? 446 : 449} 23A72 72 0 0 0 ${shut ? 446 : 449} 167Z` : 'M442 23A72 72 0 0 0 442 167Z'} fill={C.sage} />}
+    {(on === 2 || (on === 1 && first === 'r')) && <path class="right" d={on === 2 ? 'M446 23A72 72 0 0 1 446 167Z' : 'M450 23A72 72 0 0 1 450 167Z'} fill={C.sage} />}
+  </svg>
+);
+
 /** The Informant: the ??? from the poster is stuck over a name, and comes off. */
 export const Badge = ({ name }: { name: string }) => (
   <p class="badge thing" data-long={[...name].length > 8 ? '' : undefined} aria-hidden="true"><b>{name}</b><i>???</i></p>

@@ -34,6 +34,9 @@ import ladder from './decks/ladder-rungs.json';
 import duo from './decks/couple-cards.json';
 import blind from './decks/blind-touches.json';
 import spill from './decks/spill-questions.json';
+import lightAsks from './decks/light-asks.json';
+import lightDares from './decks/light-dares.json';
+import lightLast from './decks/light-last.json';
 import calls from './decks/loto-calls.json';
 
 export const decks = {
@@ -61,6 +64,7 @@ export const decks = {
   duo,
   blind,
   spill,
+  light: { asks: lightAsks, dares: lightDares, last: lightLast },
   calls,
 } as unknown as {
   dealer: Record<'categories' | 'likely' | 'rhymes' | 'kings' | 'lines' | 'rules', Prompt[]>;
@@ -87,6 +91,7 @@ export const decks = {
   duo: Prompt[];
   blind: Prompt[];
   spill: Prompt[];
+  light: Record<'asks' | 'dares' | 'last', Prompt[]>;
   /** One clue for every number from 1 to 90. The number itself is left out at the end. */
   calls: Prompt[];
 };

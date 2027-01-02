@@ -21,6 +21,7 @@ const PART: Record<string, string> = {
   'secret-mission': '60 0 800 760',
   'on-a-scale': '48 372 804 640',
   'its-mutual': '48 300 804 580',
+  'green-light': '0 446 900 314',
   blindfold: '0 290 900 640',
   'finger-of-fate': '30 220 840 840',
 };

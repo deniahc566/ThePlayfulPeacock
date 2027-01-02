@@ -11,6 +11,7 @@ import * as closing from './closing';
 import * as dealer from './dealer';
 import * as duo from './duo';
 import * as face from './face';
+import * as green from './green';
 import * as horse from './horse';
 import * as informant from './informant';
 import * as kings from './kings';
@@ -49,7 +50,7 @@ export type GameState =
   | readme.ReadMe | face.Face | mission.Mission | scale.Scale | call.Call
   | loto.Loto | ludo.Ludo | mine.Mine
   | mutual.Mutual | ladder.Ladder | duo.Duo
-  | blindfold.Blindfold | spill.Spill;
+  | blindfold.Blindfold | spill.Spill | green.Green;
 
 /** Everything undo can take back. Players and settings live outside it. */
 export interface Round {
@@ -113,6 +114,7 @@ export function start(id: GameId, ctx: Ctx, seed: number, now: number, ledger: P
     'just-us-two': () => duo.init(ctx, seed, decks.duo, used),
     blindfold: () => blindfold.init(ctx, seed, used),
     'strip-or-spill': () => spill.init(ctx, seed, used),
+    'green-light': () => green.init(ctx, seed, decks.light, used),
   } satisfies Record<GameId, () => GameState>;
   return { game: make[id](), ledger, waterAt, water: false };
 }
@@ -155,7 +157,8 @@ export type Move =
   | ladder.LadderMove
   | duo.DuoMove
   | blindfold.BlindfoldMove
-  | spill.SpillMove;
+  | spill.SpillMove
+  | green.GreenMove;
 
 const tapDeck = (id: tap.Tap['id']) => ({ 'most-likely-to': decks.likely, 'never-have-i-ever': decks.never, 'never-after-dark': decks.neverDark })[id];
 
@@ -203,6 +206,7 @@ function step(g: GameState, m: Move, ctx: Ctx): Outcome<GameState> {
     case 'just-us-two': return duo.move(g, m as duo.DuoMove, ctx, decks.duo);
     case 'blindfold': return blindfold.move(g, m as blindfold.BlindfoldMove, ctx, decks.blind);
     case 'strip-or-spill': return spill.move(g, m as spill.SpillMove, ctx, decks.spill);
+    case 'green-light': return green.move(g, m as green.GreenMove, ctx, decks.light);
   }
 }
 
@@ -213,14 +217,14 @@ export const hidden = (g: GameState): boolean =>
   || (g.id === 'xi-dach' && g.phase === 'play') || (g.id === 'pyramid' && g.phase === 'look')
   || (g.id === 'werewolf' && (g.phase === 'deal' || g.phase === 'night'))
   || (g.id === 'read-me' && g.phase === 'pick') || (g.id === 'on-a-scale' && g.phase === 'look') || (g.id === 'secret-mission' && (g.phase === 'deal' || g.phase === 'own'))
-  || (g.id === 'its-mutual' && g.phase === 'pick') || (g.id === 'blindfold' && g.phase === 'pick') || (g.id === 'strip-or-spill' && g.phase === 'choose');
+  || (g.id === 'its-mutual' && g.phase === 'pick') || (g.id === 'blindfold' && g.phase === 'pick') || (g.id === 'strip-or-spill' && g.phase === 'choose') || (g.id === 'green-light' && g.phase === 'pick');
 
 /**
  * Moves that undo may not cross: a clock that ran out, a race that is off, or a secret somebody has already seen.
  * Taking one of those back would hand the next person a card that wasn't theirs.
  */
 export function sealed(r: Round, m: Move): boolean {
-  if (['close', 'seen', 'name', 'ballot', 'order', 'accuse', 'run', 'step', 'say', 'trust', 'doubt', 'bid', 'call-bluff', 'hit', 'stand', 'deal-roles', 'wake-next', 'vote-out', 'want', 'let', 'strip', 'spill', 'bare'].includes(m.type)) return true;
+  if (['close', 'seen', 'name', 'ballot', 'order', 'accuse', 'run', 'step', 'say', 'trust', 'doubt', 'bid', 'call-bluff', 'hit', 'stand', 'deal-roles', 'wake-next', 'vote-out', 'want', 'let', 'strip', 'spill', 'bare', 'light'].includes(m.type)) return true;
   const g = r.game;
   // The last night belongs to the narrator. Daylight can't lead back into it.
   if (g.id === 'werewolf' && ['settle', 'skip'].includes(m.type)) return true;
@@ -294,5 +298,6 @@ export function reseat(r: Round, ctx: Ctx): Round {
     case 'just-us-two': return { ...r, game: duo.reseat(g, ctx, decks.duo) };
     case 'blindfold': return { ...r, game: blindfold.reseat(g, ctx, decks.blind) };
     case 'strip-or-spill': return { ...r, game: spill.reseat(g, ctx, decks.spill) };
+    case 'green-light': return { ...r, game: green.reseat(g, ctx, decks.light) };
   }
 }

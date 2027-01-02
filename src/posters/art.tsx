@@ -471,6 +471,22 @@ export const ART: Record<string, Art> = {
       <Block lines={l('JUST|US TWO', 'HAI ĐỨA|MÌNH').split('|')} x={96} w={708} y={690} h={360} fill={C.bright} />
     </>
   ),
+  // Two people hold half a lamp each. It only lights when both halves are in.
+  'green-light': (l) => (
+    <>
+      <rect x="425" y="0" width="50" height="40" fill={C.night} /><rect x="290" y="40" width="320" height="720" fill={C.night} />
+      {[150, 352].map((y) => <circle key={y} cx="450" cy={y} r="84" fill="none" stroke={C.amber} stroke-width="8" stroke-dasharray="20 16" />)}
+      <path d="M441 462A128 128 0 0 0 441 718Z" fill={C.sage} /><path d="M459 462A128 128 0 0 1 459 718Z" fill={C.sage} />
+      {['translate(0 -100)', 'translate(900 -100) scale(-1 1)'].map((at) => (
+        <g key={at} transform={at} fill={C.rose}>
+          <rect x="-20" y="640" width="210" height="120" fill={C.red} /><rect x="176" y="626" width="26" height="148" fill={C.bright} />
+          <rect x="202" y="640" width="120" height="124" rx="34" /><rect x="240" y="650" width="150" height="38" rx="19" />
+          {[[694, 86], [728, 80]].map(([y, w]) => <rect key={y} x="230" y={y} width={w} height="30" rx="15" stroke={C.night} stroke-width="5" />)}
+        </g>
+      ))}
+      <Block lines={l('GREEN|LIGHT', 'BẬT ĐÈN|XANH').split('|')} y={800} h={290} fill={C.night} />
+    </>
+  ),
   // Six hands come at a face that can't see them. Only one of them is the answer.
   blindfold: (l) => {
     const hand = (x: number, y: number, a: number, fill: string) => <g key={`${x}${y}`} transform={`translate(${x} ${y}) rotate(${a})`} fill={fill}><rect x="-330" y="-34" width="250" height="68" /><rect x="-120" y="-62" width="116" height="124" rx="34" /><rect x="-40" y="-56" width="140" height="34" rx="17" /><rect x="-40" y="-16" width="104" height="30" rx="15" /><rect x="-40" y="16" width="92" height="28" rx="14" /><rect x="-84" y="-104" width="34" height="80" rx="17" transform="rotate(24 -67 -64)" /></g>;

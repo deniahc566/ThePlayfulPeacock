@@ -65,6 +65,13 @@ export const deckSchema = z
         spare: z.literal(true).optional(),
         heat: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
         picks: z.tuple([text, text]).optional(),
+        answers: z.array(text).min(3).max(4).optional(),
+        then: text.optional(),
+        levels: z.tuple([text, text, text]).optional(),
+        turns: z.literal(true).optional(),
+        home: z.literal(true).optional(),
+        after: text.optional(),
+        none: text.optional(),
       })
       .strict(),
   )

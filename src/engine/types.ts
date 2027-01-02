@@ -63,7 +63,8 @@ export type GameId =
   | 'how-far'
   | 'just-us-two'
   | 'blindfold'
-  | 'strip-or-spill';
+  | 'strip-or-spill'
+  | 'green-light';
 
 /** The Back Room warms up as it goes. */
 export type Heat = 1 | 2 | 3;
@@ -94,6 +95,20 @@ export interface Prompt {
   heat?: Heat;
   /** The two answers to a question somebody else has to guess, or what the two ends of a scale mean. */
   picks?: [Text, Text];
+  /** What two people each choose from in secret before both answers are shown. */
+  answers?: Text[];
+  /** What they tell each other once the answers are up. */
+  then?: Text;
+  /** One dare at three strengths, mildest first. */
+  levels?: [Text, Text, Text];
+  /** One of them does it first, then the other. */
+  turns?: boolean;
+  /** Only when nobody else is around. */
+  home?: boolean;
+  /** How to go about it, where saying who goes first isn't enough. */
+  after?: Text;
+  /** What a closing card says when one of them passed. */
+  none?: Text;
 }
 
 export type Suit = 'spade' | 'heart' | 'diamond' | 'club';

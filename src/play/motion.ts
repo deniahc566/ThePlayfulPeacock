@@ -23,6 +23,8 @@ export const LAND = {
   ticket: 240, deal: 360,
   // One more rung filled in, the rungs they left dropping, two rings that link or don't.
   rung: 300, halt: 620, rings: 1000,
+  // Two halves of one lamp pushed together.
+  halves: 560,
   // The cloth sliding off a name, a shirt coming down.
   veil: 780, fall: 640,
   // A piece out of the Loto bag. A horse that has run, one that has kicked, one that is home. The mine coming down.
