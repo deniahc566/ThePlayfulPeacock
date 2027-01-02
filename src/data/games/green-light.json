@@ -1,0 +1,80 @@
+{
+  "slug": "green-light",
+  "name": {
+    "en": "Green Light",
+    "vi": "Bật đèn xanh"
+  },
+  "room": "back-room",
+  "mood": "talk",
+  "hook": {
+    "en": "For two people still working each other out. You only do what you both said yes to.",
+    "vi": "Cho hai người đang tìm hiểu nhau. Cả hai cùng chịu thì mới làm."
+  },
+  "minPlayers": 2,
+  "maxPlayers": 2,
+  "props": [],
+  "minutes": 20,
+  "spice": 5,
+  "drinkLevel": 0,
+  "alcoholFree": true,
+  "play": "one-phone",
+  "steps": [
+    {
+      "en": "For every card, each of you takes the phone and picks in secret.",
+      "vi": "Tới mỗi thẻ, từng người cầm máy bấm một câu, đừng cho người kia thấy."
+    },
+    {
+      "en": "If it’s a question, the phone shows both answers, then gives you both something to say or try.",
+      "vi": "Thẻ hỏi thì máy mở cả hai câu trả lời, rồi bày hai người kể hoặc làm thử một chuyện."
+    },
+    {
+      "en": "If it’s a dare, you each pick how far you’d go, from 1 to 3. The phone shows the lower one, and you both do that.",
+      "vi": "Thẻ thử thách thì mỗi người chọn mình chịu tới mức mấy, từ 1 tới 3. Máy mở mức thấp hơn, rồi hai người làm theo."
+    }
+  ],
+  "rules": [
+    {
+      "en": "Ten cards, and nobody drinks. The last one is about seeing each other again.",
+      "vi": "Mười thẻ, không có uống. Thẻ cuối hỏi chuyện hẹn lần sau."
+    },
+    {
+      "en": "If either of you skips, the light goes red and you move on. Nobody has to say why.",
+      "vi": "Một người bỏ qua là đèn đỏ, qua thẻ khác. Ai bỏ qua cũng khỏi giải thích."
+    },
+    {
+      "en": "Say you pick 3 and the other person picks 1. The phone only says 1, so they never find out you went higher.",
+      "vi": "Bạn chọn mức 3 mà người kia chọn mức 1 thì máy chỉ nói mức 1. Người kia không biết bạn chọn cao hơn."
+    },
+    {
+      "en": "It gets bolder as you go. Skipping a card doesn’t speed it up.",
+      "vi": "Càng chơi càng bạo. Thẻ nào bỏ qua thì máy giữ mức cũ."
+    },
+    {
+      "en": "Before you start, you each tick in private whether kissing, touching or taking clothes off is all right. Those cards only come up if you both ticked them.",
+      "vi": "Trước khi chơi, mỗi người tự đánh dấu có chịu hôn, sờ, cởi đồ hay không. Cả hai cùng chịu thì mấy thẻ đó mới ra."
+    },
+    {
+      "en": "The phone also asks if it’s just the two of you there. Lying down, sitting on a lap or a hand under a top only come up if it is.",
+      "vi": "Máy cũng hỏi hai người có đang ở chỗ riêng không. Có người khác ở đó thì mấy thẻ nằm xuống, ngồi lên đùi, luồn tay vô áo không ra."
+    },
+    {
+      "en": "You can still change your mind after a green light. If one of you says stop, you stop. Underwear stays on, and whatever’s under it is off limits.",
+      "vi": "Đèn xanh rồi vẫn đổi ý được. Một người nói ngưng là ngưng. Đồ lót luôn giữ lại, tay với môi cũng chừa chỗ đó ra."
+    }
+  ],
+  "example": {
+    "en": "The card says hold hands. Ann picks 3, fingers laced until the phone changes hands. Ben picks 2, little fingers hooked. The phone shows 2, so they hook little fingers. Ben never hears about the 3.",
+    "vi": "Thẻ kêu nắm tay nhau. Lan chọn mức 3, đan tay tới lúc chuyền máy. Tú chọn mức 2, móc ngón út. Máy mở mức 2 nên hai người móc ngón út. Tú không biết Lan đã chọn mức 3."
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Truth_or_dare%3F"
+  ],
+  "verified": true,
+  "note": "Trò nguyên bản, cùng họ với Thật hay thách. Chọn kín hai bên, máy chỉ mở mức thấp hơn. Thẻ tự viết.",
+  "aka": [
+    "Truth or dare for two",
+    "First date game",
+    "Trò chơi cho hai người đang tìm hiểu"
+  ],
+  "kit": "phone"
+}

@@ -47,6 +47,7 @@ export function throws(m: Move, now: Round, was?: Round): Thing | 'wheel' | 'bot
     case 'turn-over': return g.id === 'two-letters' ? 'letters' : 'trail';
     case 'ballot': return 'ballot';
     case 'want': return g.id === 'its-mutual' && g.phase === 'result' ? 'rings' : undefined;
+    case 'light': return g.id === 'green-light' && g.phase === 'open' ? 'halves' : undefined;
     case 'up': return g.id === 'how-far' && g.phase === 'result' ? 'halt' : 'rung';
     case 'enough': return 'halt';
     case 'over': return 'card';
@@ -90,6 +91,8 @@ function heard(m: Move, was: Round, now: Round): Cue[] {
     case 'enough': return [cue('tap'), cue('strike', LAND.halt)];
     // The same sheet for everybody, whoever they named. The last one in brings the answer.
     case 'want': return b.id === 'its-mutual' && b.phase === 'result' ? [cue('page'), cue('stamp', LAND.rings)] : [cue('page')];
+    // Green or red, the lamp comes on with the same sound. Nobody is told off for passing.
+    case 'light': return b.id === 'green-light' && b.phase === 'open' ? [cue('page'), cue('lamp', LAND.halves)] : [cue('page')];
     case 'bet': case 'keep': case 'side': return [cue('tap')];
     // Only people who ticked clothes have this button, so it makes no sound that would say so.
     case 'bare': return [];

@@ -8,6 +8,7 @@ import { SIPS_PER_HOUR, after, payKind, settle, waterDue, WATER_EVERY_MS } from 
 import * as call from '../src/engine/call';
 import * as blindfold from '../src/engine/blindfold';
 import * as spill from '../src/engine/spill';
+import * as green from '../src/engine/green';
 import * as duo from '../src/engine/duo';
 import * as ladder from '../src/engine/ladder';
 import * as mutual from '../src/engine/mutual';
@@ -194,10 +195,10 @@ describe('private limits', () => {
     expect(allowed(decks.face.ways, tags).length).toBeGreaterThanOrEqual(8);
     expect(allowed(decks.missions, tags).length).toBeGreaterThanOrEqual(12);
     expect(allowed(decks.scale, tags).length).toBeGreaterThanOrEqual(10);
-    for (const deck of [decks.mutual, decks.ladder, decks.duo, decks.blind, decks.spill]) expect(allowed(deck, tags).length).toBeGreaterThanOrEqual(10);
+    for (const deck of [decks.mutual, decks.ladder, decks.duo, decks.blind, decks.spill, decks.light.asks, decks.light.dares]) expect(allowed(deck, tags).length).toBeGreaterThanOrEqual(10);
   });
   it('cover every card that is plainly about love, kisses or touching', () => {
-    const all = [decks.questions, decks.wheel.truths, decks.wheel.dares, decks.paranoia, decks.neverDark, decks.ballot, decks.bottle.truths, decks.bottle.dares, decks.boss, decks.dice.deeds, decks.readMe, decks.face.lines, decks.face.ways, decks.missions, decks.scale, decks.mutual, decks.ladder, decks.duo, decks.blind, decks.spill].flat();
+    const all = [decks.questions, decks.wheel.truths, decks.wheel.dares, decks.paranoia, decks.neverDark, decks.ballot, decks.bottle.truths, decks.bottle.dares, decks.boss, decks.dice.deeds, decks.readMe, decks.face.lines, decks.face.ways, decks.missions, decks.scale, decks.mutual, decks.ladder, decks.duo, decks.blind, decks.spill, decks.light.asks, decks.light.dares, decks.light.last].flat();
     const love = /\b(exe?s?|crush|dat(e|ing|es)|kiss(ed|es)?|break-up|lover|relationship|single|flirt\w*|seduc\w*)\b/i;
     expect(all.filter((q) => love.test(q.en) && !q.tags?.some((t) => ['ex', 'flirt', 'sex'].includes(t))).map((q) => q.id)).toEqual([]);
   });
@@ -951,7 +952,7 @@ describe('werewolf', () => {
 describe('decks that warm up', () => {
   const bold = {
     questions: decks.questions, 'wheel truths': decks.wheel.truths, 'wheel dares': decks.wheel.dares, 'bottle truths': decks.bottle.truths, 'bottle dares': decks.bottle.dares,
-    ballot: decks.ballot, paranoia: decks.paranoia, 'after dark': decks.neverDark, boss: decks.boss, 'read me': decks.readMe, 'straight face': decks.face.lines, missions: decks.missions, scale: decks.scale, 'its mutual': decks.mutual, 'how far': decks.ladder, 'just us two': decks.duo, blindfold: decks.blind, 'strip or spill': decks.spill,
+    ballot: decks.ballot, paranoia: decks.paranoia, 'after dark': decks.neverDark, boss: decks.boss, 'read me': decks.readMe, 'straight face': decks.face.lines, missions: decks.missions, scale: decks.scale, 'its mutual': decks.mutual, 'how far': decks.ladder, 'just us two': decks.duo, blindfold: decks.blind, 'strip or spill': decks.spill, 'light asks': decks.light.asks, 'light dares': decks.light.dares,
   };
   it.each(Object.entries(bold))('%s: every card says how bold it is, and no step is thin', (_, deck) => {
     expect(deck.filter((c) => !c.heat)).toEqual([]);
@@ -1492,6 +1493,91 @@ describe('just us two', () => {
   it('skipping passes the phone and brings the end no closer', () => {
     const s = duo.move(duo.init(two, 2, decks.duo), { type: 'skip' }, two, decks.duo).state;
     expect(s).toMatchObject({ turn: 'b', played: 0, phase: 'pick' });
+  });
+});
+
+describe('green light', () => {
+  const all = ['a', 'b'];
+  const two: Ctx = { players: [p('a'), p('b', 'driver')], limits: [], ok: { kiss: all, grope: all, strip: all } };
+  const shy: Ctx = { ...two, ok: { kiss: all, grope: ['a'] } };
+  const go = (s: green.Green, ctx: Ctx, ...ms: green.GreenMove[]) => ms.reduce((x, m) => green.move(x, m, ctx, decks.light).state, s);
+  const cardOf = (s: green.Green) => decks.light[green.ROUNDS[s.round]!].find((c) => c.id === s.cardId)!;
+  const begin = (ctx: Ctx, seed: number, home = true) => go(green.init(ctx, seed, decks.light), ctx, { type: 'place', home });
+  const pick = (n: number | null): green.GreenMove => ({ type: 'light', n });
+
+  it('ten cards, question and dare in turn, warmer as they go, and nobody drinks', () => {
+    for (let seed = 1; seed < 40; seed++) {
+      let s = begin(two, seed);
+      const seen: string[] = [];
+      for (let i = 0; i < 10; i++) {
+        expect([s.first, s.turn]).toEqual(['ab'[i % 2], 'ab'[i % 2]]);
+        expect(cardOf(s).heat).toBe(green.HEATS[i]);
+        seen.push(s.cardId);
+        s = go(s, two, pick(0), pick(1));
+        const o = green.move(s, { type: 'done' }, two, decks.light);
+        expect(o.paid).toBeUndefined();
+        s = o.state;
+      }
+      expect(s.phase).toBe('end');
+      expect(new Set(seen).size).toBe(10);
+    }
+  });
+  it('only shows the lower of two levels, and keeps nothing of the higher one or of who passed', () => {
+    const s = { ...begin(two, 3), round: 1, cardId: 'ld01' };
+    const after = go(s, two, pick(0), pick(2));
+    expect(after).toMatchObject({ phase: 'open', level: 0 });
+    expect(after).toEqual(go(s, two, pick(0), pick(0)));
+    const red = go(s, two, pick(null), pick(2));
+    expect(red).toEqual(go(s, two, pick(2), pick(null)));
+    expect(red).not.toHaveProperty('level');
+    expect(red).not.toHaveProperty('held');
+  });
+  it('shows both answers to a question, the first one first', () => expect(go(begin(two, 5), two, pick(2), pick(1)).answers).toEqual([2, 1]));
+  it('a red light or a skip moves on without getting bolder', () => {
+    for (let seed = 1; seed < 20; seed++) {
+      let s = begin(two, seed);
+      for (let i = 0; i < 9; i++) {
+        expect(cardOf(s).heat).toBe(1);
+        s = i % 2 ? go(s, two, pick(null), pick(1), { type: 'done' }) : go(s, two, pick(1), pick(1), { type: 'skip' });
+      }
+      expect(s.round).toBe(9);
+    }
+  });
+  it('never asks for what one of them left unticked, or for privacy they haven’t got', () => {
+    const needs = new Set<string>();
+    for (let seed = 1; seed < 80; seed++) for (const [ctx, home] of [[shy, true], [two, false]] as const) {
+      let s = begin(ctx, seed, home);
+      while (s.phase !== 'end') {
+        const c = cardOf(s);
+        for (const n of c.needs ?? []) { expect(ctx.ok![n]).toEqual(all); needs.add(n); }
+        if (!home) expect(c.home).toBeUndefined();
+        s = go(s, ctx, pick(0), pick(0), { type: 'done' });
+      }
+    }
+    expect([...needs].sort()).toEqual(['grope', 'kiss', 'strip']);
+  });
+  it('has enough left for two people who keep everything private', () => {
+    const none: Ctx = { players: two.players, limits: ['touch', 'flirt', 'ex', 'sex', 'perform', 'phone'] };
+    for (let seed = 1; seed < 20; seed++) {
+      let s = begin(none, seed, false);
+      const seen = new Set<string>();
+      while (s.phase !== 'end') { expect(cardOf(s).tags ?? []).toEqual([]); seen.add(s.cardId); s = go(s, none, pick(0), pick(0), { type: 'done' }); }
+      expect(seen.size).toBe(10);
+    }
+  });
+  it('a yes taken back halfway changes the card and nothing else', () => {
+    const s: green.Green = { ...begin(two, 2), round: 7, played: 7, cardId: 'ld38', first: 'b', turn: 'a', held: 2 };
+    const now = green.reseat(s, { ...two, ok: {} }, decks.light);
+    expect(now).toMatchObject({ round: 7, first: 'b', turn: 'b', phase: 'pick' });
+    expect(now.held).toBeUndefined();
+    expect(cardOf(now).needs).toBeUndefined();
+    expect(green.reseat(s, two, decks.light)).toEqual(s);
+  });
+  it('every card fills its part of the screen', () => {
+    for (const c of decks.light.asks) expect([c.answers!.length >= 3, !!c.then]).toEqual([true, true]);
+    for (const c of decks.light.dares) expect(c.levels).toHaveLength(3);
+    for (const c of decks.light.last) expect([c.levels!.length, !!c.none]).toEqual([3, true]);
+    for (const c of decks.light.dares) if (c.needs?.includes('strip') && c.home) expect(c.en).toMatch(/underwear/i);
   });
 });
 

@@ -286,7 +286,7 @@
 .camps { border-top: 4px solid var(--ink); padding-bottom: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .camps span { min-height: 116px; padding: 8px 12px 12px; display: grid; align-content: space-between; gap: 8px; }
 .camps b { font: 900 var(--result)/1 var(--big); } .camps i { display: flex; flex-wrap: wrap; gap: 5px; } .camps u { width: 14px; height: 14px; border-radius: 50%; background: currentColor; } .camps [data-few] { transform: translateY(26px) rotate(-3deg); }
 /* The boss's orders come as cards. */
-.orders.cards button { border: 0; background: var(--bright); color: var(--night); } .orders.cards button:active { background: var(--night); color: var(--amber); }
+.orders.cards button { border: 0; background: var(--bright); color: var(--night); } .orders.cards button:is(:active, [aria-pressed='true']) { background: var(--night); color: var(--amber); }
 .moon { transform: translateY(300px); }
 
 /* ---------- What moves ---------- */
@@ -464,6 +464,15 @@
 .stage[data-thing='rings'] .rings .left { --go: -260px; --near: 95px; } .stage[data-thing='rings'] .rings .right { --go: 260px; --near: -95px; } .stage[data-thing='rings'] .rings[data-linked] .left { --go: -395px; --near: -40px; } .stage[data-thing='rings'] .rings[data-linked] .right { --go: 395px; --near: 40px; }
 .stage[data-thing='rings'] .rings circle { animation: meet var(--rings) backwards; } @keyframes meet { from { transform: translateX(var(--go)); animation-timing-function: cubic-bezier(.2, .7, .3, 1); } 52% { transform: translateX(var(--near)); animation-timing-function: linear; } 74% { transform: translateX(var(--near)); animation-timing-function: cubic-bezier(.5, 0, .2, 1); } }
 .stage[data-thing='rings'] .rings .over { animation: hold-off var(--rings) step-end; } @keyframes hold-off { from { opacity: 0; } 84%, to { opacity: 1; } }
+/* Green Light: two halves of one lamp slide in the same way every time. Only when they touch does the green hold, or go out and the red come on. */
+.lamp { width: 100%; max-width: 420px; height: auto; max-height: 24dvh; flex: none; align-self: center; } .lamp[data-shut] :is(.left, .right) { opacity: .18; }
+.stage[data-thing='halves'] .lamp .left { --go: -42px; } .stage[data-thing='halves'] .lamp .right { --go: 42px; }
+.stage[data-thing='halves'] .lamp :is(.left, .right) { animation: shove var(--halves) backwards; } @keyframes shove { from { opacity: 1; transform: translateX(var(--go)); } 30% { opacity: 1; transform: translateX(var(--go)); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 96% { opacity: 1; transform: none; } }
+.stage[data-thing='halves'] .lamp .stop { animation: hold-dark var(--halves) step-end; } @keyframes hold-dark { from { opacity: 0; } 96%, to { opacity: 1; } }
+/* A dare has three levels, mildest first, and each says which one it is. */
+.orders[data-steps] button { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: center; } .orders[data-steps] b { font: 900 var(--title)/1 var(--big); color: var(--red); } .orders[data-steps] button:is(:active, [aria-pressed='true']) b { color: inherit; }
+/* What the two of them answered, side by side. */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .two p { padding: 12px 14px; background: var(--bright); color: var(--night); display: grid; align-content: start; gap: 4px; } .two small { font-size: var(--small); line-height: 1.35; } .two b { font: 900 var(--title)/1.2 var(--big); text-transform: uppercase; }
 /* Loaded Dice: a die they keep stands straight and is boxed in, and only the others are thrown again. */
 .worddice > button { border: 0; font: inherit; transition: transform .12s var(--out); } .worddice > button:active { transform: scale(.96); }
 .worddice > :is([aria-pressed='true'], [data-held]) { rotate: 0deg; outline: 5px solid var(--ink); outline-offset: 4px; }
